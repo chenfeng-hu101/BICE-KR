@@ -1,0 +1,216 @@
+# BICE-KR Flavor Armor Tree: AUS (Austrian Empire)
+# Placed strictly outside native BICE 12.10.1 trm_armour_minor_cze_folder bounds.
+technologies = {
+	tech_bicekr_sub_aus_tatra_aircool = {
+		custom_modifier_tooltip = tech_bicekr_sub_aus_tatra_aircool_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_aus_tatra_aircool
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_aus_skoda_gunwork
+			research_cost_coeff = 1
+		}
+		research_cost = 126
+		start_year = 1939
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 13 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_aus_skoda_gunwork = {
+		custom_modifier_tooltip = tech_bicekr_sub_aus_skoda_gunwork_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_aus_skoda_gunwork
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_aus_ckd_suspension
+			research_cost_coeff = 1
+		}
+		research_cost = 118
+		start_year = 1938
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 13 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_aus_ckd_suspension = {
+		custom_modifier_tooltip = tech_bicekr_sub_aus_ckd_suspension_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_aus_ckd_suspension
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_aus_bohler_at
+			research_cost_coeff = 1
+		}
+		research_cost = 102
+		start_year = 1937
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 13 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_aus_bohler_at = {
+		custom_modifier_tooltip = tech_bicekr_sub_aus_bohler_at_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_aus_bohler_at
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_aus_kapsch_radio
+			research_cost_coeff = 1
+		}
+		research_cost = 108
+		start_year = 1938
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 13 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_aus_kapsch_radio = {
+		custom_modifier_tooltip = tech_bicekr_sub_aus_kapsch_radio_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_aus_kapsch_radio
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_aus_skoda_t25_std
+			research_cost_coeff = 1
+		}
+		research_cost = 94
+		start_year = 1940
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 13 y = 8 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_aus_skoda_t25_std = {
+		custom_modifier_tooltip = tech_bicekr_sub_aus_skoda_t25_std_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_aus_skoda_t25_std
+		}
+		research_cost = 172
+		start_year = 1943
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 13 y = 10 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_aus_emp_lt38 = {
+		custom_modifier_tooltip = tech_bicekr_chs_aus_emp_lt38_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipments = {
+			bicekr_chassis_aus_emp_lt38
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_aus_emp_t21
+			research_cost_coeff = 1
+		}
+		research_cost = 105
+		start_year = 1938
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 17 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_aus_emp_t21 = {
+		custom_modifier_tooltip = tech_bicekr_chs_aus_emp_t21_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipments = {
+			bicekr_chassis_aus_emp_t21
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_aus_emp_t25
+			research_cost_coeff = 1
+		}
+		research_cost = 127
+		start_year = 1940
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 17 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_aus_emp_t25 = {
+		custom_modifier_tooltip = tech_bicekr_chs_aus_emp_t25_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipments = {
+			bicekr_chassis_aus_emp_t25
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_aus_emp_bohler_td
+			research_cost_coeff = 1
+		}
+		research_cost = 149
+		start_year = 1943
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 17 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_aus_emp_bohler_td = {
+		custom_modifier_tooltip = tech_bicekr_chs_aus_emp_bohler_td_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipments = {
+			bicekr_chassis_aus_emp_bohler_td
+		}
+		research_cost = 171
+		start_year = 1943
+		folder = {
+			name = trm_armour_minor_cze_folder
+			position = { x = 17 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+}

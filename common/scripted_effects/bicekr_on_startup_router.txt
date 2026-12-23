@@ -1,0 +1,14 @@
+# BICE-KR Startup Design Router (HTD + HSD)
+
+bicekr_route_startup_designs = {
+	if = { limit = { bicekr_is_eng = yes } bicekr_init_htd_eng = yes bicekr_init_hsd_eng = yes }
+	if = { limit = { bicekr_is_fra = yes } bicekr_init_htd_fra = yes bicekr_init_hsd_fra = yes }
+	if = { limit = { bicekr_is_ger = yes } bicekr_init_htd_ger = yes bicekr_init_hsd_ger = yes }
+	if = { limit = { bicekr_is_aus = yes } bicekr_init_htd_aus = yes bicekr_init_hsd_aus = yes }
+	if = { limit = { bicekr_is_rus = yes } bicekr_init_htd_rus = yes bicekr_init_hsd_rus = yes }
+	if = { limit = { bicekr_is_ita = yes } bicekr_init_htd_ita = yes bicekr_init_hsd_ita = yes }
+	if = { limit = { bicekr_is_usa = yes } bicekr_init_htd_usa = yes bicekr_init_hsd_usa = yes }
+	if = { limit = { bicekr_is_can = yes } bicekr_init_htd_can = yes bicekr_init_hsd_can = yes }
+	if = { limit = { bicekr_is_jap = yes } bicekr_init_htd_jap = yes bicekr_init_hsd_jap = yes }
+	if = { limit = { bicekr_is_nfa = yes } bicekr_init_htd_nfa = yes bicekr_init_hsd_nfa = yes }
+}

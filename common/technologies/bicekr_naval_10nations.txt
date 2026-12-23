@@ -1,0 +1,1064 @@
+# BICE-KR 10-Nation Flavor Naval Tech Tree Extension (mtg_navaltechs_folder)
+# Native bounds: x=[0..59], y=[0..32]. Extensions occupy disjoint columns x=64..100.
+technologies = {
+	tech_bicekr_nav_eng_red_fleet_doctrine = {
+		custom_modifier_tooltip = tech_bicekr_nav_eng_red_fleet_doctrine_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = ENG
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_eng_red_fleet_doctrine
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_eng_armored_deck_cv
+			research_cost_coeff = 1
+		}
+		research_cost = 95
+		start_year = 1936
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 64 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_eng_armored_deck_cv = {
+		custom_modifier_tooltip = tech_bicekr_nav_eng_armored_deck_cv_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = ENG
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_eng_armored_deck_cv
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_eng_centimetric_radar
+			research_cost_coeff = 1
+		}
+		research_cost = 145
+		start_year = 1939
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 64 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_eng_centimetric_radar = {
+		custom_modifier_tooltip = tech_bicekr_nav_eng_centimetric_radar_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = ENG
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_eng_centimetric_radar
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_eng_pompom_director
+			research_cost_coeff = 1
+		}
+		research_cost = 165
+		start_year = 1941
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 64 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_eng_pompom_director = {
+		custom_modifier_tooltip = tech_bicekr_nav_eng_pompom_director_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = ENG
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_eng_pompom_director
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_eng_battle_class_dd
+			research_cost_coeff = 1
+		}
+		research_cost = 125
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 64 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_eng_battle_class_dd = {
+		custom_modifier_tooltip = tech_bicekr_nav_eng_battle_class_dd_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = ENG
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_eng_battle_class_dd
+		}
+		research_cost = 180
+		start_year = 1943
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 64 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_fra_jeune_ecole_rev = {
+		custom_modifier_tooltip = tech_bicekr_nav_fra_jeune_ecole_rev_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = FRA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_fra_jeune_ecole_rev
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_fra_quad_turret_eng
+			research_cost_coeff = 1
+		}
+		research_cost = 98
+		start_year = 1936
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 68 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_fra_quad_turret_eng = {
+		custom_modifier_tooltip = tech_bicekr_nav_fra_quad_turret_eng_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = FRA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_fra_quad_turret_eng
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_fra_high_speed_dd
+			research_cost_coeff = 1
+		}
+		research_cost = 148
+		start_year = 1938
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 68 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_fra_high_speed_dd = {
+		custom_modifier_tooltip = tech_bicekr_nav_fra_high_speed_dd_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = FRA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_fra_high_speed_dd
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_fra_surcouf_sub
+			research_cost_coeff = 1
+		}
+		research_cost = 132
+		start_year = 1939
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 68 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_fra_surcouf_sub = {
+		custom_modifier_tooltip = tech_bicekr_nav_fra_surcouf_sub_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = FRA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_fra_surcouf_sub
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_fra_joffre_cv
+			research_cost_coeff = 1
+		}
+		research_cost = 142
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 68 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_fra_joffre_cv = {
+		custom_modifier_tooltip = tech_bicekr_nav_fra_joffre_cv_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = FRA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_fra_joffre_cv
+		}
+		research_cost = 175
+		start_year = 1942
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 68 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ger_zplan_capital = {
+		custom_modifier_tooltip = tech_bicekr_nav_ger_zplan_capital_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = GER
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ger_zplan_capital
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_ger_diesel_raider
+			research_cost_coeff = 1
+		}
+		research_cost = 165
+		start_year = 1938
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 72 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ger_diesel_raider = {
+		custom_modifier_tooltip = tech_bicekr_nav_ger_diesel_raider_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = GER
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ger_diesel_raider
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_ger_opt_rangefinder
+			research_cost_coeff = 1
+		}
+		research_cost = 130
+		start_year = 1937
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 72 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ger_opt_rangefinder = {
+		custom_modifier_tooltip = tech_bicekr_nav_ger_opt_rangefinder_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = GER
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ger_opt_rangefinder
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_ger_type21_elec_ss
+			research_cost_coeff = 1
+		}
+		research_cost = 140
+		start_year = 1939
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 72 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ger_type21_elec_ss = {
+		custom_modifier_tooltip = tech_bicekr_nav_ger_type21_elec_ss_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = GER
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ger_type21_elec_ss
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_ger_h39_super_bb
+			research_cost_coeff = 1
+		}
+		research_cost = 198
+		start_year = 1944
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 72 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ger_h39_super_bb = {
+		custom_modifier_tooltip = tech_bicekr_nav_ger_h39_super_bb_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = GER
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ger_h39_super_bb
+		}
+		research_cost = 210
+		start_year = 1942
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 72 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_aus_adriatic_coast = {
+		custom_modifier_tooltip = tech_bicekr_nav_aus_adriatic_coast_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_aus_adriatic_coast
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_aus_skoda_naval_gun
+			research_cost_coeff = 1
+		}
+		research_cost = 92
+		start_year = 1936
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 76 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_aus_skoda_naval_gun = {
+		custom_modifier_tooltip = tech_bicekr_nav_aus_skoda_naval_gun_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_aus_skoda_naval_gun
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_aus_pula_dockyard
+			research_cost_coeff = 1
+		}
+		research_cost = 146
+		start_year = 1939
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 76 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_aus_pula_dockyard = {
+		custom_modifier_tooltip = tech_bicekr_nav_aus_pula_dockyard_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_aus_pula_dockyard
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_aus_danube_escort
+			research_cost_coeff = 1
+		}
+		research_cost = 118
+		start_year = 1938
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 76 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_aus_danube_escort = {
+		custom_modifier_tooltip = tech_bicekr_nav_aus_danube_escort_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_aus_danube_escort
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_aus_ersatz_monarch
+			research_cost_coeff = 1
+		}
+		research_cost = 124
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 76 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_aus_ersatz_monarch = {
+		custom_modifier_tooltip = tech_bicekr_nav_aus_ersatz_monarch_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = AUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_aus_ersatz_monarch
+		}
+		research_cost = 185
+		start_year = 1942
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 76 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_rus_baltic_black_sea = {
+		custom_modifier_tooltip = tech_bicekr_nav_rus_baltic_black_sea_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_rus_baltic_black_sea
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_rus_b13_130mm
+			research_cost_coeff = 1
+		}
+		research_cost = 98
+		start_year = 1936
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 80 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_rus_b13_130mm = {
+		custom_modifier_tooltip = tech_bicekr_nav_rus_b13_130mm_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_rus_b13_130mm
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_rus_chapayev_cl
+			research_cost_coeff = 1
+		}
+		research_cost = 126
+		start_year = 1938
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 80 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_rus_chapayev_cl = {
+		custom_modifier_tooltip = tech_bicekr_nav_rus_chapayev_cl_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_rus_chapayev_cl
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_rus_arctic_hull
+			research_cost_coeff = 1
+		}
+		research_cost = 148
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 80 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_rus_arctic_hull = {
+		custom_modifier_tooltip = tech_bicekr_nav_rus_arctic_hull_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_rus_arctic_hull
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_rus_rossiya_bb
+			research_cost_coeff = 1
+		}
+		research_cost = 134
+		start_year = 1941
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 80 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_rus_rossiya_bb = {
+		custom_modifier_tooltip = tech_bicekr_nav_rus_rossiya_bb_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_rus_rossiya_bb
+		}
+		research_cost = 205
+		start_year = 1943
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 80 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ita_mare_nostrum_opt = {
+		custom_modifier_tooltip = tech_bicekr_nav_ita_mare_nostrum_opt_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ita_mare_nostrum_opt
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_ita_pugliese_torp
+			research_cost_coeff = 1
+		}
+		research_cost = 95
+		start_year = 1936
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 84 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ita_pugliese_torp = {
+		custom_modifier_tooltip = tech_bicekr_nav_ita_pugliese_torp_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ita_pugliese_torp
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_ita_maiale_xmas
+			research_cost_coeff = 1
+		}
+		research_cost = 138
+		start_year = 1938
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 84 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ita_maiale_xmas = {
+		custom_modifier_tooltip = tech_bicekr_nav_ita_maiale_xmas_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ita_maiale_xmas
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_ita_capitani_romani
+			research_cost_coeff = 1
+		}
+		research_cost = 128
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 84 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ita_capitani_romani = {
+		custom_modifier_tooltip = tech_bicekr_nav_ita_capitani_romani_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ita_capitani_romani
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_ita_aquila_cv
+			research_cost_coeff = 1
+		}
+		research_cost = 152
+		start_year = 1941
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 84 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_ita_aquila_cv = {
+		custom_modifier_tooltip = tech_bicekr_nav_ita_aquila_cv_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_ita_aquila_cv
+		}
+		research_cost = 168
+		start_year = 1942
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 84 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_usa_essex_mass_prod = {
+		custom_modifier_tooltip = tech_bicekr_nav_usa_essex_mass_prod_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_usa_essex_mass_prod
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_usa_vt_proximity
+			research_cost_coeff = 1
+		}
+		research_cost = 158
+		start_year = 1941
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 88 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_usa_vt_proximity = {
+		custom_modifier_tooltip = tech_bicekr_nav_usa_vt_proximity_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_usa_vt_proximity
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_usa_cic_combat_net
+			research_cost_coeff = 1
+		}
+		research_cost = 178
+		start_year = 1943
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 88 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_usa_cic_combat_net = {
+		custom_modifier_tooltip = tech_bicekr_nav_usa_cic_combat_net_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_usa_cic_combat_net
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_usa_iowa_fast_bb
+			research_cost_coeff = 1
+		}
+		research_cost = 152
+		start_year = 1942
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 88 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_usa_iowa_fast_bb = {
+		custom_modifier_tooltip = tech_bicekr_nav_usa_iowa_fast_bb_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_usa_iowa_fast_bb
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_usa_fletcher_mass
+			research_cost_coeff = 1
+		}
+		research_cost = 185
+		start_year = 1942
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 88 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_usa_fletcher_mass = {
+		custom_modifier_tooltip = tech_bicekr_nav_usa_fletcher_mass_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_usa_fletcher_mass
+		}
+		research_cost = 140
+		start_year = 1941
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 88 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_can_flower_corvette = {
+		custom_modifier_tooltip = tech_bicekr_nav_can_flower_corvette_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_can_flower_corvette
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_can_halifax_repair
+			research_cost_coeff = 1
+		}
+		research_cost = 92
+		start_year = 1937
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 92 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_can_halifax_repair = {
+		custom_modifier_tooltip = tech_bicekr_nav_can_halifax_repair_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_can_halifax_repair
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_can_asdic_escort
+			research_cost_coeff = 1
+		}
+		research_cost = 118
+		start_year = 1939
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 92 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_can_asdic_escort = {
+		custom_modifier_tooltip = tech_bicekr_nav_can_asdic_escort_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_can_asdic_escort
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_can_tribal_can
+			research_cost_coeff = 1
+		}
+		research_cost = 128
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 92 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_can_tribal_can = {
+		custom_modifier_tooltip = tech_bicekr_nav_can_tribal_can_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_can_tribal_can
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_can_home_fleet_cvl
+			research_cost_coeff = 1
+		}
+		research_cost = 145
+		start_year = 1941
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 92 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_can_home_fleet_cvl = {
+		custom_modifier_tooltip = tech_bicekr_nav_can_home_fleet_cvl_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_can_home_fleet_cvl
+		}
+		research_cost = 168
+		start_year = 1943
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 92 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_jap_long_lance = {
+		custom_modifier_tooltip = tech_bicekr_nav_jap_long_lance_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = JAP
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_jap_long_lance
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_jap_decisive_optics
+			research_cost_coeff = 1
+		}
+		research_cost = 118
+		start_year = 1936
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 96 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_jap_decisive_optics = {
+		custom_modifier_tooltip = tech_bicekr_nav_jap_decisive_optics_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = JAP
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_jap_decisive_optics
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_jap_shokaku_carrier
+			research_cost_coeff = 1
+		}
+		research_cost = 128
+		start_year = 1938
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 96 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_jap_shokaku_carrier = {
+		custom_modifier_tooltip = tech_bicekr_nav_jap_shokaku_carrier_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = JAP
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_jap_shokaku_carrier
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_jap_yamato_460mm
+			research_cost_coeff = 1
+		}
+		research_cost = 158
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 96 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_jap_yamato_460mm = {
+		custom_modifier_tooltip = tech_bicekr_nav_jap_yamato_460mm_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = JAP
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_jap_yamato_460mm
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_jap_i400_sub_cv
+			research_cost_coeff = 1
+		}
+		research_cost = 215
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 96 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_jap_i400_sub_cv = {
+		custom_modifier_tooltip = tech_bicekr_nav_jap_i400_sub_cv_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = JAP
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_jap_i400_sub_cv
+		}
+		research_cost = 192
+		start_year = 1943
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 96 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_nfa_algiers_fleet = {
+		custom_modifier_tooltip = tech_bicekr_nav_nfa_algiers_fleet_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_nfa_algiers_fleet
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_nfa_dakar_base
+			research_cost_coeff = 1
+		}
+		research_cost = 94
+		start_year = 1936
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 100 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_nfa_dakar_base = {
+		custom_modifier_tooltip = tech_bicekr_nav_nfa_dakar_base_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_nfa_dakar_base
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_nfa_richelieu_exile
+			research_cost_coeff = 1
+		}
+		research_cost = 118
+		start_year = 1938
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 100 y = 2 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_nfa_richelieu_exile = {
+		custom_modifier_tooltip = tech_bicekr_nav_nfa_richelieu_exile_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_nfa_richelieu_exile
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_nfa_med_landing
+			research_cost_coeff = 1
+		}
+		research_cost = 165
+		start_year = 1940
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 100 y = 4 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_nfa_med_landing = {
+		custom_modifier_tooltip = tech_bicekr_nav_nfa_med_landing_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_nfa_med_landing
+		}
+		path = {
+			leads_to_tech = tech_bicekr_nav_nfa_entente_escort
+			research_cost_coeff = 1
+		}
+		research_cost = 145
+		start_year = 1942
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 100 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+	tech_bicekr_nav_nfa_entente_escort = {
+		custom_modifier_tooltip = tech_bicekr_nav_nfa_entente_escort_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_nmod_nfa_entente_escort
+		}
+		research_cost = 132
+		start_year = 1941
+		folder = {
+			name = mtg_navaltechs_folder
+			position = { x = 100 y = 8 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 1.2 }
+	}
+}

@@ -1,0 +1,5460 @@
+# BICE-KR Basic Ammunition Modules (APCBC / APHE, 0 tungsten)
+# Covers every main tank gun in BICE 12.10.1 across all nations + KR lines.
+equipment_modules = {
+	bicekr_ammo_apcbc_ac_ger_8_ew141 = { # 8mm APCBC (0 Tungsten)
+		category = trm_ammo_ac_ger_20_kwk30
+		gui_category = trm_ammo_ac_ger_8
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 16.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_ac_ger_8_ew141 = { # 8mm APHE (0 Tungsten)
+		category = trm_ammo_ac_ger_20_kwk30
+		gui_category = trm_ammo_ac_ger_8
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 13.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_ac_ger_20_kwk30 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_ac_ger_20_kwk30
+		gui_category = trm_ammo_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 15.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_ac_ger_20_kwk30 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_ac_ger_20_kwk30
+		gui_category = trm_ammo_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.496
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 13.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_ac_ger_20_kwk38 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_ac_ger_20_kwk38
+		gui_category = trm_ammo_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.374
+		}
+		add_average_stats = {
+			ap_attack = 15.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_ac_ger_20_kwk38 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_ac_ger_20_kwk38
+		gui_category = trm_ammo_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.533
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 13.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_28_spzb41 = { # 28mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_28_spzb41
+		gui_category = trm_ammo_c_ger_28
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.562
+		}
+		add_average_stats = {
+			ap_attack = 31.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_28_spzb41 = { # 28mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_28_spzb41
+		gui_category = trm_ammo_c_ger_28
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.409
+		}
+		add_average_stats = {
+			ap_attack = 26.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_37_kwk36 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk36
+		gui_category = trm_ammo_c_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.569
+		}
+		add_average_stats = {
+			ap_attack = 21.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_37_kwk36 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk36
+		gui_category = trm_ammo_c_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.545
+			hard_attack = 0.414
+		}
+		add_average_stats = {
+			ap_attack = 18.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_37_kwk34t = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk34t
+		gui_category = trm_ammo_c_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.53
+		}
+		add_average_stats = {
+			ap_attack = 18.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_37_kwk34t = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk34t
+		gui_category = trm_ammo_c_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.537
+			hard_attack = 0.386
+		}
+		add_average_stats = {
+			ap_attack = 15.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_37_kwk38t = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk38t
+		gui_category = trm_ammo_c_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.624
+		}
+		add_average_stats = {
+			ap_attack = 20.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_37_kwk38t = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk38t
+		gui_category = trm_ammo_c_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.577
+			hard_attack = 0.454
+		}
+		add_average_stats = {
+			ap_attack = 17.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_42_pak41 = { # 42mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_42_pak41
+		gui_category = trm_ammo_c_ger_42
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.824
+		}
+		add_average_stats = {
+			ap_attack = 38.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_42_pak41 = { # 42mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_42_pak41
+		gui_category = trm_ammo_c_ger_42
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.587
+			hard_attack = 0.599
+		}
+		add_average_stats = {
+			ap_attack = 33.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_47_pak38t = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_47_pak38t
+		gui_category = trm_ammo_c_ger_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.884
+		}
+		add_average_stats = {
+			ap_attack = 29.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_47_pak38t = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_47_pak38t
+		gui_category = trm_ammo_c_ger_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.712
+			hard_attack = 0.643
+		}
+		add_average_stats = {
+			ap_attack = 25.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_50_kwk38 = { # 50mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_50_kwk38
+		gui_category = trm_ammo_c_ger_50
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.815
+		}
+		add_average_stats = {
+			ap_attack = 27.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_50_kwk38 = { # 50mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_50_kwk38
+		gui_category = trm_ammo_c_ger_50
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.716
+			hard_attack = 0.593
+		}
+		add_average_stats = {
+			ap_attack = 23.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_50_kwk39 = { # 50mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_50_kwk39
+		gui_category = trm_ammo_c_ger_50
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.139
+		}
+		add_average_stats = {
+			ap_attack = 36.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_50_kwk39 = { # 50mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_50_kwk39
+		gui_category = trm_ammo_c_ger_50
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.772
+			hard_attack = 0.828
+		}
+		add_average_stats = {
+			ap_attack = 31.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_75_kwk37 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_75_kwk37
+		gui_category = trm_ammo_c_ger_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.563
+		}
+		add_average_stats = {
+			ap_attack = 18.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_75_kwk37 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_75_kwk37
+		gui_category = trm_ammo_c_ger_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.909
+			hard_attack = 0.41
+		}
+		add_average_stats = {
+			ap_attack = 15.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_75_kwk40 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_75_kwk40
+		gui_category = trm_ammo_c_ger_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.521
+		}
+		add_average_stats = {
+			ap_attack = 45.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_75_kwk40 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_75_kwk40
+		gui_category = trm_ammo_c_ger_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.144
+			hard_attack = 1.106
+		}
+		add_average_stats = {
+			ap_attack = 39.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_75_kwk40_long = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_75_kwk40_long
+		gui_category = trm_ammo_c_ger_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.599
+		}
+		add_average_stats = {
+			ap_attack = 47.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_75_kwk40_long = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_75_kwk40_long
+		gui_category = trm_ammo_c_ger_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.172
+			hard_attack = 1.163
+		}
+		add_average_stats = {
+			ap_attack = 40.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_75_kwk42 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_75_kwk42
+		gui_category = trm_ammo_c_ger_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.224
+		}
+		add_average_stats = {
+			ap_attack = 62.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_75_kwk42 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_75_kwk42
+		gui_category = trm_ammo_c_ger_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.406
+			hard_attack = 1.618
+		}
+		add_average_stats = {
+			ap_attack = 53.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_88_kwk36 = { # 88mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_88_kwk36
+		gui_category = trm_ammo_c_ger_88
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.063
+		}
+		add_average_stats = {
+			ap_attack = 53.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_88_kwk36 = { # 88mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_88_kwk36
+		gui_category = trm_ammo_c_ger_88
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.65
+			hard_attack = 1.5
+		}
+		add_average_stats = {
+			ap_attack = 45.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_88_kwk43 = { # 88mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_88_kwk43
+		gui_category = trm_ammo_c_ger_88
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.967
+		}
+		add_average_stats = {
+			ap_attack = 75.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_88_kwk43 = { # 88mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_88_kwk43
+		gui_category = trm_ammo_c_ger_88
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.85
+			hard_attack = 2.158
+		}
+		add_average_stats = {
+			ap_attack = 65.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_105_stuh42 = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_105_stuh42
+		gui_category = trm_ammo_c_ger_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.97
+		}
+		add_average_stats = {
+			ap_attack = 28.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_105_stuh42 = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_105_stuh42
+		gui_category = trm_ammo_c_ger_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.353
+			hard_attack = 0.705
+		}
+		add_average_stats = {
+			ap_attack = 24.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_105_k18 = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_105_k18
+		gui_category = trm_ammo_c_ger_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.276
+		}
+		add_average_stats = {
+			ap_attack = 59.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_105_k18 = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_105_k18
+		gui_category = trm_ammo_c_ger_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.005
+			hard_attack = 1.655
+		}
+		add_average_stats = {
+			ap_attack = 50.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_105_kwk45 = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_105_kwk45
+		gui_category = trm_ammo_c_ger_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 3.287
+		}
+		add_average_stats = {
+			ap_attack = 87.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_105_kwk45 = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_105_kwk45
+		gui_category = trm_ammo_c_ger_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.153
+			hard_attack = 2.39
+		}
+		add_average_stats = {
+			ap_attack = 75.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_128_pak40 = { # 128mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_128_pak40
+		gui_category = trm_ammo_c_ger_128
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 3.472
+		}
+		add_average_stats = {
+			ap_attack = 79.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_128_pak40 = { # 128mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_128_pak40
+		gui_category = trm_ammo_c_ger_128
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.493
+			hard_attack = 2.525
+		}
+		add_average_stats = {
+			ap_attack = 68.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_128_kwk44 = { # 128mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_128_pak44
+		gui_category = trm_ammo_c_ger_128
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 3.583
+		}
+		add_average_stats = {
+			ap_attack = 82.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_128_kwk44 = { # 128mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_128_pak44
+		gui_category = trm_ammo_c_ger_128
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.509
+			hard_attack = 2.606
+		}
+		add_average_stats = {
+			ap_attack = 70.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_150_stuh43 = { # 150mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_150_stuh43
+		gui_category = trm_ammo_c_ger_150
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 17.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_150_stuh43 = { # 150mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_150_stuh43
+		gui_category = trm_ammo_c_ger_150
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.878
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 14.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ger_380_rw61 = { # 380mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ger_380_rw61
+		gui_category = trm_ammo_c_ger_380
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.4
+		}
+		add_average_stats = {
+			ap_attack = 29.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ger_380_rw61 = { # 380mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ger_380_rw61
+		gui_category = trm_ammo_c_ger_380
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.739
+			hard_attack = 0.291
+		}
+		add_average_stats = {
+			ap_attack = 25.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_20_flak30 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_20_flak30
+		gui_category = trm_ammo_aa_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 13.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_20_flak30 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_20_flak30
+		gui_category = trm_ammo_aa_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 11.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_20_flak38 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_20_flak38
+		gui_category = trm_ammo_aa_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 13.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_20_flak38 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_20_flak38
+		gui_category = trm_ammo_aa_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 11.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_20_flak38_x2 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_20_flak38_x2
+		gui_category = trm_ammo_aa_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.367
+		}
+		add_average_stats = {
+			ap_attack = 13.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_20_flak38_x2 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_20_flak38_x2
+		gui_category = trm_ammo_aa_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.574
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 11.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_20_flak38_x4 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_20_flak38_x4
+		gui_category = trm_ammo_aa_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.536
+		}
+		add_average_stats = {
+			ap_attack = 13.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_20_flak38_x4 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_20_flak38_x4
+		gui_category = trm_ammo_aa_ac_ger_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.789
+			hard_attack = 0.39
+		}
+		add_average_stats = {
+			ap_attack = 11.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_30_mk103 = { # 30mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_30_mk103
+		gui_category = trm_ammo_aa_ac_ger_30
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.421
+		}
+		add_average_stats = {
+			ap_attack = 17.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_30_mk103 = { # 30mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_30_mk103
+		gui_category = trm_ammo_aa_ac_ger_30
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.697
+			hard_attack = 0.307
+		}
+		add_average_stats = {
+			ap_attack = 15.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_30_mk103_x2 = { # 30mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_30_mk103_x2
+		gui_category = trm_ammo_aa_ac_ger_30
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.616
+		}
+		add_average_stats = {
+			ap_attack = 17.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_30_mk103_x2 = { # 30mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_30_mk103_x2
+		gui_category = trm_ammo_aa_ac_ger_30
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.968
+			hard_attack = 0.448
+		}
+		add_average_stats = {
+			ap_attack = 15.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_37_flak36 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_37_flak36
+		gui_category = trm_ammo_aa_ac_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.388
+		}
+		add_average_stats = {
+			ap_attack = 18.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_37_flak36 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_37_flak36
+		gui_category = trm_ammo_aa_ac_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.691
+			hard_attack = 0.282
+		}
+		add_average_stats = {
+			ap_attack = 15.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_37_flak43 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_37_flak43
+		gui_category = trm_ammo_aa_ac_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.428
+		}
+		add_average_stats = {
+			ap_attack = 18.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_37_flak43 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_37_flak43
+		gui_category = trm_ammo_aa_ac_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.74
+			hard_attack = 0.311
+		}
+		add_average_stats = {
+			ap_attack = 15.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ger_37_flak43_x2 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_37_flak43_x2
+		gui_category = trm_ammo_aa_ac_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.625
+		}
+		add_average_stats = {
+			ap_attack = 18.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ger_37_flak43_x2 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ger_37_flak43_x2
+		gui_category = trm_ammo_aa_ac_ger_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.031
+			hard_attack = 0.455
+		}
+		add_average_stats = {
+			ap_attack = 15.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_ac_sov_20_tnsh = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_ac_sov_20_tnsh
+		gui_category = trm_ammo_ac_sov_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.364
+		}
+		add_average_stats = {
+			ap_attack = 10.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_ac_sov_20_tnsh = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_ac_sov_20_tnsh
+		gui_category = trm_ammo_ac_sov_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.478
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 9.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_37_m28 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_sov_37_m28
+		gui_category = trm_ammo_c_sov_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 9.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_37_m28 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_sov_37_m28
+		gui_category = trm_ammo_c_sov_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 7.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_37_5k = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_sov_37_5k
+		gui_category = trm_ammo_c_sov_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.579
+		}
+		add_average_stats = {
+			ap_attack = 22.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_37_5k = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_sov_37_5k
+		gui_category = trm_ammo_c_sov_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.492
+			hard_attack = 0.421
+		}
+		add_average_stats = {
+			ap_attack = 19.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_45_20k32 = { # 45mm APCBC (0 Tungsten)
+		category = trm_ammo_c_sov_45_20k32
+		gui_category = trm_ammo_c_sov_45
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.805
+		}
+		add_average_stats = {
+			ap_attack = 26.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_45_20k32 = { # 45mm APHE (0 Tungsten)
+		category = trm_ammo_c_sov_45_20k32
+		gui_category = trm_ammo_c_sov_45
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.624
+			hard_attack = 0.585
+		}
+		add_average_stats = {
+			ap_attack = 22.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_45_20k34 = { # 45mm APCBC (0 Tungsten)
+		category = trm_ammo_c_sov_45_20k34
+		gui_category = trm_ammo_c_sov_45
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.82
+		}
+		add_average_stats = {
+			ap_attack = 26.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_45_20k34 = { # 45mm APHE (0 Tungsten)
+		category = trm_ammo_c_sov_45_20k34
+		gui_category = trm_ammo_c_sov_45
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.632
+			hard_attack = 0.596
+		}
+		add_average_stats = {
+			ap_attack = 22.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_45_20k38 = { # 45mm APCBC (0 Tungsten)
+		category = trm_ammo_c_sov_45_20k38
+		gui_category = trm_ammo_c_sov_45
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.833
+		}
+		add_average_stats = {
+			ap_attack = 26.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_45_20k38 = { # 45mm APHE (0 Tungsten)
+		category = trm_ammo_c_sov_45_20k38
+		gui_category = trm_ammo_c_sov_45
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.64
+			hard_attack = 0.606
+		}
+		add_average_stats = {
+			ap_attack = 22.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_57_zis2 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_sov_57_zis2
+		gui_category = trm_ammo_c_sov_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.718
+		}
+		add_average_stats = {
+			ap_attack = 49.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_57_zis2 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_sov_57_zis2
+		gui_category = trm_ammo_c_sov_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.897
+			hard_attack = 1.249
+		}
+		add_average_stats = {
+			ap_attack = 42.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_57_zis4 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_sov_57_zis4
+		gui_category = trm_ammo_c_sov_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.693
+		}
+		add_average_stats = {
+			ap_attack = 49.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_57_zis4 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_sov_57_zis4
+		gui_category = trm_ammo_c_sov_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.886
+			hard_attack = 1.231
+		}
+		add_average_stats = {
+			ap_attack = 42.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_76_kt28 = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_76_kt28
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.494
+		}
+		add_average_stats = {
+			ap_attack = 17.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_76_kt28 = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_76_kt28
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.793
+			hard_attack = 0.359
+		}
+		add_average_stats = {
+			ap_attack = 15.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_76_l10 = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_76_l10
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.906
+		}
+		add_average_stats = {
+			ap_attack = 30.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_76_l10 = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_76_l10
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.985
+			hard_attack = 0.659
+		}
+		add_average_stats = {
+			ap_attack = 26.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_76_l11 = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_76_l11
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.055
+		}
+		add_average_stats = {
+			ap_attack = 35.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_76_l11 = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_76_l11
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.107
+			hard_attack = 0.767
+		}
+		add_average_stats = {
+			ap_attack = 30.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_76_f32 = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_76_f32
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.07
+		}
+		add_average_stats = {
+			ap_attack = 36.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_76_f32 = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_76_f32
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.119
+			hard_attack = 0.778
+		}
+		add_average_stats = {
+			ap_attack = 31.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_76_f34 = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_76_f34
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.26
+		}
+		add_average_stats = {
+			ap_attack = 40.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_76_f34 = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_76_f34
+		gui_category = trm_ammo_c_sov_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.254
+			hard_attack = 0.916
+		}
+		add_average_stats = {
+			ap_attack = 34.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_85_d5 = { # 85mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_85_d5
+		gui_category = trm_ammo_c_sov_85
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.869
+		}
+		add_average_stats = {
+			ap_attack = 51.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_85_d5 = { # 85mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_85_d5
+		gui_category = trm_ammo_c_sov_85
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.528
+			hard_attack = 1.359
+		}
+		add_average_stats = {
+			ap_attack = 43.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_85_ziss53 = { # 85mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_85_ziss53
+		gui_category = trm_ammo_c_sov_85
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.9
+		}
+		add_average_stats = {
+			ap_attack = 51.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_85_ziss53 = { # 85mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_85_ziss53
+		gui_category = trm_ammo_c_sov_85
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.55
+			hard_attack = 1.382
+		}
+		add_average_stats = {
+			ap_attack = 43.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_100_d10 = { # 100mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_100_d10
+		gui_category = trm_ammo_c_sov_100
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.834
+		}
+		add_average_stats = {
+			ap_attack = 77.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_100_d10 = { # 100mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_100_d10
+		gui_category = trm_ammo_c_sov_100
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.151
+			hard_attack = 2.061
+		}
+		add_average_stats = {
+			ap_attack = 66.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_100_lb1 = { # 100mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_100_lb1
+		gui_category = trm_ammo_c_sov_100
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.654
+		}
+		add_average_stats = {
+			ap_attack = 77.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_100_lb1 = { # 100mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_100_lb1
+		gui_category = trm_ammo_c_sov_100
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.021
+			hard_attack = 1.93
+		}
+		add_average_stats = {
+			ap_attack = 66.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_107_zis6 = { # 107mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_107_zis6
+		gui_category = trm_ammo_c_sov_107
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.543
+		}
+		add_average_stats = {
+			ap_attack = 65.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_107_zis6 = { # 107mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_107_zis6
+		gui_category = trm_ammo_c_sov_107
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.98
+			hard_attack = 1.849
+		}
+		add_average_stats = {
+			ap_attack = 55.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_122_m30 = { # 122mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_122_m30
+		gui_category = trm_ammo_c_sov_122
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.985
+		}
+		add_average_stats = {
+			ap_attack = 37.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_122_m30 = { # 122mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_122_m30
+		gui_category = trm_ammo_c_sov_122
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.876
+			hard_attack = 0.717
+		}
+		add_average_stats = {
+			ap_attack = 32.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_122_a19 = { # 122mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_122_a19
+		gui_category = trm_ammo_c_sov_122
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.619
+		}
+		add_average_stats = {
+			ap_attack = 77.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_122_a19 = { # 122mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_122_a19
+		gui_category = trm_ammo_c_sov_122
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.295
+			hard_attack = 1.905
+		}
+		add_average_stats = {
+			ap_attack = 66.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_122_d25 = { # 122mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_122_d25
+		gui_category = trm_ammo_c_sov_122
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.709
+		}
+		add_average_stats = {
+			ap_attack = 77.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_122_d25 = { # 122mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_122_d25
+		gui_category = trm_ammo_c_sov_122
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.365
+			hard_attack = 1.97
+		}
+		add_average_stats = {
+			ap_attack = 66.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_152_m10 = { # 152mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_152_m10
+		gui_category = trm_ammo_c_sov_152
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.218
+		}
+		add_average_stats = {
+			ap_attack = 39.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_152_m10 = { # 152mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_152_m10
+		gui_category = trm_ammo_c_sov_152
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.097
+			hard_attack = 0.885
+		}
+		add_average_stats = {
+			ap_attack = 33.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_sov_152_ml20 = { # 152mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_sov_152_ml20
+		gui_category = trm_ammo_c_sov_152
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.893
+		}
+		add_average_stats = {
+			ap_attack = 55.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_sov_152_ml20 = { # 152mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_sov_152_ml20
+		gui_category = trm_ammo_c_sov_152
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.762
+			hard_attack = 1.377
+		}
+		add_average_stats = {
+			ap_attack = 48.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_sov_25_72k = { # 25mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_sov_25_72k
+		gui_category = trm_ammo_aa_ac_sov_25
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.352
+		}
+		add_average_stats = {
+			ap_attack = 15.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_sov_25_72k = { # 25mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_sov_25_72k
+		gui_category = trm_ammo_aa_ac_sov_25
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.536
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 13.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_sov_37_61k = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_sov_37_61k
+		gui_category = trm_ammo_aa_ac_sov_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.477
+		}
+		add_average_stats = {
+			ap_attack = 19.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_sov_37_61k = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_sov_37_61k
+		gui_category = trm_ammo_aa_ac_sov_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.688
+			hard_attack = 0.347
+		}
+		add_average_stats = {
+			ap_attack = 16.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_sov_57_s68 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_sov_57_s68
+		gui_category = trm_ammo_aa_ac_sov_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.814
+		}
+		add_average_stats = {
+			ap_attack = 37.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_sov_57_s68 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_sov_57_s68
+		gui_category = trm_ammo_aa_ac_sov_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.099
+			hard_attack = 0.592
+		}
+		add_average_stats = {
+			ap_attack = 32.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_ac_ita_20_breda35 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_ac_ita_20_breda35
+		gui_category = trm_ammo_ac_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.41
+		}
+		add_average_stats = {
+			ap_attack = 14.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_ac_ita_20_breda35 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_ac_ita_20_breda35
+		gui_category = trm_ammo_ac_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.503
+			hard_attack = 0.299
+		}
+		add_average_stats = {
+			ap_attack = 12.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_20_ccs39 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ita_20_ccs39
+		gui_category = trm_ammo_c_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.466
+		}
+		add_average_stats = {
+			ap_attack = 15.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_20_ccs39 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_c_ita_20_ccs39
+		gui_category = trm_ammo_c_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.339
+		}
+		add_average_stats = {
+			ap_attack = 13.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_37_m18 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ita_37_m18
+		gui_category = trm_ammo_c_ita_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.46
+		}
+		add_average_stats = {
+			ap_attack = 16.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_37_m18 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_ita_37_m18
+		gui_category = trm_ammo_c_ita_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.501
+			hard_attack = 0.335
+		}
+		add_average_stats = {
+			ap_attack = 14.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_47_m35 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ita_47_m35
+		gui_category = trm_ammo_c_ita_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.603
+		}
+		add_average_stats = {
+			ap_attack = 22.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_47_m35 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_ita_47_m35
+		gui_category = trm_ammo_c_ita_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.623
+			hard_attack = 0.439
+		}
+		add_average_stats = {
+			ap_attack = 19.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_47_m38 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ita_47_m38
+		gui_category = trm_ammo_c_ita_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.795
+		}
+		add_average_stats = {
+			ap_attack = 28.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_47_m38 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_ita_47_m38
+		gui_category = trm_ammo_c_ita_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.701
+			hard_attack = 0.578
+		}
+		add_average_stats = {
+			ap_attack = 24.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_75_m34 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ita_75_m34
+		gui_category = trm_ammo_c_ita_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.693
+		}
+		add_average_stats = {
+			ap_attack = 22.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_75_m34 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ita_75_m34
+		gui_category = trm_ammo_c_ita_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.874
+			hard_attack = 0.504
+		}
+		add_average_stats = {
+			ap_attack = 19.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_75_m37 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ita_75_m37
+		gui_category = trm_ammo_c_ita_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.123
+		}
+		add_average_stats = {
+			ap_attack = 32.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_75_m37 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ita_75_m37
+		gui_category = trm_ammo_c_ita_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.014
+			hard_attack = 0.816
+		}
+		add_average_stats = {
+			ap_attack = 28.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_75_msf = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ita_75_msf
+		gui_category = trm_ammo_c_ita_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.18
+		}
+		add_average_stats = {
+			ap_attack = 33.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_75_msf = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ita_75_msf
+		gui_category = trm_ammo_c_ita_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.098
+			hard_attack = 0.858
+		}
+		add_average_stats = {
+			ap_attack = 28.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_75_m40 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ita_75_m40
+		gui_category = trm_ammo_c_ita_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.677
+		}
+		add_average_stats = {
+			ap_attack = 50.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_75_m40 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ita_75_m40
+		gui_category = trm_ammo_c_ita_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.16
+			hard_attack = 1.22
+		}
+		add_average_stats = {
+			ap_attack = 42.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_90_m39 = { # 90mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ita_90_m39
+		gui_category = trm_ammo_c_ita_90
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.22
+		}
+		add_average_stats = {
+			ap_attack = 55.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_90_m39 = { # 90mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ita_90_m39
+		gui_category = trm_ammo_c_ita_90
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.791
+			hard_attack = 1.614
+		}
+		add_average_stats = {
+			ap_attack = 48.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_ita_105_m43 = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_ita_105_m43
+		gui_category = trm_ammo_c_ita_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.051
+		}
+		add_average_stats = {
+			ap_attack = 31.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_ita_105_m43 = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_ita_105_m43
+		gui_category = trm_ammo_c_ita_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.383
+			hard_attack = 0.764
+		}
+		add_average_stats = {
+			ap_attack = 27.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ita_20_m39 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ita_20_m39
+		gui_category = trm_ammo_aa_ac_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 11.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ita_20_m39 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ita_20_m39
+		gui_category = trm_ammo_aa_ac_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 10.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ita_20_m41_x2 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ita_20_m41_x2
+		gui_category = trm_ammo_aa_ac_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.356
+		}
+		add_average_stats = {
+			ap_attack = 11.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ita_20_m41_x2 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ita_20_m41_x2
+		gui_category = trm_ammo_aa_ac_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.511
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 10.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ita_20_m41_x4 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ita_20_m41_x4
+		gui_category = trm_ammo_aa_ac_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.52
+		}
+		add_average_stats = {
+			ap_attack = 11.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ita_20_m41_x4 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ita_20_m41_x4
+		gui_category = trm_ammo_aa_ac_ita_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.698
+			hard_attack = 0.378
+		}
+		add_average_stats = {
+			ap_attack = 10.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_ita_37_m39 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_ita_37_m39
+		gui_category = trm_ammo_aa_ac_ita_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.403
+		}
+		add_average_stats = {
+			ap_attack = 18.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_ita_37_m39 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_ita_37_m39
+		gui_category = trm_ammo_aa_ac_ita_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.609
+			hard_attack = 0.293
+		}
+		add_average_stats = {
+			ap_attack = 16.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_40_2pdr = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_c_eng_40_2pdr
+		gui_category = trm_ammo_c_eng_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.765
+		}
+		add_average_stats = {
+			ap_attack = 27.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_40_2pdr = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_c_eng_40_2pdr
+		gui_category = trm_ammo_c_eng_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.603
+			hard_attack = 0.557
+		}
+		add_average_stats = {
+			ap_attack = 23.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_40_2pdr_lja = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_c_eng_40_2pdr_lja
+		gui_category = trm_ammo_c_eng_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.842
+		}
+		add_average_stats = {
+			ap_attack = 42.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_40_2pdr_lja = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_c_eng_40_2pdr_lja
+		gui_category = trm_ammo_c_eng_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.511
+			hard_attack = 0.612
+		}
+		add_average_stats = {
+			ap_attack = 36.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_47_3pdr_mk1 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_eng_47_3pdr_mk1
+		gui_category = trm_ammo_c_eng_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.526
+		}
+		add_average_stats = {
+			ap_attack = 17.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_47_3pdr_mk1 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_eng_47_3pdr_mk1
+		gui_category = trm_ammo_c_eng_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.572
+			hard_attack = 0.383
+		}
+		add_average_stats = {
+			ap_attack = 15.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_47_3pdr_mk2 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_eng_47_3pdr_mk2
+		gui_category = trm_ammo_c_eng_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.6
+		}
+		add_average_stats = {
+			ap_attack = 19.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_47_3pdr_mk2 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_eng_47_3pdr_mk2
+		gui_category = trm_ammo_c_eng_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.61
+			hard_attack = 0.436
+		}
+		add_average_stats = {
+			ap_attack = 16.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_57_6pdr_mk3 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_eng_57_6pdr_mk3
+		gui_category = trm_ammo_c_eng_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.221
+		}
+		add_average_stats = {
+			ap_attack = 40.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_57_6pdr_mk3 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_eng_57_6pdr_mk3
+		gui_category = trm_ammo_c_eng_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.819
+			hard_attack = 0.888
+		}
+		add_average_stats = {
+			ap_attack = 34.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_57_6pdr_mk5 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_eng_57_6pdr_mk5
+		gui_category = trm_ammo_c_eng_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.32
+		}
+		add_average_stats = {
+			ap_attack = 43.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_57_6pdr_mk5 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_eng_57_6pdr_mk5
+		gui_category = trm_ammo_c_eng_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.836
+			hard_attack = 0.96
+		}
+		add_average_stats = {
+			ap_attack = 37.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_75_mk2 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_75_mk2
+		gui_category = trm_ammo_c_eng_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 8.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_75_mk2 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_75_mk2
+		gui_category = trm_ammo_c_eng_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.946
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 7.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_75_mk5 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_75_mk5
+		gui_category = trm_ammo_c_eng_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.139
+		}
+		add_average_stats = {
+			ap_attack = 37.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_75_mk5 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_75_mk5
+		gui_category = trm_ammo_c_eng_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.059
+			hard_attack = 0.828
+		}
+		add_average_stats = {
+			ap_attack = 31.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_76_20cwt = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_76_20cwt
+		gui_category = trm_ammo_c_eng_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.427
+		}
+		add_average_stats = {
+			ap_attack = 41.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_76_20cwt = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_76_20cwt
+		gui_category = trm_ammo_c_eng_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.246
+			hard_attack = 1.038
+		}
+		add_average_stats = {
+			ap_attack = 35.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_76_17pdr = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_76_17pdr
+		gui_category = trm_ammo_c_eng_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.111
+		}
+		add_average_stats = {
+			ap_attack = 68.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_76_17pdr = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_76_17pdr
+		gui_category = trm_ammo_c_eng_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.589
+			hard_attack = 1.535
+		}
+		add_average_stats = {
+			ap_attack = 58.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_76_mk2 = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_76_mk2
+		gui_category = trm_ammo_c_eng_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.865
+		}
+		add_average_stats = {
+			ap_attack = 59.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_76_mk2 = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_76_mk2
+		gui_category = trm_ammo_c_eng_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.501
+			hard_attack = 1.356
+		}
+		add_average_stats = {
+			ap_attack = 50.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_84_20pdr = { # 84mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_84_20pdr
+		gui_category = trm_ammo_c_eng_84
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.795
+		}
+		add_average_stats = {
+			ap_attack = 75.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_84_20pdr = { # 84mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_84_20pdr
+		gui_category = trm_ammo_c_eng_84
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.527
+			hard_attack = 2.033
+		}
+		add_average_stats = {
+			ap_attack = 64.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_88_25pdr = { # 88mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_88_25pdr
+		gui_category = trm_ammo_c_eng_88
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.062
+		}
+		add_average_stats = {
+			ap_attack = 35.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_88_25pdr = { # 88mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_88_25pdr
+		gui_category = trm_ammo_c_eng_88
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.2
+			hard_attack = 0.772
+		}
+		add_average_stats = {
+			ap_attack = 30.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_94_32pdr = { # 94mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_94_32pdr
+		gui_category = trm_ammo_c_eng_94
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 3.105
+		}
+		add_average_stats = {
+			ap_attack = 84.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_94_32pdr = { # 94mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_94_32pdr
+		gui_category = trm_ammo_c_eng_94
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.196
+			hard_attack = 2.258
+		}
+		add_average_stats = {
+			ap_attack = 72.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_eng_95_how = { # 95mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_eng_95_how
+		gui_category = trm_ammo_c_eng_95
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.652
+		}
+		add_average_stats = {
+			ap_attack = 18.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_eng_95_how = { # 95mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_eng_95_how
+		gui_category = trm_ammo_c_eng_95
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.013
+			hard_attack = 0.474
+		}
+		add_average_stats = {
+			ap_attack = 16.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_eng_20_oerlikon = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_oerlikon
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_eng_20_oerlikon = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_oerlikon
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 11.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_eng_20_oerlikon_x2 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_oerlikon_x2
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.379
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_eng_20_oerlikon_x2 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_oerlikon_x2
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.542
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 11.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_eng_20_polsten = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_polsten
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_eng_20_polsten = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_polsten
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 11.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_eng_20_polsten_x2 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_polsten_x2
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.378
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_eng_20_polsten_x2 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_polsten_x2
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.541
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 11.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_eng_20_polsten_x4 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_polsten_x4
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.553
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_eng_20_polsten_x4 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_20_polsten_x4
+		gui_category = trm_ammo_aa_ac_eng_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.742
+			hard_attack = 0.402
+		}
+		add_average_stats = {
+			ap_attack = 11.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_eng_40_bofors = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_40_bofors
+		gui_category = trm_ammo_aa_ac_eng_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.45
+		}
+		add_average_stats = {
+			ap_attack = 23.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_eng_40_bofors = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_40_bofors
+		gui_category = trm_ammo_aa_ac_eng_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.699
+			hard_attack = 0.328
+		}
+		add_average_stats = {
+			ap_attack = 20.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_eng_40_bofors_x2 = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_40_bofors_x2
+		gui_category = trm_ammo_aa_ac_eng_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.658
+		}
+		add_average_stats = {
+			ap_attack = 23.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_eng_40_bofors_x2 = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_eng_40_bofors_x2
+		gui_category = trm_ammo_aa_ac_eng_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.971
+			hard_attack = 0.479
+		}
+		add_average_stats = {
+			ap_attack = 20.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_37_m1916 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_usa_37_m1916
+		gui_category = trm_ammo_c_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 9.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_37_m1916 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_usa_37_m1916
+		gui_category = trm_ammo_c_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 7.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_37_aac = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_usa_37_aac
+		gui_category = trm_ammo_c_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.625
+		}
+		add_average_stats = {
+			ap_attack = 21.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_37_aac = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_usa_37_aac
+		gui_category = trm_ammo_c_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.6
+			hard_attack = 0.454
+		}
+		add_average_stats = {
+			ap_attack = 18.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_37_m5 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_usa_37_m5
+		gui_category = trm_ammo_c_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.688
+		}
+		add_average_stats = {
+			ap_attack = 26.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_37_m5 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_usa_37_m5
+		gui_category = trm_ammo_c_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.663
+			hard_attack = 0.5
+		}
+		add_average_stats = {
+			ap_attack = 22.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_37_m6 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_usa_37_m6
+		gui_category = trm_ammo_c_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.794
+		}
+		add_average_stats = {
+			ap_attack = 30.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_37_m6 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_usa_37_m6
+		gui_category = trm_ammo_c_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.681
+			hard_attack = 0.578
+		}
+		add_average_stats = {
+			ap_attack = 26.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_57_m1 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_usa_57_m1
+		gui_category = trm_ammo_c_usa_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.305
+		}
+		add_average_stats = {
+			ap_attack = 43.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_57_m1 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_usa_57_m1
+		gui_category = trm_ammo_c_usa_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.836
+			hard_attack = 0.949
+		}
+		add_average_stats = {
+			ap_attack = 37.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_75_m2_cs = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_75_m2_cs
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.519
+		}
+		add_average_stats = {
+			ap_attack = 17.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_75_m2_cs = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_75_m2_cs
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.923
+			hard_attack = 0.377
+		}
+		add_average_stats = {
+			ap_attack = 15.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_75_m1897 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_75_m1897
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.094
+		}
+		add_average_stats = {
+			ap_attack = 36.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_75_m1897 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_75_m1897
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.032
+			hard_attack = 0.796
+		}
+		add_average_stats = {
+			ap_attack = 31.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_75_m2 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_75_m2
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.034
+		}
+		add_average_stats = {
+			ap_attack = 35.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_75_m2 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_75_m2
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.025
+			hard_attack = 0.752
+		}
+		add_average_stats = {
+			ap_attack = 30.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_75_m3 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_75_m3
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.183
+		}
+		add_average_stats = {
+			ap_attack = 37.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_75_m3 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_75_m3
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.079
+			hard_attack = 0.861
+		}
+		add_average_stats = {
+			ap_attack = 32.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_75_m6 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_75_m6
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.137
+		}
+		add_average_stats = {
+			ap_attack = 37.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_75_m6 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_75_m6
+		gui_category = trm_ammo_c_usa_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.044
+			hard_attack = 0.827
+		}
+		add_average_stats = {
+			ap_attack = 32.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_76_m7 = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_76_m7
+		gui_category = trm_ammo_c_usa_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.739
+		}
+		add_average_stats = {
+			ap_attack = 47.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_76_m7 = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_76_m7
+		gui_category = trm_ammo_c_usa_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.319
+			hard_attack = 1.265
+		}
+		add_average_stats = {
+			ap_attack = 41.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_76_m1 = { # 76mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_76_m1
+		gui_category = trm_ammo_c_usa_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.775
+		}
+		add_average_stats = {
+			ap_attack = 47.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_76_m1 = { # 76mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_76_m1
+		gui_category = trm_ammo_c_usa_76
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.34
+			hard_attack = 1.291
+		}
+		add_average_stats = {
+			ap_attack = 41.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_90_m3 = { # 90mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_90_m3
+		gui_category = trm_ammo_c_usa_90
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.217
+		}
+		add_average_stats = {
+			ap_attack = 55.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_90_m3 = { # 90mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_90_m3
+		gui_category = trm_ammo_c_usa_90
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.775
+			hard_attack = 1.613
+		}
+		add_average_stats = {
+			ap_attack = 48.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_90_t15 = { # 90mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_90_t15
+		gui_category = trm_ammo_c_usa_90
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.789
+		}
+		add_average_stats = {
+			ap_attack = 74.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_90_t15 = { # 90mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_90_t15
+		gui_category = trm_ammo_c_usa_90
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.951
+			hard_attack = 2.028
+		}
+		add_average_stats = {
+			ap_attack = 64.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_105_m4 = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_105_m4
+		gui_category = trm_ammo_c_usa_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.905
+		}
+		add_average_stats = {
+			ap_attack = 30.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_105_m4 = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_105_m4
+		gui_category = trm_ammo_c_usa_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.334
+			hard_attack = 0.658
+		}
+		add_average_stats = {
+			ap_attack = 26.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_105_t5 = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_105_t5
+		gui_category = trm_ammo_c_usa_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 3.092
+		}
+		add_average_stats = {
+			ap_attack = 83.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_105_t5 = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_105_t5
+		gui_category = trm_ammo_c_usa_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.193
+			hard_attack = 2.249
+		}
+		add_average_stats = {
+			ap_attack = 71.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_120_t53 = { # 120mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_120_t53
+		gui_category = trm_ammo_c_usa_120
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 3.585
+		}
+		add_average_stats = {
+			ap_attack = 89.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_120_t53 = { # 120mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_120_t53
+		gui_category = trm_ammo_c_usa_120
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.613
+			hard_attack = 2.607
+		}
+		add_average_stats = {
+			ap_attack = 76.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_usa_155_t7 = { # 155mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_usa_155_t7
+		gui_category = trm_ammo_c_usa_155
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.699
+		}
+		add_average_stats = {
+			ap_attack = 67.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_usa_155_t7 = { # 155mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_usa_155_t7
+		gui_category = trm_ammo_c_usa_155
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.813
+			hard_attack = 1.963
+		}
+		add_average_stats = {
+			ap_attack = 58.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_usa_37_m1 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_usa_37_m1
+		gui_category = trm_ammo_aa_ac_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 14.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_usa_37_m1 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_usa_37_m1
+		gui_category = trm_ammo_aa_ac_usa_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.595
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 12.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_usa_40_m1 = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_usa_40_m1
+		gui_category = trm_ammo_aa_ac_usa_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.45
+		}
+		add_average_stats = {
+			ap_attack = 23.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_usa_40_m1 = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_usa_40_m1
+		gui_category = trm_ammo_aa_ac_usa_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.699
+			hard_attack = 0.328
+		}
+		add_average_stats = {
+			ap_attack = 20.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_usa_40_m1_x2 = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_usa_40_m1_x2
+		gui_category = trm_ammo_aa_ac_usa_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.658
+		}
+		add_average_stats = {
+			ap_attack = 23.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_usa_40_m1_x2 = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_usa_40_m1_x2
+		gui_category = trm_ammo_aa_ac_usa_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.971
+			hard_attack = 0.479
+		}
+		add_average_stats = {
+			ap_attack = 20.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_37_type94 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_jap_37_type94
+		gui_category = trm_ammo_c_jap_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.389
+		}
+		add_average_stats = {
+			ap_attack = 15.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_37_type94 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_jap_37_type94
+		gui_category = trm_ammo_c_jap_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.452
+			hard_attack = 0.283
+		}
+		add_average_stats = {
+			ap_attack = 12.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_37_type100 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_jap_37_type100
+		gui_category = trm_ammo_c_jap_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.527
+		}
+		add_average_stats = {
+			ap_attack = 19.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_37_type100 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_jap_37_type100
+		gui_category = trm_ammo_c_jap_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.516
+			hard_attack = 0.383
+		}
+		add_average_stats = {
+			ap_attack = 16.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_37_type1 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_jap_37_type1
+		gui_category = trm_ammo_c_jap_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.612
+		}
+		add_average_stats = {
+			ap_attack = 23.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_37_type1 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_jap_37_type1
+		gui_category = trm_ammo_c_jap_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.543
+			hard_attack = 0.445
+		}
+		add_average_stats = {
+			ap_attack = 20.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_47_type1 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_jap_47_type1
+		gui_category = trm_ammo_c_jap_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.951
+		}
+		add_average_stats = {
+			ap_attack = 34.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_47_type1 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_jap_47_type1
+		gui_category = trm_ammo_c_jap_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.811
+			hard_attack = 0.692
+		}
+		add_average_stats = {
+			ap_attack = 29.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_57_type90 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_jap_57_type90
+		gui_category = trm_ammo_c_jap_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 11.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_57_type90 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_jap_57_type90
+		gui_category = trm_ammo_c_jap_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.613
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 10.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_57_type97 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_jap_57_type97
+		gui_category = trm_ammo_c_jap_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 11.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_57_type97 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_jap_57_type97
+		gui_category = trm_ammo_c_jap_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.636
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 10.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_57_type2 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_jap_57_type2
+		gui_category = trm_ammo_c_jap_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.158
+		}
+		add_average_stats = {
+			ap_attack = 40.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_57_type2 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_jap_57_type2
+		gui_category = trm_ammo_c_jap_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.96
+			hard_attack = 0.842
+		}
+		add_average_stats = {
+			ap_attack = 34.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_70_type94 = { # 70mm APCBC (0 Tungsten)
+		category = trm_ammo_c_jap_70_type94
+		gui_category = trm_ammo_c_jap_70
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.37
+		}
+		add_average_stats = {
+			ap_attack = 12.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_70_type94 = { # 70mm APHE (0 Tungsten)
+		category = trm_ammo_c_jap_70_type94
+		gui_category = trm_ammo_c_jap_70
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.714
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 10.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_75_type99 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_75_type99
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.619
+		}
+		add_average_stats = {
+			ap_attack = 23.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_75_type99 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_75_type99
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.017
+			hard_attack = 0.45
+		}
+		add_average_stats = {
+			ap_attack = 20.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_75_type3 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_75_type3
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.305
+		}
+		add_average_stats = {
+			ap_attack = 42.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_75_type3 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_75_type3
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.139
+			hard_attack = 0.949
+		}
+		add_average_stats = {
+			ap_attack = 36.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_75_type4 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_75_type4
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.465
+		}
+		add_average_stats = {
+			ap_attack = 47.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_75_type4 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_75_type4
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.205
+			hard_attack = 1.065
+		}
+		add_average_stats = {
+			ap_attack = 40.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_75_type5 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_75_type5
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.977
+		}
+		add_average_stats = {
+			ap_attack = 60.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_75_type5 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_75_type5
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.453
+			hard_attack = 1.438
+		}
+		add_average_stats = {
+			ap_attack = 51.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_75_type5_semi = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_75_type5_semi
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.16
+		}
+		add_average_stats = {
+			ap_attack = 60.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_75_type5_semi = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_75_type5_semi
+		gui_category = trm_ammo_c_jap_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.568
+			hard_attack = 1.571
+		}
+		add_average_stats = {
+			ap_attack = 51.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_88_type99 = { # 88mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_88_type99
+		gui_category = trm_ammo_c_jap_88
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.839
+		}
+		add_average_stats = {
+			ap_attack = 51.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_88_type99 = { # 88mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_88_type99
+		gui_category = trm_ammo_c_jap_88
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.595
+			hard_attack = 1.338
+		}
+		add_average_stats = {
+			ap_attack = 43.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_105_type91 = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_105_type91
+		gui_category = trm_ammo_c_jap_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.979
+		}
+		add_average_stats = {
+			ap_attack = 37.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_105_type91 = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_105_type91
+		gui_category = trm_ammo_c_jap_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.378
+			hard_attack = 0.712
+		}
+		add_average_stats = {
+			ap_attack = 32.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_105_type5 = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_105_type5
+		gui_category = trm_ammo_c_jap_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 3.063
+		}
+		add_average_stats = {
+			ap_attack = 89.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_105_type5 = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_105_type5
+		gui_category = trm_ammo_c_jap_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 2.387
+			hard_attack = 2.227
+		}
+		add_average_stats = {
+			ap_attack = 76.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_120_type38 = { # 120mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_120_type38
+		gui_category = trm_ammo_c_jap_120
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.421
+		}
+		add_average_stats = {
+			ap_attack = 15.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_120_type38 = { # 120mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_120_type38
+		gui_category = trm_ammo_c_jap_120
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.268
+			hard_attack = 0.306
+		}
+		add_average_stats = {
+			ap_attack = 12.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_120_naval = { # 120mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_120_naval
+		gui_category = trm_ammo_c_jap_120
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.366
+		}
+		add_average_stats = {
+			ap_attack = 13.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_120_naval = { # 120mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_120_naval
+		gui_category = trm_ammo_c_jap_120
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.15
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 11.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_jap_150_type38 = { # 150mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_jap_150_type38
+		gui_category = trm_ammo_c_jap_150
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.542
+		}
+		add_average_stats = {
+			ap_attack = 21.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_jap_150_type38 = { # 150mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_jap_150_type38
+		gui_category = trm_ammo_c_jap_150
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.649
+			hard_attack = 0.394
+		}
+		add_average_stats = {
+			ap_attack = 18.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_jap_20_type98 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_jap_20_type98
+		gui_category = trm_ammo_aa_ac_jap_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 15.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_jap_20_type98 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_jap_20_type98
+		gui_category = trm_ammo_aa_ac_jap_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_jap_20_type98_x2 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_jap_20_type98_x2
+		gui_category = trm_ammo_aa_ac_jap_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.413
+		}
+		add_average_stats = {
+			ap_attack = 15.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_jap_20_type98_x2 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_jap_20_type98_x2
+		gui_category = trm_ammo_aa_ac_jap_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.554
+			hard_attack = 0.301
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_jap_20_type2 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_jap_20_type2
+		gui_category = trm_ammo_aa_ac_jap_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 15.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_jap_20_type2 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_jap_20_type2
+		gui_category = trm_ammo_aa_ac_jap_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_jap_20_type2_x2 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_jap_20_type2_x2
+		gui_category = trm_ammo_aa_ac_jap_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.452
+		}
+		add_average_stats = {
+			ap_attack = 15.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_jap_20_type2_x2 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_jap_20_type2_x2
+		gui_category = trm_ammo_aa_ac_jap_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.588
+			hard_attack = 0.328
+		}
+		add_average_stats = {
+			ap_attack = 13.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_25_sa35 = { # 25mm APCBC (0 Tungsten)
+		category = trm_ammo_c_fra_25_sa35
+		gui_category = trm_ammo_c_fra_25
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.457
+		}
+		add_average_stats = {
+			ap_attack = 22.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_25_sa35 = { # 25mm APHE (0 Tungsten)
+		category = trm_ammo_c_fra_25_sa35
+		gui_category = trm_ammo_c_fra_25
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.332
+		}
+		add_average_stats = {
+			ap_attack = 19.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_25_sa34 = { # 25mm APCBC (0 Tungsten)
+		category = trm_ammo_c_fra_25_sa34
+		gui_category = trm_ammo_c_fra_25
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.55
+		}
+		add_average_stats = {
+			ap_attack = 24.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_25_sa34 = { # 25mm APHE (0 Tungsten)
+		category = trm_ammo_c_fra_25_sa34
+		gui_category = trm_ammo_c_fra_25
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.4
+		}
+		add_average_stats = {
+			ap_attack = 20.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_37_sa18 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_fra_37_sa18
+		gui_category = trm_ammo_c_fra_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.35
+		}
+		add_average_stats = {
+			ap_attack = 9.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_37_sa18 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_fra_37_sa18
+		gui_category = trm_ammo_c_fra_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.28
+		}
+		add_average_stats = {
+			ap_attack = 7.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_37_sa38 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_fra_37_sa38
+		gui_category = trm_ammo_c_fra_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.445
+		}
+		add_average_stats = {
+			ap_attack = 18.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_37_sa38 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_fra_37_sa38
+		gui_category = trm_ammo_c_fra_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.46
+			hard_attack = 0.323
+		}
+		add_average_stats = {
+			ap_attack = 16.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_47_sa34 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_fra_47_sa34
+		gui_category = trm_ammo_c_fra_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.393
+		}
+		add_average_stats = {
+			ap_attack = 14.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_47_sa34 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_fra_47_sa34
+		gui_category = trm_ammo_c_fra_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.522
+			hard_attack = 0.286
+		}
+		add_average_stats = {
+			ap_attack = 12.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_47_sa35 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_fra_47_sa35
+		gui_category = trm_ammo_c_fra_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.636
+		}
+		add_average_stats = {
+			ap_attack = 23.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_47_sa35 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_fra_47_sa35
+		gui_category = trm_ammo_c_fra_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.649
+			hard_attack = 0.462
+		}
+		add_average_stats = {
+			ap_attack = 19.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_47_sa39 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_fra_47_sa39
+		gui_category = trm_ammo_c_fra_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.006
+		}
+		add_average_stats = {
+			ap_attack = 33.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_47_sa39 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_fra_47_sa39
+		gui_category = trm_ammo_c_fra_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.722
+			hard_attack = 0.732
+		}
+		add_average_stats = {
+			ap_attack = 28.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_75_mle1897 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_fra_75_mle1897
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.9
+		}
+		add_average_stats = {
+			ap_attack = 26.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_75_mle1897 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_fra_75_mle1897
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.052
+			hard_attack = 0.655
+		}
+		add_average_stats = {
+			ap_attack = 23.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_75_sa35 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_fra_75_sa35
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.505
+		}
+		add_average_stats = {
+			ap_attack = 18.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_75_sa35 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_fra_75_sa35
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.792
+			hard_attack = 0.367
+		}
+		add_average_stats = {
+			ap_attack = 16.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_75_apx = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_fra_75_apx
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.059
+		}
+		add_average_stats = {
+			ap_attack = 31.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_75_apx = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_fra_75_apx
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.157
+			hard_attack = 0.77
+		}
+		add_average_stats = {
+			ap_attack = 27.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_75_sa42 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_fra_75_sa42
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.031
+		}
+		add_average_stats = {
+			ap_attack = 33.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_75_sa42 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_fra_75_sa42
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.122
+			hard_attack = 0.749
+		}
+		add_average_stats = {
+			ap_attack = 28.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_75_sa44 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_fra_75_sa44
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.361
+		}
+		add_average_stats = {
+			ap_attack = 40.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_75_sa44 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_fra_75_sa44
+		gui_category = trm_ammo_c_fra_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.298
+			hard_attack = 0.99
+		}
+		add_average_stats = {
+			ap_attack = 34.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_fra_90_sa45 = { # 90mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_fra_90_sa45
+		gui_category = trm_ammo_c_fra_90
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 2.492
+		}
+		add_average_stats = {
+			ap_attack = 64.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_fra_90_sa45 = { # 90mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_fra_90_sa45
+		gui_category = trm_ammo_c_fra_90
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.683
+			hard_attack = 1.813
+		}
+		add_average_stats = {
+			ap_attack = 55.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_cze_37_vz34 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk34t
+		gui_category = trm_ammo_c_cze_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.53
+		}
+		add_average_stats = {
+			ap_attack = 18.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_cze_37_vz34 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk34t
+		gui_category = trm_ammo_c_cze_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.537
+			hard_attack = 0.386
+		}
+		add_average_stats = {
+			ap_attack = 15.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_cze_37_vz38 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk38t
+		gui_category = trm_ammo_c_cze_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.624
+		}
+		add_average_stats = {
+			ap_attack = 20.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_cze_37_vz38 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_37_kwk38t
+		gui_category = trm_ammo_c_cze_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.577
+			hard_attack = 0.454
+		}
+		add_average_stats = {
+			ap_attack = 17.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_cze_47_vz38 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_ger_47_pak38t
+		gui_category = trm_ammo_c_cze_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.884
+		}
+		add_average_stats = {
+			ap_attack = 29.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_cze_47_vz38 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_ger_47_pak38t
+		gui_category = trm_ammo_c_cze_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.712
+			hard_attack = 0.643
+		}
+		add_average_stats = {
+			ap_attack = 25.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_swe_37_m34 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_swe_37_m34
+		gui_category = trm_ammo_c_swe_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.589
+		}
+		add_average_stats = {
+			ap_attack = 25.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_swe_37_m34 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_swe_37_m34
+		gui_category = trm_ammo_c_swe_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.538
+			hard_attack = 0.428
+		}
+		add_average_stats = {
+			ap_attack = 22.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_swe_37_m38 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_swe_37_m38
+		gui_category = trm_ammo_c_swe_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.611
+		}
+		add_average_stats = {
+			ap_attack = 27.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_swe_37_m38 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_swe_37_m38
+		gui_category = trm_ammo_c_swe_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.548
+			hard_attack = 0.444
+		}
+		add_average_stats = {
+			ap_attack = 23.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_swe_57_m43 = { # 57mm APCBC (0 Tungsten)
+		category = trm_ammo_c_swe_57_m43
+		gui_category = trm_ammo_c_swe_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.191
+		}
+		add_average_stats = {
+			ap_attack = 40.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_swe_57_m43 = { # 57mm APHE (0 Tungsten)
+		category = trm_ammo_c_swe_57_m43
+		gui_category = trm_ammo_c_swe_57
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.771
+			hard_attack = 0.866
+		}
+		add_average_stats = {
+			ap_attack = 35.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_swe_75_m02 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_swe_75_m02
+		gui_category = trm_ammo_c_swe_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.675
+		}
+		add_average_stats = {
+			ap_attack = 27.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_swe_75_m02 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_swe_75_m02
+		gui_category = trm_ammo_c_swe_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.925
+			hard_attack = 0.491
+		}
+		add_average_stats = {
+			ap_attack = 23.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_swe_75_m41 = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_swe_75_m41
+		gui_category = trm_ammo_c_swe_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.947
+		}
+		add_average_stats = {
+			ap_attack = 34.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_swe_75_m41 = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_swe_75_m41
+		gui_category = trm_ammo_c_swe_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.044
+			hard_attack = 0.688
+		}
+		add_average_stats = {
+			ap_attack = 29.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_hun_20_36m = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_c_hun_20_36m
+		gui_category = trm_ammo_c_hun_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.395
+		}
+		add_average_stats = {
+			ap_attack = 12.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_hun_20_36m = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_c_hun_20_36m
+		gui_category = trm_ammo_c_hun_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.287
+		}
+		add_average_stats = {
+			ap_attack = 10.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_hun_40_37m = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_c_hun_40_37m
+		gui_category = trm_ammo_c_hun_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.701
+		}
+		add_average_stats = {
+			ap_attack = 29.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_hun_40_37m = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_c_hun_40_37m
+		gui_category = trm_ammo_c_hun_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.667
+			hard_attack = 0.51
+		}
+		add_average_stats = {
+			ap_attack = 25.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_hun_40_41m = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_c_hun_40_41m
+		gui_category = trm_ammo_c_hun_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.779
+		}
+		add_average_stats = {
+			ap_attack = 32.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_hun_40_41m = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_c_hun_40_41m
+		gui_category = trm_ammo_c_hun_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.707
+			hard_attack = 0.567
+		}
+		add_average_stats = {
+			ap_attack = 28.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_hun_75_41m = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_hun_75_41m
+		gui_category = trm_ammo_c_hun_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.64
+		}
+		add_average_stats = {
+			ap_attack = 18.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_hun_75_41m = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_hun_75_41m
+		gui_category = trm_ammo_c_hun_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.914
+			hard_attack = 0.465
+		}
+		add_average_stats = {
+			ap_attack = 15.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_hun_75_43m = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_hun_75_43m
+		gui_category = trm_ammo_c_hun_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.715
+		}
+		add_average_stats = {
+			ap_attack = 48.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_hun_75_43m = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_hun_75_43m
+		gui_category = trm_ammo_c_hun_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.204
+			hard_attack = 1.247
+		}
+		add_average_stats = {
+			ap_attack = 41.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_hun_105_40m = { # 105mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_hun_105_40m
+		gui_category = trm_ammo_c_hun_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.833
+		}
+		add_average_stats = {
+			ap_attack = 28.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_hun_105_40m = { # 105mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_hun_105_40m
+		gui_category = trm_ammo_c_hun_105
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 1.233
+			hard_attack = 0.606
+		}
+		add_average_stats = {
+			ap_attack = 24.1
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_aa_ac_hun_40_bofors = { # 40mm APCBC (0 Tungsten)
+		category = trm_ammo_aa_ac_hun_40_bofors
+		gui_category = trm_ammo_aa_ac_hun_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.45
+		}
+		add_average_stats = {
+			ap_attack = 23.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_aa_ac_hun_40_bofors = { # 40mm APHE (0 Tungsten)
+		category = trm_ammo_aa_ac_hun_40_bofors
+		gui_category = trm_ammo_aa_ac_hun_40
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.699
+			hard_attack = 0.328
+		}
+		add_average_stats = {
+			ap_attack = 20.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_pol_20_wz38 = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_c_pol_20_wz38
+		gui_category = trm_ammo_c_pol_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.422
+		}
+		add_average_stats = {
+			ap_attack = 14.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_pol_20_wz38 = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_c_pol_20_wz38
+		gui_category = trm_ammo_c_pol_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.307
+		}
+		add_average_stats = {
+			ap_attack = 12.3
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_pol_37_wz37 = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_pol_37_wz37
+		gui_category = trm_ammo_c_pol_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.611
+		}
+		add_average_stats = {
+			ap_attack = 27.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_pol_37_wz37 = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_pol_37_wz37
+		gui_category = trm_ammo_c_pol_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.548
+			hard_attack = 0.444
+		}
+		add_average_stats = {
+			ap_attack = 23.6
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_pol_47_wz39 = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_pol_47_wz39
+		gui_category = trm_ammo_c_pol_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 1.028
+		}
+		add_average_stats = {
+			ap_attack = 32.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_pol_47_wz39 = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_pol_47_wz39
+		gui_category = trm_ammo_c_pol_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.764
+			hard_attack = 0.748
+		}
+		add_average_stats = {
+			ap_attack = 27.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_gen_20_atr = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_c_gen_20_atr
+		gui_category = trm_ammo_c_gen_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.395
+		}
+		add_average_stats = {
+			ap_attack = 12.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_gen_20_atr = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_c_gen_20_atr
+		gui_category = trm_ammo_c_gen_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.45
+			hard_attack = 0.287
+		}
+		add_average_stats = {
+			ap_attack = 10.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_ac_gen_20_autocannon = { # 20mm APCBC (0 Tungsten)
+		category = trm_ammo_ac_gen_20_autocannon
+		gui_category = trm_ammo_ac_gen_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.41
+		}
+		add_average_stats = {
+			ap_attack = 14.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_ac_gen_20_autocannon = { # 20mm APHE (0 Tungsten)
+		category = trm_ammo_ac_gen_20_autocannon
+		gui_category = trm_ammo_ac_gen_20
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.503
+			hard_attack = 0.299
+		}
+		add_average_stats = {
+			ap_attack = 12.7
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_gen_37_cannon = { # 37mm APCBC (0 Tungsten)
+		category = trm_ammo_c_gen_37_cannon
+		gui_category = trm_ammo_c_gen_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.561
+		}
+		add_average_stats = {
+			ap_attack = 21.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_gen_37_cannon = { # 37mm APHE (0 Tungsten)
+		category = trm_ammo_c_gen_37_cannon
+		gui_category = trm_ammo_c_gen_37
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.54
+			hard_attack = 0.408
+		}
+		add_average_stats = {
+			ap_attack = 18.8
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_gen_47_cannon = { # 47mm APCBC (0 Tungsten)
+		category = trm_ammo_c_gen_47_cannon
+		gui_category = trm_ammo_c_gen_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.871
+		}
+		add_average_stats = {
+			ap_attack = 29.2
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_gen_47_cannon = { # 47mm APHE (0 Tungsten)
+		category = trm_ammo_c_gen_47_cannon
+		gui_category = trm_ammo_c_gen_47
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.704
+			hard_attack = 0.634
+		}
+		add_average_stats = {
+			ap_attack = 25.0
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+	bicekr_ammo_apcbc_c_gen_75_cannon = { # 75mm APCBC-T (0 Tungsten)
+		category = trm_ammo_c_gen_75_cannon
+		gui_category = trm_ammo_c_gen_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			hard_attack = 0.687
+		}
+		add_average_stats = {
+			ap_attack = 23.9
+		}
+		multiply_stats = {
+			build_cost_ic = 0.008
+		}
+	}
+	bicekr_ammo_aphe_c_gen_75_cannon = { # 75mm APHE-I (0 Tungsten)
+		category = trm_ammo_c_gen_75_cannon
+		gui_category = trm_ammo_c_gen_75
+		sfx = sfx_ui_sd_module_turret
+		xp_cost = 1
+		add_stats = {
+			soft_attack = 0.866
+			hard_attack = 0.5
+		}
+		add_average_stats = {
+			ap_attack = 20.5
+		}
+		multiply_stats = {
+			build_cost_ic = 0.010
+		}
+	}
+}

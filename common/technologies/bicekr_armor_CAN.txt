@@ -1,0 +1,216 @@
+# BICE-KR Flavor Armor Tree: CAN (Dominion of Canada)
+# Placed strictly outside native BICE 12.10.1 trm_armour_eng_folder bounds.
+technologies = {
+	tech_bicekr_sub_can_montreal_cast = {
+		custom_modifier_tooltip = tech_bicekr_sub_can_montreal_cast_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_mod_can_montreal_cast
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_can_ws19_can
+			research_cost_coeff = 1
+		}
+		research_cost = 118
+		start_year = 1940
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 58 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_can_ws19_can = {
+		custom_modifier_tooltip = tech_bicekr_sub_can_ws19_can_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_mod_can_ws19_can
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_can_dd_wading
+			research_cost_coeff = 1
+		}
+		research_cost = 95
+		start_year = 1941
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 58 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_can_dd_wading = {
+		custom_modifier_tooltip = tech_bicekr_sub_can_dd_wading_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_mod_can_dd_wading
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_can_firefly_rack
+			research_cost_coeff = 1
+		}
+		research_cost = 142
+		start_year = 1943
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 58 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_can_firefly_rack = {
+		custom_modifier_tooltip = tech_bicekr_sub_can_firefly_rack_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_mod_can_firefly_rack
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_can_sexton_hull
+			research_cost_coeff = 1
+		}
+		research_cost = 154
+		start_year = 1943
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 58 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_can_sexton_hull = {
+		custom_modifier_tooltip = tech_bicekr_sub_can_sexton_hull_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_mod_can_sexton_hull
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_can_skink_turret
+			research_cost_coeff = 1
+		}
+		research_cost = 128
+		start_year = 1942
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 58 y = 8 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_can_skink_turret = {
+		custom_modifier_tooltip = tech_bicekr_sub_can_skink_turret_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipment_modules = {
+			bicekr_mod_can_skink_turret
+		}
+		research_cost = 148
+		start_year = 1944
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 58 y = 10 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_can_dom_ram2 = {
+		custom_modifier_tooltip = tech_bicekr_chs_can_dom_ram2_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipments = {
+			bicekr_chassis_can_dom_ram2
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_can_dom_grizzly_ff
+			research_cost_coeff = 1
+		}
+		research_cost = 105
+		start_year = 1941
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 62 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_can_dom_grizzly_ff = {
+		custom_modifier_tooltip = tech_bicekr_chs_can_dom_grizzly_ff_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipments = {
+			bicekr_chassis_can_dom_grizzly_ff
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_can_dom_sexton
+			research_cost_coeff = 1
+		}
+		research_cost = 127
+		start_year = 1943
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 62 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_can_dom_sexton = {
+		custom_modifier_tooltip = tech_bicekr_chs_can_dom_sexton_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipments = {
+			bicekr_chassis_can_dom_sexton
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_can_dom_skink
+			research_cost_coeff = 1
+		}
+		research_cost = 149
+		start_year = 1942
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 62 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_can_dom_skink = {
+		custom_modifier_tooltip = tech_bicekr_chs_can_dom_skink_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = CAN
+		}
+		enable_equipments = {
+			bicekr_chassis_can_dom_skink
+		}
+		research_cost = 171
+		start_year = 1944
+		folder = {
+			name = trm_armour_eng_folder
+			position = { x = 62 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+}

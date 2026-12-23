@@ -1,0 +1,263 @@
+# BICE-KR Flavor Armor Tree: RUS (Russia)
+# Placed strictly outside native BICE 12.10.1 trm_armour_sov_folder bounds.
+technologies = {
+	tech_bicekr_sub_rus_v2_diesel = {
+		custom_modifier_tooltip = tech_bicekr_sub_rus_v2_diesel_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		allow = {
+			bicekr_rus_can_build_v2_diesel = yes
+		}
+		enable_equipment_modules = {
+			bicekr_mod_rus_v2_diesel
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_rus_christie_rus
+			research_cost_coeff = 1
+		}
+		research_cost = 138
+		start_year = 1939
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 35 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_rus_christie_rus = {
+		custom_modifier_tooltip = tech_bicekr_sub_rus_christie_rus_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_rus_christie_rus
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_rus_sloped_welded
+			research_cost_coeff = 1
+		}
+		research_cost = 108
+		start_year = 1937
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 35 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_rus_sloped_welded = {
+		custom_modifier_tooltip = tech_bicekr_sub_rus_sloped_welded_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_rus_sloped_welded
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_rus_57_focus_line
+			research_cost_coeff = 1
+		}
+		research_cost = 128
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 35 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_rus_57_focus_line = {
+		custom_modifier_tooltip = tech_bicekr_sub_rus_57_focus_line_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_rus_57_focus_line
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_rus_10r_radio
+			research_cost_coeff = 1
+		}
+		research_cost = 148
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 35 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_rus_10r_radio = {
+		custom_modifier_tooltip = tech_bicekr_sub_rus_10r_radio_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_rus_10r_radio
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_rus_d10_100mm
+			research_cost_coeff = 1
+		}
+		research_cost = 102
+		start_year = 1942
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 35 y = 8 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_rus_d10_100mm = {
+		custom_modifier_tooltip = tech_bicekr_sub_rus_d10_100mm_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipment_modules = {
+			bicekr_mod_rus_d10_100mm
+		}
+		research_cost = 178
+		start_year = 1944
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 35 y = 10 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_rus_emp_r34_76 = {
+		custom_modifier_tooltip = tech_bicekr_chs_rus_emp_r34_76_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipments = {
+			bicekr_chassis_rus_emp_r34_76
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_rus_emp_r34_57
+			research_cost_coeff = 1
+		}
+		research_cost = 105
+		start_year = 1940
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 39 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_rus_emp_r34_57 = {
+		custom_modifier_tooltip = tech_bicekr_chs_rus_emp_r34_57_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipments = {
+			bicekr_chassis_rus_emp_r34_57
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_rus_emp_r34_85
+			research_cost_coeff = 1
+		}
+		research_cost = 127
+		start_year = 1941
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 39 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_rus_emp_r34_85 = {
+		custom_modifier_tooltip = tech_bicekr_chs_rus_emp_r34_85_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipments = {
+			bicekr_chassis_rus_emp_r34_85
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_rus_emp_suvorov_1
+			research_cost_coeff = 1
+		}
+		research_cost = 149
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 39 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_rus_emp_suvorov_1 = {
+		custom_modifier_tooltip = tech_bicekr_chs_rus_emp_suvorov_1_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipments = {
+			bicekr_chassis_rus_emp_suvorov_1
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_rus_emp_suvorov_3
+			research_cost_coeff = 1
+		}
+		research_cost = 171
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 39 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_rus_emp_suvorov_3 = {
+		custom_modifier_tooltip = tech_bicekr_chs_rus_emp_suvorov_3_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipments = {
+			bicekr_chassis_rus_emp_suvorov_3
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_rus_emp_isu152
+			research_cost_coeff = 1
+		}
+		research_cost = 193
+		start_year = 1945
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 39 y = 8 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_rus_emp_isu152 = {
+		custom_modifier_tooltip = tech_bicekr_chs_rus_emp_isu152_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = RUS
+		}
+		enable_equipments = {
+			bicekr_chassis_rus_emp_isu152
+		}
+		research_cost = 215
+		start_year = 1943
+		folder = {
+			name = trm_armour_sov_folder
+			position = { x = 39 y = 10 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+}

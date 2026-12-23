@@ -1,0 +1,338 @@
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_bicekr_chassis_eng_uob_cruiser_mk4_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_eng_uob_cruiser_mk4.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_eng_uob_inf_valiant_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_eng_uob_inf_valiant.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_eng_uob_comet_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_eng_uob_comet.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_eng_uob_centurion_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_eng_uob_centurion.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_fra_com_somua_s40_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_fra_com_somua_s40.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_fra_com_g1p_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_fra_com_g1p.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_fra_com_lorraine_40t_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_fra_com_lorraine_40t.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_fra_com_arl44_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_fra_com_arl44.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ger_imp_lk3_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ger_imp_lk3.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ger_imp_pz3_k_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ger_imp_pz3_k.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ger_imp_pz4_k_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ger_imp_pz4_k.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ger_imp_panther_g_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ger_imp_panther_g.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ger_imp_tiger_1_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ger_imp_tiger_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ger_imp_jagdpanther_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ger_imp_jagdpanther.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_aus_emp_lt38_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_aus_emp_lt38.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_aus_emp_t21_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_aus_emp_t21.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_aus_emp_t25_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_aus_emp_t25.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_aus_emp_bohler_td_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_aus_emp_bohler_td.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_rus_emp_r34_76_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_rus_emp_r34_76.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_rus_emp_r34_57_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_rus_emp_r34_57.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_rus_emp_r34_85_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_rus_emp_r34_85.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_rus_emp_suvorov_1_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_rus_emp_suvorov_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_rus_emp_suvorov_3_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_rus_emp_suvorov_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_rus_emp_isu152_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_rus_emp_isu152.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ita_kr_m15_42_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ita_kr_m15_42.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ita_kr_p40_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ita_kr_p40.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ita_kr_semovente_75_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ita_kr_semovente_75.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_ita_kr_semovente_90_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_ita_kr_semovente_90.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_usa_kr_m4a3_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_usa_kr_m4a3.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_usa_kr_m4a3e8_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_usa_kr_m4a3e8.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_usa_kr_m26_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_usa_kr_m26.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_usa_kr_m18_td_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_usa_kr_m18_td.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_can_dom_ram2_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_can_dom_ram2.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_can_dom_grizzly_ff_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_can_dom_grizzly_ff.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_can_dom_sexton_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_can_dom_sexton.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_can_dom_skink_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_can_dom_skink.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_jap_emp_chihe_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_jap_emp_chihe.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_jap_emp_chinu_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_jap_emp_chinu.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_jap_emp_chito_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_jap_emp_chito.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_jap_emp_kami_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_jap_emp_kami.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_nfa_rep_h39_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_nfa_rep_h39.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_nfa_rep_d2_desert_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_nfa_rep_d2_desert.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_nfa_rep_m4a2_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_nfa_rep_m4a2.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_chassis_nfa_rep_arl44_ret_medium"
+		texturefile = "gfx/interface/equipment/bicekr_tank_nfa_rep_arl44_ret.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_eng_uob_cv_indefatigable_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_eng_uob_cv_indefatigable.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_eng_uob_bb_canguard_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_eng_uob_bb_canguard.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_eng_uob_cl_swiftsure_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_eng_uob_cl_swiftsure.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_eng_uob_dd_battle_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_eng_uob_dd_battle.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_fra_com_bb_dunkerque_r_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_fra_com_bb_dunkerque_r.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_fra_com_cv_joffre_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_fra_com_cv_joffre.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_fra_com_ca_saint_louis_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_fra_com_ca_saint_louis.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_fra_com_dd_mogador_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_fra_com_dd_mogador.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_ger_imp_bb_bismarck_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_ger_imp_bb_bismarck.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_ger_imp_bb_h39_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_ger_imp_bb_h39.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_ger_imp_cv_zeppelin_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_ger_imp_cv_zeppelin.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_ger_imp_ss_type21_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_ger_imp_ss_type21.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_aus_emp_bb_monarch_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_aus_emp_bb_monarch.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_aus_emp_ca_triest_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_aus_emp_ca_triest.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_aus_emp_dd_tatra_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_aus_emp_dd_tatra.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_aus_emp_ss_u40_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_aus_emp_ss_u40.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_rus_emp_bb_rossiya_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_rus_emp_bb_rossiya.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_rus_emp_cl_pobeda_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_rus_emp_cl_pobeda.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_rus_emp_dd_gnevny_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_rus_emp_dd_gnevny.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_rus_emp_ss_shch_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_rus_emp_ss_shch.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_ita_kr_bb_veneto_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_ita_kr_bb_veneto.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_ita_kr_cv_aquila_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_ita_kr_cv_aquila.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_ita_kr_cl_romani_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_ita_kr_cl_romani.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_ita_kr_dd_soldati_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_ita_kr_dd_soldati.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_usa_kr_cv_essex_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_usa_kr_cv_essex.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_usa_kr_bb_iowa_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_usa_kr_bb_iowa.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_usa_kr_cl_cleveland_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_usa_kr_cl_cleveland.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_usa_kr_dd_fletcher_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_usa_kr_dd_fletcher.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_can_dom_cvl_warrior_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_can_dom_cvl_warrior.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_can_dom_cl_uganda_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_can_dom_cl_uganda.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_can_dom_dd_tribal_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_can_dom_dd_tribal.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_can_dom_de_flower_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_can_dom_de_flower.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_jap_emp_bb_yamato_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_jap_emp_bb_yamato.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_jap_emp_cv_shokaku_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_jap_emp_cv_shokaku.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_jap_emp_ca_takao_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_jap_emp_ca_takao.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_jap_emp_dd_akizuki_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_jap_emp_dd_akizuki.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_nfa_rep_bb_richelieu_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_nfa_rep_bb_richelieu.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_nfa_rep_cvl_bearn_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_nfa_rep_cvl_bearn.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_nfa_rep_cl_emile_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_nfa_rep_cl_emile.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_ship_nfa_rep_dd_fantasque_medium"
+		texturefile = "gfx/interface/equipment/bicekr_ship_nfa_rep_dd_fantasque.dds"
+	}
+}

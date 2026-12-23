@@ -1,0 +1,695 @@
+[
+  {
+    "weapon_id": "trm_weapon_c_ger_28_spzb41",
+    "ammo_category": "trm_ammo_c_ger_28_spzb41",
+    "gui_category": "trm_ammo_c_ger_28",
+    "nation": "ger",
+    "caliber_mm": 28
+  },
+  {
+    "weapon_id": "trm_weapon_c_ger_42_pak41",
+    "ammo_category": "trm_ammo_c_ger_42_pak41",
+    "gui_category": "trm_ammo_c_ger_42",
+    "nation": "ger",
+    "caliber_mm": 42
+  },
+  {
+    "weapon_id": "trm_weapon_c_ger_380_rw61",
+    "ammo_category": "trm_ammo_c_ger_380_rw61",
+    "gui_category": "trm_ammo_c_ger_380",
+    "nation": "ger",
+    "caliber_mm": 380
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_ger_20_flak30",
+    "ammo_category": "trm_ammo_aa_ac_ger_20_flak30",
+    "gui_category": "trm_ammo_aa_ac_ger_20",
+    "nation": "ger",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_ger_20_flak38",
+    "ammo_category": "trm_ammo_aa_ac_ger_20_flak38",
+    "gui_category": "trm_ammo_aa_ac_ger_20",
+    "nation": "ger",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_ger_20_flak38_x2",
+    "ammo_category": "trm_ammo_aa_ac_ger_20_flak38_x2",
+    "gui_category": "trm_ammo_aa_ac_ger_20",
+    "nation": "ger",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_ger_20_flak38_x4",
+    "ammo_category": "trm_ammo_aa_ac_ger_20_flak38_x4",
+    "gui_category": "trm_ammo_aa_ac_ger_20",
+    "nation": "ger",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_ger_37_flak36",
+    "ammo_category": "trm_ammo_aa_ac_ger_37_flak36",
+    "gui_category": "trm_ammo_aa_ac_ger_37",
+    "nation": "ger",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_ger_37_flak43",
+    "ammo_category": "trm_ammo_aa_ac_ger_37_flak43",
+    "gui_category": "trm_ammo_aa_ac_ger_37",
+    "nation": "ger",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_ger_37_flak43_x2",
+    "ammo_category": "trm_ammo_aa_ac_ger_37_flak43_x2",
+    "gui_category": "trm_ammo_aa_ac_ger_37",
+    "nation": "ger",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_ac_sov_20_tnsh",
+    "ammo_category": "trm_ammo_ac_sov_20_tnsh",
+    "gui_category": "trm_ammo_ac_sov_20",
+    "nation": "sov",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_37_m28",
+    "ammo_category": "trm_ammo_c_sov_37_m28",
+    "gui_category": "trm_ammo_c_sov_37",
+    "nation": "sov",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_37_5k",
+    "ammo_category": "trm_ammo_c_sov_37_5k",
+    "gui_category": "trm_ammo_c_sov_37",
+    "nation": "sov",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_76_kt28",
+    "ammo_category": "trm_ammo_c_sov_76_kt28",
+    "gui_category": "trm_ammo_c_sov_76",
+    "nation": "sov",
+    "caliber_mm": 76
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_76_l10",
+    "ammo_category": "trm_ammo_c_sov_76_l10",
+    "gui_category": "trm_ammo_c_sov_76",
+    "nation": "sov",
+    "caliber_mm": 76
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_76_l11",
+    "ammo_category": "trm_ammo_c_sov_76_l11",
+    "gui_category": "trm_ammo_c_sov_76",
+    "nation": "sov",
+    "caliber_mm": 76
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_76_f32",
+    "ammo_category": "trm_ammo_c_sov_76_f32",
+    "gui_category": "trm_ammo_c_sov_76",
+    "nation": "sov",
+    "caliber_mm": 76
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_100_d10",
+    "ammo_category": "trm_ammo_c_sov_100_d10",
+    "gui_category": "trm_ammo_c_sov_100",
+    "nation": "sov",
+    "caliber_mm": 100
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_100_lb1",
+    "ammo_category": "trm_ammo_c_sov_100_lb1",
+    "gui_category": "trm_ammo_c_sov_100",
+    "nation": "sov",
+    "caliber_mm": 100
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_107_zis6",
+    "ammo_category": "trm_ammo_c_sov_107_zis6",
+    "gui_category": "trm_ammo_c_sov_107",
+    "nation": "sov",
+    "caliber_mm": 107
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_122_a19",
+    "ammo_category": "trm_ammo_c_sov_122_a19",
+    "gui_category": "trm_ammo_c_sov_122",
+    "nation": "sov",
+    "caliber_mm": 122
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_122_d25",
+    "ammo_category": "trm_ammo_c_sov_122_d25",
+    "gui_category": "trm_ammo_c_sov_122",
+    "nation": "sov",
+    "caliber_mm": 122
+  },
+  {
+    "weapon_id": "trm_weapon_c_sov_152_m10",
+    "ammo_category": "trm_ammo_c_sov_152_m10",
+    "gui_category": "trm_ammo_c_sov_152",
+    "nation": "sov",
+    "caliber_mm": 152
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_sov_25_72k",
+    "ammo_category": "trm_ammo_aa_ac_sov_25_72k",
+    "gui_category": "trm_ammo_aa_ac_sov_25",
+    "nation": "sov",
+    "caliber_mm": 25
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_sov_37_61k",
+    "ammo_category": "trm_ammo_aa_ac_sov_37_61k",
+    "gui_category": "trm_ammo_aa_ac_sov_37",
+    "nation": "sov",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_sov_57_s68",
+    "ammo_category": "trm_ammo_aa_ac_sov_57_s68",
+    "gui_category": "trm_ammo_aa_ac_sov_57",
+    "nation": "sov",
+    "caliber_mm": 57
+  },
+  {
+    "weapon_id": "trm_weapon_c_ita_37_m18",
+    "ammo_category": "trm_ammo_c_ita_37_m18",
+    "gui_category": "trm_ammo_c_ita_37",
+    "nation": "ita",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_ita_47_m35",
+    "ammo_category": "trm_ammo_c_ita_47_m35",
+    "gui_category": "trm_ammo_c_ita_47",
+    "nation": "ita",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_c_ita_47_m38",
+    "ammo_category": "trm_ammo_c_ita_47_m38",
+    "gui_category": "trm_ammo_c_ita_47",
+    "nation": "ita",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_ita_37_m39",
+    "ammo_category": "trm_ammo_aa_ac_ita_37_m39",
+    "gui_category": "trm_ammo_aa_ac_ita_37",
+    "nation": "ita",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_eng_40_2pdr_lja",
+    "ammo_category": "trm_ammo_c_eng_40_2pdr_lja",
+    "gui_category": "trm_ammo_c_eng_40",
+    "nation": "eng",
+    "caliber_mm": 40
+  },
+  {
+    "weapon_id": "trm_weapon_c_eng_47_3pdr_mk1",
+    "ammo_category": "trm_ammo_c_eng_47_3pdr_mk1",
+    "gui_category": "trm_ammo_c_eng_47",
+    "nation": "eng",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_c_eng_47_3pdr_mk2",
+    "ammo_category": "trm_ammo_c_eng_47_3pdr_mk2",
+    "gui_category": "trm_ammo_c_eng_47",
+    "nation": "eng",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_c_eng_75_mk2",
+    "ammo_category": "trm_ammo_c_eng_75_mk2",
+    "gui_category": "trm_ammo_c_eng_75",
+    "nation": "eng",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_eng_75_mk5",
+    "ammo_category": "trm_ammo_c_eng_75_mk5",
+    "gui_category": "trm_ammo_c_eng_75",
+    "nation": "eng",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_eng_76_20cwt",
+    "ammo_category": "trm_ammo_c_eng_76_20cwt",
+    "gui_category": "trm_ammo_c_eng_76",
+    "nation": "eng",
+    "caliber_mm": 76
+  },
+  {
+    "weapon_id": "trm_weapon_c_eng_88_25pdr",
+    "ammo_category": "trm_ammo_c_eng_88_25pdr",
+    "gui_category": "trm_ammo_c_eng_88",
+    "nation": "eng",
+    "caliber_mm": 88
+  },
+  {
+    "weapon_id": "trm_weapon_c_eng_94_32pdr",
+    "ammo_category": "trm_ammo_c_eng_94_32pdr",
+    "gui_category": "trm_ammo_c_eng_94",
+    "nation": "eng",
+    "caliber_mm": 94
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_eng_20_oerlikon",
+    "ammo_category": "trm_ammo_aa_ac_eng_20_oerlikon",
+    "gui_category": "trm_ammo_aa_ac_eng_20",
+    "nation": "eng",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_eng_20_oerlikon_x2",
+    "ammo_category": "trm_ammo_aa_ac_eng_20_oerlikon_x2",
+    "gui_category": "trm_ammo_aa_ac_eng_20",
+    "nation": "eng",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_eng_20_polsten",
+    "ammo_category": "trm_ammo_aa_ac_eng_20_polsten",
+    "gui_category": "trm_ammo_aa_ac_eng_20",
+    "nation": "eng",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_eng_20_polsten_x2",
+    "ammo_category": "trm_ammo_aa_ac_eng_20_polsten_x2",
+    "gui_category": "trm_ammo_aa_ac_eng_20",
+    "nation": "eng",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_eng_20_polsten_x4",
+    "ammo_category": "trm_ammo_aa_ac_eng_20_polsten_x4",
+    "gui_category": "trm_ammo_aa_ac_eng_20",
+    "nation": "eng",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_eng_40_bofors",
+    "ammo_category": "trm_ammo_aa_ac_eng_40_bofors",
+    "gui_category": "trm_ammo_aa_ac_eng_40",
+    "nation": "eng",
+    "caliber_mm": 40
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_eng_40_bofors_x2",
+    "ammo_category": "trm_ammo_aa_ac_eng_40_bofors_x2",
+    "gui_category": "trm_ammo_aa_ac_eng_40",
+    "nation": "eng",
+    "caliber_mm": 40
+  },
+  {
+    "weapon_id": "trm_weapon_c_usa_37_m1916",
+    "ammo_category": "trm_ammo_c_usa_37_m1916",
+    "gui_category": "trm_ammo_c_usa_37",
+    "nation": "usa",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_usa_37_aac",
+    "ammo_category": "trm_ammo_c_usa_37_aac",
+    "gui_category": "trm_ammo_c_usa_37",
+    "nation": "usa",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_usa_37_m5",
+    "ammo_category": "trm_ammo_c_usa_37_m5",
+    "gui_category": "trm_ammo_c_usa_37",
+    "nation": "usa",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_usa_37_m6",
+    "ammo_category": "trm_ammo_c_usa_37_m6",
+    "gui_category": "trm_ammo_c_usa_37",
+    "nation": "usa",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_usa_75_m1897",
+    "ammo_category": "trm_ammo_c_usa_75_m1897",
+    "gui_category": "trm_ammo_c_usa_75",
+    "nation": "usa",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_usa_75_m2",
+    "ammo_category": "trm_ammo_c_usa_75_m2",
+    "gui_category": "trm_ammo_c_usa_75",
+    "nation": "usa",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_usa_120_t53",
+    "ammo_category": "trm_ammo_c_usa_120_t53",
+    "gui_category": "trm_ammo_c_usa_120",
+    "nation": "usa",
+    "caliber_mm": 120
+  },
+  {
+    "weapon_id": "trm_weapon_c_usa_155_t7",
+    "ammo_category": "trm_ammo_c_usa_155_t7",
+    "gui_category": "trm_ammo_c_usa_155",
+    "nation": "usa",
+    "caliber_mm": 155
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_usa_37_m1",
+    "ammo_category": "trm_ammo_aa_ac_usa_37_m1",
+    "gui_category": "trm_ammo_aa_ac_usa_37",
+    "nation": "usa",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_usa_40_m1",
+    "ammo_category": "trm_ammo_aa_ac_usa_40_m1",
+    "gui_category": "trm_ammo_aa_ac_usa_40",
+    "nation": "usa",
+    "caliber_mm": 40
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_usa_40_m1_x2",
+    "ammo_category": "trm_ammo_aa_ac_usa_40_m1_x2",
+    "gui_category": "trm_ammo_aa_ac_usa_40",
+    "nation": "usa",
+    "caliber_mm": 40
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_37_type94",
+    "ammo_category": "trm_ammo_c_jap_37_type94",
+    "gui_category": "trm_ammo_c_jap_37",
+    "nation": "jap",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_37_type100",
+    "ammo_category": "trm_ammo_c_jap_37_type100",
+    "gui_category": "trm_ammo_c_jap_37",
+    "nation": "jap",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_37_type1",
+    "ammo_category": "trm_ammo_c_jap_37_type1",
+    "gui_category": "trm_ammo_c_jap_37",
+    "nation": "jap",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_47_type1",
+    "ammo_category": "trm_ammo_c_jap_47_type1",
+    "gui_category": "trm_ammo_c_jap_47",
+    "nation": "jap",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_57_type2",
+    "ammo_category": "trm_ammo_c_jap_57_type2",
+    "gui_category": "trm_ammo_c_jap_57",
+    "nation": "jap",
+    "caliber_mm": 57
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_75_type3",
+    "ammo_category": "trm_ammo_c_jap_75_type3",
+    "gui_category": "trm_ammo_c_jap_75",
+    "nation": "jap",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_75_type4",
+    "ammo_category": "trm_ammo_c_jap_75_type4",
+    "gui_category": "trm_ammo_c_jap_75",
+    "nation": "jap",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_105_type91",
+    "ammo_category": "trm_ammo_c_jap_105_type91",
+    "gui_category": "trm_ammo_c_jap_105",
+    "nation": "jap",
+    "caliber_mm": 105
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_105_type5",
+    "ammo_category": "trm_ammo_c_jap_105_type5",
+    "gui_category": "trm_ammo_c_jap_105",
+    "nation": "jap",
+    "caliber_mm": 105
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_120_type38",
+    "ammo_category": "trm_ammo_c_jap_120_type38",
+    "gui_category": "trm_ammo_c_jap_120",
+    "nation": "jap",
+    "caliber_mm": 120
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_120_naval",
+    "ammo_category": "trm_ammo_c_jap_120_naval",
+    "gui_category": "trm_ammo_c_jap_120",
+    "nation": "jap",
+    "caliber_mm": 120
+  },
+  {
+    "weapon_id": "trm_weapon_c_jap_150_type38",
+    "ammo_category": "trm_ammo_c_jap_150_type38",
+    "gui_category": "trm_ammo_c_jap_150",
+    "nation": "jap",
+    "caliber_mm": 150
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_jap_20_type98",
+    "ammo_category": "trm_ammo_aa_ac_jap_20_type98",
+    "gui_category": "trm_ammo_aa_ac_jap_20",
+    "nation": "jap",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_jap_20_type98_x2",
+    "ammo_category": "trm_ammo_aa_ac_jap_20_type98_x2",
+    "gui_category": "trm_ammo_aa_ac_jap_20",
+    "nation": "jap",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_jap_20_type2",
+    "ammo_category": "trm_ammo_aa_ac_jap_20_type2",
+    "gui_category": "trm_ammo_aa_ac_jap_20",
+    "nation": "jap",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_jap_20_type2_x2",
+    "ammo_category": "trm_ammo_aa_ac_jap_20_type2_x2",
+    "gui_category": "trm_ammo_aa_ac_jap_20",
+    "nation": "jap",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_25_sa35",
+    "ammo_category": "trm_ammo_c_fra_25_sa35",
+    "gui_category": "trm_ammo_c_fra_25",
+    "nation": "fra",
+    "caliber_mm": 25
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_25_sa34",
+    "ammo_category": "trm_ammo_c_fra_25_sa34",
+    "gui_category": "trm_ammo_c_fra_25",
+    "nation": "fra",
+    "caliber_mm": 25
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_37_sa18",
+    "ammo_category": "trm_ammo_c_fra_37_sa18",
+    "gui_category": "trm_ammo_c_fra_37",
+    "nation": "fra",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_37_sa38",
+    "ammo_category": "trm_ammo_c_fra_37_sa38",
+    "gui_category": "trm_ammo_c_fra_37",
+    "nation": "fra",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_47_sa34",
+    "ammo_category": "trm_ammo_c_fra_47_sa34",
+    "gui_category": "trm_ammo_c_fra_47",
+    "nation": "fra",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_47_sa35",
+    "ammo_category": "trm_ammo_c_fra_47_sa35",
+    "gui_category": "trm_ammo_c_fra_47",
+    "nation": "fra",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_47_sa39",
+    "ammo_category": "trm_ammo_c_fra_47_sa39",
+    "gui_category": "trm_ammo_c_fra_47",
+    "nation": "fra",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_75_mle1897",
+    "ammo_category": "trm_ammo_c_fra_75_mle1897",
+    "gui_category": "trm_ammo_c_fra_75",
+    "nation": "fra",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_75_sa35",
+    "ammo_category": "trm_ammo_c_fra_75_sa35",
+    "gui_category": "trm_ammo_c_fra_75",
+    "nation": "fra",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_75_apx",
+    "ammo_category": "trm_ammo_c_fra_75_apx",
+    "gui_category": "trm_ammo_c_fra_75",
+    "nation": "fra",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_75_sa42",
+    "ammo_category": "trm_ammo_c_fra_75_sa42",
+    "gui_category": "trm_ammo_c_fra_75",
+    "nation": "fra",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_75_sa44",
+    "ammo_category": "trm_ammo_c_fra_75_sa44",
+    "gui_category": "trm_ammo_c_fra_75",
+    "nation": "fra",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_fra_90_sa45",
+    "ammo_category": "trm_ammo_c_fra_90_sa45",
+    "gui_category": "trm_ammo_c_fra_90",
+    "nation": "fra",
+    "caliber_mm": 90
+  },
+  {
+    "weapon_id": "trm_weapon_c_swe_37_m34",
+    "ammo_category": "trm_ammo_c_swe_37_m34",
+    "gui_category": "trm_ammo_c_swe_37",
+    "nation": "swe",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_swe_37_m38",
+    "ammo_category": "trm_ammo_c_swe_37_m38",
+    "gui_category": "trm_ammo_c_swe_37",
+    "nation": "swe",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_swe_57_m43",
+    "ammo_category": "trm_ammo_c_swe_57_m43",
+    "gui_category": "trm_ammo_c_swe_57",
+    "nation": "swe",
+    "caliber_mm": 57
+  },
+  {
+    "weapon_id": "trm_weapon_c_swe_75_m02",
+    "ammo_category": "trm_ammo_c_swe_75_m02",
+    "gui_category": "trm_ammo_c_swe_75",
+    "nation": "swe",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_swe_75_m41",
+    "ammo_category": "trm_ammo_c_swe_75_m41",
+    "gui_category": "trm_ammo_c_swe_75",
+    "nation": "swe",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_c_hun_20_36m",
+    "ammo_category": "trm_ammo_c_hun_20_36m",
+    "gui_category": "trm_ammo_c_hun_20",
+    "nation": "hun",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_c_hun_40_37m",
+    "ammo_category": "trm_ammo_c_hun_40_37m",
+    "gui_category": "trm_ammo_c_hun_40",
+    "nation": "hun",
+    "caliber_mm": 40
+  },
+  {
+    "weapon_id": "trm_weapon_c_hun_40_41m",
+    "ammo_category": "trm_ammo_c_hun_40_41m",
+    "gui_category": "trm_ammo_c_hun_40",
+    "nation": "hun",
+    "caliber_mm": 40
+  },
+  {
+    "weapon_id": "trm_weapon_c_hun_75_43m",
+    "ammo_category": "trm_ammo_c_hun_75_43m",
+    "gui_category": "trm_ammo_c_hun_75",
+    "nation": "hun",
+    "caliber_mm": 75
+  },
+  {
+    "weapon_id": "trm_weapon_aa_ac_hun_40_bofors",
+    "ammo_category": "trm_ammo_aa_ac_hun_40_bofors",
+    "gui_category": "trm_ammo_aa_ac_hun_40",
+    "nation": "hun",
+    "caliber_mm": 40
+  },
+  {
+    "weapon_id": "trm_weapon_c_pol_20_wz38",
+    "ammo_category": "trm_ammo_c_pol_20_wz38",
+    "gui_category": "trm_ammo_c_pol_20",
+    "nation": "pol",
+    "caliber_mm": 20
+  },
+  {
+    "weapon_id": "trm_weapon_c_pol_37_wz37",
+    "ammo_category": "trm_ammo_c_pol_37_wz37",
+    "gui_category": "trm_ammo_c_pol_37",
+    "nation": "pol",
+    "caliber_mm": 37
+  },
+  {
+    "weapon_id": "trm_weapon_c_pol_47_wz39",
+    "ammo_category": "trm_ammo_c_pol_47_wz39",
+    "gui_category": "trm_ammo_c_pol_47",
+    "nation": "pol",
+    "caliber_mm": 47
+  },
+  {
+    "weapon_id": "trm_weapon_c_gen_20_atr",
+    "ammo_category": "trm_ammo_c_gen_20_atr",
+    "gui_category": "trm_ammo_c_gen_20",
+    "nation": "gen",
+    "caliber_mm": 20
+  }
+]

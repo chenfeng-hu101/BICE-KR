@@ -1,0 +1,216 @@
+# BICE-KR Flavor Armor Tree: NFA (National France)
+# Placed strictly outside native BICE 12.10.1 trm_armour_fra_folder bounds.
+technologies = {
+	tech_bicekr_sub_nfa_sahara_filter = {
+		custom_modifier_tooltip = tech_bicekr_sub_nfa_sahara_filter_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_mod_nfa_sahara_filter
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_nfa_renault_exile
+			research_cost_coeff = 1
+		}
+		research_cost = 98
+		start_year = 1937
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 49 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_nfa_renault_exile = {
+		custom_modifier_tooltip = tech_bicekr_sub_nfa_renault_exile_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_mod_nfa_renault_exile
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_nfa_laffly_td
+			research_cost_coeff = 1
+		}
+		research_cost = 108
+		start_year = 1938
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 49 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_nfa_laffly_td = {
+		custom_modifier_tooltip = tech_bicekr_sub_nfa_laffly_td_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_mod_nfa_laffly_td
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_nfa_entente_radio
+			research_cost_coeff = 1
+		}
+		research_cost = 114
+		start_year = 1939
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 49 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_nfa_entente_radio = {
+		custom_modifier_tooltip = tech_bicekr_sub_nfa_entente_radio_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_mod_nfa_entente_radio
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_nfa_m4a2_refit
+			research_cost_coeff = 1
+		}
+		research_cost = 96
+		start_year = 1940
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 49 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_nfa_m4a2_refit = {
+		custom_modifier_tooltip = tech_bicekr_sub_nfa_m4a2_refit_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_mod_nfa_m4a2_refit
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_nfa_arl44_return
+			research_cost_coeff = 1
+		}
+		research_cost = 142
+		start_year = 1942
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 49 y = 8 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_nfa_arl44_return = {
+		custom_modifier_tooltip = tech_bicekr_sub_nfa_arl44_return_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipment_modules = {
+			bicekr_mod_nfa_arl44_return
+		}
+		research_cost = 186
+		start_year = 1944
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 49 y = 10 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_nfa_rep_h39 = {
+		custom_modifier_tooltip = tech_bicekr_chs_nfa_rep_h39_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipments = {
+			bicekr_chassis_nfa_rep_h39
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_nfa_rep_d2_desert
+			research_cost_coeff = 1
+		}
+		research_cost = 105
+		start_year = 1938
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 53 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_nfa_rep_d2_desert = {
+		custom_modifier_tooltip = tech_bicekr_chs_nfa_rep_d2_desert_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipments = {
+			bicekr_chassis_nfa_rep_d2_desert
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_nfa_rep_m4a2
+			research_cost_coeff = 1
+		}
+		research_cost = 127
+		start_year = 1939
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 53 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_nfa_rep_m4a2 = {
+		custom_modifier_tooltip = tech_bicekr_chs_nfa_rep_m4a2_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipments = {
+			bicekr_chassis_nfa_rep_m4a2
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_nfa_rep_arl44_ret
+			research_cost_coeff = 1
+		}
+		research_cost = 149
+		start_year = 1942
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 53 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_nfa_rep_arl44_ret = {
+		custom_modifier_tooltip = tech_bicekr_chs_nfa_rep_arl44_ret_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = NFA
+		}
+		enable_equipments = {
+			bicekr_chassis_nfa_rep_arl44_ret
+		}
+		research_cost = 171
+		start_year = 1944
+		folder = {
+			name = trm_armour_fra_folder
+			position = { x = 53 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+}

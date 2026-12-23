@@ -1,0 +1,216 @@
+# BICE-KR Flavor Armor Tree: ITA (Italian States)
+# Placed strictly outside native BICE 12.10.1 trm_armour_ita_folder bounds.
+technologies = {
+	tech_bicekr_sub_ita_spa_diesel = {
+		custom_modifier_tooltip = tech_bicekr_sub_ita_spa_diesel_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_mod_ita_spa_diesel
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_ita_ansaldo_leaf
+			research_cost_coeff = 1
+		}
+		research_cost = 108
+		start_year = 1938
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 27 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_ita_ansaldo_leaf = {
+		custom_modifier_tooltip = tech_bicekr_sub_ita_ansaldo_leaf_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_mod_ita_ansaldo_leaf
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_ita_marenco_radio
+			research_cost_coeff = 1
+		}
+		research_cost = 94
+		start_year = 1937
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 27 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_ita_marenco_radio = {
+		custom_modifier_tooltip = tech_bicekr_sub_ita_marenco_radio_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_mod_ita_marenco_radio
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_ita_semovente_casemate
+			research_cost_coeff = 1
+		}
+		research_cost = 92
+		start_year = 1939
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 27 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_ita_semovente_casemate = {
+		custom_modifier_tooltip = tech_bicekr_sub_ita_semovente_casemate_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_mod_ita_semovente_casemate
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_ita_90_53_aa_adapt
+			research_cost_coeff = 1
+		}
+		research_cost = 132
+		start_year = 1941
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 27 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_ita_90_53_aa_adapt = {
+		custom_modifier_tooltip = tech_bicekr_sub_ita_90_53_aa_adapt_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_mod_ita_90_53_aa_adapt
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_ita_p40_welded
+			research_cost_coeff = 1
+		}
+		research_cost = 152
+		start_year = 1942
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 27 y = 8 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_ita_p40_welded = {
+		custom_modifier_tooltip = tech_bicekr_sub_ita_p40_welded_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipment_modules = {
+			bicekr_mod_ita_p40_welded
+		}
+		research_cost = 164
+		start_year = 1943
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 27 y = 10 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_ita_kr_m15_42 = {
+		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_m15_42_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipments = {
+			bicekr_chassis_ita_kr_m15_42
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_ita_kr_p40
+			research_cost_coeff = 1
+		}
+		research_cost = 105
+		start_year = 1941
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 31 y = 0 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_ita_kr_p40 = {
+		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_p40_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipments = {
+			bicekr_chassis_ita_kr_p40
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_ita_kr_semovente_75
+			research_cost_coeff = 1
+		}
+		research_cost = 127
+		start_year = 1943
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 31 y = 2 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_ita_kr_semovente_75 = {
+		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_semovente_75_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipments = {
+			bicekr_chassis_ita_kr_semovente_75
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_ita_kr_semovente_90
+			research_cost_coeff = 1
+		}
+		research_cost = 149
+		start_year = 1942
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 31 y = 4 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_chs_ita_kr_semovente_90 = {
+		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_semovente_90_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+		}
+		enable_equipments = {
+			bicekr_chassis_ita_kr_semovente_90
+		}
+		research_cost = 171
+		start_year = 1942
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 31 y = 6 }
+		}
+		categories = { armor_tech }
+		ai_will_do = { factor = 1.5 }
+	}
+}

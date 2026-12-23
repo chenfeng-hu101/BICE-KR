@@ -1,0 +1,57 @@
+# BICE-KR Tag & Lore Triggers (BICE 12.10.1 / KR)
+
+bicekr_is_eng = {
+	original_tag = ENG
+}
+
+bicekr_is_fra = {
+	original_tag = FRA
+}
+
+bicekr_is_ger = {
+	original_tag = GER
+}
+
+bicekr_is_aus = {
+	original_tag = AUS
+}
+
+bicekr_is_rus = {
+	original_tag = RUS
+}
+
+bicekr_is_ita = {
+	OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+}
+
+bicekr_is_usa = {
+	OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+}
+
+bicekr_is_can = {
+	original_tag = CAN
+}
+
+bicekr_is_jap = {
+	original_tag = JAP
+}
+
+bicekr_is_nfa = {
+	original_tag = NFA
+}
+
+
+# RUS KhPZ V-2 diesel gate: controls Kharkov (state 221) or 1941 Ural breakthrough
+bicekr_rus_can_build_v2_diesel = {
+	bicekr_is_rus = yes
+	OR = {
+		controls_state = 221
+		date > 1941.6.1
+		has_country_flag = bicekr_ural_v2_breakthrough
+	}
+}
+# FRA no-chromium carburized steel fallback gate
+bicekr_fra_has_zero_cr_armor = {
+	bicekr_is_fra = yes
+	has_tech = tech_bicekr_sub_fra_no_cr_ap_alloy
+}

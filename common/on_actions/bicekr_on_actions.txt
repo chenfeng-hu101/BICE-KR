@@ -1,0 +1,35 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				bicekr_route_startup_designs = yes
+			}
+			# Also initialize major AI tags cleanly
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = ENG
+						original_tag = FRA
+						original_tag = GER
+						original_tag = AUS
+						original_tag = RUS
+						original_tag = ITA
+						original_tag = SRI
+						original_tag = SIC
+						original_tag = VNC
+						original_tag = USA
+						original_tag = CSA
+						original_tag = TEX
+						original_tag = PSA
+						original_tag = NEE
+						original_tag = CAN
+						original_tag = JAP
+						original_tag = NFA
+					}
+				}
+				bicekr_route_startup_designs = yes
+			}
+		}
+	}
+}

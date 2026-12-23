@@ -1,0 +1,15 @@
+{
+  "syntax_files_checked": 25,
+  "yml_files_checked": 2,
+  "modules": 462,
+  "equipments": 84,
+  "technologies": 178,
+  "variants": 84,
+  "sprites": 480,
+  "folders_audited": 13,
+  "overlaps": 0,
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": []
+}
