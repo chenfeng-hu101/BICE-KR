@@ -156,6 +156,9 @@ def main():
             if src.is_dir():
                 total_files += copy_clean_tree(src, out / sub)
         shutil.copy2(root / "descriptor.mod", out / "descriptor.mod")
+        thumb = root / "thumbnail.png"
+        if thumb.is_file():
+            shutil.copy2(thumb, out / "thumbnail.png")
         print(f"Copied {total_files} clean overlay files into {to_posix_str(out)} (stripped OS junk).")
 
         if not args.overlay_only:
