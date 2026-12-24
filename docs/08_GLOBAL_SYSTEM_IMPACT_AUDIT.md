@@ -16,7 +16,7 @@
 | 子系统 | 实现文件 | 规模 | 触发器与设计要点 |
 |---|---|---:|---|
 | **1. 原生触发器层** | [bicekr_triggers.txt](../common/scripted_triggers/bicekr_triggers.txt) | 20 个触发器 | 纯现代 KR 1.5+ TAG 路由（`ENG/GBP`、`USA/WCA/APG/ACC/NEE`、`IMP/CAN`、`ITA/SRI/SIC/VNC/PAP/SRD` 等）+ `has_tech`/`has_design_based_on`/`any_owned_state`/`controls_state` 零旗标判定 |
-| **2. 十国步兵 AI 模板** | [bicekr_ai_templates_infantry.txt](../common/ai_templates/bicekr_ai_templates_infantry.txt) | 30 套编制 | 10 国 × Tier 1/2/3，100% 选用 BICE `12.10.1` 原生营连（零未本地化全局污染单位）；Tier 1 保守禁野战换装，Tier 2/3 开启安全库存门控（和平或步枪 `> 2200`） |
-| **3. 十国装甲 AI 模板** | [bicekr_ai_templates_armor.txt](../common/ai_templates/bicekr_ai_templates_armor.txt) | 30 套编制 | 10 国中坦基础/支援配齐/重坦三档编制，多行规范缩进、0 嵌套 `modifier`、底盘库存 `> 36` 或和平允许野战换装 |
-| **4. 十国舰船 AI 蓝图** | [bicekr_ai_equipment_naval.txt](../common/ai_equipment/bicekr_ai_equipment_naval.txt) | 40 套蓝图 | 全部 40 艘新舰船与对应解锁海军科技 `has_tech` 严格绑定；9 艘巡洋舰修正为合法 `nrm_armour_layout_1/2/3` |
-| **5. 科研与产线/配额策略** | [bicekr_ai_research.txt](../common/ai_strategy/bicekr_ai_research.txt)<br>[bicekr_ai_production_and_quotas.txt](../common/ai_strategy/bicekr_ai_production_and_quotas.txt) | 180 条科研<br>109 条产线/配额 | 严格按 `start_year - 1` 对齐、0 重复叠加、0 超前 4–6 年强推；原生 `num_divisions` 软减速带 + 硬上限；原生 `check_expr` 控制自行火炮/歼击车 180 辆平滑停产防产线震荡；覆盖全部 10 国海岸造船策略 |
+| **2. 十国步兵 AI 模板** | [bicekr_ai_templates_infantry.txt](../common/ai_templates/bicekr_ai_templates_infantry.txt) | 30 套编制 | 10 国 × Tier 1/2/3，100% 选用 BICE `12.10.1` 原生营连（零未本地化全局污染单位）；Tier 1 保守禁野战换装，Tier 2/3 按我方工业体量开启库存门控（和平或步枪 `> 2200/3200/3500`） |
+| **3. 十国装甲 AI 模板** | [bicekr_ai_templates_armor.txt](../common/ai_templates/bicekr_ai_templates_armor.txt) | 30 套编制 | 10 国中坦基础/支援配齐/重坦三档编制，多行规范缩进、0 嵌套 `modifier`、底盘库存 `> 48` 或和平允许野战换装 |
+| **4. 十国舰船 AI 蓝图** | [bicekr_ai_equipment_naval.txt](../common/ai_equipment/bicekr_ai_equipment_naval.txt) | 40 套蓝图 | 全部 40 艘新舰船与对应解锁海军科技 `has_tech` 严格绑定；全部舰型（`BB/CV/CVL/CA/CL/DD/DE/SS`）100% 严格匹配 BICE `12.10.1` 船体代次槽位 |
+| **5. 科研与产线/配额策略** | [bicekr_ai_research.txt](../common/ai_strategy/bicekr_ai_research.txt)<br>[bicekr_ai_production_and_quotas.txt](../common/ai_strategy/bicekr_ai_production_and_quotas.txt) | 180 条科研<br>109 条产线/配额 | 严格按 `start_year - 1` 对齐、0 重复叠加；使用原生 `tank_assembly` 建筑计数与 `building_target` 引导装配厂/船坞建设；增量式 `min_factories` 防叠加膨胀（`4→8`、`2→4`）；原生 `check_expr` 控制自行火炮/歼击车 `180/240` 辆平滑停产 |

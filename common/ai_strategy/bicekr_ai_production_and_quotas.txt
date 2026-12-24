@@ -7,14 +7,14 @@ bicekr_ai_tank_assembly_bootstrap_eng = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production < 32 }
+		tank_assembly < 6
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 6 }
 }
 
 bicekr_ai_armor_core_eng = {
@@ -23,7 +23,7 @@ bicekr_ai_armor_core_eng = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 15 }
+		tank_assembly > 2
 		num_divisions < 145
 		OR = {
 			date > 1937.6.1
@@ -46,12 +46,12 @@ bicekr_ai_armor_scale_t2_eng = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 145
 		has_design_based_on = trm_cavalry_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_cavalry_tank_chassis value = 8 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_cavalry_tank_chassis value = 4 }
 }
 
 bicekr_ai_armor_soft_taper_eng = {
@@ -73,7 +73,7 @@ bicekr_ai_tracked_support_eng = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 15 }
+		tank_assembly > 2
 		has_design_based_on = trm_infantry_tank_chassis
 		check_expr = {
 			value = num_equipment@trm_infantry_tank_chassis
@@ -93,7 +93,7 @@ bicekr_ai_tracked_support_t2_eng = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_infantry_tank_chassis
 		check_expr = {
 			value = num_equipment@trm_infantry_tank_chassis
@@ -103,7 +103,7 @@ bicekr_ai_tracked_support_t2_eng = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_infantry_tank_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_infantry_tank_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_eng_uob_inf_valiant = {
@@ -164,14 +164,14 @@ bicekr_ai_tank_assembly_bootstrap_fra = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production < 32 }
+		tank_assembly < 6
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 6 }
 }
 
 bicekr_ai_armor_core_fra = {
@@ -180,7 +180,7 @@ bicekr_ai_armor_core_fra = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 15 }
+		tank_assembly > 2
 		num_divisions < 175
 		OR = {
 			date > 1937.6.1
@@ -202,12 +202,12 @@ bicekr_ai_armor_scale_t2_fra = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 175
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 8 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }
 }
 
 bicekr_ai_armor_soft_taper_fra = {
@@ -229,7 +229,7 @@ bicekr_ai_tracked_support_fra = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 15 }
+		tank_assembly > 2
 		has_design_based_on = trm_medium_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_artillery_chassis
@@ -249,7 +249,7 @@ bicekr_ai_tracked_support_t2_fra = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_medium_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_artillery_chassis
@@ -259,7 +259,7 @@ bicekr_ai_tracked_support_t2_fra = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_artillery_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_artillery_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_fra_com_somua_s40 = {
@@ -320,14 +320,14 @@ bicekr_ai_tank_assembly_bootstrap_ger = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production < 32 }
+		tank_assembly < 6
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 6 }
 }
 
 bicekr_ai_armor_core_ger = {
@@ -336,7 +336,7 @@ bicekr_ai_armor_core_ger = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 15 }
+		tank_assembly > 2
 		num_divisions < 220
 		OR = {
 			date > 1937.6.1
@@ -358,12 +358,12 @@ bicekr_ai_armor_scale_t2_ger = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 220
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 8 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }
 }
 
 bicekr_ai_armor_soft_taper_ger = {
@@ -385,7 +385,7 @@ bicekr_ai_tracked_support_ger = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 15 }
+		tank_assembly > 2
 		has_design_based_on = trm_medium_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_destroyer_chassis
@@ -405,7 +405,7 @@ bicekr_ai_tracked_support_t2_ger = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_medium_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_destroyer_chassis
@@ -415,7 +415,7 @@ bicekr_ai_tracked_support_t2_ger = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_destroyer_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_destroyer_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_ger_imp_lk3 = {
@@ -502,14 +502,14 @@ bicekr_ai_tank_assembly_bootstrap_aus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 19
-		check_variable = { assembly_production@tank_production < 16 }
+		tank_assembly < 3
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 3 }
 }
 
 bicekr_ai_armor_core_aus = {
@@ -518,7 +518,7 @@ bicekr_ai_armor_core_aus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 19
-		check_variable = { assembly_production@tank_production > 3 }
+		tank_assembly > 0
 		num_divisions < 135
 		OR = {
 			date > 1937.6.1
@@ -541,12 +541,12 @@ bicekr_ai_armor_scale_t2_aus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 135
 		has_design_based_on = trm_cavalry_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_cavalry_tank_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_cavalry_tank_chassis value = 2 }
 }
 
 bicekr_ai_armor_soft_taper_aus = {
@@ -568,7 +568,7 @@ bicekr_ai_tracked_support_aus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 27
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		has_design_based_on = trm_medium_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_destroyer_chassis
@@ -588,7 +588,7 @@ bicekr_ai_tracked_support_t2_aus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_medium_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_destroyer_chassis
@@ -598,7 +598,7 @@ bicekr_ai_tracked_support_t2_aus = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_destroyer_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_destroyer_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_aus_emp_lt38 = {
@@ -659,14 +659,14 @@ bicekr_ai_tank_assembly_bootstrap_rus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production < 32 }
+		tank_assembly < 6
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 6 }
 }
 
 bicekr_ai_armor_core_rus = {
@@ -675,7 +675,7 @@ bicekr_ai_armor_core_rus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 15 }
+		tank_assembly > 2
 		num_divisions < 280
 		OR = {
 			date > 1937.6.1
@@ -698,12 +698,12 @@ bicekr_ai_armor_scale_t2_rus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 280
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 8 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }
 }
 
 bicekr_ai_armor_soft_taper_rus = {
@@ -725,7 +725,7 @@ bicekr_ai_tracked_support_rus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 15 }
+		tank_assembly > 2
 		has_design_based_on = trm_heavy_tank_assault_gun_chassis
 		check_expr = {
 			value = num_equipment@trm_heavy_tank_assault_gun_chassis
@@ -745,7 +745,7 @@ bicekr_ai_tracked_support_t2_rus = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_heavy_tank_assault_gun_chassis
 		check_expr = {
 			value = num_equipment@trm_heavy_tank_assault_gun_chassis
@@ -755,7 +755,7 @@ bicekr_ai_tracked_support_t2_rus = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_heavy_tank_assault_gun_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_heavy_tank_assault_gun_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_rus_emp_r34_76 = {
@@ -842,14 +842,14 @@ bicekr_ai_tank_assembly_bootstrap_ita = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 14
-		check_variable = { assembly_production@tank_production < 16 }
+		tank_assembly < 3
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 3 }
 }
 
 bicekr_ai_armor_core_ita = {
@@ -858,7 +858,7 @@ bicekr_ai_armor_core_ita = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 14
-		check_variable = { assembly_production@tank_production > 3 }
+		tank_assembly > 0
 		num_divisions < 130
 		OR = {
 			date > 1937.6.1
@@ -880,12 +880,12 @@ bicekr_ai_armor_scale_t2_ita = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 130
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 2 }
 }
 
 bicekr_ai_armor_soft_taper_ita = {
@@ -907,7 +907,7 @@ bicekr_ai_tracked_support_ita = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 27
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		has_design_based_on = trm_medium_tank_assault_gun_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_assault_gun_chassis
@@ -927,7 +927,7 @@ bicekr_ai_tracked_support_t2_ita = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_medium_tank_assault_gun_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_assault_gun_chassis
@@ -937,7 +937,7 @@ bicekr_ai_tracked_support_t2_ita = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_assault_gun_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_assault_gun_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_ita_kr_m15_42 = {
@@ -998,14 +998,14 @@ bicekr_ai_tank_assembly_bootstrap_usa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production < 32 }
+		tank_assembly < 6
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 6 }
 }
 
 bicekr_ai_armor_core_usa = {
@@ -1014,7 +1014,7 @@ bicekr_ai_armor_core_usa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		num_divisions < 240
 		OR = {
 			date > 1937.6.1
@@ -1037,12 +1037,12 @@ bicekr_ai_armor_scale_t2_usa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 240
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 8 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }
 }
 
 bicekr_ai_armor_soft_taper_usa = {
@@ -1064,7 +1064,7 @@ bicekr_ai_tracked_support_usa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		has_design_based_on = trm_cavalry_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_cavalry_tank_destroyer_chassis
@@ -1084,7 +1084,7 @@ bicekr_ai_tracked_support_t2_usa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_cavalry_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_cavalry_tank_destroyer_chassis
@@ -1094,7 +1094,7 @@ bicekr_ai_tracked_support_t2_usa = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_cavalry_tank_destroyer_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_cavalry_tank_destroyer_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_usa_kr_m4a3 = {
@@ -1155,14 +1155,14 @@ bicekr_ai_tank_assembly_bootstrap_can = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production < 24 }
+		tank_assembly < 4
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 4 }
 }
 
 bicekr_ai_armor_core_can = {
@@ -1171,7 +1171,7 @@ bicekr_ai_armor_core_can = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		num_divisions < 100
 		OR = {
 			date > 1937.6.1
@@ -1194,12 +1194,12 @@ bicekr_ai_armor_scale_t2_can = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 100
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 2 }
 }
 
 bicekr_ai_armor_soft_taper_can = {
@@ -1221,7 +1221,7 @@ bicekr_ai_tracked_support_can = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		has_design_based_on = trm_medium_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_artillery_chassis
@@ -1241,7 +1241,7 @@ bicekr_ai_tracked_support_t2_can = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_medium_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_artillery_chassis
@@ -1251,7 +1251,7 @@ bicekr_ai_tracked_support_t2_can = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_artillery_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_artillery_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_can_dom_ram2 = {
@@ -1312,14 +1312,14 @@ bicekr_ai_tank_assembly_bootstrap_jap = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production < 24 }
+		tank_assembly < 4
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 4 }
 }
 
 bicekr_ai_armor_core_jap = {
@@ -1328,7 +1328,7 @@ bicekr_ai_armor_core_jap = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		num_divisions < 170
 		OR = {
 			date > 1937.6.1
@@ -1350,12 +1350,12 @@ bicekr_ai_armor_scale_t2_jap = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 170
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 2 }
 }
 
 bicekr_ai_armor_soft_taper_jap = {
@@ -1377,7 +1377,7 @@ bicekr_ai_tracked_support_jap = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 39
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		has_design_based_on = trm_light_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_light_tank_artillery_chassis
@@ -1397,7 +1397,7 @@ bicekr_ai_tracked_support_t2_jap = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_light_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_light_tank_artillery_chassis
@@ -1407,7 +1407,7 @@ bicekr_ai_tracked_support_t2_jap = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_light_tank_artillery_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_light_tank_artillery_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_jap_emp_chihe = {
@@ -1468,14 +1468,14 @@ bicekr_ai_tank_assembly_bootstrap_nfa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 19
-		check_variable = { assembly_production@tank_production < 16 }
+		tank_assembly < 3
 		OR = {
 			date > 1936.6.1
 			has_war = yes
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_building id = tank_assembly value = 35 }
+	ai_strategy = { type = building_target id = tank_assembly value = 3 }
 }
 
 bicekr_ai_armor_core_nfa = {
@@ -1484,7 +1484,7 @@ bicekr_ai_armor_core_nfa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 19
-		check_variable = { assembly_production@tank_production > 3 }
+		tank_assembly > 0
 		num_divisions < 110
 		OR = {
 			date > 1937.6.1
@@ -1506,12 +1506,12 @@ bicekr_ai_armor_scale_t2_nfa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		num_divisions < 110
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 2 }
 }
 
 bicekr_ai_armor_soft_taper_nfa = {
@@ -1533,7 +1533,7 @@ bicekr_ai_tracked_support_nfa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 27
-		check_variable = { assembly_production@tank_production > 7 }
+		tank_assembly > 1
 		has_design_based_on = trm_light_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_light_tank_destroyer_chassis
@@ -1553,7 +1553,7 @@ bicekr_ai_tracked_support_t2_nfa = {
 		is_ai = yes
 		has_capitulated = no
 		num_of_military_factories > 119
-		check_variable = { assembly_production@tank_production > 31 }
+		tank_assembly > 5
 		has_design_based_on = trm_light_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_light_tank_destroyer_chassis
@@ -1563,7 +1563,7 @@ bicekr_ai_tracked_support_t2_nfa = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_light_tank_destroyer_chassis value = 4 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = trm_light_tank_destroyer_chassis value = 2 }
 }
 
 bicekr_ai_upg_bicekr_chassis_nfa_rep_h39 = {
@@ -1629,7 +1629,7 @@ bicekr_ai_naval_powers_shipbuilding = {
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = dockyard_to_military_factory_ratio value = 20 }
-	ai_strategy = { type = build_building id = dockyard value = 40 }
+	ai_strategy = { type = building_target id = dockyard value = 24 }
 	ai_strategy = { type = build_ship id = screen_ship value = 70 }
 	ai_strategy = { type = build_ship id = capital_ship value = 45 }
 	ai_strategy = { type = build_ship id = carrier value = 35 }

@@ -21,7 +21,7 @@
 | 新增底盘 / 船体（`equipments`，100% 由科技解锁） | 84（44 坦克底盘 + 40 舰艇船体） |
 | 新增科技（`technologies`，天数制，0 年代倒挂） | 178（24 弹药 + 60 装甲子系统 + 44 底盘 + 50 海军） |
 | HTD / HSD 史实预设（`on_research_complete` 按科技触发） | 84（44 坦克 + 40 舰艇） |
-| 无状态原生触发器 AI（0 死旗标 / 0 死变量 / 0 废弃 TAG） | 60 师级模板 + 40 舰船蓝图 + 180 科研策略 + 79 产线/配额策略 |
+| 无状态原生触发器 AI（0 死旗标 / 0 死变量 / 0 废弃 TAG） | 60 师级模板 + 40 舰船蓝图 + 180 科研策略 + 109 产线/配额策略 |
 | 生成 32-bit `A8R8G8B8` `.dds` 贴图 / 注册 `GFX_*` 精灵 | 302 / 818（含 338 条 `GFX_EMI_*`） |
 | 静态与语义审核错误 / 像素级最严宽卡重叠 | **0 / 0** |
 
@@ -38,6 +38,7 @@
 - [07_STATIC_AUDIT_REPORT.md](docs/07_STATIC_AUDIT_REPORT.md) — 跨平台静态与语义审核报告
 - [08_GLOBAL_SYSTEM_IMPACT_AUDIT.md](docs/08_GLOBAL_SYSTEM_IMPACT_AUDIT.md) — 无状态原生触发器 AI 架构报告
 - [09_INDUSTRIAL_BASELINE_CALIBRATION.md](docs/09_INDUSTRIAL_BASELINE_CALIBRATION.md) — 工业基线与经济机制统一校准规范（锚定我方 `kr_blackice` 工业设定）
+- [10_EQUIPMENT_BALANCE_AUDIT.md](docs/10_EQUIPMENT_BALANCE_AUDIT.md) — 新装备数值平衡性实测审计报告（vs Live BICE `12.10.1`）
 
 早期考据蓝图归档于 `docs/reference/`。
 

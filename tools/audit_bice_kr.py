@@ -87,15 +87,98 @@ def rects_overlap(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) ->
     return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
 
 
+def _extract_subblock(blk: str, key: str) -> str:
+    m = re.search(rf"\b{re.escape(key)}\s*=\s*\{{", blk)
+    if not m:
+        return ""
+    i = blk.index("{", m.start())
+    depth = 0
+    for j in range(i, len(blk)):
+        if blk[j] == "{":
+            depth += 1
+        elif blk[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return blk[i + 1 : j]
+    return ""
+
+
 def load_bice_ids(root: Path, bice_dir: Path | None):
+    snap = load_offline_snapshot(root)
     if bice_dir is not None and (bice_dir / "common/units/equipment/modules").is_dir():
         b_mods = set()
+        b_mod_cats: dict[str, str] = {}
+        turret_catalog: dict[str, dict] = {}
         for p in (bice_dir / "common/units/equipment/modules").glob("*.txt"):
-            b_mods.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", read_text_safe(p), flags=re.M))
+            txt = strip_comments(read_text_safe(p))
+            for mid, blk in extract_top_blocks(txt).items():
+                b_mods.add(mid)
+                cm = re.search(r"\bcategory\s*=\s*([a-zA-Z0-9_]+)", blk)
+                if cm:
+                    b_mod_cats[mid] = cm.group(1)
+                if "fixed_trm_tank_main_gun_slot" in blk:
+                    amc = _extract_subblock(blk, "allowed_module_categories")
+                    turret_catalog[mid] = {
+                        "category": cm.group(1) if cm else "",
+                        "main_guns": set(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(amc, "fixed_trm_tank_main_gun_slot"))),
+                        "turret_const": set(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(amc, "fixed_trm_tank_armor_construction_turret_slot"))),
+                    }
+
         b_eqs = set()
-        for p in (bice_dir / "common/units/equipment").glob("*.txt"):
-            txt = read_text_safe(p)
+        b_eq_blks: dict[str, str] = {}
+        archetype_roots: set[str] = set()
+        dup_archetypes: dict[str, str] = {}
+        for p in sorted((bice_dir / "common/units/equipment").glob("*.txt")):
+            txt = strip_comments(read_text_safe(p))
             b_eqs.update(re.findall(r"^\t+([a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M))
+            if p.name == "trm_tank_variants.txt":
+                for vn, vb in extract_top_blocks(txt).items():
+                    am = re.search(r"\barchetype\s*=\s*([a-zA-Z0-9_]+)", vb)
+                    if am:
+                        dup_archetypes[vn] = am.group(1)
+                        archetype_roots.add(vn)
+                continue
+            for eid, blk in extract_top_blocks(txt).items():
+                b_eq_blks[eid] = blk
+                if re.search(r"\bis_archetype\s*=\s*yes\b", blk):
+                    archetype_roots.add(eid)
+
+        def _resolve_bice_slots(eid: str, depth: int = 0) -> dict[str, set[str]]:
+            if depth > 5:
+                return {}
+            if eid in dup_archetypes:
+                return _resolve_bice_slots(dup_archetypes[eid], depth + 1)
+            blk = b_eq_blks.get(eid, "")
+            if not blk:
+                return {}
+            slots: dict[str, set[str]] = {}
+            pm = re.search(r"\bparent\s*=\s*([a-zA-Z0-9_]+)", blk)
+            am = re.search(r"\barchetype\s*=\s*([a-zA-Z0-9_]+)", blk)
+            if pm and pm.group(1) != eid:
+                slots.update(_resolve_bice_slots(pm.group(1), depth + 1))
+            elif am and am.group(1) != eid:
+                slots.update(_resolve_bice_slots(am.group(1), depth + 1))
+            ms = _extract_subblock(blk, "module_slots")
+            if ms and ms.strip() != "inherit":
+                for sm in re.finditer(r"\b([a-zA-Z0-9_]+slot[a-zA-Z0-9_]*)\s*=\s*\{", ms):
+                    sn = sm.group(1)
+                    amc = set(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(_extract_subblock(ms[sm.start() :], sn), "allowed_module_categories")))
+                    if amc:
+                        slots[sn] = amc
+            return slots
+
+        ship_hull_slots = {k: _resolve_bice_slots(k) for k in b_eq_blks if k.startswith("nrm_ship_hull_")}
+        tank_arch_slots = {k: _resolve_bice_slots(k) for k in archetype_roots if k.startswith("trm_")}
+        all_tank_slot_cats: set[str] = set()
+        for k, blk in b_eq_blks.items():
+            if k.startswith("trm_"):
+                for amc in re.finditer(r"allowed_module_categories\s*=\s*\{([^}]*)\}", _extract_subblock(blk, "module_slots")):
+                    all_tank_slot_cats.update(re.findall(r"[a-zA-Z0-9_]+", amc.group(1)))
+        for p in (bice_dir / "common/units/equipment/modules").glob("00_tank_modules.txt"):
+            for amc in re.finditer(r"allowed_module_categories\s*=\s*\{", strip_comments(read_text_safe(p))):
+                all_tank_slot_cats.update(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(strip_comments(read_text_safe(p))[amc.start() :], "allowed_module_categories")))
+        all_ship_slot_cats = {c for sl in ship_hull_slots.values() for cs in sl.values() for c in cs}
+
         b_techs = set()
         for p in (bice_dir / "common/technologies").glob("*.txt"):
             b_techs.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", read_text_safe(p), flags=re.M))
@@ -107,9 +190,23 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
         b_tech_cats.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*$", tt, flags=re.M))
         mode = "live_bice_12_10_1"
     else:
-        snap = load_offline_snapshot(root)
         b_mods = set(snap["tank_mod_ids"]) | set(snap["ship_mod_ids"])
+        b_mod_cats = dict(snap.get("tank_mod_cats", {}))
+        b_mod_cats.update(snap.get("ship_mod_cats", {}))
+        turret_catalog = {
+            k: {
+                "category": v.get("category", ""),
+                "main_guns": set(v.get("main_guns", [])),
+                "turret_const": set(v.get("turret_const", [])),
+            }
+            for k, v in snap.get("turret_catalog", {}).items()
+        }
         b_eqs = set(snap["equipments"])
+        archetype_roots = set(snap.get("archetype_roots", []))
+        tank_arch_slots = {k: {sk: set(sv) for sk, sv in sl.items()} for k, sl in snap.get("tank_arch_slots", {}).items()}
+        ship_hull_slots = {k: {sk: set(sv) for sk, sv in sl.items()} for k, sl in snap.get("ship_hull_slots", {}).items()}
+        all_tank_slot_cats = set(snap.get("all_tank_slot_cats", []))
+        all_ship_slot_cats = set(snap.get("all_ship_slot_cats", []))
         b_techs = set(snap["technologies"])
         b_units = set(snap["units"])
         b_tech_cats = set(snap["tech_categories"])
@@ -120,14 +217,23 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
         for p in (root / "common/units").glob("*.txt"):
             b_units.update(re.findall(r"^\s+([a-zA-Z0-9_]+)\s*=\s*\{", read_text_safe(p), flags=re.M))
 
-    return b_mods, b_eqs, b_techs, b_units, b_tech_cats, mode
+    extra = {
+        "b_mod_cats": b_mod_cats,
+        "turret_catalog": turret_catalog,
+        "archetype_roots": archetype_roots,
+        "tank_arch_slots": tank_arch_slots,
+        "ship_hull_slots": ship_hull_slots,
+        "all_tank_slot_cats": all_tank_slot_cats,
+        "all_ship_slot_cats": all_ship_slot_cats,
+    }
+    return b_mods, b_eqs, b_techs, b_units, b_tech_cats, mode, extra
 
 
 def run_audit(root: Path, bice_dir: Path | None) -> int:
     errors: list[str] = []
     warnings: list[str] = []
 
-    b_mods, b_eqs, b_techs, b_units, b_tech_cats, mode = load_bice_ids(root, bice_dir)
+    b_mods, b_eqs, b_techs, b_units, b_tech_cats, mode, bice_extra = load_bice_ids(root, bice_dir)
     native_bounds = json.loads((root / "adaptation/bice_12_10_1_folder_bounds.json").read_text(encoding="utf-8"))
 
     # 0. Check for stray macOS/Windows OS junk files inside mod directories
@@ -139,9 +245,9 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             if is_ignored_os_artifact(p):
                 errors.append(f"OS_JUNK_FILE: {p.relative_to(root).as_posix()}")
 
-    # 1. Brace balance, UTF-8 no-BOM, LF line endings on .txt/.gfx/.gui/.mod
+    # 1. Brace balance, UTF-8 no-BOM, LF line endings on .txt/.gfx/.gui/.mod/.lua
     checked_syntax = 0
-    for ext in ("*.txt", "*.gfx", "*.gui", "*.mod"):
+    for ext in ("*.txt", "*.gfx", "*.gui", "*.mod", "*.lua"):
         for p in sorted(root.rglob(ext)):
             if any(seg in ("adaptation", ".git", "docs", "__pycache__", ".venv") for seg in p.parts):
                 continue
@@ -151,11 +257,35 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                 errors.append(f"UNEXPECTED_BOM: {rel}")
             if b"\r\n" in raw:
                 errors.append(f"CRLF_LINE_ENDING: {rel}")
-            txt = strip_comments(raw.decode("utf-8"))
-            bal = txt.count("{") - txt.count("}")
             checked_syntax += 1
-            if bal != 0:
-                errors.append(f"BRACE_IMBALANCE: {rel} delta={bal}")
+            if p.suffix == ".lua":
+                if not p.name.startswith("zz_"):
+                    errors.append(f"DEFINES_LOAD_ORDER: {rel} should start with `zz_` to load after BICE/KR defines")
+                for lno, ln in enumerate(raw.decode("utf-8").splitlines(), 1):
+                    s = ln.strip()
+                    if not s or s.startswith("--"):
+                        continue
+                    if not re.match(r"^NDefines\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+\s*=\s*-?[0-9.]+", s):
+                        errors.append(f"BAD_LUA_DEFINE: {rel}:{lno} -> {s}")
+            else:
+                txt = strip_comments(raw.decode("utf-8"))
+                bal = txt.count("{") - txt.count("}")
+                if bal != 0:
+                    errors.append(f"BRACE_IMBALANCE: {rel} delta={bal}")
+
+    # 1b. Steam Workshop thumbnail check (referenced by descriptor.mod)
+    desc_txt = read_text_safe(root / "descriptor.mod")
+    pic_m = re.search(r'^picture\s*=\s*"([^"]+)"', desc_txt, re.M)
+    if pic_m:
+        pic_rel = pic_m.group(1)
+        if not path_exists_exact_case(root, pic_rel):
+            errors.append(f"MISSING_THUMBNAIL: {pic_rel}")
+        else:
+            p_raw = (root / pic_rel).read_bytes()
+            if not p_raw.startswith(b"\x89PNG\r\n\x1a\n"):
+                errors.append(f"INVALID_THUMBNAIL_PNG: {pic_rel}")
+            if len(p_raw) > 1_000_000:
+                errors.append(f"THUMBNAIL_TOO_LARGE_FOR_STEAM: {pic_rel} ({len(p_raw)} bytes > 1MB)")
 
     # 2. UTF-8 BOM + LF + EN/ZH parity on .yml
     checked_yml = 0
@@ -177,38 +307,150 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         for k in sorted(loc_sets["simp_chinese"] - loc_sets["english"]):
             errors.append(f"LOC_MISSING_EN: {k}")
 
-    # 3. Collect BICE-KR IDs & detect duplicates + chassis sprite & ship parent checks
+    # 3. Collect BICE-KR IDs, verify module mountability, equipment load order, archetype roots, and slots
     kr_mods: dict[str, str] = {}
+    kr_mod_cats: dict[str, str] = {}
+    all_tank_slot_cats = bice_extra["all_tank_slot_cats"]
+    all_ship_slot_cats = bice_extra["all_ship_slot_cats"]
+    archetype_roots = bice_extra["archetype_roots"]
+    turret_catalog = bice_extra["turret_catalog"]
+    b_mod_cats = bice_extra["b_mod_cats"]
+    tank_arch_slots = bice_extra["tank_arch_slots"]
+    ship_hull_slots = bice_extra["ship_hull_slots"]
+
     for p in sorted((root / "common/units/equipment/modules").glob("*.txt")):
-        txt = read_text_safe(p)
-        for mid in re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M):
+        txt = strip_comments(read_text_safe(p))
+        for mid, blk in extract_top_blocks(txt).items():
             if mid in kr_mods:
                 errors.append(f"DUP_MODULE: {mid} in {p.name} and {kr_mods[mid]}")
             kr_mods[mid] = p.name
+            cm = re.search(r"\bcategory\s*=\s*([a-zA-Z0-9_]+)", blk)
+            mcat = cm.group(1) if cm else ""
+            kr_mod_cats[mid] = mcat
+            if p.name == "bicekr_armor_modules.txt":
+                if mcat not in all_tank_slot_cats:
+                    errors.append(f"UNMOUNTABLE_TANK_MODULE: {mid} category `{mcat}` not accepted by any BICE 12.10.1 tank slot")
+                if mcat.startswith("trm_transmission_") and "fixed_trm_tank_gearbox_slot" not in blk:
+                    errors.append(f"TRANSMISSION_MISSING_GEARBOX_SLOT: {mid} ({mcat}) must enable fixed_trm_tank_gearbox_slot")
+            elif p.name == "bicekr_ship_modules.txt":
+                if mcat not in all_ship_slot_cats:
+                    errors.append(f"UNMOUNTABLE_SHIP_MODULE: {mid} category `{mcat}` not accepted by any BICE 12.10.1 ship slot")
+
+    all_mod_cats = dict(b_mod_cats)
+    all_mod_cats.update(kr_mod_cats)
+
+    REQUIRED_TANK_SLOTS = (
+        "fixed_trm_tank_turret_slot",
+        "fixed_trm_tank_main_gun_slot",
+        "fixed_trm_tank_engine_slot",
+        "fixed_trm_tank_transmission_slot",
+        "fixed_trm_tank_gearbox_slot",
+        "fixed_trm_tank_suspension_slot",
+        "fixed_trm_tank_armor_thickness_slot",
+        "fixed_trm_tank_armor_design_slot",
+        "fixed_trm_tank_armor_distribution_slot",
+        "fixed_trm_tank_armor_construction_slot",
+        "fixed_trm_tank_armor_construction_turret_slot",
+        "fixed_trm_tank_ergonomics_slot",
+        "fixed_trm_tank_construction_slot",
+    )
 
     kr_eqs: dict[str, str] = {}
     kr_eq_archetypes: dict[str, str] = {}
+    kr_eq_slots: dict[str, dict[str, set[str]]] = {}
+
+    def _validate_variant_modules(ctx: str, eq_id: str, mod_pairs: list[tuple[str, str]], require_all_tank: bool):
+        slots = kr_eq_slots.get(eq_id, {})
+        if not slots:
+            errors.append(f"NO_RESOLVED_SLOTS: {ctx} -> {eq_id}")
+            return
+        mod_map = dict(mod_pairs)
+        is_tank = eq_id.startswith("bicekr_chassis_")
+        tur_id = mod_map.get("fixed_trm_tank_turret_slot", "")
+        tur_info = turret_catalog.get(tur_id) if is_tank else None
+        if is_tank and require_all_tank:
+            for rslot in REQUIRED_TANK_SLOTS:
+                if not mod_map.get(rslot) or mod_map.get(rslot) == "empty":
+                    errors.append(f"MISSING_REQUIRED_TANK_SLOT: {ctx} {eq_id} missing `{rslot}`")
+        for slot, mod in mod_pairs:
+            if mod == "empty":
+                continue
+            if mod not in (b_mods | set(kr_mods)):
+                errors.append(f"BAD_SLOT_MOD_ID: {ctx} {eq_id} {slot}={mod}")
+                continue
+            if is_tank and slot == "fixed_trm_tank_ammunition_slot":
+                continue  # dynamically granted by gun (+ gun_ammo_slot_patches)
+            if is_tank and slot == "fixed_trm_tank_gearbox_slot":
+                if all_mod_cats.get(mod) != "trm_gearbox":
+                    errors.append(f"BAD_GEARBOX_CAT: {ctx} {eq_id} {slot}={mod}")
+                continue
+            if is_tank and slot == "fixed_trm_tank_main_gun_slot":
+                if not tur_info:
+                    errors.append(f"INVALID_TURRET_FOR_GUN: {ctx} {eq_id} turret `{tur_id}` not in BICE turret catalog")
+                elif all_mod_cats.get(mod) not in tur_info["main_guns"]:
+                    errors.append(f"TURRET_REJECTS_GUN: {ctx} {eq_id} turret `{tur_id}` rejects `{mod}` (cat={all_mod_cats.get(mod)})")
+                continue
+            if is_tank and slot == "fixed_trm_tank_armor_construction_turret_slot":
+                if not tur_info:
+                    errors.append(f"INVALID_TURRET_FOR_TC: {ctx} {eq_id} turret `{tur_id}` not in BICE turret catalog")
+                elif all_mod_cats.get(mod) not in tur_info["turret_const"]:
+                    errors.append(f"TURRET_REJECTS_TC: {ctx} {eq_id} turret `{tur_id}` rejects `{mod}`")
+                continue
+            if slot not in slots:
+                errors.append(f"UNKNOWN_SLOT: {ctx} {eq_id} has no slot `{slot}` (tried {mod})")
+            else:
+                mc = all_mod_cats.get(mod, "")
+                if mc not in slots[slot]:
+                    errors.append(f"SLOT_CATEGORY_MISMATCH: {ctx} {eq_id} slot `{slot}` rejects `{mod}` (cat={mc})")
+
     for p in sorted((root / "common/units/equipment").glob("*.txt")):
-        txt = read_text_safe(p)
+        if not p.name.startswith("zz_"):
+            errors.append(f"EQUIPMENT_LOAD_ORDER: {p.name} must start with `zz_` to load after BICE trm_/nrm_ archetypes")
+        txt = strip_comments(read_text_safe(p))
         for eid, blk in extract_top_blocks(txt).items():
             if eid in kr_eqs:
                 errors.append(f"DUP_EQUIPMENT: {eid} in {p.name} and {kr_eqs[eid]}")
             kr_eqs[eid] = p.name
             am = re.search(r"\barchetype\s*=\s*([a-zA-Z0-9_]+)", blk)
-            if am:
-                kr_eq_archetypes[eid] = am.group(1)
+            arch = am.group(1) if am else ""
+            if arch:
+                kr_eq_archetypes[eid] = arch
+                if arch not in archetype_roots:
+                    errors.append(f"NON_ARCHETYPE_ROOT: {eid} -> archetype `{arch}` is not a BICE is_archetype=yes root")
             pm = re.search(r"\bparent\s*=\s*([a-zA-Z0-9_]+)", blk)
-            if pm and pm.group(1) not in b_eqs and pm.group(1) not in kr_eqs:
-                errors.append(f"BAD_EQ_PARENT: {eid} -> {pm.group(1)}")
+            par = pm.group(1) if pm else ""
+            if par and par not in b_eqs and par not in kr_eqs:
+                errors.append(f"BAD_EQ_PARENT: {eid} -> {par}")
             sm = re.search(r"\bsprite\s*=\s*([a-zA-Z0-9_]+)", blk)
             if sm and sm.group(1) not in VALID_3D_ARMOR_SPRITES:
                 errors.append(f"INVALID_3D_SPRITE: {eid} -> {sm.group(1)}")
+
+            # Resolve full effective slots for this KR equipment (inheriting BICE base + chassis overrides)
+            if eid.startswith("bicekr_ship_"):
+                eff_slots = {k: set(v) for k, v in ship_hull_slots.get(par or arch, {}).items()}
+            else:
+                eff_slots = {k: set(v) for k, v in tank_arch_slots.get(arch, {}).items()}
+                ms = _extract_subblock(blk, "module_slots")
+                if ms and ms.strip() != "inherit":
+                    for sm_m in re.finditer(r"\b([a-zA-Z0-9_]+slot[a-zA-Z0-9_]*)\s*=\s*\{", ms):
+                        sn = sm_m.group(1)
+                        amc = set(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(_extract_subblock(ms[sm_m.start() :], sn), "allowed_module_categories")))
+                        if amc:
+                            eff_slots[sn] = amc
+                # Ensure chassis populates the 4 required empty-on-archetype TRM slots!
+                for must_pop in ("fixed_trm_tank_turret_slot", "fixed_trm_tank_engine_slot", "fixed_trm_tank_armor_thickness_slot", "fixed_trm_tank_armor_design_slot"):
+                    if not eff_slots.get(must_pop):
+                        errors.append(f"UNBUILDABLE_CHASSIS_EMPTY_SLOT: {eid} has empty `{must_pop}`")
+            kr_eq_slots[eid] = eff_slots
+
             dm = re.search(r"default_modules\s*=\s*\{([^}]*)\}", blk)
             if dm:
+                pairs = []
                 for line in dm.group(1).splitlines():
                     kv = re.match(r"\s*([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)", line)
-                    if kv and kv.group(2) not in (b_mods | set(kr_mods) | {"empty"}):
-                        errors.append(f"BAD_DEFAULT_MOD: {eid} {kv.group(1)}={kv.group(2)}")
+                    if kv:
+                        pairs.append((kv.group(1), kv.group(2)))
+                _validate_variant_modules(f"default_modules:{p.name}", eid, pairs, require_all_tank=True)
 
     for eid, arch in kr_eq_archetypes.items():
         if arch not in b_eqs and arch not in kr_eqs:
@@ -380,15 +622,18 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                 errors.append(f"BAD_VARIANT_ICON: {p.name} -> {im.group(1)}")
             mm = re.search(r"modules\s*=\s*\{([^}]*)\}", blk)
             if mm:
+                pairs = []
                 for line in mm.group(1).splitlines():
                     kv = re.match(r"\s*([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)", line)
                     if kv:
                         slot, mod = kv.group(1), kv.group(2)
+                        pairs.append((slot, mod))
                         if mod not in all_mods:
                             errors.append(f"BAD_VARIANT_MOD: {p.name} {slot}={mod}")
-                        # Prevent battleship armor layout on cruisers!
                         if ("_cl_" in vtype or "_ca_" in vtype) and mod.startswith("nrm_armour_layout_BB"):
                             errors.append(f"CRUISER_BB_ARMOR_MISMATCH: {vtype} uses {mod}")
+                if vtype in kr_eq_slots:
+                    _validate_variant_modules(f"variant:{p.name}", vtype, pairs, require_all_tank=True)
 
     # 7. Stateless AI & Modern KR Tag Verification across ALL common/ files
     ai_tpl_units_checked = 0
@@ -439,13 +684,17 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                 errors.append(f"BAD_AI_EQ_TYPE: {p.name} -> {vtype}")
             mm = re.search(r"modules\s*=\s*\{([^}]*)\}", blk)
             if mm:
+                pairs = []
                 for line in mm.group(1).splitlines():
                     kv = re.match(r"\s*([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)", line)
                     if kv:
+                        pairs.append((kv.group(1), kv.group(2)))
                         if kv.group(2) not in all_mods:
                             errors.append(f"BAD_AI_EQ_MOD: {p.name} {kv.group(1)}={kv.group(2)}")
                         if ("_cl_" in vtype or "_ca_" in vtype) and kv.group(2).startswith("nrm_armour_layout_BB"):
                             errors.append(f"AI_CRUISER_BB_ARMOR_MISMATCH: {vtype} uses {kv.group(2)}")
+                if vtype in kr_eq_slots:
+                    _validate_variant_modules(f"ai_equipment:{p.name}", vtype, pairs, require_all_tank=False)
 
     ai_strat_checked = 0
     ai_tech_refs_checked = 0
@@ -468,6 +717,14 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             ai_tech_refs_checked += 1
             if ht.group(1) not in all_techs:
                 errors.append(f"BAD_AI_STRAT_HASTECH: {p.name} -> {ht.group(1)}")
+        # Catch negative-signed BICE assembly_production@* misuse (it feeds country_resource_cost and is ALWAYS <= 0!)
+        if "assembly_production@" in txt:
+            errors.append(f"NEGATIVE_VAR_MISUSE: {p.name} references `assembly_production@*` (always <= 0 in BICE); use native `tank_assembly` trigger")
+        # Catch `type = build_building` without required `target = <state_id>` (country-wide must use `type = building_target`)
+        for bb in re.finditer(r"ai_strategy\s*=\s*\{([^}]*)\}", txt):
+            bblk = bb.group(1)
+            if re.search(r"\btype\s*=\s*build_building\b", bblk) and not re.search(r"\btarget\s*=", bblk):
+                errors.append(f"BUILD_BUILDING_MISSING_TARGET: {p.name} -> `{bblk.strip()}` (use `type = building_target` for country-wide)")
 
     for p in sorted((root / "common/scripted_triggers").glob("*.txt")):
         txt = strip_comments(read_text_safe(p))

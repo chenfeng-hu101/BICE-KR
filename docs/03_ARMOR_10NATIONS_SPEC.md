@@ -6,7 +6,7 @@
 | `FRA` | 法兰西公社 | `trm_armour_fra_folder` | `x=31/35` | 6 | 4 |
 | `GER` | 德意志帝国 | `trm_armour_ger_folder` | `x=47/51` | 6 | 6 |
 | `AUS` | 奥地利帝国 | `trm_armour_minor_cze_folder` | `x=13/17` | 6 | 4 |
-| `RUS` | 俄罗斯 | `trm_armour_sov_folder` | `x=35/39` | 6 | 6 |
+| `RUS` | 俄罗斯 | `trm_armour_sov_folder` | `x=35/39/43` | 6 | 6 |
 | `ITA, SRI, SIC, VNC, PAP, SRD` | 意大利诸邦 | `trm_armour_ita_folder` | `x=27/31` | 6 | 4 |
 | `USA, WCA, APG, ACC, NEE` | 美利坚诸政权 | `trm_armour_usa_folder` | `x=47/51` | 6 | 4 |
 | `IMP, CAN` | 加拿大自治领 / 帝国流亡政府 | `trm_armour_eng_folder` | `x=58/62` | 6 | 4 |
@@ -14,6 +14,6 @@
 | `NFA` | 国民法国 | `trm_armour_fra_folder` | `x=49/53` | 6 | 4 |
 
 ## 关键工程与考据约束
-- **严格年代单调（0 年代倒挂）**：所有十国子系统与底盘科技链按 `start_year` 升序排列；俄国 `V-2` 柴油机（1939，受哈尔科夫 `221` 州 / `date > 1941.6.1` / `55+` 军工原生条件门控）作为 `1937` 克里斯蒂悬挂的独立支线，不再卡死后续科技。
-- **有效 3D 兵模与国别资源分化**：全部 44 底盘使用合法 HOI4 3D `sprite`（`light_armor`/`medium_armor`/`heavy_armor`），并按 KR 国情设定 `build_cost_ic`/`reliability`/`resources`（如 `FRA` 0 铬高铝、`ENG` 高可靠 0 铬、`RUS` 低成本宽履带）。
-- **子系统按功能分化**：60 个特色模块按引擎（汽油/风冷柴油）、传动、悬挂、无线电、垂稳、光学、自动装弹、火炮升级、两栖、冶金与铸甲分设独立属性。
+- **严格年代单调（0 年代倒挂）**：所有十国子系统与底盘科技链按 `start_year` 升序排列；俄国 `V-2` 柴油机（1939，位于旁侧支线 `x=39, y=2`，受哈尔科夫 `221` 州 / `date > 1941.6.1` / `1940 + assembly_line_production` 原生条件门控）不再卡死后续科技。
+- **100% 可装槽底盘与完整 14 槽 HTD**：所有 44 项底盘置于 `zz_bicekr_tank_chassis.txt`（严格晚于 `trm_tank_*.txt` 与 `trm_tank_variants.txt` 加载），完整填充 `turret`/`hull_mg`/`engine`/`armor_thickness`/`armor_design` 槽位与合法 3D `sprite`，全部 44 套 HTD 配齐真实炮塔/战斗室及全部 14 项必填 TRM 槽位。
+- **60 项特色子系统 100% 映射 BICE `12.10.1` 真实 TRM 槽位**：全部模块按无线电（`trm_radio`）、悬挂（`trm_suspension_*`）、传动（`trm_transmission_*` 含变速箱透传）、装甲工艺（`trm_armour_construction_*`）、产线标准（`trm_tank_construction_*`）与通用特装槽（`trm_special_*`）精准挂载，零原生 `tank_special_module` 不可装槽缺陷。

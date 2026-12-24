@@ -7,7 +7,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.35
+			hard_attack = 0.18
 		}
 		add_average_stats = {
 			ap_attack = 15.8
@@ -22,11 +22,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.496
-			hard_attack = 0.28
+			soft_attack = 0.286
+			hard_attack = 0.12
 		}
 		add_average_stats = {
-			ap_attack = 13.5
+			ap_attack = 14.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -38,7 +38,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.374
+			hard_attack = 0.187
 		}
 		add_average_stats = {
 			ap_attack = 15.8
@@ -53,11 +53,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.533
-			hard_attack = 0.28
+			soft_attack = 0.308
+			hard_attack = 0.12
 		}
 		add_average_stats = {
-			ap_attack = 13.5
+			ap_attack = 14.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -69,7 +69,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.569
+			hard_attack = 0.2
 		}
 		add_average_stats = {
 			ap_attack = 21.9
@@ -84,11 +84,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.545
-			hard_attack = 0.414
+			soft_attack = 0.315
+			hard_attack = 0.127
 		}
 		add_average_stats = {
-			ap_attack = 18.8
+			ap_attack = 20.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -100,7 +100,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.53
+			hard_attack = 0.142
 		}
 		add_average_stats = {
 			ap_attack = 18.3
@@ -115,11 +115,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.537
-			hard_attack = 0.386
+			soft_attack = 0.31
+			hard_attack = 0.09
 		}
 		add_average_stats = {
-			ap_attack = 15.7
+			ap_attack = 17.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -131,7 +131,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.624
+			hard_attack = 0.093
 		}
 		add_average_stats = {
 			ap_attack = 20.8
@@ -146,11 +146,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.577
-			hard_attack = 0.454
+			soft_attack = 0.333
+			hard_attack = 0.059
 		}
 		add_average_stats = {
-			ap_attack = 17.8
+			ap_attack = 19.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -162,7 +162,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.884
+			hard_attack = 0.386
 		}
 		add_average_stats = {
 			ap_attack = 29.2
@@ -177,11 +177,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.712
-			hard_attack = 0.643
+			soft_attack = 0.411
+			hard_attack = 0.245
 		}
 		add_average_stats = {
-			ap_attack = 25.0
+			ap_attack = 27.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -193,7 +193,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.815
+			hard_attack = 0.408
 		}
 		add_average_stats = {
 			ap_attack = 27.9
@@ -208,11 +208,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.716
-			hard_attack = 0.593
+			soft_attack = 0.413
+			hard_attack = 0.259
 		}
 		add_average_stats = {
-			ap_attack = 23.9
+			ap_attack = 25.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -224,10 +224,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.139
+			hard_attack = 0.478
 		}
 		add_average_stats = {
-			ap_attack = 36.5
+			ap_attack = 35.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -239,11 +239,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.772
-			hard_attack = 0.828
+			soft_attack = 0.446
+			hard_attack = 0.304
 		}
 		add_average_stats = {
-			ap_attack = 31.3
+			ap_attack = 33.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -255,10 +255,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.521
+			hard_attack = 0.65
 		}
 		add_average_stats = {
-			ap_attack = 45.5
+			ap_attack = 44.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -270,11 +270,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.144
-			hard_attack = 1.106
+			soft_attack = 0.66
+			hard_attack = 0.414
 		}
 		add_average_stats = {
-			ap_attack = 39.0
+			ap_attack = 42.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -286,10 +286,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.599
+			hard_attack = 0.687
 		}
 		add_average_stats = {
-			ap_attack = 47.7
+			ap_attack = 46.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -301,11 +301,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.172
-			hard_attack = 1.163
+			soft_attack = 0.676
+			hard_attack = 0.437
 		}
 		add_average_stats = {
-			ap_attack = 40.9
+			ap_attack = 44.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -317,10 +317,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.224
+			hard_attack = 1.112
 		}
 		add_average_stats = {
-			ap_attack = 62.4
+			ap_attack = 60.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -332,11 +332,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.406
-			hard_attack = 1.618
+			soft_attack = 0.811
+			hard_attack = 0.708
 		}
 		add_average_stats = {
-			ap_attack = 53.5
+			ap_attack = 57.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -348,7 +348,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.063
+			hard_attack = 1.031
 		}
 		add_average_stats = {
 			ap_attack = 53.5
@@ -363,11 +363,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.65
-			hard_attack = 1.5
+			soft_attack = 0.952
+			hard_attack = 0.656
 		}
 		add_average_stats = {
-			ap_attack = 45.9
+			ap_attack = 49.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -379,10 +379,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.967
+			hard_attack = 1.313
 		}
 		add_average_stats = {
-			ap_attack = 75.8
+			ap_attack = 74.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -394,11 +394,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.85
-			hard_attack = 2.158
+			soft_attack = 1.068
+			hard_attack = 0.836
 		}
 		add_average_stats = {
-			ap_attack = 65.0
+			ap_attack = 70.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -410,10 +410,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.276
+			hard_attack = 1.138
 		}
 		add_average_stats = {
-			ap_attack = 59.4
+			ap_attack = 54.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -425,11 +425,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.005
-			hard_attack = 1.655
+			soft_attack = 1.157
+			hard_attack = 0.724
 		}
 		add_average_stats = {
-			ap_attack = 50.9
+			ap_attack = 53.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -441,10 +441,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 3.287
+			hard_attack = 1.236
 		}
 		add_average_stats = {
-			ap_attack = 87.8
+			ap_attack = 86.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -456,11 +456,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.153
-			hard_attack = 2.39
+			soft_attack = 1.242
+			hard_attack = 0.786
 		}
 		add_average_stats = {
-			ap_attack = 75.3
+			ap_attack = 81.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -472,10 +472,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 3.472
+			hard_attack = 1.736
 		}
 		add_average_stats = {
-			ap_attack = 79.7
+			ap_attack = 72.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -487,11 +487,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.493
-			hard_attack = 2.525
+			soft_attack = 1.438
+			hard_attack = 1.105
 		}
 		add_average_stats = {
-			ap_attack = 68.3
+			ap_attack = 71.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -503,10 +503,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 3.583
+			hard_attack = 1.792
 		}
 		add_average_stats = {
-			ap_attack = 82.2
+			ap_attack = 76.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -518,11 +518,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.509
-			hard_attack = 2.606
+			soft_attack = 1.448
+			hard_attack = 1.14
 		}
 		add_average_stats = {
-			ap_attack = 70.5
+			ap_attack = 74.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -534,7 +534,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.364
+			hard_attack = 0.182
 		}
 		add_average_stats = {
 			ap_attack = 10.8
@@ -549,11 +549,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.478
-			hard_attack = 0.28
+			soft_attack = 0.276
+			hard_attack = 0.12
 		}
 		add_average_stats = {
-			ap_attack = 9.2
+			ap_attack = 10.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -565,7 +565,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.35
+			hard_attack = 0.18
 		}
 		add_average_stats = {
 			ap_attack = 9.1
@@ -580,11 +580,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.45
-			hard_attack = 0.28
+			soft_attack = 0.22
+			hard_attack = 0.12
 		}
 		add_average_stats = {
-			ap_attack = 7.8
+			ap_attack = 8.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -596,7 +596,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.579
+			hard_attack = 0.289
 		}
 		add_average_stats = {
 			ap_attack = 22.2
@@ -611,11 +611,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.492
-			hard_attack = 0.421
+			soft_attack = 0.284
+			hard_attack = 0.184
 		}
 		add_average_stats = {
-			ap_attack = 19.0
+			ap_attack = 20.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -627,10 +627,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.805
+			hard_attack = 0.321
 		}
 		add_average_stats = {
-			ap_attack = 26.6
+			ap_attack = 26.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -642,11 +642,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.624
-			hard_attack = 0.585
+			soft_attack = 0.36
+			hard_attack = 0.205
 		}
 		add_average_stats = {
-			ap_attack = 22.8
+			ap_attack = 24.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -658,10 +658,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.82
+			hard_attack = 0.329
 		}
 		add_average_stats = {
-			ap_attack = 26.6
+			ap_attack = 26.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -673,11 +673,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.632
-			hard_attack = 0.596
+			soft_attack = 0.365
+			hard_attack = 0.209
 		}
 		add_average_stats = {
-			ap_attack = 22.8
+			ap_attack = 24.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -689,10 +689,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.833
+			hard_attack = 0.336
 		}
 		add_average_stats = {
-			ap_attack = 26.6
+			ap_attack = 26.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -704,11 +704,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.64
-			hard_attack = 0.606
+			soft_attack = 0.369
+			hard_attack = 0.214
 		}
 		add_average_stats = {
-			ap_attack = 22.8
+			ap_attack = 24.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -720,10 +720,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.718
+			hard_attack = 0.766
 		}
 		add_average_stats = {
-			ap_attack = 49.8
+			ap_attack = 47.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -735,11 +735,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.897
-			hard_attack = 1.249
+			soft_attack = 0.517
+			hard_attack = 0.488
 		}
 		add_average_stats = {
-			ap_attack = 42.7
+			ap_attack = 45.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -751,10 +751,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.693
+			hard_attack = 0.752
 		}
 		add_average_stats = {
-			ap_attack = 49.8
+			ap_attack = 47.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -766,11 +766,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.886
-			hard_attack = 1.231
+			soft_attack = 0.511
+			hard_attack = 0.479
 		}
 		add_average_stats = {
-			ap_attack = 42.7
+			ap_attack = 45.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -782,7 +782,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.055
+			hard_attack = 0.527
 		}
 		add_average_stats = {
 			ap_attack = 35.0
@@ -797,11 +797,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.107
-			hard_attack = 0.767
+			soft_attack = 0.639
+			hard_attack = 0.336
 		}
 		add_average_stats = {
-			ap_attack = 30.0
+			ap_attack = 32.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -813,7 +813,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.07
+			hard_attack = 0.535
 		}
 		add_average_stats = {
 			ap_attack = 36.7
@@ -828,11 +828,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.119
-			hard_attack = 0.778
+			soft_attack = 0.645
+			hard_attack = 0.341
 		}
 		add_average_stats = {
-			ap_attack = 31.5
+			ap_attack = 34.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -844,10 +844,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.26
+			hard_attack = 0.63
 		}
 		add_average_stats = {
-			ap_attack = 40.1
+			ap_attack = 37.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -859,11 +859,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.254
-			hard_attack = 0.916
+			soft_attack = 0.723
+			hard_attack = 0.401
 		}
 		add_average_stats = {
-			ap_attack = 34.4
+			ap_attack = 36.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -875,7 +875,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.869
+			hard_attack = 0.905
 		}
 		add_average_stats = {
 			ap_attack = 51.3
@@ -890,11 +890,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.528
-			hard_attack = 1.359
+			soft_attack = 0.882
+			hard_attack = 0.576
 		}
 		add_average_stats = {
-			ap_attack = 43.9
+			ap_attack = 47.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -906,7 +906,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.9
+			hard_attack = 0.924
 		}
 		add_average_stats = {
 			ap_attack = 51.3
@@ -921,11 +921,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.55
-			hard_attack = 1.382
+			soft_attack = 0.894
+			hard_attack = 0.588
 		}
 		add_average_stats = {
-			ap_attack = 43.9
+			ap_attack = 47.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -937,7 +937,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.834
+			hard_attack = 1.417
 		}
 		add_average_stats = {
 			ap_attack = 77.0
@@ -952,11 +952,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.151
-			hard_attack = 2.061
+			soft_attack = 1.241
+			hard_attack = 0.902
 		}
 		add_average_stats = {
-			ap_attack = 66.0
+			ap_attack = 71.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -968,7 +968,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.654
+			hard_attack = 1.327
 		}
 		add_average_stats = {
 			ap_attack = 77.0
@@ -983,11 +983,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.021
-			hard_attack = 1.93
+			soft_attack = 1.166
+			hard_attack = 0.845
 		}
 		add_average_stats = {
-			ap_attack = 66.0
+			ap_attack = 71.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -999,7 +999,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.543
+			hard_attack = 1.271
 		}
 		add_average_stats = {
 			ap_attack = 65.2
@@ -1014,11 +1014,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.98
-			hard_attack = 1.849
+			soft_attack = 1.142
+			hard_attack = 0.809
 		}
 		add_average_stats = {
-			ap_attack = 55.9
+			ap_attack = 60.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1030,7 +1030,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.619
+			hard_attack = 1.31
 		}
 		add_average_stats = {
 			ap_attack = 77.6
@@ -1045,11 +1045,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.295
-			hard_attack = 1.905
+			soft_attack = 1.324
+			hard_attack = 0.833
 		}
 		add_average_stats = {
-			ap_attack = 66.5
+			ap_attack = 72.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1061,7 +1061,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.709
+			hard_attack = 1.355
 		}
 		add_average_stats = {
 			ap_attack = 77.6
@@ -1076,11 +1076,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.365
-			hard_attack = 1.97
+			soft_attack = 1.365
+			hard_attack = 0.862
 		}
 		add_average_stats = {
-			ap_attack = 66.5
+			ap_attack = 72.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1092,7 +1092,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.41
+			hard_attack = 0.205
 		}
 		add_average_stats = {
 			ap_attack = 14.8
@@ -1107,11 +1107,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.503
-			hard_attack = 0.299
+			soft_attack = 0.29
+			hard_attack = 0.131
 		}
 		add_average_stats = {
-			ap_attack = 12.7
+			ap_attack = 13.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1123,7 +1123,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.466
+			hard_attack = 0.215
 		}
 		add_average_stats = {
 			ap_attack = 15.3
@@ -1138,11 +1138,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.45
-			hard_attack = 0.339
+			soft_attack = 0.22
+			hard_attack = 0.137
 		}
 		add_average_stats = {
-			ap_attack = 13.1
+			ap_attack = 14.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1154,7 +1154,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.46
+			hard_attack = 0.23
 		}
 		add_average_stats = {
 			ap_attack = 16.7
@@ -1169,11 +1169,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.501
-			hard_attack = 0.335
+			soft_attack = 0.289
+			hard_attack = 0.146
 		}
 		add_average_stats = {
-			ap_attack = 14.3
+			ap_attack = 15.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1185,7 +1185,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.603
+			hard_attack = 0.302
 		}
 		add_average_stats = {
 			ap_attack = 22.4
@@ -1200,11 +1200,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.623
-			hard_attack = 0.439
+			soft_attack = 0.359
+			hard_attack = 0.192
 		}
 		add_average_stats = {
-			ap_attack = 19.2
+			ap_attack = 20.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1216,7 +1216,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.795
+			hard_attack = 0.398
 		}
 		add_average_stats = {
 			ap_attack = 28.8
@@ -1231,11 +1231,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.701
-			hard_attack = 0.578
+			soft_attack = 0.405
+			hard_attack = 0.253
 		}
 		add_average_stats = {
-			ap_attack = 24.7
+			ap_attack = 26.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1247,10 +1247,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.123
+			hard_attack = 0.561
 		}
 		add_average_stats = {
-			ap_attack = 32.7
+			ap_attack = 31.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -1262,11 +1262,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.014
-			hard_attack = 0.816
+			soft_attack = 0.585
+			hard_attack = 0.357
 		}
 		add_average_stats = {
-			ap_attack = 28.0
+			ap_attack = 30.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1278,10 +1278,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.18
+			hard_attack = 0.59
 		}
 		add_average_stats = {
-			ap_attack = 33.1
+			ap_attack = 32.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -1293,11 +1293,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.098
-			hard_attack = 0.858
+			soft_attack = 0.633
+			hard_attack = 0.375
 		}
 		add_average_stats = {
-			ap_attack = 28.4
+			ap_attack = 30.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1309,10 +1309,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.677
+			hard_attack = 0.769
 		}
 		add_average_stats = {
-			ap_attack = 50.0
+			ap_attack = 48.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -1324,11 +1324,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.16
-			hard_attack = 1.22
+			soft_attack = 0.669
+			hard_attack = 0.489
 		}
 		add_average_stats = {
-			ap_attack = 42.9
+			ap_attack = 46.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1340,7 +1340,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.22
+			hard_attack = 1.11
 		}
 		add_average_stats = {
 			ap_attack = 55.9
@@ -1355,11 +1355,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.791
-			hard_attack = 1.614
+			soft_attack = 1.033
+			hard_attack = 0.706
 		}
 		add_average_stats = {
-			ap_attack = 48.0
+			ap_attack = 52.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1371,10 +1371,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.765
+			hard_attack = 0.383
 		}
 		add_average_stats = {
-			ap_attack = 27.5
+			ap_attack = 25.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -1386,11 +1386,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.603
-			hard_attack = 0.557
+			soft_attack = 0.348
+			hard_attack = 0.244
 		}
 		add_average_stats = {
-			ap_attack = 23.6
+			ap_attack = 25.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1402,7 +1402,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.842
+			hard_attack = 0.421
 		}
 		add_average_stats = {
 			ap_attack = 42.2
@@ -1417,11 +1417,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.511
-			hard_attack = 0.612
+			soft_attack = 0.295
+			hard_attack = 0.268
 		}
 		add_average_stats = {
-			ap_attack = 36.2
+			ap_attack = 39.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1433,7 +1433,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.526
+			hard_attack = 0.263
 		}
 		add_average_stats = {
 			ap_attack = 17.6
@@ -1448,11 +1448,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.572
-			hard_attack = 0.383
+			soft_attack = 0.33
+			hard_attack = 0.167
 		}
 		add_average_stats = {
-			ap_attack = 15.1
+			ap_attack = 16.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1464,7 +1464,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.6
+			hard_attack = 0.3
 		}
 		add_average_stats = {
 			ap_attack = 19.2
@@ -1479,11 +1479,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.61
-			hard_attack = 0.436
+			soft_attack = 0.352
+			hard_attack = 0.191
 		}
 		add_average_stats = {
-			ap_attack = 16.5
+			ap_attack = 17.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1495,10 +1495,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.221
+			hard_attack = 0.529
 		}
 		add_average_stats = {
-			ap_attack = 40.7
+			ap_attack = 37.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -1510,11 +1510,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.819
-			hard_attack = 0.888
+			soft_attack = 0.472
+			hard_attack = 0.337
 		}
 		add_average_stats = {
-			ap_attack = 34.9
+			ap_attack = 36.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1526,7 +1526,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.32
+			hard_attack = 0.66
 		}
 		add_average_stats = {
 			ap_attack = 43.2
@@ -1541,11 +1541,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.836
-			hard_attack = 0.96
+			soft_attack = 0.483
+			hard_attack = 0.42
 		}
 		add_average_stats = {
-			ap_attack = 37.1
+			ap_attack = 40.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1557,7 +1557,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.139
+			hard_attack = 0.569
 		}
 		add_average_stats = {
 			ap_attack = 37.2
@@ -1572,11 +1572,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.059
-			hard_attack = 0.828
+			soft_attack = 0.611
+			hard_attack = 0.362
 		}
 		add_average_stats = {
-			ap_attack = 31.8
+			ap_attack = 34.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1588,7 +1588,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.427
+			hard_attack = 0.714
 		}
 		add_average_stats = {
 			ap_attack = 41.6
@@ -1603,11 +1603,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.246
-			hard_attack = 1.038
+			soft_attack = 0.719
+			hard_attack = 0.454
 		}
 		add_average_stats = {
-			ap_attack = 35.6
+			ap_attack = 38.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1619,7 +1619,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.111
+			hard_attack = 1.055
 		}
 		add_average_stats = {
 			ap_attack = 68.7
@@ -1634,11 +1634,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.589
-			hard_attack = 1.535
+			soft_attack = 0.917
+			hard_attack = 0.672
 		}
 		add_average_stats = {
-			ap_attack = 58.9
+			ap_attack = 63.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1650,7 +1650,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.865
+			hard_attack = 0.932
 		}
 		add_average_stats = {
 			ap_attack = 59.2
@@ -1665,11 +1665,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.501
-			hard_attack = 1.356
+			soft_attack = 0.866
+			hard_attack = 0.593
 		}
 		add_average_stats = {
-			ap_attack = 50.7
+			ap_attack = 54.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1681,7 +1681,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.795
+			hard_attack = 1.397
 		}
 		add_average_stats = {
 			ap_attack = 75.2
@@ -1696,11 +1696,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.527
-			hard_attack = 2.033
+			soft_attack = 0.881
+			hard_attack = 0.889
 		}
 		add_average_stats = {
-			ap_attack = 64.5
+			ap_attack = 69.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1712,7 +1712,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 3.105
+			hard_attack = 1.552
 		}
 		add_average_stats = {
 			ap_attack = 84.0
@@ -1727,11 +1727,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.196
-			hard_attack = 2.258
+			soft_attack = 1.267
+			hard_attack = 0.988
 		}
 		add_average_stats = {
-			ap_attack = 72.0
+			ap_attack = 78.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1743,7 +1743,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.35
+			hard_attack = 0.18
 		}
 		add_average_stats = {
 			ap_attack = 9.1
@@ -1758,11 +1758,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.45
-			hard_attack = 0.28
+			soft_attack = 0.22
+			hard_attack = 0.12
 		}
 		add_average_stats = {
-			ap_attack = 7.8
+			ap_attack = 8.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1774,7 +1774,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.625
+			hard_attack = 0.312
 		}
 		add_average_stats = {
 			ap_attack = 21.5
@@ -1789,11 +1789,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.6
-			hard_attack = 0.454
+			soft_attack = 0.346
+			hard_attack = 0.199
 		}
 		add_average_stats = {
-			ap_attack = 18.4
+			ap_attack = 20.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1805,7 +1805,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.688
+			hard_attack = 0.344
 		}
 		add_average_stats = {
 			ap_attack = 26.2
@@ -1820,11 +1820,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.663
-			hard_attack = 0.5
+			soft_attack = 0.383
+			hard_attack = 0.219
 		}
 		add_average_stats = {
-			ap_attack = 22.4
+			ap_attack = 24.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1836,7 +1836,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.794
+			hard_attack = 0.397
 		}
 		add_average_stats = {
 			ap_attack = 30.3
@@ -1851,11 +1851,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.681
-			hard_attack = 0.578
+			soft_attack = 0.393
+			hard_attack = 0.253
 		}
 		add_average_stats = {
-			ap_attack = 26.0
+			ap_attack = 28.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1867,7 +1867,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.305
+			hard_attack = 0.652
 		}
 		add_average_stats = {
 			ap_attack = 43.4
@@ -1882,11 +1882,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.836
-			hard_attack = 0.949
+			soft_attack = 0.483
+			hard_attack = 0.415
 		}
 		add_average_stats = {
-			ap_attack = 37.2
+			ap_attack = 40.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1898,7 +1898,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.094
+			hard_attack = 0.547
 		}
 		add_average_stats = {
 			ap_attack = 36.7
@@ -1913,11 +1913,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.032
-			hard_attack = 0.796
+			soft_attack = 0.596
+			hard_attack = 0.348
 		}
 		add_average_stats = {
-			ap_attack = 31.5
+			ap_attack = 34.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1929,7 +1929,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.034
+			hard_attack = 0.517
 		}
 		add_average_stats = {
 			ap_attack = 35.0
@@ -1944,11 +1944,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.025
-			hard_attack = 0.752
+			soft_attack = 0.591
+			hard_attack = 0.329
 		}
 		add_average_stats = {
-			ap_attack = 30.0
+			ap_attack = 32.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1960,7 +1960,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.183
+			hard_attack = 0.592
 		}
 		add_average_stats = {
 			ap_attack = 37.6
@@ -1975,11 +1975,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.079
-			hard_attack = 0.861
+			soft_attack = 0.623
+			hard_attack = 0.377
 		}
 		add_average_stats = {
-			ap_attack = 32.2
+			ap_attack = 34.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -1991,7 +1991,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.137
+			hard_attack = 0.569
 		}
 		add_average_stats = {
 			ap_attack = 37.6
@@ -2006,11 +2006,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.044
-			hard_attack = 0.827
+			soft_attack = 0.603
+			hard_attack = 0.362
 		}
 		add_average_stats = {
-			ap_attack = 32.2
+			ap_attack = 34.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2022,7 +2022,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.739
+			hard_attack = 0.869
 		}
 		add_average_stats = {
 			ap_attack = 47.8
@@ -2037,11 +2037,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.319
-			hard_attack = 1.265
+			soft_attack = 0.761
+			hard_attack = 0.553
 		}
 		add_average_stats = {
-			ap_attack = 41.0
+			ap_attack = 44.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2053,7 +2053,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.775
+			hard_attack = 0.888
 		}
 		add_average_stats = {
 			ap_attack = 47.8
@@ -2068,11 +2068,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.34
-			hard_attack = 1.291
+			soft_attack = 0.773
+			hard_attack = 0.565
 		}
 		add_average_stats = {
-			ap_attack = 41.0
+			ap_attack = 44.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2084,7 +2084,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.217
+			hard_attack = 1.109
 		}
 		add_average_stats = {
 			ap_attack = 55.9
@@ -2099,11 +2099,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.775
-			hard_attack = 1.613
+			soft_attack = 1.024
+			hard_attack = 0.705
 		}
 		add_average_stats = {
-			ap_attack = 48.0
+			ap_attack = 52.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2115,7 +2115,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.789
+			hard_attack = 1.394
 		}
 		add_average_stats = {
 			ap_attack = 74.8
@@ -2130,11 +2130,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.951
-			hard_attack = 2.028
+			soft_attack = 1.126
+			hard_attack = 0.887
 		}
 		add_average_stats = {
-			ap_attack = 64.1
+			ap_attack = 69.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2146,7 +2146,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 3.092
+			hard_attack = 1.546
 		}
 		add_average_stats = {
 			ap_attack = 83.6
@@ -2161,11 +2161,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.193
-			hard_attack = 2.249
+			soft_attack = 1.265
+			hard_attack = 0.984
 		}
 		add_average_stats = {
-			ap_attack = 71.6
+			ap_attack = 77.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2177,7 +2177,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 3.585
+			hard_attack = 1.793
 		}
 		add_average_stats = {
 			ap_attack = 89.8
@@ -2192,11 +2192,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.613
-			hard_attack = 2.607
+			soft_attack = 1.507
+			hard_attack = 1.141
 		}
 		add_average_stats = {
-			ap_attack = 76.9
+			ap_attack = 83.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2208,7 +2208,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.699
+			hard_attack = 1.349
 		}
 		add_average_stats = {
 			ap_attack = 67.9
@@ -2223,11 +2223,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.813
-			hard_attack = 1.963
+			soft_attack = 1.623
+			hard_attack = 0.859
 		}
 		add_average_stats = {
-			ap_attack = 58.2
+			ap_attack = 63.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2239,7 +2239,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.389
+			hard_attack = 0.194
 		}
 		add_average_stats = {
 			ap_attack = 15.1
@@ -2254,11 +2254,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.452
-			hard_attack = 0.283
+			soft_attack = 0.261
+			hard_attack = 0.124
 		}
 		add_average_stats = {
-			ap_attack = 12.9
+			ap_attack = 14.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2270,7 +2270,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.527
+			hard_attack = 0.263
 		}
 		add_average_stats = {
 			ap_attack = 19.5
@@ -2285,11 +2285,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.516
-			hard_attack = 0.383
+			soft_attack = 0.298
+			hard_attack = 0.168
 		}
 		add_average_stats = {
-			ap_attack = 16.7
+			ap_attack = 18.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2301,7 +2301,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.612
+			hard_attack = 0.306
 		}
 		add_average_stats = {
 			ap_attack = 23.9
@@ -2316,11 +2316,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.543
-			hard_attack = 0.445
+			soft_attack = 0.313
+			hard_attack = 0.195
 		}
 		add_average_stats = {
-			ap_attack = 20.5
+			ap_attack = 22.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2332,7 +2332,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.951
+			hard_attack = 0.476
 		}
 		add_average_stats = {
 			ap_attack = 34.0
@@ -2347,11 +2347,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.811
-			hard_attack = 0.692
+			soft_attack = 0.468
+			hard_attack = 0.303
 		}
 		add_average_stats = {
-			ap_attack = 29.1
+			ap_attack = 31.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2363,7 +2363,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.158
+			hard_attack = 0.579
 		}
 		add_average_stats = {
 			ap_attack = 40.1
@@ -2378,11 +2378,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.96
-			hard_attack = 0.842
+			soft_attack = 0.554
+			hard_attack = 0.369
 		}
 		add_average_stats = {
-			ap_attack = 34.4
+			ap_attack = 37.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2394,7 +2394,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.305
+			hard_attack = 0.653
 		}
 		add_average_stats = {
 			ap_attack = 42.6
@@ -2409,11 +2409,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.139
-			hard_attack = 0.949
+			soft_attack = 0.657
+			hard_attack = 0.415
 		}
 		add_average_stats = {
-			ap_attack = 36.5
+			ap_attack = 39.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2425,7 +2425,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.465
+			hard_attack = 0.732
 		}
 		add_average_stats = {
 			ap_attack = 47.2
@@ -2440,11 +2440,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.205
-			hard_attack = 1.065
+			soft_attack = 0.695
+			hard_attack = 0.466
 		}
 		add_average_stats = {
-			ap_attack = 40.4
+			ap_attack = 43.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2456,10 +2456,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.977
+			hard_attack = 0.989
 		}
 		add_average_stats = {
-			ap_attack = 60.4
+			ap_attack = 59.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -2471,11 +2471,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.453
-			hard_attack = 1.438
+			soft_attack = 0.838
+			hard_attack = 0.629
 		}
 		add_average_stats = {
-			ap_attack = 51.8
+			ap_attack = 56.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2487,10 +2487,10 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.16
+			hard_attack = 1.08
 		}
 		add_average_stats = {
-			ap_attack = 60.4
+			ap_attack = 59.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.008
@@ -2502,11 +2502,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.568
-			hard_attack = 1.571
+			soft_attack = 0.905
+			hard_attack = 0.687
 		}
 		add_average_stats = {
-			ap_attack = 51.8
+			ap_attack = 56.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2518,7 +2518,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.839
+			hard_attack = 0.92
 		}
 		add_average_stats = {
 			ap_attack = 51.1
@@ -2533,11 +2533,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.595
-			hard_attack = 1.338
+			soft_attack = 0.92
+			hard_attack = 0.585
 		}
 		add_average_stats = {
-			ap_attack = 43.8
+			ap_attack = 47.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2549,7 +2549,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 3.063
+			hard_attack = 1.531
 		}
 		add_average_stats = {
 			ap_attack = 89.8
@@ -2564,11 +2564,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.387
-			hard_attack = 2.227
+			soft_attack = 1.377
+			hard_attack = 0.974
 		}
 		add_average_stats = {
-			ap_attack = 76.9
+			ap_attack = 83.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2580,7 +2580,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.457
+			hard_attack = 0.228
 		}
 		add_average_stats = {
 			ap_attack = 22.2
@@ -2595,11 +2595,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.45
-			hard_attack = 0.332
+			soft_attack = 0.236
+			hard_attack = 0.145
 		}
 		add_average_stats = {
-			ap_attack = 19.0
+			ap_attack = 20.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2611,7 +2611,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.55
+			hard_attack = 0.275
 		}
 		add_average_stats = {
 			ap_attack = 24.4
@@ -2626,11 +2626,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.45
-			hard_attack = 0.4
+			soft_attack = 0.255
+			hard_attack = 0.175
 		}
 		add_average_stats = {
-			ap_attack = 20.9
+			ap_attack = 22.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2642,7 +2642,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.35
+			hard_attack = 0.18
 		}
 		add_average_stats = {
 			ap_attack = 9.1
@@ -2657,11 +2657,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.45
-			hard_attack = 0.28
+			soft_attack = 0.22
+			hard_attack = 0.12
 		}
 		add_average_stats = {
-			ap_attack = 7.8
+			ap_attack = 8.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2673,7 +2673,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.445
+			hard_attack = 0.222
 		}
 		add_average_stats = {
 			ap_attack = 18.8
@@ -2688,11 +2688,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.46
-			hard_attack = 0.323
+			soft_attack = 0.265
+			hard_attack = 0.142
 		}
 		add_average_stats = {
-			ap_attack = 16.1
+			ap_attack = 17.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2704,7 +2704,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.393
+			hard_attack = 0.197
 		}
 		add_average_stats = {
 			ap_attack = 14.1
@@ -2719,11 +2719,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.522
-			hard_attack = 0.286
+			soft_attack = 0.301
+			hard_attack = 0.125
 		}
 		add_average_stats = {
-			ap_attack = 12.1
+			ap_attack = 13.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2735,7 +2735,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.636
+			hard_attack = 0.318
 		}
 		add_average_stats = {
 			ap_attack = 23.1
@@ -2750,11 +2750,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.649
-			hard_attack = 0.462
+			soft_attack = 0.374
+			hard_attack = 0.202
 		}
 		add_average_stats = {
-			ap_attack = 19.8
+			ap_attack = 21.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2766,7 +2766,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.006
+			hard_attack = 0.503
 		}
 		add_average_stats = {
 			ap_attack = 33.5
@@ -2781,11 +2781,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.722
-			hard_attack = 0.732
+			soft_attack = 0.416
+			hard_attack = 0.32
 		}
 		add_average_stats = {
-			ap_attack = 28.7
+			ap_attack = 31.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2797,7 +2797,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.9
+			hard_attack = 0.45
 		}
 		add_average_stats = {
 			ap_attack = 26.8
@@ -2812,11 +2812,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.052
-			hard_attack = 0.655
+			soft_attack = 0.607
+			hard_attack = 0.286
 		}
 		add_average_stats = {
-			ap_attack = 23.0
+			ap_attack = 24.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2828,7 +2828,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.505
+			hard_attack = 0.252
 		}
 		add_average_stats = {
 			ap_attack = 18.8
@@ -2843,11 +2843,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.792
-			hard_attack = 0.367
+			soft_attack = 0.457
+			hard_attack = 0.161
 		}
 		add_average_stats = {
-			ap_attack = 16.1
+			ap_attack = 17.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2859,7 +2859,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.059
+			hard_attack = 0.53
 		}
 		add_average_stats = {
 			ap_attack = 31.8
@@ -2874,11 +2874,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.157
-			hard_attack = 0.77
+			soft_attack = 0.667
+			hard_attack = 0.337
 		}
 		add_average_stats = {
-			ap_attack = 27.3
+			ap_attack = 29.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2890,7 +2890,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.031
+			hard_attack = 0.515
 		}
 		add_average_stats = {
 			ap_attack = 33.3
@@ -2905,11 +2905,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.122
-			hard_attack = 0.749
+			soft_attack = 0.647
+			hard_attack = 0.328
 		}
 		add_average_stats = {
-			ap_attack = 28.6
+			ap_attack = 30.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2921,7 +2921,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.361
+			hard_attack = 0.68
 		}
 		add_average_stats = {
 			ap_attack = 40.1
@@ -2936,11 +2936,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.298
-			hard_attack = 0.99
+			soft_attack = 0.749
+			hard_attack = 0.433
 		}
 		add_average_stats = {
-			ap_attack = 34.4
+			ap_attack = 37.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2952,7 +2952,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 2.492
+			hard_attack = 1.246
 		}
 		add_average_stats = {
 			ap_attack = 64.4
@@ -2967,11 +2967,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.683
-			hard_attack = 1.813
+			soft_attack = 0.971
+			hard_attack = 0.793
 		}
 		add_average_stats = {
-			ap_attack = 55.2
+			ap_attack = 59.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -2983,7 +2983,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.53
+			hard_attack = 0.142
 		}
 		add_average_stats = {
 			ap_attack = 18.3
@@ -2998,11 +2998,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.537
-			hard_attack = 0.386
+			soft_attack = 0.31
+			hard_attack = 0.09
 		}
 		add_average_stats = {
-			ap_attack = 15.7
+			ap_attack = 17.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3014,7 +3014,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.624
+			hard_attack = 0.093
 		}
 		add_average_stats = {
 			ap_attack = 20.8
@@ -3029,11 +3029,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.577
-			hard_attack = 0.454
+			soft_attack = 0.333
+			hard_attack = 0.059
 		}
 		add_average_stats = {
-			ap_attack = 17.8
+			ap_attack = 19.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3045,7 +3045,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.884
+			hard_attack = 0.386
 		}
 		add_average_stats = {
 			ap_attack = 29.2
@@ -3060,11 +3060,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.712
-			hard_attack = 0.643
+			soft_attack = 0.411
+			hard_attack = 0.245
 		}
 		add_average_stats = {
-			ap_attack = 25.0
+			ap_attack = 27.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3076,7 +3076,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.589
+			hard_attack = 0.294
 		}
 		add_average_stats = {
 			ap_attack = 25.7
@@ -3091,11 +3091,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.538
-			hard_attack = 0.428
+			soft_attack = 0.31
+			hard_attack = 0.187
 		}
 		add_average_stats = {
-			ap_attack = 22.0
+			ap_attack = 23.9
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3107,7 +3107,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.611
+			hard_attack = 0.305
 		}
 		add_average_stats = {
 			ap_attack = 27.5
@@ -3122,11 +3122,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.548
-			hard_attack = 0.444
+			soft_attack = 0.316
+			hard_attack = 0.194
 		}
 		add_average_stats = {
-			ap_attack = 23.6
+			ap_attack = 25.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3138,7 +3138,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.191
+			hard_attack = 0.596
 		}
 		add_average_stats = {
 			ap_attack = 40.9
@@ -3153,11 +3153,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.771
-			hard_attack = 0.866
+			soft_attack = 0.445
+			hard_attack = 0.379
 		}
 		add_average_stats = {
-			ap_attack = 35.1
+			ap_attack = 38.0
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3169,7 +3169,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.947
+			hard_attack = 0.473
 		}
 		add_average_stats = {
 			ap_attack = 34.2
@@ -3184,11 +3184,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.044
-			hard_attack = 0.688
+			soft_attack = 0.602
+			hard_attack = 0.301
 		}
 		add_average_stats = {
-			ap_attack = 29.3
+			ap_attack = 31.7
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3200,7 +3200,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.395
+			hard_attack = 0.198
 		}
 		add_average_stats = {
 			ap_attack = 12.5
@@ -3215,11 +3215,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.45
-			hard_attack = 0.287
+			soft_attack = 0.22
+			hard_attack = 0.126
 		}
 		add_average_stats = {
-			ap_attack = 10.7
+			ap_attack = 11.6
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3231,7 +3231,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.701
+			hard_attack = 0.351
 		}
 		add_average_stats = {
 			ap_attack = 29.4
@@ -3246,11 +3246,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.667
-			hard_attack = 0.51
+			soft_attack = 0.385
+			hard_attack = 0.223
 		}
 		add_average_stats = {
-			ap_attack = 25.2
+			ap_attack = 27.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3262,7 +3262,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.779
+			hard_attack = 0.389
 		}
 		add_average_stats = {
 			ap_attack = 32.7
@@ -3277,11 +3277,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.707
-			hard_attack = 0.567
+			soft_attack = 0.408
+			hard_attack = 0.248
 		}
 		add_average_stats = {
-			ap_attack = 28.0
+			ap_attack = 30.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3293,7 +3293,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.715
+			hard_attack = 0.858
 		}
 		add_average_stats = {
 			ap_attack = 48.2
@@ -3308,11 +3308,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.204
-			hard_attack = 1.247
+			soft_attack = 0.695
+			hard_attack = 0.546
 		}
 		add_average_stats = {
-			ap_attack = 41.3
+			ap_attack = 44.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3324,7 +3324,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.422
+			hard_attack = 0.211
 		}
 		add_average_stats = {
 			ap_attack = 14.4
@@ -3339,11 +3339,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.45
-			hard_attack = 0.307
+			soft_attack = 0.22
+			hard_attack = 0.134
 		}
 		add_average_stats = {
-			ap_attack = 12.3
+			ap_attack = 13.3
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3355,7 +3355,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.611
+			hard_attack = 0.305
 		}
 		add_average_stats = {
 			ap_attack = 27.5
@@ -3370,11 +3370,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.548
-			hard_attack = 0.444
+			soft_attack = 0.316
+			hard_attack = 0.194
 		}
 		add_average_stats = {
-			ap_attack = 23.6
+			ap_attack = 25.5
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3386,7 +3386,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.028
+			hard_attack = 0.514
 		}
 		add_average_stats = {
 			ap_attack = 32.5
@@ -3401,11 +3401,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.764
-			hard_attack = 0.748
+			soft_attack = 0.441
+			hard_attack = 0.327
 		}
 		add_average_stats = {
-			ap_attack = 27.8
+			ap_attack = 30.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3417,7 +3417,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.41
+			hard_attack = 0.205
 		}
 		add_average_stats = {
 			ap_attack = 14.8
@@ -3432,11 +3432,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.503
-			hard_attack = 0.299
+			soft_attack = 0.29
+			hard_attack = 0.131
 		}
 		add_average_stats = {
-			ap_attack = 12.7
+			ap_attack = 13.8
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3448,7 +3448,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.561
+			hard_attack = 0.196
 		}
 		add_average_stats = {
 			ap_attack = 21.9
@@ -3463,11 +3463,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.54
-			hard_attack = 0.408
+			soft_attack = 0.311
+			hard_attack = 0.125
 		}
 		add_average_stats = {
-			ap_attack = 18.8
+			ap_attack = 20.4
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3479,7 +3479,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.871
+			hard_attack = 0.379
 		}
 		add_average_stats = {
 			ap_attack = 29.2
@@ -3494,11 +3494,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.704
-			hard_attack = 0.634
+			soft_attack = 0.406
+			hard_attack = 0.241
 		}
 		add_average_stats = {
-			ap_attack = 25.0
+			ap_attack = 27.1
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010
@@ -3510,7 +3510,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 0.687
+			hard_attack = 0.332
 		}
 		add_average_stats = {
 			ap_attack = 23.9
@@ -3525,11 +3525,11 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.866
-			hard_attack = 0.5
+			soft_attack = 0.499
+			hard_attack = 0.211
 		}
 		add_average_stats = {
-			ap_attack = 20.5
+			ap_attack = 22.2
 		}
 		multiply_stats = {
 			build_cost_ic = 0.010

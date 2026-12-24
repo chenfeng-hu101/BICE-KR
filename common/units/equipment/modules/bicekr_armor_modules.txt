@@ -2,27 +2,28 @@
 equipment_modules = {
 	bicekr_mod_eng_horstmann = {
 		abbreviation = "EN"
-		category = tank_special_module
+		category = trm_suspension_horstmann_modified
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.25 maximum_speed = 0.10
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.010 reliability = 0.038 maximum_speed = 0.025 soft_attack = 0.033 hard_attack = 0.033 breakthrough = 0.033 fuel_consumption = -0.005
 		}
 	}
 	bicekr_mod_eng_merritt_brown = {
 		abbreviation = "EN"
-		category = tank_special_module
+		category = trm_transmission_double_differential_rear
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			breakthrough = 1.4 reliability = 0.05 maximum_speed = 0.35 build_cost_ic = 0.50
+			build_cost_ic = 1.8 reliability = 0.015 defense = 1.0 breakthrough = 1.0
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.025 maximum_speed = 0.010 soft_attack = 0.060 hard_attack = 0.060 defense = 0.051 breakthrough = 0.068
 		}
+		allowed_module_categories = { fixed_trm_tank_gearbox_slot = { trm_gearbox } }
 	}
 	bicekr_mod_eng_ws19 = {
 		abbreviation = "EN"
@@ -30,59 +31,59 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.54 defense = 0.24 breakthrough = 0.33
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.0063 soft_attack = 0.131 hard_attack = 0.131 defense = 0.099 breakthrough = 0.131
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_eng_meteor = {
 		abbreviation = "EN"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.75 breakthrough = 0.8 reliability = 0.02 fuel_consumption = 0.15 build_cost_ic = 0.55
+			build_cost_ic = 0.69 maximum_speed = 0.25 reliability = -0.005
 		}
 		multiply_stats = {
-			maximum_speed = 0.03
+			build_cost_ic = 0.012 maximum_speed = 0.036 breakthrough = 0.025 fuel_consumption = 0.030
 		}
 	}
 	bicekr_mod_eng_metrovick = {
 		abbreviation = "EN"
-		category = tank_special_module
+		category = trm_special_improved_optics
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.2 hard_attack = 1.4 breakthrough = 1.8 reliability = -0.02 build_cost_ic = 0.65
+			build_cost_ic = 1.18 reliability = -0.010 breakthrough = 0.20
 		}
 		multiply_stats = {
-			breakthrough = 0.03
+			build_cost_ic = 0.018 soft_attack = 0.084 hard_attack = 0.084 defense = 0.020 breakthrough = 0.084
 		}
 	}
 	bicekr_mod_eng_centurion_kit = {
 		abbreviation = "EN"
-		category = tank_special_module
+		category = trm_tank_construction_streamlined
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.0 breakthrough = 1.2 defense = 1.0 reliability = 0.03 build_cost_ic = 0.50
+			build_cost_ic = 0.25
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = -0.060 reliability = 0.025 soft_attack = 0.025 hard_attack = 0.025 defense = 0.025 breakthrough = 0.025
 		}
 	}
 	bicekr_mod_fra_somua_cast = {
 		abbreviation = "FR"
-		category = tank_special_module
+		category = trm_armour_construction_cast_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42
+			build_cost_ic = 0.05
 		}
 		multiply_stats = {
-			armor_value = 0.02
+			build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010
 		}
 	}
 	bicekr_mod_fra_radiola = {
@@ -91,71 +92,72 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.49 defense = 0.19 breakthrough = 0.27
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.0057 soft_attack = 0.116 hard_attack = 0.116 defense = 0.087 breakthrough = 0.116
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_fra_naeder_cotal = {
 		abbreviation = "FR"
-		category = tank_special_module
+		category = trm_transmission_double_differential_front
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			breakthrough = 1.4 reliability = 0.05 maximum_speed = 0.35 build_cost_ic = 0.50
+			build_cost_ic = 1.75 reliability = 0.015 defense = 1.0 breakthrough = 1.0
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.025 maximum_speed = 0.010 soft_attack = 0.060 hard_attack = 0.060 defense = 0.048 breakthrough = 0.063
 		}
+		allowed_module_categories = { fixed_trm_tank_gearbox_slot = { trm_gearbox } }
 	}
 	bicekr_mod_fra_no_cr_ap_alloy = {
 		abbreviation = "FR"
-		category = tank_special_module
+		category = trm_armour_construction_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 4.0 ap_attack = 3.5 hardness = 0.02 build_cost_ic = 0.45
+			build_cost_ic = 0.15
 		}
 		multiply_stats = {
-			armor_value = 0.03
+			build_cost_ic = 0.025 reliability = 0.015 defense = 0.015 breakthrough = 0.015 armor_value = 0.064
 		}
 	}
 	bicekr_mod_fra_fl10_autoloader = {
 		abbreviation = "FR"
-		category = tank_special_module
+		category = trm_special_wet_ammo
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.2 hard_attack = 2.0 breakthrough = 1.6 reliability = -0.03 build_cost_ic = 0.70
+			build_cost_ic = 1.09 reliability = -0.020 breakthrough = 0.20
 		}
 		multiply_stats = {
-			soft_attack = 0.03
+			build_cost_ic = 0.020 soft_attack = 0.065 hard_attack = 0.055 breakthrough = 0.050
 		}
 	}
 	bicekr_mod_fra_lorraine_std = {
 		abbreviation = "FR"
-		category = tank_special_module
+		category = trm_tank_construction_streamlined
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.0 breakthrough = 1.2 defense = 1.0 reliability = 0.03 build_cost_ic = 0.50
+			build_cost_ic = 0.25
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = -0.060 reliability = 0.025 soft_attack = 0.025 hard_attack = 0.025 defense = 0.025 breakthrough = 0.025
 		}
 	}
 	bicekr_mod_ger_zeiss_tzf = {
 		abbreviation = "GE"
-		category = tank_special_module
+		category = trm_special_improved_optics
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.9 hard_attack = 1.3 defense = 0.8 breakthrough = 0.8 build_cost_ic = 0.40
+			build_cost_ic = 0.67
 		}
 		multiply_stats = {
-			hard_attack = 0.02
+			build_cost_ic = 0.012 soft_attack = 0.057 hard_attack = 0.057 ap_attack = 0.030 defense = 0.035 breakthrough = 0.025
 		}
 	}
 	bicekr_mod_ger_fug5 = {
@@ -164,107 +166,108 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.49 defense = 0.19 breakthrough = 0.27
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.0057 soft_attack = 0.116 hard_attack = 0.116 defense = 0.087 breakthrough = 0.116
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_ger_krupp_facehard = {
 		abbreviation = "GE"
-		category = tank_special_module
+		category = trm_armour_construction_cast_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42
+			build_cost_ic = 0.05
 		}
 		multiply_stats = {
-			armor_value = 0.02
+			build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010
 		}
 	}
 	bicekr_mod_ger_olvar = {
 		abbreviation = "GE"
-		category = tank_special_module
+		category = trm_transmission_double_differential_rear
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			breakthrough = 1.4 reliability = 0.05 maximum_speed = 0.35 build_cost_ic = 0.50
+			build_cost_ic = 1.85 reliability = 0.015 defense = 1.0 breakthrough = 1.0
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.025 maximum_speed = 0.010 soft_attack = 0.060 hard_attack = 0.060 defense = 0.054 breakthrough = 0.072
 		}
+		allowed_module_categories = { fixed_trm_tank_gearbox_slot = { trm_gearbox } }
 	}
 	bicekr_mod_ger_man_torsion = {
 		abbreviation = "GE"
-		category = tank_special_module
+		category = trm_suspension_torsion
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.85
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.008 reliability = 0.068 maximum_speed = -0.005 soft_attack = 0.032 hard_attack = 0.032 breakthrough = 0.032 fuel_consumption = -0.015
 		}
 	}
 	bicekr_mod_ger_maybach_hl230 = {
 		abbreviation = "GE"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.75 breakthrough = 0.8 reliability = 0.02 fuel_consumption = 0.15 build_cost_ic = 0.55
+			build_cost_ic = 0.72 maximum_speed = 0.25 reliability = -0.005
 		}
 		multiply_stats = {
-			maximum_speed = 0.03
+			build_cost_ic = 0.012 maximum_speed = 0.038 breakthrough = 0.025 fuel_consumption = 0.030
 		}
 	}
 	bicekr_mod_aus_ckd_suspension = {
 		abbreviation = "AU"
-		category = tank_special_module
+		category = trm_suspension_horstmann_modified
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.2 maximum_speed = 0.10
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.010 reliability = 0.037 maximum_speed = 0.025 soft_attack = 0.032 hard_attack = 0.032 breakthrough = 0.032 fuel_consumption = -0.005
 		}
 	}
 	bicekr_mod_aus_skoda_gunwork = {
 		abbreviation = "AU"
-		category = tank_special_module
+		category = trm_special_improved_optics
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 0.9 hard_attack = 1.3 defense = 0.8 breakthrough = 0.8 build_cost_ic = 0.40
+			build_cost_ic = 0.69
 		}
 		multiply_stats = {
-			hard_attack = 0.02
+			build_cost_ic = 0.012 soft_attack = 0.058 hard_attack = 0.058 ap_attack = 0.030 defense = 0.035 breakthrough = 0.025
 		}
 	}
 	bicekr_mod_aus_bohler_at = {
 		abbreviation = "AU"
-		category = tank_special_module
+		category = trm_special_wet_ammo
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.8 ap_attack = 6.0 soft_attack = 0.8 build_cost_ic = 0.55
+			build_cost_ic = 0.71 defense = 0.10 breakthrough = 0.10
 		}
 		multiply_stats = {
-			ap_attack = 0.04
+			build_cost_ic = 0.015 hard_attack = 0.049 ap_attack = 0.033 reliability = 0.005
 		}
 	}
 	bicekr_mod_aus_tatra_aircool = {
 		abbreviation = "AU"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.45 reliability = 0.06 fuel_consumption = -0.10 build_cost_ic = 0.45
+			build_cost_ic = 0.58 reliability = 0.015
 		}
 		multiply_stats = {
-			reliability = 0.03
+			build_cost_ic = 0.010 reliability = 0.025 fuel_capacity = 0.200 fuel_consumption = -0.025
 		}
 	}
 	bicekr_mod_aus_kapsch_radio = {
@@ -273,71 +276,71 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.54 defense = 0.24 breakthrough = 0.33
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.0063 soft_attack = 0.131 hard_attack = 0.131 defense = 0.099 breakthrough = 0.131
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_aus_skoda_t25_std = {
 		abbreviation = "AU"
-		category = tank_special_module
+		category = trm_tank_construction_streamlined
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.0 breakthrough = 1.2 defense = 1.0 reliability = 0.03 build_cost_ic = 0.50
+			build_cost_ic = 0.25
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = -0.060 reliability = 0.025 soft_attack = 0.025 hard_attack = 0.025 defense = 0.025 breakthrough = 0.025
 		}
 	}
 	bicekr_mod_rus_christie_rus = {
 		abbreviation = "RU"
-		category = tank_special_module
+		category = trm_suspension_torsion
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.6
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.008 reliability = 0.057 maximum_speed = -0.005 soft_attack = 0.026 hard_attack = 0.026 breakthrough = 0.026 fuel_consumption = -0.015
 		}
 	}
 	bicekr_mod_rus_v2_diesel = {
 		abbreviation = "RU"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.45 reliability = 0.06 fuel_consumption = -0.10 build_cost_ic = 0.45
+			build_cost_ic = 0.58 reliability = 0.015
 		}
 		multiply_stats = {
-			reliability = 0.03
+			build_cost_ic = 0.010 reliability = 0.025 fuel_capacity = 0.200 fuel_consumption = -0.025
 		}
 	}
 	bicekr_mod_rus_sloped_welded = {
 		abbreviation = "RU"
-		category = tank_special_module
+		category = trm_armour_construction_cast_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42
+			build_cost_ic = 0.05
 		}
 		multiply_stats = {
-			armor_value = 0.02
+			build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010
 		}
 	}
 	bicekr_mod_rus_57_focus_line = {
 		abbreviation = "RU"
-		category = tank_special_module
+		category = trm_special_wet_ammo
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.8 ap_attack = 6.0 soft_attack = 0.8 build_cost_ic = 0.55
+			build_cost_ic = 0.79 defense = 0.10 breakthrough = 0.10
 		}
 		multiply_stats = {
-			ap_attack = 0.04
+			build_cost_ic = 0.015 hard_attack = 0.056 ap_attack = 0.038 reliability = 0.005
 		}
 	}
 	bicekr_mod_rus_10r_radio = {
@@ -346,47 +349,47 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.58 defense = 0.28 breakthrough = 0.4
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.007 soft_attack = 0.147 hard_attack = 0.147 defense = 0.112 breakthrough = 0.147
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_rus_d10_100mm = {
 		abbreviation = "RU"
-		category = tank_special_module
+		category = trm_special_wet_ammo
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.8 ap_attack = 6.0 soft_attack = 0.8 build_cost_ic = 0.55
+			build_cost_ic = 0.87 defense = 0.10 breakthrough = 0.10
 		}
 		multiply_stats = {
-			ap_attack = 0.04
+			build_cost_ic = 0.015 hard_attack = 0.063 ap_attack = 0.043 reliability = 0.005
 		}
 	}
 	bicekr_mod_ita_ansaldo_leaf = {
 		abbreviation = "IT"
-		category = tank_special_module
+		category = trm_suspension_horstmann_modified
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.2 maximum_speed = 0.10
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.010 reliability = 0.037 maximum_speed = 0.025 soft_attack = 0.032 hard_attack = 0.032 breakthrough = 0.032 fuel_consumption = -0.005
 		}
 	}
 	bicekr_mod_ita_spa_diesel = {
 		abbreviation = "IT"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.45 reliability = 0.06 fuel_consumption = -0.10 build_cost_ic = 0.45
+			build_cost_ic = 0.56 reliability = 0.015
 		}
 		multiply_stats = {
-			reliability = 0.03
+			build_cost_ic = 0.010 reliability = 0.025 fuel_capacity = 0.200 fuel_consumption = -0.025
 		}
 	}
 	bicekr_mod_ita_marenco_radio = {
@@ -395,47 +398,47 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.52 defense = 0.22 breakthrough = 0.3
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.006 soft_attack = 0.123 hard_attack = 0.123 defense = 0.093 breakthrough = 0.123
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_ita_semovente_casemate = {
 		abbreviation = "IT"
-		category = tank_special_module
+		category = trm_armour_construction_cast_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42
+			build_cost_ic = 0.05
 		}
 		multiply_stats = {
-			armor_value = 0.02
+			build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010
 		}
 	}
 	bicekr_mod_ita_90_53_aa_adapt = {
 		abbreviation = "IT"
-		category = tank_special_module
+		category = trm_special_wet_ammo
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.8 ap_attack = 6.0 soft_attack = 0.8 build_cost_ic = 0.55
+			build_cost_ic = 0.82 defense = 0.10 breakthrough = 0.10
 		}
 		multiply_stats = {
-			ap_attack = 0.04
+			build_cost_ic = 0.015 hard_attack = 0.058 ap_attack = 0.04 reliability = 0.005
 		}
 	}
 	bicekr_mod_ita_p40_welded = {
 		abbreviation = "IT"
-		category = tank_special_module
+		category = trm_tank_construction_streamlined
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.0 breakthrough = 1.2 defense = 1.0 reliability = 0.03 build_cost_ic = 0.50
+			build_cost_ic = 0.25
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = -0.060 reliability = 0.025 soft_attack = 0.025 hard_attack = 0.025 defense = 0.025 breakthrough = 0.025
 		}
 	}
 	bicekr_mod_usa_scr508_fm = {
@@ -444,83 +447,84 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.56 defense = 0.26 breakthrough = 0.37
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.0067 soft_attack = 0.139 hard_attack = 0.139 defense = 0.106 breakthrough = 0.139
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_usa_westinghouse_stab = {
 		abbreviation = "US"
-		category = tank_special_module
+		category = trm_special_improved_optics
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 1.2 hard_attack = 1.4 breakthrough = 1.8 reliability = -0.02 build_cost_ic = 0.65
+			build_cost_ic = 1.12 reliability = -0.010 breakthrough = 0.20
 		}
 		multiply_stats = {
-			breakthrough = 0.03
+			build_cost_ic = 0.018 soft_attack = 0.079 hard_attack = 0.079 defense = 0.020 breakthrough = 0.079
 		}
 	}
 	bicekr_mod_usa_ford_gaa = {
 		abbreviation = "US"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.75 breakthrough = 0.8 reliability = 0.02 fuel_consumption = 0.15 build_cost_ic = 0.55
+			build_cost_ic = 0.72 maximum_speed = 0.25 reliability = -0.005
 		}
 		multiply_stats = {
-			maximum_speed = 0.03
+			build_cost_ic = 0.012 maximum_speed = 0.038 breakthrough = 0.025 fuel_consumption = 0.030
 		}
 	}
 	bicekr_mod_usa_allison_hydramatic = {
 		abbreviation = "US"
-		category = tank_special_module
+		category = trm_transmission_double_differential_rear
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			breakthrough = 1.4 reliability = 0.05 maximum_speed = 0.35 build_cost_ic = 0.50
+			build_cost_ic = 1.95 reliability = 0.015 defense = 1.0 breakthrough = 1.0
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.025 maximum_speed = 0.010 soft_attack = 0.060 hard_attack = 0.060 defense = 0.059 breakthrough = 0.081
 		}
+		allowed_module_categories = { fixed_trm_tank_gearbox_slot = { trm_gearbox } }
 	}
 	bicekr_mod_usa_wet_stowage = {
 		abbreviation = "US"
-		category = tank_special_module
+		category = trm_armour_construction_cast_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42
+			build_cost_ic = 0.05
 		}
 		multiply_stats = {
-			armor_value = 0.02
+			build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010
 		}
 	}
 	bicekr_mod_usa_hvss = {
 		abbreviation = "US"
-		category = tank_special_module
+		category = trm_suspension_horstmann_modified
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.55 maximum_speed = 0.10
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.010 reliability = 0.048 maximum_speed = 0.025 soft_attack = 0.043 hard_attack = 0.043 breakthrough = 0.043 fuel_consumption = -0.005
 		}
 	}
 	bicekr_mod_can_montreal_cast = {
 		abbreviation = "CA"
-		category = tank_special_module
+		category = trm_armour_construction_cast_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42
+			build_cost_ic = 0.05
 		}
 		multiply_stats = {
-			armor_value = 0.02
+			build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010
 		}
 	}
 	bicekr_mod_can_ws19_can = {
@@ -529,83 +533,83 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.56 defense = 0.26 breakthrough = 0.37
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.0067 soft_attack = 0.139 hard_attack = 0.139 defense = 0.106 breakthrough = 0.139
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_can_sexton_hull = {
 		abbreviation = "CA"
-		category = tank_special_module
+		category = trm_suspension_horstmann_modified
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.45 maximum_speed = 0.10
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.010 reliability = 0.045 maximum_speed = 0.025 soft_attack = 0.04 hard_attack = 0.04 breakthrough = 0.04 fuel_consumption = -0.005
 		}
 	}
 	bicekr_mod_can_dd_wading = {
 		abbreviation = "CA"
-		category = tank_special_module
+		category = trm_special_maintenance
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 0.6 reliability = 0.03 maximum_speed = -0.20 build_cost_ic = 0.48
+			build_cost_ic = 0.50 reliability = 0.010
 		}
 		multiply_stats = {
-			defense = 0.02
+			build_cost_ic = 0.012 reliability = 0.040 defense = 0.020 maximum_speed = -0.010
 		}
 	}
 	bicekr_mod_can_firefly_rack = {
 		abbreviation = "CA"
-		category = tank_special_module
+		category = trm_special_wet_ammo
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			hard_attack = 1.8 ap_attack = 6.0 soft_attack = 0.8 build_cost_ic = 0.55
+			build_cost_ic = 0.84 defense = 0.10 breakthrough = 0.10
 		}
 		multiply_stats = {
-			ap_attack = 0.04
+			build_cost_ic = 0.015 hard_attack = 0.061 ap_attack = 0.042 reliability = 0.005
 		}
 	}
 	bicekr_mod_can_skink_turret = {
 		abbreviation = "CA"
-		category = tank_special_module
+		category = trm_special_wet_ammo
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.2 hard_attack = 2.0 breakthrough = 1.6 reliability = -0.03 build_cost_ic = 0.70
+			build_cost_ic = 1.12 reliability = -0.020 breakthrough = 0.20
 		}
 		multiply_stats = {
-			soft_attack = 0.03
+			build_cost_ic = 0.020 soft_attack = 0.065 hard_attack = 0.055 breakthrough = 0.050
 		}
 	}
 	bicekr_mod_jap_bridge_light = {
 		abbreviation = "JA"
-		category = tank_special_module
+		category = trm_suspension_horstmann_modified
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.2 maximum_speed = 0.10
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.010 reliability = 0.037 maximum_speed = 0.025 soft_attack = 0.032 hard_attack = 0.032 breakthrough = 0.032 fuel_consumption = -0.005
 		}
 	}
 	bicekr_mod_jap_mitsubishi_diesel = {
 		abbreviation = "JA"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.45 reliability = 0.06 fuel_consumption = -0.10 build_cost_ic = 0.45
+			build_cost_ic = 0.56 reliability = 0.015
 		}
 		multiply_stats = {
-			reliability = 0.03
+			build_cost_ic = 0.010 reliability = 0.025 fuel_capacity = 0.200 fuel_consumption = -0.025
 		}
 	}
 	bicekr_mod_jap_type96_radio = {
@@ -614,83 +618,83 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.52 defense = 0.22 breakthrough = 0.3
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.006 soft_attack = 0.123 hard_attack = 0.123 defense = 0.093 breakthrough = 0.123
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_jap_kami_amph = {
 		abbreviation = "JA"
-		category = tank_special_module
+		category = trm_special_maintenance
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 0.6 reliability = 0.03 maximum_speed = -0.20 build_cost_ic = 0.48
+			build_cost_ic = 0.50 reliability = 0.010
 		}
 		multiply_stats = {
-			defense = 0.02
+			build_cost_ic = 0.012 reliability = 0.040 defense = 0.020 maximum_speed = -0.010
 		}
 	}
 	bicekr_mod_jap_chi_nu_turret = {
 		abbreviation = "JA"
-		category = tank_special_module
+		category = trm_armour_construction_cast_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42
+			build_cost_ic = 0.05
 		}
 		multiply_stats = {
-			armor_value = 0.02
+			build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010
 		}
 	}
 	bicekr_mod_jap_type5_semi = {
 		abbreviation = "JA"
-		category = tank_special_module
+		category = trm_special_wet_ammo
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			soft_attack = 2.2 hard_attack = 2.0 breakthrough = 1.6 reliability = -0.03 build_cost_ic = 0.70
+			build_cost_ic = 1.12 reliability = -0.020 breakthrough = 0.20
 		}
 		multiply_stats = {
-			soft_attack = 0.03
+			build_cost_ic = 0.020 soft_attack = 0.065 hard_attack = 0.055 breakthrough = 0.050
 		}
 	}
 	bicekr_mod_nfa_sahara_filter = {
 		abbreviation = "NF"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.45 reliability = 0.06 fuel_consumption = -0.10 build_cost_ic = 0.45
+			build_cost_ic = 0.53 reliability = 0.015
 		}
 		multiply_stats = {
-			reliability = 0.03
+			build_cost_ic = 0.010 reliability = 0.025 fuel_capacity = 0.200 fuel_consumption = -0.025
 		}
 	}
 	bicekr_mod_nfa_renault_exile = {
 		abbreviation = "NF"
-		category = tank_special_module
+		category = trm_armour_construction_cast_welded
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42
+			build_cost_ic = 0.05
 		}
 		multiply_stats = {
-			armor_value = 0.02
+			build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010
 		}
 	}
 	bicekr_mod_nfa_laffly_td = {
 		abbreviation = "NF"
-		category = tank_special_module
+		category = trm_suspension_horstmann_modified
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42
+			build_cost_ic = 1.3 maximum_speed = 0.10
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = 0.010 reliability = 0.04 maximum_speed = 0.025 soft_attack = 0.035 hard_attack = 0.035 breakthrough = 0.035 fuel_consumption = -0.005
 		}
 	}
 	bicekr_mod_nfa_entente_radio = {
@@ -699,35 +703,35 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40
+			build_cost_ic = 0.54 defense = 0.24 breakthrough = 0.33
 		}
 		multiply_stats = {
-			breakthrough = 0.02
+			build_cost_ic = 0.003 reliability = 0.0063 soft_attack = 0.131 hard_attack = 0.131 defense = 0.099 breakthrough = 0.131
 		}
 		can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }
 	}
 	bicekr_mod_nfa_m4a2_refit = {
 		abbreviation = "NF"
-		category = tank_special_module
+		category = trm_special_external_fuel
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			maximum_speed = 0.75 breakthrough = 0.8 reliability = 0.02 fuel_consumption = 0.15 build_cost_ic = 0.55
+			build_cost_ic = 0.72 maximum_speed = 0.25 reliability = -0.005
 		}
 		multiply_stats = {
-			maximum_speed = 0.03
+			build_cost_ic = 0.012 maximum_speed = 0.038 breakthrough = 0.025 fuel_consumption = 0.030
 		}
 	}
 	bicekr_mod_nfa_arl44_return = {
 		abbreviation = "NF"
-		category = tank_special_module
+		category = trm_tank_construction_streamlined
 		sfx = sfx_ui_sd_module_turret
 		xp_cost = 1
 		add_stats = {
-			armor_value = 3.0 breakthrough = 1.2 defense = 1.0 reliability = 0.03 build_cost_ic = 0.50
+			build_cost_ic = 0.25
 		}
 		multiply_stats = {
-			reliability = 0.02
+			build_cost_ic = -0.060 reliability = 0.025 soft_attack = 0.025 hard_attack = 0.025 defense = 0.025 breakthrough = 0.025
 		}
 	}
 }

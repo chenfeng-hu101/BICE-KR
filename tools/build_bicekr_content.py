@@ -56,18 +56,34 @@ def load_bice_refs(repo_root: Path, bice_dir: Path | None) -> dict:
     bounds_path = repo_root / "adaptation" / "bice_12_10_1_folder_bounds.json"
     bounds = json.loads(bounds_path.read_text(encoding="utf-8"))
 
+    def _strip_comments(t: str) -> str:
+        return "\n".join(line.split("#", 1)[0] for line in t.splitlines())
+
+    def _extract_sub(blk: str, key: str) -> str:
+        m = re.search(rf"\b{re.escape(key)}\s*=\s*\{{", blk)
+        if not m:
+            return ""
+        i = blk.index("{", m.start())
+        d = 0
+        for j in range(i, len(blk)):
+            if blk[j] == "{":
+                d += 1
+            elif blk[j] == "}":
+                d -= 1
+                if d == 0:
+                    return blk[i + 1 : j]
+        return ""
+
+    def _parse_nums(blk: str) -> dict[str, float]:
+        return {m.group(1): float(m.group(2)) for m in re.finditer(r"\b([a-zA-Z0-9_]+)\s*=\s*(-?\d+(?:\.\d+)?)", blk)}
+
     if bice_dir is not None and (bice_dir / "common/units/equipment/modules/00_tank_modules.txt").is_file():
-        tm = read_text_safe(bice_dir / "common/units/equipment/modules/00_tank_modules.txt")
-        sm = read_text_safe(bice_dir / "common/units/equipment/modules/00_ship_modules.txt")
+        tm = _strip_comments(read_text_safe(bice_dir / "common/units/equipment/modules/00_tank_modules.txt"))
+        sm = _strip_comments(read_text_safe(bice_dir / "common/units/equipment/modules/00_ship_modules.txt"))
 
-        tank_mod_ids = set(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", tm, flags=re.M))
-        ship_mod_ids = set(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", sm, flags=re.M))
-
-        guns = []
-        excluded_guns = []
-        ammo_slot_patches = []
-        for m in re.finditer(r"^\t(trm_weapon_(?:aa_)?(?:ac|c)_[a-zA-Z0-9_]+)\s*=\s*\{", tm, flags=re.M):
-            wid = m.group(1)
+        tank_mod_blks: dict[str, str] = {}
+        for m in re.finditer(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", tm, flags=re.M):
+            mid = m.group(1)
             i = m.start()
             depth = 0
             started = False
@@ -81,8 +97,41 @@ def load_bice_refs(repo_root: Path, bice_dir: Path | None) -> dict:
                     if started and depth == 0:
                         end = j + 1
                         break
-            blk = tm[i:end]
+            tank_mod_blks[mid] = tm[i:end]
 
+        tank_mod_ids = set(tank_mod_blks.keys())
+        ship_mod_ids = set(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", sm, flags=re.M))
+        tank_mod_cats = {}
+        turret_catalog = {}
+        native_ammo_by_cat: dict[str, dict[str, float]] = {}
+
+        for mid, blk in tank_mod_blks.items():
+            cm = re.search(r"\bcategory\s*=\s*([a-zA-Z0-9_]+)", blk)
+            cat = cm.group(1) if cm else ""
+            tank_mod_cats[mid] = cat
+            if mid.startswith("trm_ammo_") and cat:
+                ha_v = _parse_nums(_extract_sub(blk, "add_stats")).get("hard_attack", 0.0)
+                ap_v = _parse_nums(_extract_sub(blk, "add_average_stats")).get("ap_attack", 0.0)
+                prev = native_ammo_by_cat.get(cat)
+                if prev is None or ap_v > prev["ap_attack"]:
+                    native_ammo_by_cat[cat] = {"hard_attack": ha_v, "ap_attack": ap_v}
+            if "fixed_trm_tank_main_gun_slot" in blk:
+                amc = _extract_sub(blk, "allowed_module_categories")
+                turret_catalog[mid] = {
+                    "category": cat,
+                    "main_guns": sorted(set(re.findall(r"[a-zA-Z0-9_]+", _extract_sub(amc, "fixed_trm_tank_main_gun_slot")))),
+                    "turret_const": sorted(set(re.findall(r"[a-zA-Z0-9_]+", _extract_sub(amc, "fixed_trm_tank_armor_construction_turret_slot")))),
+                    "forbid": sorted(set(re.findall(r"forbid_equipment_type\s*=\s*([a-zA-Z0-9_]+)", blk))),
+                    "forbid_exact": sorted(set(re.findall(r"forbid_equipment_type_exact_match\s*=\s*([a-zA-Z0-9_]+)", blk))),
+                    "allow": sorted(set(re.findall(r"allow_equipment_type\s*=\s*([a-zA-Z0-9_]+)", blk))),
+                }
+
+        guns = []
+        excluded_guns = []
+        ammo_slot_patches = []
+        for wid, blk in tank_mod_blks.items():
+            if not re.match(r"trm_weapon_(?:aa_)?(?:ac|c)_[a-zA-Z0-9_]+$", wid):
+                continue
             wg_m = re.search(r"\bgui_category\s*=\s*([a-zA-Z0-9_]+)", blk)
             wgcat = wg_m.group(1) if wg_m else ""
             if not is_tank_main_gun(wid, wgcat):
@@ -111,9 +160,9 @@ def load_bice_refs(repo_root: Path, bice_dir: Path | None) -> dict:
                     "caliber_mm": cal,
                 })
 
-            ap_m = re.search(r"ap_attack\s*=\s*([0-9.]+)", blk)
-            ha_m = re.search(r"hard_attack\s*=\s*([0-9.]+)", blk)
-            sa_m = re.search(r"soft_attack\s*=\s*([0-9.]+)", blk)
+            g_add = _parse_nums(_extract_sub(blk, "add_stats"))
+            g_avg = _parse_nums(_extract_sub(blk, "add_average_stats"))
+            apcr = native_ammo_by_cat.get(ammo_cat) or native_ammo_by_cat.get(wid.replace("trm_weapon_", "trm_ammo_", 1))
             guns.append({
                 "weapon_id": wid,
                 "ammo_category": ammo_cat,
@@ -123,9 +172,11 @@ def load_bice_refs(repo_root: Path, bice_dir: Path | None) -> dict:
                 "kind": f"{aa or ''}{kind}",
                 "rest": rest,
                 "has_slot": has_slot,
-                "ap": float(ap_m.group(1)) if ap_m else max(8.0, cal * 0.45),
-                "ha": float(ha_m.group(1)) if ha_m else max(1.0, cal * 0.12),
-                "sa": float(sa_m.group(1)) if sa_m else max(1.5, cal * 0.14),
+                "ap": g_avg.get("ap_attack", g_add.get("ap_attack", max(8.0, cal * 0.45))),
+                "ha": g_add.get("hard_attack", max(1.0, cal * 0.12)),
+                "sa": g_add.get("soft_attack", max(1.5, cal * 0.14)),
+                "native_apcr_ha": apcr["hard_attack"] if apcr else 0.0,
+                "native_apcr_ap": apcr["ap_attack"] if apcr else 0.0,
             })
 
         eq_dir = bice_dir / "common/units/equipment"
@@ -135,14 +186,23 @@ def load_bice_refs(repo_root: Path, bice_dir: Path | None) -> dict:
             txt = read_text_safe(p)
             chassis_ids.update(re.findall(r"^\t(trm_[a-zA-Z0-9_]*chassis[a-zA-Z0-9_]*)\s*=\s*\{", txt, flags=re.M))
             hull_ids.update(re.findall(r"^\t(nrm_ship_hull_[a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M))
-        mode = f"live ({bice_dir})"
+        mode = "live_bice_12_10_1"
     else:
         snap = load_offline_snapshot(repo_root)
-        guns = snap["guns"]
+        guns = []
+        for g in snap["guns"]:
+            gg = dict(g)
+            gg.setdefault("caliber", gg.get("caliber_mm", 75))
+            gg.setdefault("has_slot", gg.get("has_native_ammo_slot", False))
+            gg.setdefault("native_apcr_ha", 0.0)
+            gg.setdefault("native_apcr_ap", 0.0)
+            guns.append(gg)
         excluded_guns = snap["excluded_guns"]
         ammo_slot_patches = snap["ammo_slot_patches"]
         tank_mod_ids = set(snap["tank_mod_ids"])
         ship_mod_ids = set(snap["ship_mod_ids"])
+        tank_mod_cats = dict(snap.get("tank_mod_cats", {}))
+        turret_catalog = dict(snap.get("turret_catalog", {}))
         chassis_ids = {e for e in snap["equipments"] if e.startswith("trm_") and "chassis" in e}
         hull_ids = {e for e in snap["equipments"] if e.startswith("nrm_ship_hull_")}
         mode = "offline_snapshot"
@@ -166,6 +226,8 @@ def load_bice_refs(repo_root: Path, bice_dir: Path | None) -> dict:
         "ammo_slot_patches": ammo_slot_patches,
         "tank_mod_ids": tank_mod_ids,
         "ship_mod_ids": ship_mod_ids,
+        "tank_mod_cats": tank_mod_cats,
+        "turret_catalog": turret_catalog,
         "chassis_ids": chassis_ids,
         "hull_ids": hull_ids,
         "bounds": bounds,
@@ -658,10 +720,264 @@ def resolve_armour(refs: dict, desired: str) -> str:
     return "trm_armour_050"
 
 
-def resolve_turret_for_chassis(refs: dict, chassis_type: str) -> str:
-    if "destroyer" in chassis_type or "assault_gun" in chassis_type or "artillery" in chassis_type:
-        return pick_valid_tank_mod(refs, "trm_turret_construction_enclosed_welded", ["trm_turret_construction_open_shielded", "empty"])
-    return pick_valid_tank_mod(refs, "trm_turret_construction_enclosed_welded", ["trm_turret_construction_enclosed_cast", "empty"])
+HULL_MG_BY_TAG = {
+    "ENG": "trm_weapon_hull_mg_eng",
+    "FRA": "trm_weapon_hull_mg_fra",
+    "GER": "trm_weapon_hull_mg_ger",
+    "AUS": "trm_weapon_hull_mg_cze",
+    "RUS": "trm_weapon_hull_mg_sov",
+    "ITA": "trm_weapon_hull_mg_ita",
+    "USA": "trm_weapon_hull_mg_usa",
+    "CAN": "trm_weapon_hull_mg_eng",
+    "JAP": "trm_weapon_hull_mg_jap",
+    "NFA": "trm_weapon_hull_mg_fra",
+}
+
+NATION_TOKEN_BY_TAG = {
+    "ENG": ("eng",),
+    "FRA": ("fra",),
+    "GER": ("ger",),
+    "AUS": ("cze", "ger"),
+    "RUS": ("sov",),
+    "ITA": ("ita",),
+    "USA": ("usa",),
+    "CAN": ("eng", "usa"),
+    "JAP": ("jap",),
+    "NFA": ("fra", "usa"),
+}
+
+ALL_ENGINE_HP = [
+    100, 120, 140, 160, 180, 200, 225, 250, 275, 300, 325, 350, 375, 400,
+    425, 450, 475, 500, 525, 550, 575, 600, 650, 700, 750, 800, 850, 900,
+]
+
+ALL_ARMOUR_MM = [
+    12, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100, 110, 120, 130, 140, 150, 160,
+]
+
+
+def _chassis_role_type(parent_arch: str) -> str:
+    if "_destroyer_" in parent_arch:
+        return "anti_tank"
+    if "_artillery_" in parent_arch:
+        return "artillery"
+    if "_assault_gun_" in parent_arch:
+        return "rocket"
+    if "_aa_" in parent_arch:
+        return "anti_air"
+    return "armor"
+
+
+def _chassis_class_tier(parent_arch: str) -> str:
+    if any(k in parent_arch for k in ("light", "cavalry", "amph")):
+        return "light"
+    if "heavy" in parent_arch:
+        return "heavy"
+    if "medium_advanced" in parent_arch:
+        return "medium_advanced"
+    return "medium"
+
+
+def resolve_turret_and_const(refs: dict, parent_arch: str, gun_id: str, tag: str) -> tuple[str, str, str]:
+    """
+    Pick a real BICE 12.10.1 turret/casemate/AA module that legally mounts `gun_id`,
+    respects `forbid_equipment_type` / `forbid_equipment_type_exact_match`, and returns
+    `(turret_module_id, turret_category, legal_turret_construction_id)`.
+    """
+    role = _chassis_role_type(parent_arch)
+    gcat = refs["tank_mod_cats"].get(gun_id, "")
+    nat_tokens = NATION_TOKEN_BY_TAG.get(tag, ("ger",))
+    cls_tier = _chassis_class_tier(parent_arch)
+
+    cands = []
+    for mid, info in refs["turret_catalog"].items():
+        if gcat not in info["main_guns"]:
+            continue
+        if role in info["forbid"]:
+            continue
+        if role == "armor" and "armor" in info["forbid_exact"]:
+            continue
+        if role == "anti_air" and "anti_air" not in info["allow"]:
+            continue
+        if role != "anti_air" and "anti_air" in info["allow"]:
+            continue
+
+        score = 0
+        # Prefer casemate/open for TD/SPG/AG, enclosed turret for tanks, AA turret for AA
+        if role == "armor":
+            if "casemate" in mid or "superstructure" in mid:
+                score -= 50
+            if "open" in mid:
+                score -= 30
+            if "turret" in mid:
+                score += 20
+        elif role in ("anti_tank", "rocket", "artillery"):
+            if "casemate" in mid:
+                score += 35
+            elif "open" in mid or "superstructure" in mid:
+                score += 20
+            if role == "anti_tank" and "anti_tank" in info["allow"]:
+                score += 15
+        elif role == "anti_air":
+            if "_aa_" in mid and "open" not in mid:
+                score += 30
+
+        # Nation match
+        if any(f"_{nt}_" in mid for nt in nat_tokens):
+            score += 25
+        # Class tier match
+        if cls_tier == "heavy" and "heavy_tank" in mid:
+            score += 15
+        elif cls_tier == "medium_advanced" and ("medium_advanced" in mid or "medium_tank" in mid):
+            score += 15
+        elif cls_tier == "medium" and "medium_tank" in mid:
+            score += 15
+        elif cls_tier == "light" and ("light_tank" in mid or "cavalry_tank" in mid or "amph_tank" in mid):
+            score += 15
+
+        cands.append((score, mid, info))
+
+    if not cands:
+        raise RuntimeError(f"No legal BICE 12.10.1 turret found for arch={parent_arch}, gun={gun_id} (cat={gcat})")
+
+    cands.sort(key=lambda x: (-x[0], x[1]))
+    _, tur_id, tur_info = cands[0]
+    tc_allowed = tur_info["turret_const"]
+    tc_pref = [
+        "trm_turret_construction_enclosed_welded",
+        "trm_turret_construction_enclosed_cast",
+        "trm_turret_construction_enclosed_riveted",
+        "trm_turret_construction_opentop_riveted",
+        "trm_turret_construction_open_shielded",
+        "trm_turret_construction_open_none",
+    ]
+    tc_id = next((c for c in tc_pref if c in tc_allowed), tc_allowed[0] if tc_allowed else "trm_turret_construction_enclosed_welded")
+    return tur_id, tur_info["category"], tc_id
+
+
+def build_chassis_module_slots(parent_arch: str, tag: str, tur_cat: str, eng_id: str, arm_id: str) -> str:
+    """
+    Emit complete BICE 12.10.1 TRM `module_slots` for a child tank chassis.
+    Root archetypes leave turret/engine/armor_thickness/armor_design empty (`required = yes`),
+    so every child chassis MUST populate these 5 slots to be buildable in the Tank Designer.
+    """
+    hull_mg = HULL_MG_BY_TAG.get(tag, "trm_weapon_hull_mg_gen")
+
+    # Engine HP band (+/- 4 tiers around HTD engine across G/D/RG)
+    em = re.search(r"(\d+)$", eng_id)
+    eng_hp = int(em.group(1)) if em else 300
+    closest_idx = min(range(len(ALL_ENGINE_HP)), key=lambda idx: abs(ALL_ENGINE_HP[idx] - eng_hp))
+    lo_e = max(0, closest_idx - 3)
+    hi_e = min(len(ALL_ENGINE_HP), closest_idx + 5)
+    eng_band = ALL_ENGINE_HP[lo_e:hi_e]
+    eng_cats = []
+    for pref in ("trm_engine_G_", "trm_engine_D_", "trm_engine_RG_"):
+        for hp in eng_band:
+            eng_cats.append(f"{pref}{hp:04d}")
+
+    # Armor thickness band (+/- 4 tiers around HTD armor)
+    am = re.search(r"(\d+)$", arm_id)
+    arm_mm = int(am.group(1)) if am else 60
+    a_idx = min(range(len(ALL_ARMOUR_MM)), key=lambda idx: abs(ALL_ARMOUR_MM[idx] - arm_mm))
+    lo_a = max(0, a_idx - 4)
+    hi_a = min(len(ALL_ARMOUR_MM), a_idx + 4)
+    arm_cats = [f"trm_armour_{mm:03d}" for mm in ALL_ARMOUR_MM[lo_a:hi_a]]
+
+    # Class-legal armor design categories
+    cls_tier = _chassis_class_tier(parent_arch)
+    if cls_tier == "light":
+        design_cats = [
+            "trm_armour_design_light_basic",
+            "trm_armour_design_light_partial_sloped",
+            "trm_armour_design_light_sloped",
+            "trm_armour_design_light_rounded",
+        ]
+    elif cls_tier == "heavy":
+        design_cats = [
+            "trm_armour_design_heavy_basic",
+            "trm_armour_design_heavy_partial_sloped",
+            "trm_armour_design_heavy_sloped",
+            "trm_armour_design_heavy_rounded",
+        ]
+    elif cls_tier == "medium_advanced":
+        design_cats = [
+            "trm_armour_design_basic",
+            "trm_armour_design_partial_sloped",
+            "trm_armour_design_sloped",
+            "trm_armour_design_sloped_high",
+            "trm_armour_design_rounded",
+        ]
+    else:
+        design_cats = [
+            "trm_armour_design_basic",
+            "trm_armour_design_partial_sloped",
+            "trm_armour_design_sloped",
+            "trm_armour_design_rounded",
+        ]
+
+    eng_lines = "\n\t\t\t\t\t".join(eng_cats)
+    arm_lines = "\n\t\t\t\t\t".join(arm_cats)
+    des_lines = "\n\t\t\t\t\t".join(design_cats)
+
+    return f"""\t\tmodule_slots = {{
+			fixed_trm_tank_turret_slot = {{
+				required = yes
+				allowed_module_categories = {{
+					{tur_cat}
+				}}
+			}}
+			fixed_trm_tank_main_gun_slot = inherit
+			fixed_trm_tank_ammunition_slot = inherit
+			fixed_trm_tank_coax_gun_slot = inherit
+			fixed_trm_tank_hull_gun_slot = {{
+				required = no
+				allowed_module_categories = {{
+					{hull_mg}
+				}}
+			}}
+			fixed_trm_tank_engine_slot = {{
+				required = yes
+				allowed_module_categories = {{
+					{eng_lines}
+				}}
+			}}
+			fixed_trm_tank_transmission_slot = inherit
+			fixed_trm_tank_gearbox_slot = inherit
+			fixed_trm_tank_suspension_slot = inherit
+			fixed_trm_tank_armor_thickness_slot = {{
+				required = yes
+				allowed_module_categories = {{
+					{arm_lines}
+				}}
+			}}
+			fixed_trm_tank_armor_design_slot = {{
+				required = yes
+				allowed_module_categories = {{
+					{des_lines}
+				}}
+			}}
+			fixed_trm_tank_armor_distribution_slot = inherit
+			fixed_trm_tank_armor_construction_slot = inherit
+			fixed_trm_tank_armor_construction_turret_slot = inherit
+			fixed_trm_tank_radio_slot = inherit
+			fixed_trm_tank_ergonomics_slot = inherit
+			fixed_trm_tank_construction_slot = inherit
+			special_type_slot_1 = inherit
+			special_type_slot_2 = inherit
+			special_type_slot_3 = inherit
+			special_type_slot_4 = inherit
+			special_type_slot_5 = inherit
+			special_type_slot_6 = inherit
+		}}"""
+
+
+def resolve_class_armor_design_and_ergonomics(parent_arch: str) -> tuple[str, str]:
+    cls_tier = _chassis_class_tier(parent_arch)
+    if cls_tier == "light":
+        return "trm_armour_design_light_basic", "trm_ergonomics_light_standard"
+    if cls_tier == "heavy":
+        return "trm_armour_design_heavy_basic", "trm_ergonomics_heavy_standard"
+    return "trm_armour_design_sloped" if cls_tier == "medium_advanced" else "trm_armour_design_basic", "trm_ergonomics_standard"
 
 
 def resolve_valid_3d_sprite(parent_arch: str) -> str:
@@ -694,156 +1010,267 @@ def subsystem_categories(icon_kind: str) -> str:
     return " ".join(dict.fromkeys(cats))
 
 
-def subsystem_module_spec(icon_kind: str) -> tuple[str, str, str, str]:
-    """Return (category, add_stats, multiply_stats, extra_block) differentiated by engineering role."""
+def subsystem_module_spec(icon_kind: str, yr: int) -> tuple[str, str, str, str]:
+    """
+    Return `(verified BICE 12.10.1 TRM slot category, add_stats, multiply_stats, extra_block)`.
+    100% mountable on ALL 7 BICE 12.10.1 TRM tank chassis classes (ZERO vanilla `tank_special_module`!)
+    and strictly calibrated within native BICE 12.10.1 slot stat curves.
+    """
+    # Year progression factor [0.0 .. 1.0] across 1936..1945
+    t = max(0.0, min(1.0, (yr - 1936) / 9.0))
+
     if icon_kind == "radio_dual":
+        # Native BICE trm_radio_1..3: IC 0.4..0.6, def 0.1..0.3, brk 0.15..0.45, mul SA/HA/Brk 0.08..0.16, Def 0.06..0.12
+        ic = round(0.45 + 0.20 * t, 2)
+        d_add = round(0.15 + 0.20 * t, 2)
+        b_add = round(0.20 + 0.30 * t, 2)
+        atk_m = round(0.10 + 0.07 * t, 3)
+        def_m = round(0.075 + 0.055 * t, 3)
+        rel_m = round(0.005 + 0.003 * t, 4)
         return (
             "trm_radio",
-            "defense = 1.4 breakthrough = 1.6 reliability = 0.02 build_cost_ic = 0.40",
-            "breakthrough = 0.02",
+            f"build_cost_ic = {ic} defense = {d_add} breakthrough = {b_add}",
+            f"build_cost_ic = 0.003 reliability = {rel_m} soft_attack = {atk_m} hard_attack = {atk_m} defense = {def_m} breakthrough = {atk_m}",
             "can_convert_from = { module = trm_radio_1 convert_cost_ic = 0.35 }",
         )
-    if icon_kind == "v12_petrol":
+    if icon_kind == "torsion_bar":
+        # Native BICE trm_suspension_torsion/double: IC 1.5..2.0, mul rel 0.05..0.075, SA/HA/Brk 0.02..0.03, fuel -0.015
+        ic = round(1.55 + 0.45 * t, 2)
+        rel_m = round(0.055 + 0.020 * t, 3)
+        atk_m = round(0.025 + 0.010 * t, 3)
         return (
-            "tank_special_module",
-            "maximum_speed = 0.75 breakthrough = 0.8 reliability = 0.02 fuel_consumption = 0.15 build_cost_ic = 0.55",
-            "maximum_speed = 0.03",
+            "trm_suspension_torsion",
+            f"build_cost_ic = {ic}",
+            f"build_cost_ic = 0.008 reliability = {rel_m} maximum_speed = -0.005 soft_attack = {atk_m} hard_attack = {atk_m} breakthrough = {atk_m} fuel_consumption = -0.015",
             "",
         )
-    if icon_kind == "air_diesel":
+    if icon_kind == "external_coil":
+        # Native BICE trm_suspension_horstmann_modified / christie_improved: IC 1.0..1.5, speed +0.10, mul rel 0.03..0.05, SA/HA/Brk 0.03..0.045
+        ic = round(1.15 + 0.45 * t, 2)
+        rel_m = round(0.035 + 0.015 * t, 3)
+        atk_m = round(0.030 + 0.015 * t, 3)
         return (
-            "tank_special_module",
-            "maximum_speed = 0.45 reliability = 0.06 fuel_consumption = -0.10 build_cost_ic = 0.45",
-            "reliability = 0.03",
+            "trm_suspension_horstmann_modified",
+            f"build_cost_ic = {ic} maximum_speed = 0.10",
+            f"build_cost_ic = 0.010 reliability = {rel_m} maximum_speed = 0.025 soft_attack = {atk_m} hard_attack = {atk_m} breakthrough = {atk_m} fuel_consumption = -0.005",
             "",
         )
     if icon_kind in ("triple_diff", "epicyclic"):
+        # Native BICE trm_transmission_double_differential_rear: IC 1.5, rel +0.01, def/brk +1.0, mul SA/HA 0.06, def/brk 0.04..0.08
+        # MUST carry `allowed_module_categories = { fixed_trm_tank_gearbox_slot = { trm_gearbox } }` so gearbox stays open!
+        ic = round(1.60 + 0.45 * t, 2)
+        brk_m = round(0.050 + 0.040 * t, 3)
+        def_m = round(0.040 + 0.025 * t, 3)
+        cat = "trm_transmission_double_differential_rear" if icon_kind == "triple_diff" else "trm_transmission_double_differential_front"
+        gb_extra = "allowed_module_categories = { fixed_trm_tank_gearbox_slot = { trm_gearbox } }"
         return (
-            "tank_special_module",
-            "breakthrough = 1.4 reliability = 0.05 maximum_speed = 0.35 build_cost_ic = 0.50",
-            "reliability = 0.02",
-            "",
+            cat,
+            f"build_cost_ic = {ic} reliability = 0.015 defense = 1.0 breakthrough = 1.0",
+            f"build_cost_ic = 0.025 maximum_speed = 0.010 soft_attack = 0.060 hard_attack = 0.060 defense = {def_m} breakthrough = {brk_m}",
+            gb_extra,
         )
-    if icon_kind in ("torsion_bar", "external_coil"):
+    if icon_kind == "cast_armor":
+        # Native BICE trm_armour_construction_cast / cast_welded: mul IC -0.06..-0.02, armor +0.01..0.03, speed -0.01..-0.02
         return (
-            "tank_special_module",
-            "reliability = 0.06 defense = 0.8 maximum_speed = 0.40 build_cost_ic = 0.42",
-            "reliability = 0.02",
-            "",
-        )
-    if icon_kind == "gyrostab":
-        return (
-            "tank_special_module",
-            "soft_attack = 1.2 hard_attack = 1.4 breakthrough = 1.8 reliability = -0.02 build_cost_ic = 0.65",
-            "breakthrough = 0.03",
-            "",
-        )
-    if icon_kind == "optics":
-        return (
-            "tank_special_module",
-            "soft_attack = 0.9 hard_attack = 1.3 defense = 0.8 breakthrough = 0.8 build_cost_ic = 0.40",
-            "hard_attack = 0.02",
-            "",
-        )
-    if icon_kind == "autoloader":
-        return (
-            "tank_special_module",
-            "soft_attack = 2.2 hard_attack = 2.0 breakthrough = 1.6 reliability = -0.03 build_cost_ic = 0.70",
-            "soft_attack = 0.03",
-            "",
-        )
-    if icon_kind == "gun_upgrade":
-        return (
-            "tank_special_module",
-            "hard_attack = 1.8 ap_attack = 6.0 soft_attack = 0.8 build_cost_ic = 0.55",
-            "ap_attack = 0.04",
-            "",
-        )
-    if icon_kind == "amphibious":
-        return (
-            "tank_special_module",
-            "defense = 0.6 reliability = 0.03 maximum_speed = -0.20 build_cost_ic = 0.48",
-            "defense = 0.02",
+            "trm_armour_construction_cast_welded",
+            "build_cost_ic = 0.05",
+            "build_cost_ic = -0.040 maximum_speed = -0.010 armor_value = 0.045 reliability = 0.010 fuel_consumption = 0.010",
             "",
         )
     if icon_kind == "metallurgy":
+        # Native BICE trm_armour_construction_welded: mul IC +0.02, armor +0.05, rel/def/brk +0.01
+        arm_m = round(0.055 + 0.020 * t, 3)
         return (
-            "tank_special_module",
-            "armor_value = 4.0 ap_attack = 3.5 hardness = 0.02 build_cost_ic = 0.45",
-            "armor_value = 0.03",
+            "trm_armour_construction_welded",
+            "build_cost_ic = 0.15",
+            f"build_cost_ic = 0.025 reliability = 0.015 defense = 0.015 breakthrough = 0.015 armor_value = {arm_m}",
             "",
         )
-    if icon_kind == "cast_armor":
+    if icon_kind == "universal_mbt":
+        # Native BICE trm_tank_construction_streamlined / quality: mul IC -0.08..+0.07, rel +0.025, SA/HA/Def/Brk +0.03
         return (
-            "tank_special_module",
-            "armor_value = 3.5 defense = 1.0 hardness = 0.03 reliability = 0.02 build_cost_ic = 0.42",
-            "armor_value = 0.02",
+            "trm_tank_construction_streamlined",
+            "build_cost_ic = 0.25",
+            "build_cost_ic = -0.060 reliability = 0.025 soft_attack = 0.025 hard_attack = 0.025 defense = 0.025 breakthrough = 0.025",
             "",
         )
-    # universal_mbt
+    if icon_kind == "v12_petrol":
+        # Special slot powerpack/fuel-injection tuning (universal on ALL 7 chassis via trm_special_external_fuel)
+        ic = round(0.55 + 0.25 * t, 2)
+        spd_m = round(0.025 + 0.020 * t, 3)
+        return (
+            "trm_special_external_fuel",
+            f"build_cost_ic = {ic} maximum_speed = 0.25 reliability = -0.005",
+            f"build_cost_ic = 0.012 maximum_speed = {spd_m} breakthrough = 0.025 fuel_consumption = 0.030",
+            "",
+        )
+    if icon_kind == "air_diesel":
+        # Special slot diesel endurance/cooling package (universal on ALL 7 chassis via trm_special_external_fuel)
+        ic = round(0.50 + 0.25 * t, 2)
+        return (
+            "trm_special_external_fuel",
+            f"build_cost_ic = {ic} reliability = 0.015",
+            "build_cost_ic = 0.010 reliability = 0.025 fuel_capacity = 0.200 fuel_consumption = -0.025",
+            "",
+        )
+    if icon_kind == "gyrostab":
+        # Native BICE trm_special_improved_optics (0.6 IC, +5% SA/HA, +2.5% AP) / stabilizer (1.25 IC, +10% SA/HA/Brk, -1% rel)
+        ic = round(0.95 + 0.30 * t, 2)
+        atk_m = round(0.065 + 0.025 * t, 3)
+        return (
+            "trm_special_improved_optics",
+            f"build_cost_ic = {ic} reliability = -0.010 breakthrough = 0.20",
+            f"build_cost_ic = 0.018 soft_attack = {atk_m} hard_attack = {atk_m} defense = 0.020 breakthrough = {atk_m}",
+            "",
+        )
+    if icon_kind == "optics":
+        # Native BICE trm_special_improved_optics: 0.6 IC, +5% SA/HA, +2.5% AP, +3% Def, +2% Brk
+        ic = round(0.65 + 0.20 * t, 2)
+        atk_m = round(0.055 + 0.015 * t, 3)
+        return (
+            "trm_special_improved_optics",
+            f"build_cost_ic = {ic}",
+            f"build_cost_ic = 0.012 soft_attack = {atk_m} hard_attack = {atk_m} ap_attack = 0.030 defense = 0.035 breakthrough = 0.025",
+            "",
+        )
+    if icon_kind == "autoloader":
+        # Special slot breech/loader kit via universal trm_special_wet_ammo (honest reliability + IC trade-off)
+        ic = round(0.90 + 0.25 * t, 2)
+        return (
+            "trm_special_wet_ammo",
+            f"build_cost_ic = {ic} reliability = -0.020 breakthrough = 0.20",
+            "build_cost_ic = 0.020 soft_attack = 0.065 hard_attack = 0.055 breakthrough = 0.050",
+            "",
+        )
+    if icon_kind == "gun_upgrade":
+        # Special slot high-velocity breech / ammo rack upgrade via universal trm_special_wet_ammo
+        ic = round(0.65 + 0.25 * t, 2)
+        ha_m = round(0.045 + 0.020 * t, 3)
+        ap_m = round(0.030 + 0.015 * t, 3)
+        return (
+            "trm_special_wet_ammo",
+            f"build_cost_ic = {ic} defense = 0.10 breakthrough = 0.10",
+            f"build_cost_ic = 0.015 hard_attack = {ha_m} ap_attack = {ap_m} reliability = 0.005",
+            "",
+        )
+    # amphibious / maintenance -> universal trm_special_maintenance (native: 0.4 IC, +3% rel, -0.5% speed)
     return (
-        "tank_special_module",
-        "armor_value = 3.0 breakthrough = 1.2 defense = 1.0 reliability = 0.03 build_cost_ic = 0.50",
-        "reliability = 0.02",
+        "trm_special_maintenance",
+        "build_cost_ic = 0.50 reliability = 0.010",
+        "build_cost_ic = 0.012 reliability = 0.040 defense = 0.020 maximum_speed = -0.010",
         "",
     )
 
 
-def naval_module_spec(role_kind: str) -> tuple[str, str, str]:
-    """Return (verified BICE 12.10.1 nrm_* category, add_stats, multiply_stats)."""
+def naval_module_spec(role_kind: str, yr: int) -> tuple[str, str, str]:
+    """
+    Return `(verified BICE 12.10.1 nrm_* category, add_stats, multiply_stats)`.
+    Strictly calibrated against live BICE 12.10.1 NRM tier curves by `start_year` (1936..1945):
+    ZERO flat max_strength/armor/hg_attack/anti_air_attack exploits on light ships!
+    """
+    t = max(0.0, min(1.0, (yr - 1936) / 9.0))
+
     if role_kind == "radar":
+        # Native nrm_radar_1..6: IC 50..100, surf 3..8, sub 0..4, hit +0..0.05, mul AA +2.5..5%
+        ic = int(round(65 + 35 * t))
+        surf = round(5.0 + 3.0 * t, 1)
+        sub_d = round(2.0 + 2.0 * t, 1)
+        hit = round(0.02 + 0.03 * t, 3)
         return (
             "nrm_radar",
-            "surface_detection = 6.0 sub_detection = 3.0 anti_air_attack = 1.5 build_cost_ic = 65",
-            "lg_attack = 0.04 hg_attack = 0.04",
+            f"build_cost_ic = {ic} supply_consumption = 0.002 surface_detection = {surf} sub_detection = {sub_d} naval_heavy_gun_hit_chance_factor = {hit} naval_torpedo_hit_chance_factor = {hit}",
+            "build_cost_ic = 0.0012 anti_air_attack = 0.060",
         )
     if role_kind == "aa_fc":
+        # Native nrm_fire_control_aa_1..4: IC 25..100, mul IC 0.0025..0.01, mul AA +10..60% (0 flat AA!)
+        ic = int(round(45 + 60 * t))
+        aa_m = round(0.22 + 0.42 * t, 3)
+        ic_m = round(0.0045 + 0.006 * t, 4)
         return (
             "nrm_fire_control_aa",
-            "anti_air_attack = 3.8 build_cost_ic = 55",
-            "anti_air_attack = 0.08",
+            f"build_cost_ic = {ic} supply_consumption = 0.001",
+            f"build_cost_ic = {ic_m} anti_air_attack = {aa_m}",
         )
     if role_kind == "sonar":
+        # Native nrm_sonar_1..5: IC 40..100, sub_det 2..12, torp_red 0.02..0.04, mul sub_attack +10..50%
+        ic = int(round(50 + 45 * t))
+        sdet = round(4.0 + 7.0 * t, 1)
+        satk = round(0.20 + 0.30 * t, 3)
+        tred = round(0.025 + 0.015 * t, 3)
         return (
             "nrm_sonar",
-            "sub_detection = 6.5 surface_detection = 1.5 build_cost_ic = 40",
-            "sub_attack = 0.06",
+            f"build_cost_ic = {ic} supply_consumption = 0.002 sub_detection = {sdet} naval_torpedo_damage_reduction_factor = {tred}",
+            f"build_cost_ic = 0.0014 naval_speed = -0.0045 sub_attack = {satk} fuel_consumption = 0.0045",
         )
     if role_kind == "sub_sonar":
+        # Native nrm_submarine_sonar_1..5: IC 20..60, surf 1..5, mul torp +5..25%, sub_vis -5..-10%
+        ic = int(round(28 + 34 * t))
+        surf = round(2.0 + 3.0 * t, 1)
+        torp = round(0.10 + 0.16 * t, 3)
+        svis = round(-0.055 - 0.045 * t, 3)
         return (
             "nrm_submarine_sonar",
-            "surface_detection = 4.0 sub_detection = 4.0 torpedo_attack = 1.5 build_cost_ic = 45",
-            "naval_range = 0.06",
+            f"build_cost_ic = {ic} surface_detection = {surf}",
+            f"build_cost_ic = 0.0022 torpedo_attack = {torp} sub_visibility = {svis} naval_range = 0.040",
         )
     if role_kind == "damage_control":
+        # Native nrm_damagecontrol_1..5: rel +0..0.08, torp_crit -0.01..-0.05, mul rel +0..0.04 (0 flat HP!)
+        rel_a = round(0.03 + 0.055 * t, 3)
+        crit = round(-0.02 - 0.035 * t, 3)
+        rel_m = round(0.015 + 0.025 * t, 3)
+        hp_m = round(0.015 + 0.015 * t, 3)
         return (
             "nrm_damagecontrol",
-            "max_strength = 18.0 reliability = 0.04 build_cost_ic = 55",
-            "max_strength = 0.04",
+            f"build_cost_ic = 35 reliability = {rel_a} naval_torpedo_enemy_critical_chance_factor = {crit}",
+            f"build_cost_ic = 0.003 reliability = {rel_m} max_strength = {hp_m}",
         )
     if role_kind == "subdivision":
+        # Native nrm_subdivision_1..4: max_org +0.02..0.06, torp_crit -0.02..-0.05, torp_red +0.04..0.10, mul HP +3..9% (0 flat HP/armor!)
+        org_a = round(0.025 + 0.040 * t, 3)
+        crit = round(-0.025 - 0.030 * t, 3)
+        tred = round(0.055 + 0.055 * t, 3)
+        hp_m = round(0.040 + 0.055 * t, 3)
+        rel_m = round(0.015 + 0.015 * t, 3)
         return (
             "nrm_subdivision",
-            "max_strength = 22.0 armor_value = 2.0 build_cost_ic = 60",
-            "max_strength = 0.05",
+            f"build_cost_ic = 45 max_organisation = {org_a} naval_torpedo_enemy_critical_chance_factor = {crit} naval_torpedo_damage_reduction_factor = {tred}",
+            f"build_cost_ic = 0.004 max_strength = {hp_m} reliability = {rel_m} armor_value = 0.020",
         )
     if role_kind == "fc_heavy":
+        # Native nrm_fire_control_3..7: IC 60..140, hit +0..0.25, mul hg/lg +0..0.25 (0 flat hg_attack!)
+        ic = int(round(65 + 75 * t))
+        hg_hit = round(0.04 + 0.21 * t, 3)
+        lg_hit = round(0.03 + 0.17 * t, 3)
+        hg_m = round(0.05 + 0.21 * t, 3)
+        lg_m = round(0.03 + 0.15 * t, 3)
+        ic_m = round(0.010 + 0.011 * t, 4)
         return (
             "nrm_fire_control",
-            "hg_attack = 3.2 lg_attack = 1.0 surface_detection = 2.0 build_cost_ic = 70",
-            "hg_attack = 0.05",
+            f"build_cost_ic = {ic} supply_consumption = 0.002 naval_heavy_gun_hit_chance_factor = {hg_hit} naval_light_gun_hit_chance_factor = {lg_hit} naval_torpedo_hit_chance_factor = 0.05",
+            f"build_cost_ic = {ic_m} hg_attack = {hg_m} lg_attack = {lg_m}",
         )
     if role_kind == "fc_screen":
+        # Screen/torpedo doctrine fire control (0 flat attacks!)
+        ic = int(round(55 + 70 * t))
+        lg_hit = round(0.04 + 0.20 * t, 3)
+        trp_hit = round(0.05 + 0.08 * t, 3)
+        lg_m = round(0.05 + 0.20 * t, 3)
+        hg_m = round(0.03 + 0.14 * t, 3)
+        ic_m = round(0.009 + 0.010 * t, 4)
         return (
             "nrm_fire_control",
-            "lg_attack = 2.4 torpedo_attack = 1.8 naval_speed = 0.5 build_cost_ic = 42",
-            "lg_attack = 0.04",
+            f"build_cost_ic = {ic} supply_consumption = 0.001 naval_light_gun_hit_chance_factor = {lg_hit} naval_heavy_gun_hit_chance_factor = {hg_m} naval_torpedo_hit_chance_factor = {trp_hit}",
+            f"build_cost_ic = {ic_m} lg_attack = {lg_m} hg_attack = {hg_m} torpedo_attack = 0.040",
         )
-    # fc_doctrine
+    # fc_doctrine (balanced fleet fire control, 0 flat attacks!)
+    ic = int(round(60 + 70 * t))
+    hit = round(0.03 + 0.20 * t, 3)
+    atk_m = round(0.04 + 0.19 * t, 3)
+    ic_m = round(0.009 + 0.010 * t, 4)
     return (
         "nrm_fire_control",
-        "lg_attack = 1.8 hg_attack = 1.6 surface_detection = 2.5 naval_speed = 0.3 build_cost_ic = 48",
-        "naval_range = 0.04",
+        f"build_cost_ic = {ic} supply_consumption = 0.001 surface_detection = 1.0 naval_heavy_gun_hit_chance_factor = {hit} naval_light_gun_hit_chance_factor = {hit} naval_torpedo_hit_chance_factor = 0.05",
+        f"build_cost_ic = {ic_m} hg_attack = {atk_m} lg_attack = {atk_m} naval_range = 0.030",
     )
 
 
@@ -897,12 +1324,23 @@ def naval_categories(nid: str, role_kind: str) -> str:
     return " ".join(dict.fromkeys(cats))
 
 
-def build_ship_modules_for_class(refs: dict, sclass: str) -> dict[str, str]:
-    """Return slot-compatible BICE 12.10.1 ship module assignments (cruisers use nrm_armour_layout_1/2/3, never BB!)."""
+def resolve_ship_archetype_root(hull_parent: str) -> str:
+    """Return the true `is_archetype = yes` root (e.g. `nrm_ship_hull_capital_3` -> `nrm_ship_hull_capital`)."""
+    return re.sub(r"_\d+$", "", hull_parent)
+
+
+def build_ship_modules_for_class(refs: dict, sclass: str, hull_parent: str = "") -> dict[str, str]:
+    """
+    Return 100% slot-and-tier-compatible BICE 12.10.1 ship module assignments matching the exact
+    `hull_parent` tier (`_2`/`_3`/`_4`), `CVL` cruiser-scale slots, `DE` escort engines, and `SS` engines.
+    """
     ps = refs["pick_ship"]
+    tm = re.search(r"_(\d+)$", hull_parent)
+    tier = tm.group(1) if tm else "3"
+
     if sclass == "BB":
         return {
-            "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_capital_3", "nrm_ship_hullform_capital_2"]),
+            "fixed_ship_hullform_slot": ps([f"nrm_ship_hullform_capital_{tier}", "nrm_ship_hullform_capital_3", "nrm_ship_hullform_capital_2"]),
             "fixed_ship_engine_slot": ps(["nrm_capital_engine_S2_120", "nrm_capital_engine_S2_100", "nrm_capital_engine_S1_100"]),
             "fixed_ship_armor_layout_slot": ps(["nrm_armour_layout_BB_3", "nrm_armour_layout_BB_2", "nrm_armour_layout_BB_1"]),
             "fixed_ship_armor_slot": ps(["nrm_capital_armour_12_3", "nrm_capital_armour_12_2", "nrm_capital_armour_12_1"]),
@@ -913,10 +1351,23 @@ def build_ship_modules_for_class(refs: dict, sclass: str) -> dict[str, str]:
             "fixed_ship_battery_slot": ps(["nrm_capital_battery_15_2_2x4", "nrm_capital_battery_15_1_2x4", "nrm_capital_battery_16_1_2x3"]),
             "fixed_ship_secondary_slot": ps(["nrm_capital_secondary_DP_5_2_x16", "nrm_capital_secondary_SB_5_1_x12"]),
         }
-    if sclass in ("CV", "CVL"):
+    if sclass == "CVL":
         return {
-            "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_carrier_3", "nrm_ship_hullform_carrier_2"]),
-            "fixed_ship_engine_slot": ps(["nrm_capital_engine_S2_120", "nrm_cruiser_engine_S2_060"]),
+            "fixed_ship_hullform_slot": ps([f"nrm_ship_hullform_carrier_light_{tier}", "nrm_ship_hullform_carrier_light_2"]),
+            "fixed_ship_engine_slot": ps(["nrm_cruiser_engine_S2_040", "nrm_cruiser_engine_S2_035", "nrm_cruiser_engine_S2_030"]),
+            "fixed_ship_armor_layout_slot": ps(["nrm_armour_layout_CV_2", "nrm_armour_layout_CV_1"]),
+            "fixed_ship_armor_slot": ps(["nrm_carrier_armour_01_2", "nrm_carrier_armour_01h_2", "empty"]),
+            "fixed_ship_subdivision_slot": ps(["nrm_subdivision_2", "nrm_subdivision_1"]),
+            "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_2", "nrm_damagecontrol_1"]),
+            "fixed_ship_range_slot": ps(["nrm_range_cruiser_2", "nrm_range_cruiser_1"]),
+            "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
+            "fixed_ship_secondary_slot": ps(["nrm_cruiser_tertiary_none"]),
+            "fixed_ship_flightdeck_slot": ps(["nrm_carrier_flightdeck_EHL_025", "nrm_carrier_flightdeck_AHL_025", "nrm_carrier_flightdeck_EHL_020"]),
+        }
+    if sclass == "CV":
+        return {
+            "fixed_ship_hullform_slot": ps([f"nrm_ship_hullform_carrier_{tier}", "nrm_ship_hullform_carrier_3", "nrm_ship_hullform_carrier_2"]),
+            "fixed_ship_engine_slot": ps(["nrm_capital_engine_S2_120", "nrm_capital_engine_S2_100"]),
             "fixed_ship_armor_layout_slot": ps(["nrm_armour_layout_CV_3", "nrm_armour_layout_CV_2", "nrm_armour_layout_CV_1"]),
             "fixed_ship_armor_slot": ps(["nrm_carrier_armour_01h_3", "nrm_carrier_armour_01_2", "empty"]),
             "fixed_ship_subdivision_slot": ps(["nrm_subdivision_3", "nrm_subdivision_2"]),
@@ -924,11 +1375,11 @@ def build_ship_modules_for_class(refs: dict, sclass: str) -> dict[str, str]:
             "fixed_ship_range_slot": ps(["nrm_range_capital_3", "nrm_range_capital_2h"]),
             "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
             "fixed_ship_secondary_slot": ps(["nrm_capital_secondary_DP_5_2_x08", "nrm_capital_secondary_SB_5_1_x08"]),
-            "fixed_ship_flightdeck_slot": ps(["nrm_carrier_flightdeck_EH_050", "nrm_carrier_flightdeck_AH_040", "nrm_carrier_flightdeck_AHL_030"]) if sclass == "CV" else ps(["nrm_carrier_flightdeck_AHL_030", "nrm_carrier_flightdeck_AHL_025"]),
+            "fixed_ship_flightdeck_slot": ps(["nrm_carrier_flightdeck_EH_050", "nrm_carrier_flightdeck_AH_040"]),
         }
     if sclass in ("CA", "CL"):
         return {
-            "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_cruiser_3", "nrm_ship_hullform_cruiser_2"]),
+            "fixed_ship_hullform_slot": ps([f"nrm_ship_hullform_cruiser_{tier}", "nrm_ship_hullform_cruiser_3", "nrm_ship_hullform_cruiser_2"]),
             "fixed_ship_engine_slot": ps(["nrm_cruiser_engine_S2_080", "nrm_cruiser_engine_S2_060", "nrm_cruiser_engine_S1_060"]),
             "fixed_ship_armor_layout_slot": ps(["nrm_armour_layout_3", "nrm_armour_layout_2", "nrm_armour_layout_1"]),
             "fixed_ship_armor_slot": ps(["nrm_cruiser_armour_04_2", "nrm_cruiser_armour_04_1"]),
@@ -938,20 +1389,30 @@ def build_ship_modules_for_class(refs: dict, sclass: str) -> dict[str, str]:
             "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
             "fixed_ship_battery_slot": ps(["nrm_cruiser_battery_8_1_x08" if sclass == "CA" else "nrm_cruiser_battery_6_1_x08", "nrm_cruiser_battery_6_1_x06"]),
         }
-    if sclass in ("DD", "DE"):
+    if sclass == "DE":
         return {
-            "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_destroyer_escort_2", "nrm_ship_hullform_destroyer_2"]) if sclass == "DE" else ps(["nrm_ship_hullform_destroyer_3", "nrm_ship_hullform_destroyer_2"]),
-            "fixed_ship_engine_slot": ps(["nrm_destroyer_engine_S2_040", "nrm_destroyer_engine_S2_020", "nrm_destroyer_engine_S2_003"]),
+            "fixed_ship_hullform_slot": ps([f"nrm_ship_hullform_destroyer_escort_{tier}", "nrm_ship_hullform_destroyer_escort_2"]),
+            "fixed_ship_engine_slot": ps(["nrm_destroyer_engine_S2_012", "nrm_destroyer_engine_S2_010", "nrm_destroyer_engine_S1_010"]),
+            "fixed_ship_subdivision_slot": ps(["nrm_subdivision_2", "nrm_subdivision_1"]),
+            "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_2", "nrm_damagecontrol_1"]),
+            "fixed_ship_range_slot": ps(["nrm_range_destroyer_2", "nrm_range_destroyer_1"]),
+            "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_2", "nrm_fire_control_1"]),
+            "fixed_ship_battery_slot": ps(["nrm_destroyer_battery_5_1_x2", "nrm_destroyer_battery_4_1_x3", "nrm_destroyer_battery_4_1_x2"]),
+        }
+    if sclass == "DD":
+        return {
+            "fixed_ship_hullform_slot": ps([f"nrm_ship_hullform_destroyer_{tier}", "nrm_ship_hullform_destroyer_3", "nrm_ship_hullform_destroyer_2"]),
+            "fixed_ship_engine_slot": ps(["nrm_destroyer_engine_S2_040", "nrm_destroyer_engine_S2_030", "nrm_destroyer_engine_S2_020"]),
             "fixed_ship_subdivision_slot": ps(["nrm_subdivision_2", "nrm_subdivision_1"]),
             "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_2", "nrm_damagecontrol_1"]),
             "fixed_ship_range_slot": ps(["nrm_range_destroyer_2", "nrm_range_destroyer_1"]),
             "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_2", "nrm_fire_control_1"]),
             "fixed_ship_battery_slot": ps(["nrm_destroyer_battery_5_1_x3", "nrm_destroyer_battery_5_1_x2"]),
         }
-    # SS
+    # SS (submarine_2/3/4 require submarine_engine_10..30!)
     return {
-        "fixed_ship_sub_hull_slot": ps(["nrm_submarine_hull_3", "nrm_submarine_hull_2"]),
-        "fixed_ship_engine_slot": ps(["nrm_submarine_engine_D2_006", "nrm_submarine_engine_D2_004"]),
+        "fixed_ship_sub_hull_slot": ps([f"nrm_submarine_hull_{tier}", "nrm_submarine_hull_3", "nrm_submarine_hull_2"]),
+        "fixed_ship_engine_slot": ps(["nrm_submarine_engine_D2_020", "nrm_submarine_engine_D2_016", "nrm_submarine_engine_D2_012"]),
         "fixed_ship_sonar_slot": ps(["nrm_submarine_sonar_2", "nrm_submarine_sonar_1"]),
         "fixed_ship_noise_slot": ps(["nrm_submarine_noise_1", "nrm_submarine_noise_0"]),
         "fixed_ship_subdivision_slot": ps(["nrm_subdivision_2", "nrm_subdivision_1"]),
@@ -984,7 +1445,10 @@ def chassis_krmod_economics(parent_arch: str, tag: str, flavor: dict, idx: int) 
         base_ic, steel, tprod, cr, rub = 3.75 + idx * 0.30, 5, 5, 0, 0
 
     ic_adj = round(base_ic + flavor["ic_delta"] * 0.35, 2)
-    rel_adj = round(max(0.72, min(0.92, 0.80 + flavor["rel_delta"])), 2)
+    # Match native BICE 12.10.1 heavy/late-war base chassis reliability (Tiger 0.95, Panther 0.88)
+    # so heavy turrets/guns/engines assemble to realistic 0.57-0.68 reliability instead of ~0.50.
+    heavy_rel_bonus = 0.08 if ("heavy" in parent_arch or "medium_advanced" in parent_arch) else (0.02 * min(3, idx))
+    rel_adj = round(max(0.72, min(0.93, 0.80 + flavor["rel_delta"] + heavy_rel_bonus)), 2)
 
     parts = [f"steel = {steel}", f"tank_production = {tprod}"]
     if cr > 0:
@@ -1180,11 +1644,34 @@ bicekr_ready_heavy_armor = {{
         is_tracer = cal >= 75
         apcbc_id = f"bicekr_ammo_apcbc_{suffix}"
         aphe_id = f"bicekr_ammo_aphe_{suffix}"
-        apcbc_ap = round(max(6.0, g["ap"] * 1.12), 1)
-        apcbc_ha = round(max(0.35, g["ha"] * 0.11), 3)
-        aphe_ap = round(max(5.0, g["ap"] * 0.96), 1)
-        aphe_sa = round(max(0.45, g["sa"] * 0.13), 3)
-        aphe_ha = round(max(0.28, g["ha"] * 0.08), 3)
+
+        # Calibrated strictly BELOW BICE 12.10.1 tungsten APCR (0 power creep for 0 tungsten!):
+        # - APCBC: <= 55% of tungsten APCR hard_attack, <= 50% of APCR penetration gain over bare gun
+        # - APHE:  <= 35% of tungsten APCR hard_attack, <= 25% of APCR penetration gain, +7.5% soft_attack
+        gun_ap = float(g["ap"])
+        gun_ha = float(g["ha"])
+        gun_sa = float(g["sa"])
+        nat_apcr_ha = float(g.get("native_apcr_ha", 0.0))
+        nat_apcr_ap = float(g.get("native_apcr_ap", 0.0))
+
+        raw_apcbc_ha = max(0.18, gun_ha * 0.055)
+        raw_apcbc_ap = max(6.0, gun_ap * 1.12)
+        raw_aphe_ha = max(0.12, gun_ha * 0.035)
+        raw_aphe_ap = max(5.5, gun_ap * 1.04)
+        raw_aphe_sa = max(0.22, gun_sa * 0.075)
+
+        if nat_apcr_ha > 0:
+            raw_apcbc_ha = min(raw_apcbc_ha, nat_apcr_ha * 0.55)
+            raw_aphe_ha = min(raw_aphe_ha, nat_apcr_ha * 0.35)
+        if nat_apcr_ap > gun_ap:
+            raw_apcbc_ap = min(raw_apcbc_ap, gun_ap + (nat_apcr_ap - gun_ap) * 0.50)
+            raw_aphe_ap = min(raw_aphe_ap, gun_ap + (nat_apcr_ap - gun_ap) * 0.25)
+
+        apcbc_ap = round(raw_apcbc_ap, 1)
+        apcbc_ha = round(raw_apcbc_ha, 3)
+        aphe_ap = round(raw_aphe_ap, 1)
+        aphe_sa = round(raw_aphe_sa, 3)
+        aphe_ha = round(raw_aphe_ha, 3)
 
         ammo_mod_lines.append(f"""\t{apcbc_id} = {{ # {cal}mm APCBC{"-T" if is_tracer else ""} (0 Tungsten)
 		category = {acat}
@@ -1373,7 +1860,7 @@ bicekr_ready_heavy_armor = {{
             sprite = f"GFX_bicekr_sub_{sid}"
             art_manifest.append({"sprite": sprite, "file": f"gfx/interface/technologies/bicekr_sub_{sid}.dds", "kind": icon_kind, "nation": tag})
 
-            mcat, add_s, mul_s, extra = subsystem_module_spec(icon_kind)
+            mcat, add_s, mul_s, extra = subsystem_module_spec(icon_kind, yr)
             extra_line = f"\n\t\t{extra}" if extra else ""
             sub_mod_lines.append(f"""\t{mod_id} = {{
 		abbreviation = "{tag[:2]}"
@@ -1453,11 +1940,14 @@ bicekr_ready_heavy_armor = {{
             v_eng = resolve_engine(refs, eng)
             v_trans = pick_valid_tank_mod(refs, trans, ["trm_transmission_differential_front", "trm_transmission_brake_front"])
             v_susp = pick_valid_tank_mod(refs, susp, ["trm_suspension_spring_leaf"])
-            v_tur = resolve_turret_for_chassis(refs, parent_arch)
+            v_tur, v_tur_cat, v_tur_const = resolve_turret_and_const(refs, parent_arch, v_gun, tag)
+            v_arm_des, v_erg = resolve_class_armor_design_and_ergonomics(parent_arch)
             v_ammo = f"bicekr_ammo_apcbc_{v_gun.replace('trm_weapon_', '', 1)}" if v_gun in tank_gun_set else "empty"
             valid_sprite = resolve_valid_3d_sprite(parent_arch)
+            manpower_val = 1 if _chassis_class_tier(parent_arch) == "light" else 2
 
             base_ic, base_rel, res_str = chassis_krmod_economics(parent_arch, tag, flavor, idx)
+            slots_block = build_chassis_module_slots(parent_arch, tag, v_tur_cat, v_eng, v_arm)
 
             chassis_lines.append(f"""\t{eq_id} = {{
 		abbreviation = "{tag}"
@@ -1469,17 +1959,27 @@ bicekr_ready_heavy_armor = {{
 		sprite = {valid_sprite}
 		build_cost_ic = {base_ic}
 		reliability = {base_rel}
+		hardness = 0.5
+		armor_value = 0
+		manpower = {manpower_val}
 		resources = {{ {res_str} }}
-		module_slots = inherit
+{slots_block}
 		default_modules = {{
 			fixed_trm_tank_turret_slot = {v_tur}
 			fixed_trm_tank_main_gun_slot = {v_gun}
 			fixed_trm_tank_ammunition_slot = {v_ammo}
 			fixed_trm_tank_engine_slot = {v_eng}
 			fixed_trm_tank_transmission_slot = {v_trans}
+			fixed_trm_tank_gearbox_slot = trm_gearbox_standard
 			fixed_trm_tank_suspension_slot = {v_susp}
 			fixed_trm_tank_armor_thickness_slot = {v_arm}
+			fixed_trm_tank_armor_design_slot = {v_arm_des}
+			fixed_trm_tank_armor_distribution_slot = trm_armour_distribution_front
+			fixed_trm_tank_armor_construction_slot = trm_armour_construction_welded
+			fixed_trm_tank_armor_construction_turret_slot = {v_tur_const}
 			fixed_trm_tank_radio_slot = {v_rad}
+			fixed_trm_tank_ergonomics_slot = {v_erg}
+			fixed_trm_tank_construction_slot = trm_tank_construction_standard
 		}}
 	}}""")
 
@@ -1523,9 +2023,16 @@ bicekr_ready_heavy_armor = {{
 			fixed_trm_tank_ammunition_slot = {v_ammo}
 			fixed_trm_tank_engine_slot = {v_eng}
 			fixed_trm_tank_transmission_slot = {v_trans}
+			fixed_trm_tank_gearbox_slot = trm_gearbox_standard
 			fixed_trm_tank_suspension_slot = {v_susp}
 			fixed_trm_tank_armor_thickness_slot = {v_arm}
+			fixed_trm_tank_armor_design_slot = {v_arm_des}
+			fixed_trm_tank_armor_distribution_slot = trm_armour_distribution_front
+			fixed_trm_tank_armor_construction_slot = trm_armour_construction_welded
+			fixed_trm_tank_armor_construction_turret_slot = {v_tur_const}
 			fixed_trm_tank_radio_slot = {v_rad}
+			fixed_trm_tank_ergonomics_slot = {v_erg}
+			fixed_trm_tank_construction_slot = trm_tank_construction_standard
 		}}
 	}}
 }}""")
@@ -1549,7 +2056,11 @@ bicekr_ready_heavy_armor = {{
     sub_mod_lines.append("}\n")
     chassis_lines.append("}\n")
     write_txt("common/units/equipment/modules/bicekr_armor_modules.txt", "\n".join(sub_mod_lines))
-    write_txt("common/units/equipment/bicekr_tank_chassis.txt", "\n".join(chassis_lines))
+    # Write with `zz_` prefix so HOI4 always loads our child chassis AFTER `trm_tank_*.txt` and `trm_tank_variants.txt`
+    old_chs = root / "common/units/equipment/bicekr_tank_chassis.txt"
+    if old_chs.exists():
+        old_chs.unlink()
+    write_txt("common/units/equipment/zz_bicekr_tank_chassis.txt", "\n".join(chassis_lines))
     write_txt("common/scripted_effects/bicekr_htd_armor_effects.txt", "\n".join(htd_lines))
 
     # ------------------------------------------------------------------
@@ -1593,10 +2104,11 @@ bicekr_ready_heavy_armor = {{
             art_manifest.append({"sprite": eq_sprite, "file": f"gfx/interface/equipment/bicekr_ship_{sid}.dds", "kind": f"ship_{sclass}", "nation": tag})
 
             ship_ic, ship_res = ship_krmod_economics(sclass, tag)
+            ship_arch_root = resolve_ship_archetype_root(hull_arch)
             nav_hull_lines.append(f"""\t{eq_id} = {{
 		abbreviation = "{sclass}"
 		year = {syr}
-		archetype = {hull_arch}
+		archetype = {ship_arch_root}
 		parent = {hull_arch}
 		priority = 120
 		build_cost_ic = {ship_ic}
@@ -1604,7 +2116,7 @@ bicekr_ready_heavy_armor = {{
 		module_slots = inherit
 	}}""")
 
-            smods = build_ship_modules_for_class(refs, sclass)
+            smods = build_ship_modules_for_class(refs, sclass, hull_arch)
             mod_block = "\n".join(f"\t\t\t{k} = {v}" for k, v in smods.items())
             hsd_lines.append(f"""{effect_id} = {{
 	create_equipment_variant = {{
@@ -1630,7 +2142,7 @@ bicekr_ready_heavy_armor = {{
             sprite = f"GFX_bicekr_nav_{nid}"
             art_manifest.append({"sprite": sprite, "file": f"gfx/interface/technologies/bicekr_nav_{nid}.dds", "kind": f"naval_{role_kind}", "nation": tag})
 
-            ncat, nadd, nmul = naval_module_spec(role_kind)
+            ncat, nadd, nmul = naval_module_spec(role_kind, yr)
             nav_mod_lines.append(f"""\t{mod_id} = {{
 		abbreviation = "{tag[:2]}"
 		category = {ncat}
@@ -1697,7 +2209,11 @@ bicekr_ready_heavy_armor = {{
     nav_hull_lines.append("}\n")
     nav_tech_lines.append("}\n")
     write_txt("common/units/equipment/modules/bicekr_ship_modules.txt", "\n".join(nav_mod_lines))
-    write_txt("common/units/equipment/bicekr_ship_hulls.txt", "\n".join(nav_hull_lines))
+    # Write with `zz_` prefix so HOI4 always loads our ship hulls AFTER `nrm_ship_hull_*.txt`
+    old_hull = root / "common/units/equipment/bicekr_ship_hulls.txt"
+    if old_hull.exists():
+        old_hull.unlink()
+    write_txt("common/units/equipment/zz_bicekr_ship_hulls.txt", "\n".join(nav_hull_lines))
     write_txt("common/technologies/bicekr_naval_10nations.txt", "\n".join(nav_tech_lines))
     write_txt("common/scripted_effects/bicekr_hsd_naval_effects.txt", "\n".join(hsd_lines))
     write_txt("common/synchronized_dynamic_tokens/bicekr_tokens.txt", "\n".join(tok_lines) + "\n")
@@ -1747,15 +2263,17 @@ bicekr_ready_heavy_armor = {{
   - 全部近距支援火炮 / 榴弹炮 / 突击炮（`trm_weapon_c_cs`）
   - 全部防空炮（`trm_weapon_aa`）
   - 反坦克步枪与野战炮 / 锥膛特种炮（`EW141`、`20mm AT-Rifle`、`88mm 25-pdr`、`sPzB 41`、`PaK 41`）
-- **弹药类型（0 钨消耗）**：
-  - **APCBC / APCBC-T**（口径 ≥ 75mm 自动带曳光 `-T`）：侧重转正与中远距离穿深（`ap_attack ×1.12`，`tungsten = 0`）。
-  - **APHE / APHE-I**（口径 ≥ 75mm 自动带燃烧 `-I`）：侧重击穿后破片杀伤（`soft_attack +13%`，`ap_attack ×0.96`，`tungsten = 0`）。
+- **弹药类型（0 钨消耗，严格低于 BICE 钨芯 APCR，零数值膨胀）**：
+  - **APCBC / APCBC-T**（口径 ≥ 75mm 自动带曳光 `-T`）：侧重转正与中远距离穿深（穿深增益不超过原生钨芯 APCR 的 50%，对甲攻击不超过原生 APCR 的 55%，`tungsten = 0`，`+0.8% IC`）。
+  - **APHE / APHE-I**（口径 ≥ 75mm 自动带燃烧 `-I`）：侧重击穿后破片杀伤（`soft_attack +7.5%`，穿深增益不超过 APCR 的 25%，对甲攻击不超过 APCR 的 35%，`tungsten = 0`，`+1.0% IC`）。
 - 共生成 **{ammo_count} 个弹药模块**（`common/units/equipment/modules/bicekr_ammo_modules.txt`）与 **{ammo_tech_count} 项国家弹药解锁科技**（`common/technologies/bicekr_ammo_basic.txt`）。
 - 对原本缺少弹药槽的 **{len(refs['ammo_slot_patches'])} 门坦克主炮**，由 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 记录并在本地集成构建时安全注入。
 """)
 
     armor_rows = "\n".join(
-        f"| `{', '.join(n['tags'])}` | {n['name_zh']} | `{n['folder']}` | `x={n['x_base']}/{n['x_base']+4}` | {len(n['subsystems'])} | {len(n['chassis'])} |"
+        f"| `{', '.join(n['tags'])}` | {n['name_zh']} | `{n['folder']}` | `x={n['x_base']}/{n['x_base']+4}/{n['x_base']+8}` | {len(n['subsystems'])} | {len(n['chassis'])} |"
+        if n["tag"] == "RUS"
+        else f"| `{', '.join(n['tags'])}` | {n['name_zh']} | `{n['folder']}` | `x={n['x_base']}/{n['x_base']+4}` | {len(n['subsystems'])} | {len(n['chassis'])} |"
         for n in NATIONS
     )
     write_txt("docs/03_ARMOR_10NATIONS_SPEC.md", f"""# 十国特色装甲谱系与 HTD 规范（现代 Kaiserreich 1.5+ TAG）
@@ -1765,9 +2283,9 @@ bicekr_ready_heavy_armor = {{
 {armor_rows}
 
 ## 关键工程与考据约束
-- **严格年代单调（0 年代倒挂）**：所有十国子系统与底盘科技链按 `start_year` 升序排列；俄国 `V-2` 柴油机（1939，受哈尔科夫 `221` 州 / `date > 1941.6.1` / `55+` 军工原生条件门控）作为 `1937` 克里斯蒂悬挂的独立支线，不再卡死后续科技。
-- **有效 3D 兵模与国别资源分化**：全部 44 底盘使用合法 HOI4 3D `sprite`（`light_armor`/`medium_armor`/`heavy_armor`），并按 KR 国情设定 `build_cost_ic`/`reliability`/`resources`（如 `FRA` 0 铬高铝、`ENG` 高可靠 0 铬、`RUS` 低成本宽履带）。
-- **子系统按功能分化**：60 个特色模块按引擎（汽油/风冷柴油）、传动、悬挂、无线电、垂稳、光学、自动装弹、火炮升级、两栖、冶金与铸甲分设独立属性。
+- **严格年代单调（0 年代倒挂）**：所有十国子系统与底盘科技链按 `start_year` 升序排列；俄国 `V-2` 柴油机（1939，位于旁侧支线 `x=39, y=2`，受哈尔科夫 `221` 州 / `date > 1941.6.1` / `1940 + assembly_line_production` 原生条件门控）不再卡死后续科技。
+- **100% 可装槽底盘与完整 14 槽 HTD**：所有 44 项底盘置于 `zz_bicekr_tank_chassis.txt`（严格晚于 `trm_tank_*.txt` 与 `trm_tank_variants.txt` 加载），完整填充 `turret`/`hull_mg`/`engine`/`armor_thickness`/`armor_design` 槽位与合法 3D `sprite`，全部 44 套 HTD 配齐真实炮塔/战斗室及全部 14 项必填 TRM 槽位。
+- **60 项特色子系统 100% 映射 BICE `12.10.1` 真实 TRM 槽位**：全部模块按无线电（`trm_radio`）、悬挂（`trm_suspension_*`）、传动（`trm_transmission_*` 含变速箱透传）、装甲工艺（`trm_armour_construction_*`）、产线标准（`trm_tank_construction_*`）与通用特装槽（`trm_special_*`）精准挂载，零原生 `tank_special_module` 不可装槽缺陷。
 """)
 
     nav_rows = "\n".join(
@@ -1788,7 +2306,7 @@ bicekr_ready_heavy_armor = {{
 
 ## 实现文件
 - [bicekr_ship_modules.txt](../common/units/equipment/modules/bicekr_ship_modules.txt)
-- [bicekr_ship_hulls.txt](../common/units/equipment/bicekr_ship_hulls.txt)
+- [zz_bicekr_ship_hulls.txt](../common/units/equipment/zz_bicekr_ship_hulls.txt)
 - [bicekr_naval_10nations.txt](../common/technologies/bicekr_naval_10nations.txt)
 - [bicekr_hsd_naval_effects.txt](../common/scripted_effects/bicekr_hsd_naval_effects.txt)
 """)

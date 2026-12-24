@@ -21,6 +21,6 @@
 
 ## 实现文件
 - [bicekr_ship_modules.txt](../common/units/equipment/modules/bicekr_ship_modules.txt)
-- [bicekr_ship_hulls.txt](../common/units/equipment/bicekr_ship_hulls.txt)
+- [zz_bicekr_ship_hulls.txt](../common/units/equipment/zz_bicekr_ship_hulls.txt)
 - [bicekr_naval_10nations.txt](../common/technologies/bicekr_naval_10nations.txt)
 - [bicekr_hsd_naval_effects.txt](../common/scripted_effects/bicekr_hsd_naval_effects.txt)

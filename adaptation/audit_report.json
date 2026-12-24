@@ -1,6 +1,6 @@
 {
-  "audit_mode": "offline_snapshot",
-  "syntax_files_checked": 33,
+  "audit_mode": "live_bice_12_10_1",
+  "syntax_files_checked": 34,
   "yml_files_checked": 2,
   "modules": 338,
   "equipments": 84,
