@@ -7,7 +7,7 @@
 |---|---:|
 | 语法大括号检查文件数（`.txt`/`.gfx`/`.gui`） | 25 |
 | 本地化 BOM 检查文件数（`.yml`） | 2 |
-| 新增模块数（`equipment_modules`） | 462 |
+| 新增模块数（`equipment_modules`） | 338 |
 | 新增底盘/船体数（`equipments`） | 84 |
 | 新增科技数（`technologies`） | 178 |
 | HTD / HSD 史实预设数（`create_equipment_variant`） | 84 |

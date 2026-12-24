@@ -47,6 +47,24 @@ def read_bice(rel: str) -> str:
 # ---------------------------------------------------------------------------
 # 1. Load live BICE 12.10.1 reference IDs for guaranteed zero broken refs
 # ---------------------------------------------------------------------------
+EXCLUDED_NON_TANK_WEAPONS = {
+    "trm_weapon_ac_ger_8_ew141",       # 7.92mm heavy MG/AT rifle
+    "trm_weapon_c_gen_20_atr",         # 20mm AT rifle
+    "trm_weapon_c_eng_88_25pdr",       # 25-pdr field artillery howitzer
+    "trm_weapon_c_ger_28_spzb41",      # squeeze-bore tungsten AT gun
+    "trm_weapon_c_ger_42_pak41",       # squeeze-bore tungsten AT gun
+}
+
+
+def is_tank_main_gun(wid: str, gcat: str) -> bool:
+    """Only direct-fire tank main guns (and 20mm tank autocannons); exclude artillery/howitzers/CS/AA/AT-rifles."""
+    if wid in EXCLUDED_NON_TANK_WEAPONS:
+        return False
+    if gcat in ("trm_weapon_c_cs", "trm_weapon_aa"):
+        return False
+    return gcat in ("trm_weapon_c", "trm_weapon_ac")
+
+
 def load_bice_refs():
     tm = read_bice("common/units/equipment/modules/00_tank_modules.txt")
     sm = read_bice("common/units/equipment/modules/00_ship_modules.txt")
@@ -54,8 +72,9 @@ def load_bice_refs():
     tank_mod_ids = set(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", tm, flags=re.M))
     ship_mod_ids = set(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", sm, flags=re.M))
 
-    # Extract every main tank weapon and its ammo slot status / stats
+    # Extract tank main guns ONLY (exclude CS/howitzers/artillery, AA guns, AT rifles)
     guns = []
+    excluded_guns = []
     ammo_slot_patches = []
     for m in re.finditer(r"^\t(trm_weapon_(?:aa_)?(?:ac|c)_[a-zA-Z0-9_]+)\s*=\s*\{", tm, flags=re.M):
         wid = m.group(1)
@@ -74,6 +93,12 @@ def load_bice_refs():
                     end = j + 1
                     break
         blk = tm[i:end]
+
+        wg_m = re.search(r"\bgui_category\s*=\s*([a-zA-Z0-9_]+)", blk)
+        wgcat = wg_m.group(1) if wg_m else ""
+        if not is_tank_main_gun(wid, wgcat):
+            excluded_guns.append((wid, wgcat))
+            continue
 
         m2 = re.match(r"trm_weapon_(aa_)?(ac|c)_([a-z]+)_(\d+)_(.+)", wid)
         if not m2:
@@ -141,6 +166,7 @@ def load_bice_refs():
 
     return {
         "guns": guns,
+        "excluded_guns": excluded_guns,
         "ammo_slot_patches": ammo_slot_patches,
         "tank_mod_ids": tank_mod_ids,
         "ship_mod_ids": ship_mod_ids,
@@ -382,7 +408,7 @@ NATIONS = [
         ],
         "chassis": [
             ("ita_kr_m15_42", "trm_medium_tank_chassis", "M15/42 菲亚特改进中坦", "M15/42 Fiat Improved Medium", 1941, "trm_armour_050", "trm_weapon_c_ita_47_m38", "trm_radio_2", "trm_engine_G1_0200", "trm_transmission_differential_front", "trm_suspension_spring_leaf"),
-            ("ita_kr_p40", "trm_heavy_tank_chassis", "P26/40 安萨尔多重中坦", "P26/40 Ansaldo Heavy-Medium", 1943, "trm_armour_060", "trm_weapon_c_ita_75_m34", "trm_radio_2", "trm_engine_D1_0350", "trm_transmission_differential_front", "trm_suspension_spring_leaf"),
+            ("ita_kr_p40", "trm_heavy_tank_chassis", "P26/40 安萨尔多重中坦", "P26/40 Ansaldo Heavy-Medium", 1943, "trm_armour_060", "trm_weapon_c_ita_75_msf", "trm_radio_2", "trm_engine_D1_0350", "trm_transmission_differential_front", "trm_suspension_spring_leaf"),
             ("ita_kr_semovente_75", "trm_medium_tank_assault_gun_chassis", "Semovente 75/34 突击炮", "Semovente da 75/34", 1942, "trm_armour_060", "trm_weapon_c_ita_75_m34", "trm_radio_2", "trm_engine_G1_0200", "trm_transmission_differential_front", "trm_suspension_spring_leaf"),
             ("ita_kr_semovente_90", "trm_medium_tank_destroyer_chassis", "Semovente 90/53 歼击车", "Semovente da 90/53 TD", 1942, "trm_armour_050", "trm_weapon_c_ita_90_m39", "trm_radio_2", "trm_engine_G1_0200", "trm_transmission_differential_front", "trm_suspension_spring_leaf"),
         ],
@@ -502,7 +528,7 @@ NATIONS = [
         ],
         "chassis": [
             ("jap_emp_chihe", "trm_medium_tank_chassis", "一式中战车 奇黑型", "Type 1 Chi-He Medium", 1941, "trm_armour_050", "trm_weapon_c_jap_47_type1", "trm_radio_2", "trm_engine_D1_0250", "trm_transmission_differential_front", "trm_suspension_spring_coil"),
-            ("jap_emp_chinu", "trm_medium_tank_chassis", "三式中战车 奇努型", "Type 3 Chi-Nu Medium", 1943, "trm_armour_060", "trm_weapon_c_jap_75_type99", "trm_radio_2", "trm_engine_D1_0250", "trm_transmission_differential_front", "trm_suspension_spring_coil"),
+            ("jap_emp_chinu", "trm_medium_tank_chassis", "三式中战车 奇努型", "Type 3 Chi-Nu Medium", 1943, "trm_armour_060", "trm_weapon_c_jap_75_type3", "trm_radio_2", "trm_engine_D1_0250", "trm_transmission_differential_front", "trm_suspension_spring_coil"),
             ("jap_emp_chito", "trm_medium_advanced_tank_chassis", "四式中战车 奇托型", "Type 4 Chi-To Advanced", 1944, "trm_armour_075", "trm_weapon_c_jap_75_type5", "trm_radio_3", "trm_engine_D1_0400", "trm_transmission_double_differential_front", "trm_suspension_spring_coil"),
             ("jap_emp_kami", "trm_amph_tank_chassis", "特二式内火艇 卡米", "Type 2 Ka-Mi Amphibious", 1942, "trm_armour_020", "trm_weapon_c_jap_37_type1", "trm_radio_2", "trm_engine_D1_0120", "trm_transmission_differential_front", "trm_suspension_spring_coil"),
         ],
@@ -1045,7 +1071,8 @@ bicekr_fra_has_zero_cr_armor = {
             v_trans = pick_valid_tank_mod(refs, trans, ["trm_transmission_differential_front", "trm_transmission_brake_front"])
             v_susp = pick_valid_tank_mod(refs, susp, ["trm_suspension_spring_leaf"])
             v_tur = resolve_turret_for_chassis(refs, parent_arch)
-            v_ammo = f"bicekr_ammo_apcbc_{v_gun.replace('trm_weapon_', '', 1)}"
+            tank_gun_set = {g["weapon_id"] for g in refs["guns"]}
+            v_ammo = f"bicekr_ammo_apcbc_{v_gun.replace('trm_weapon_', '', 1)}" if v_gun in tank_gun_set else "empty"
 
             htd_lines.append(f"""\tcreate_equipment_variant = {{
 		name = "{cen}"
@@ -1294,19 +1321,23 @@ bicekr_fra_has_zero_cr_armor = {
 ## 关键架构变更
 1. **`research_cost` 天数制**：`12.10.1` 将 `RESEARCH_BASE_DAYS = 100`，所有科技成本改为真实基础天数（例如 `78–215` 天），严禁沿用 `12.4.0` 的 `0.8–1.6` 系数。
 2. **零侵入 Overlay 设计**：本仓库不复制 `00_tank_modules.txt`（909 KB）、`00_ship_modules.txt`（1.4 MB）等巨型原版文件；全部新增模块、科技、底盘、船体均通过独立 `bicekr_*.txt` 文件挂载。
-3. **火炮弹药槽补丁合约**：`12.10.1` 的 176 门主炮中仅 77 门自带 `fixed_trm_tank_ammunition_slot`（法国公社全部 13 门均缺失）。`tools/build_integrated_mod.py` 读取 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 自动为缺失的 {len(refs['ammo_slot_patches'])} 门火炮幂等注入弹药槽。
+3. **坦克主炮弹药槽补丁合约**：`12.10.1` 共筛选出 **{len(refs['guns'])} 门坦克主炮**（排除 {len(refs['excluded_guns'])} 门近距支援榴弹炮/突击炮/防空炮/野战炮/反坦克步枪）。`tools/build_integrated_mod.py` 读取 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 自动为其中缺失弹药槽的 **{len(refs['ammo_slot_patches'])} 门坦克主炮** 幂等注入弹药槽。
 4. **像素级零重叠坐标规划**：所有 `bicekr_*` 科技启用 `force_use_small_tech_layout = yes`（`72×72 px`），并放置在原生文件夹 `max_x + 4` 之外，`dx >= 4`（`280 px`）或 `dy >= 2`（`140 px`）。
 """)
 
-    write_txt("docs/02_AMMO_SYSTEM_SPEC.md", f"""# 全口径基础弹药系统规范（APCBC / APHE）
+    write_txt("docs/02_AMMO_SYSTEM_SPEC.md", f"""# 坦克主炮基础弹药系统规范（APCBC / APHE）
 
-## 设计原则
-- 对 `BICE 12.10.1` 中 **全部 {len(refs['guns'])} 门坦克主炮** 自动配发两种零钨消耗基础弹药：
+## 适用范围（仅坦克主炮，不含火炮）
+- **纳入范围**：`BICE 12.10.1` 中 **全部 {len(refs['guns'])} 门坦克主炮**（`trm_weapon_c` 直射坦克炮与 20mm 轻坦机炮 `trm_weapon_ac`）。
+- **明确排除（共 {len(refs['excluded_guns'])} 门）**：
+  - 全部近距支援火炮 / 榴弹炮 / 突击炮（`trm_weapon_c_cs`，如 `StuH 42/43`、`RW 61`、`ML-20`、`M-30`、`95mm Howitzer`、`105mm M4`、`75/18` 等）
+  - 全部防空炮（`trm_weapon_aa`）
+  - 反坦克步枪与野战炮 / 锥膛特种炮（`EW141`、`20mm AT-Rifle`、`88mm 25-pdr`、`sPzB 41`、`PaK 41`）
+- **弹药类型（0 钨消耗）**：
   - **APCBC / APCBC-T**（口径 ≥ 75mm 自动带曳光 `-T`）：侧重转正与中远距离穿深（`ap_attack ×1.12`，`tungsten = 0`）。
   - **APHE / APHE-I**（口径 ≥ 75mm 自动带燃烧 `-I`）：侧重击穿后破片杀伤（`soft_attack +13%`，`ap_attack ×0.96`，`tungsten = 0`）。
 - 共生成 **{ammo_count} 个弹药模块**（`common/units/equipment/modules/bicekr_ammo_modules.txt`）与 **{ammo_tech_count} 项国家弹药解锁科技**（`common/technologies/bicekr_ammo_basic.txt`）。
-- 与 `12.10.1` 原生 `APCR` / `HEAT` 弹药共用相同 `category` 与 `gui_category`，可在设计器同一 `fixed_trm_tank_ammunition_slot` 中自由切换。
-- 对原本缺少弹药槽的 **{len(refs['ammo_slot_patches'])} 门火炮**（含 `FRA` 全部 13 门、`AUS/CZE` 等），由 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 记录并在本地集成构建时自动注入。
+- 对原本缺少弹药槽的 **{len(refs['ammo_slot_patches'])} 门坦克主炮**（含 `FRA` 全部 13 门、`AUS/CZE`、`USA`、`ENG`、`RUS`、`JAP` 等），由 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 记录并在本地集成构建时自动注入。
 """)
 
     armor_rows = "\n".join(
@@ -1364,7 +1395,8 @@ bicekr_fra_has_zero_cr_armor = {
 """)
 
     print("=== BUILD SUMMARY ===")
-    print(f"  Guns scanned (BICE 12.10.1): {len(refs['guns'])}")
+    print(f"  Tank main guns included: {len(refs['guns'])}")
+    print(f"  Artillery/CS/AA/AT-rifle excluded: {len(refs['excluded_guns'])}")
     print(f"  Guns needing ammo-slot patch: {len(refs['ammo_slot_patches'])}")
     print(f"  Ammo modules generated: {ammo_count} (0 tungsten)")
     print(f"  Ammo techs generated: {ammo_tech_count}")

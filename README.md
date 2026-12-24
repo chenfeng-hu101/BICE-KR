@@ -14,9 +14,9 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 扫描 `BICE 12.10.1` 坦克主炮数 | 176（其中 99 门记录于弹药槽自动补丁清单） |
-| 全口径基础弹药模块（APCBC/APCBC-T & APHE/APHE-I，0 钨） | 352 |
-| 新增模块总数（弹药 + 装甲子系统 + 海军模块） | 462 |
+| 扫描并纳入 `BICE 12.10.1` 坦克主炮数 | 114（排除 62 门火炮/榴弹炮/防空炮/反坦克步枪，59 门记录于弹药槽自动补丁清单） |
+| 坦克主炮基础弹药模块（APCBC/APCBC-T & APHE/APHE-I，0 钨） | 228 |
+| 新增模块总数（弹药 + 装甲子系统 + 海军模块） | 338 |
 | 新增底盘 / 船体（`equipments`） | 84（44 坦克底盘 + 40 舰艇船体） |
 | 新增科技（`technologies`，含天数制 `research_cost`） | 178（24 弹药 + 60 装甲子系统 + 44 底盘 + 50 海军） |
 | HTD / HSD 史实预设（`create_equipment_variant`） | 84（44 坦克 + 40 舰艇） |
@@ -48,7 +48,7 @@ python tools/generate_art.py
 # 运行完整静态审核与像素级科技树重叠校验
 python tools/audit_bice_kr.py
 
-# 本地合成 BICE 12.10.1 + BICE-KR（并自动注入 99 门缺失火炮弹药槽）
+# 本地合成 BICE 12.10.1 + BICE-KR（并自动注入 59 门缺失坦克主炮弹药槽）
 python tools/build_integrated_mod.py --out "E:/SteamLibrary/mod_projects/BICE-KR_local_test"
 ```
 
