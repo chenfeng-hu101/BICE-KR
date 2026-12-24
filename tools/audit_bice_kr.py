@@ -86,14 +86,21 @@ def load_bice_ids():
     for p in (BICE / "common" / "technologies").glob("*.txt"):
         txt = p.read_text(encoding="utf-8-sig", errors="replace")
         b_techs.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M))
-    return b_mods, b_eqs, b_techs
+    b_units = set()
+    for p in (BICE / "common" / "units").glob("*.txt"):
+        txt = p.read_text(encoding="utf-8-sig", errors="replace")
+        b_units.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M))
+    b_tech_cats = set()
+    tt = (BICE / "common" / "technology_tags" / "00_technology.txt").read_text(encoding="utf-8-sig", errors="replace")
+    b_tech_cats.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*$", tt, flags=re.M))
+    return b_mods, b_eqs, b_techs, b_units, b_tech_cats
 
 
 def main():
     errors = []
     warnings = []
 
-    b_mods, b_eqs, b_techs = load_bice_ids()
+    b_mods, b_eqs, b_techs, b_units, b_tech_cats = load_bice_ids()
     native_bounds = json.loads(BOUNDS_PATH.read_text(encoding="utf-8"))
 
     # 1. Brace balance
@@ -142,6 +149,20 @@ def main():
         if arch not in b_eqs and arch not in kr_eqs:
             errors.append(f"BAD_ARCHETYPE: {eid} -> {arch}")
 
+    # Check equipment `parent` and `default_modules`
+    for p in (ROOT / "common" / "units" / "equipment").glob("*.txt"):
+        txt = p.read_text(encoding="utf-8")
+        for eid, blk in extract_top_blocks(txt).items():
+            pm = re.search(r"\bparent\s*=\s*([a-zA-Z0-9_]+)", blk)
+            if pm and pm.group(1) not in b_eqs and pm.group(1) not in kr_eqs:
+                errors.append(f"BAD_EQ_PARENT: {eid} -> {pm.group(1)}")
+            dm = re.search(r"default_modules\s*=\s*\{([^}]*)\}", blk)
+            if dm:
+                for line in dm.group(1).splitlines():
+                    kv = re.match(r"\s*([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)", line)
+                    if kv and kv.group(2) not in (b_mods | set(kr_mods.keys()) | {"empty"}):
+                        errors.append(f"BAD_DEFAULT_MOD: {eid} {kv.group(1)}={kv.group(2)}")
+
     kr_techs = {}
     tech_meta = {}
     for p in (ROOT / "common" / "technologies").glob("*.txt"):
@@ -161,6 +182,12 @@ def main():
 
             em_m = re.search(r"enable_equipment_modules\s*=\s*\{([^}]*)\}", blk)
             mod_refs = em_m.group(1).split() if em_m else []
+
+            cm_m = re.search(r"categories\s*=\s*\{([^}]*)\}", blk)
+            cat_refs = cm_m.group(1).split() if cm_m else []
+            for cr in cat_refs:
+                if cr not in b_tech_cats:
+                    errors.append(f"BAD_TECH_CATEGORY: {tid} -> {cr}")
 
             tech_meta[tid] = {
                 "file": p.name,
@@ -254,6 +281,49 @@ def main():
                     if kv and kv.group(2) not in all_mods:
                         errors.append(f"BAD_VARIANT_MOD: {p.name} {kv.group(1)}={kv.group(2)}")
 
+    # 6b. AI Templates, AI Equipment & AI Strategy cross-checks
+    ai_tpl_units_checked = 0
+    for p in (ROOT / "common" / "ai_templates").glob("*.txt"):
+        txt = strip_comments(p.read_text(encoding="utf-8"))
+        for blk_m in re.finditer(r"(?:support|regiments)\s*=\s*\{([^}]*)\}", txt):
+            for line in blk_m.group(1).splitlines():
+                kv = re.match(r"\s*([a-zA-Z0-9_]+)\s*=\s*\d+", line)
+                if kv:
+                    ai_tpl_units_checked += 1
+                    if kv.group(1) not in b_units:
+                        errors.append(f"BAD_AI_TEMPLATE_UNIT: {p.name} -> {kv.group(1)}")
+
+    ai_eq_designs_checked = 0
+    for p in (ROOT / "common" / "ai_equipment").glob("*.txt"):
+        txt = strip_comments(p.read_text(encoding="utf-8"))
+        for tm in re.finditer(r"target_variant\s*=\s*\{", txt):
+            ai_eq_designs_checked += 1
+            i = tm.start()
+            depth = 0; started = False; end = len(txt)
+            for j in range(i, len(txt)):
+                if txt[j] == "{": depth += 1; started = True
+                elif txt[j] == "}":
+                    depth -= 1
+                    if started and depth == 0: end = j + 1; break
+            blk = txt[i:end]
+            t_m = re.search(r"\btype\s*=\s*([a-zA-Z0-9_]+)", blk)
+            if t_m and t_m.group(1) not in all_eqs:
+                errors.append(f"BAD_AI_EQ_TYPE: {p.name} -> {t_m.group(1)}")
+            mm = re.search(r"modules\s*=\s*\{([^}]*)\}", blk)
+            if mm:
+                for line in mm.group(1).splitlines():
+                    kv = re.match(r"\s*([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)", line)
+                    if kv and kv.group(2) not in all_mods:
+                        errors.append(f"BAD_AI_EQ_MOD: {p.name} {kv.group(1)}={kv.group(2)}")
+
+    ai_strat_checked = 0
+    for p in (ROOT / "common" / "ai_strategy").glob("*.txt"):
+        txt = strip_comments(p.read_text(encoding="utf-8"))
+        for vm in re.finditer(r"type\s*=\s*equipment_variant_production_factor\s+id\s*=\s*([a-zA-Z0-9_]+)", txt):
+            ai_strat_checked += 1
+            if vm.group(1) not in all_eqs:
+                errors.append(f"BAD_AI_STRAT_EQ: {p.name} -> {vm.group(1)}")
+
     # 7. Pixel-accurate tech-card overlap check (KR vs KR AND KR vs native BICE 12.10.1)
     by_folder = {}
     for tid, meta in tech_meta.items():
@@ -291,6 +361,9 @@ def main():
         "technologies": len(kr_techs),
         "variants": variant_count,
         "sprites": len(sprites),
+        "ai_template_units_checked": ai_tpl_units_checked,
+        "ai_equipment_designs_checked": ai_eq_designs_checked,
+        "ai_strategy_eq_refs_checked": ai_strat_checked,
         "folders_audited": len(by_folder),
         "overlaps": len(overlaps),
         "error_count": len(errors),
@@ -314,6 +387,9 @@ def main():
 | 新增科技数（`technologies`） | {len(kr_techs)} |
 | HTD / HSD 史实预设数（`create_equipment_variant`） | {variant_count} |
 | 注册精灵与 `.dds` 校验数 | {len(sprites)} |
+| AI 编制营连校验条目（`common/ai_templates/`） | {ai_tpl_units_checked} |
+| AI 舰船蓝图校验条目（`common/ai_equipment/`） | {ai_eq_designs_checked} |
+| AI 生产策略装备引用校验（`common/ai_strategy/`） | {ai_strat_checked} |
 | 审核科技树分页数 | {len(by_folder)} |
 | 像素级卡片重叠数（含 KR vs 原生宽卡最严校验） | **{len(overlaps)}** |
 | **总错误数（Errors）** | **{len(errors)}** |
@@ -330,7 +406,7 @@ def main():
     (ROOT / "docs" / "07_STATIC_AUDIT_REPORT.md").write_text(md, encoding="utf-8")
 
     print("=== STATIC AUDIT SUMMARY ===")
-    for k in ("syntax_files_checked", "yml_files_checked", "modules", "equipments", "technologies", "variants", "sprites", "folders_audited", "overlaps", "error_count"):
+    for k in ("syntax_files_checked", "yml_files_checked", "modules", "equipments", "technologies", "variants", "sprites", "ai_template_units_checked", "ai_equipment_designs_checked", "ai_strategy_eq_refs_checked", "folders_audited", "overlaps", "error_count"):
         print(f"  {k}: {report[k]}")
     if errors:
         print("ERRORS:")

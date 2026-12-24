@@ -34,6 +34,7 @@
 - [05_PORTING_AND_LOCALIZATION_STANDARDS.md](docs/05_PORTING_AND_LOCALIZATION_STANDARDS.md) — 移植、编码与本地化规范
 - [06_ART_GENERATION_MANIFEST.md](docs/06_ART_GENERATION_MANIFEST.md) — 美术原画与 `.dds` 图标生成清单
 - [07_STATIC_AUDIT_REPORT.md](docs/07_STATIC_AUDIT_REPORT.md) — 静态审核与像素级布局校验报告
+- [08_GLOBAL_SYSTEM_IMPACT_AUDIT.md](docs/08_GLOBAL_SYSTEM_IMPACT_AUDIT.md) — 全局系统联动审查报告（编制 / AI 刷兵 / 装备生产 / 国策加速卡 / MIO）
 
 早期考据蓝图归档于 `docs/reference/`。
 

@@ -655,6 +655,68 @@ def resolve_turret_for_chassis(refs, chassis_type):
     return pick_valid_tank_mod(refs, "trm_turret_construction_enclosed_welded", ["trm_turret_construction_enclosed_cast", "empty"])
 
 
+def subsystem_categories(icon_kind: str) -> str:
+    cats = ["armor_tech", "armor_tech_component"]
+    if icon_kind == "air_diesel":
+        cats += ["armor_tech_engine", "armor_tech_engine_diesel"]
+    elif icon_kind == "v12_petrol":
+        cats += ["armor_tech_engine", "armor_tech_engine_gasoline"]
+    elif icon_kind in ("triple_diff", "epicyclic"):
+        cats += ["armor_tech_transmission"]
+    elif icon_kind in ("external_coil", "torsion_bar"):
+        cats += ["armor_tech_suspension"]
+    elif icon_kind in ("cast_armor", "metallurgy"):
+        cats += ["armor_tech_armor", "armor_tech_armor_construction"]
+    else:
+        cats += ["armor_tech_special", "cat_medium_armor_component"]
+    return " ".join(cats)
+
+
+def chassis_categories(parent_arch: str) -> str:
+    cats = ["armor_tech", "armor_chassis"]
+    if "destroyer" in parent_arch:
+        cats += ["cat_medium_armor", "cat_spg_components", "cat_anti_tank"]
+    elif "assault_gun" in parent_arch or "artillery" in parent_arch or "aa" in parent_arch:
+        cats += ["cat_medium_armor", "cat_spg_components"]
+    elif "amph" in parent_arch:
+        cats += ["cat_amph_armor", "cat_light_armor"]
+    elif "heavy" in parent_arch or "infantry" in parent_arch:
+        cats += ["cat_heavy_armor"]
+    elif "light" in parent_arch or "cavalry" in parent_arch:
+        cats += ["cat_light_armor"]
+    else:
+        cats += ["cat_medium_armor"]
+    return " ".join(cats)
+
+
+def naval_categories(nid: str) -> str:
+    cats = ["naval_equipment"]
+    s = nid.lower()
+    if any(k in s for k in ("cv", "carrier", "deck", "joffre", "aquila", "essex", "shokaku")):
+        cats.append("cv_tech")
+    if any(k in s for k in ("bb", "capital", "monarch", "rossiya", "yamato", "iowa", "richelieu", "h39", "zplan")):
+        cats.append("bb_tech")
+    if any(k in s for k in ("cl", "chapayev", "romani")):
+        cats.append("cl_tech")
+    if any(k in s for k in ("dd", "tribal", "fletcher", "corvette", "escort", "danube", "battle")):
+        cats.append("dd_tech")
+    if any(k in s for k in ("sub", "ss", "type21", "surcouf", "maiale", "i400", "jeune")):
+        cats += ["ss_tech", "naval_sub_equipment"]
+    if any(k in s for k in ("diesel", "engine", "iowa", "hull", "dockyard", "repair", "base", "fleet")):
+        cats.append("naval_engine")
+    if any(k in s for k in ("radar", "opt", "rangefinder", "cic", "asdic", "director")):
+        cats += ["naval_firecontrol", "radar_tech"]
+    if any(k in s for k in ("pompom", "vt", "aa", "battle")):
+        cats.append("naval_antiair")
+    if any(k in s for k in ("460", "350", "quad_turret")):
+        cats.append("naval_battery_heavy")
+    if any(k in s for k in ("130mm",)):
+        cats.append("naval_battery_light")
+    if any(k in s for k in ("long_lance", "torp")):
+        cats.append("dd_tech")
+    return " ".join(dict.fromkeys(cats))
+
+
 def build_all():
     refs = load_bice_refs()
     art_manifest = []
@@ -855,7 +917,7 @@ bicekr_fra_has_zero_cr_armor = {
 			name = {folder}
 			position = {{ x = {x_col} y = {y_apcbc} }}
 		}}
-		categories = {{ armor_tech armor_tech_ammo }}
+		categories = {{ armor_tech armor_tech_ammo armor_tech_component }}
 		ai_will_do = {{ factor = 2 }}
 	}}
 	{aphe_tech} = {{
@@ -876,7 +938,7 @@ bicekr_fra_has_zero_cr_armor = {
 			name = {folder}
 			position = {{ x = {x_col} y = {y_aphe} }}
 		}}
-		categories = {{ armor_tech armor_tech_ammo }}
+		categories = {{ armor_tech armor_tech_ammo armor_tech_component }}
 		ai_will_do = {{ factor = 2 }}
 	}}""")
         ammo_tech_count += 2
@@ -1005,7 +1067,7 @@ bicekr_fra_has_zero_cr_armor = {
 			name = {folder}
 			position = {{ x = {fx_sub} y = {y} }}
 		}}
-		categories = {{ armor_tech }}
+		categories = {{ {subsystem_categories(icon_kind)} }}
 		ai_will_do = {{ factor = 1.5 }}
 	}}""")
             total_sub_techs += 1
@@ -1029,6 +1091,16 @@ bicekr_fra_has_zero_cr_armor = {
             art_manifest.append({"sprite": sprite, "file": f"gfx/interface/technologies/bicekr_tank_{cid}.dds", "kind": f"tank_{n['style']}", "nation": tag})
             art_manifest.append({"sprite": eq_sprite, "file": f"gfx/interface/equipment/bicekr_tank_{cid}.dds", "kind": f"tank_{n['style']}", "nation": tag})
 
+            v_arm = resolve_armour(refs, arm)
+            v_gun = gun if gun in refs["tank_mod_ids"] else "trm_weapon_c_gen_75_cannon"
+            v_rad = rad if rad in refs["tank_mod_ids"] else "trm_radio_2"
+            v_eng = resolve_engine(refs, eng)
+            v_trans = pick_valid_tank_mod(refs, trans, ["trm_transmission_differential_front", "trm_transmission_brake_front"])
+            v_susp = pick_valid_tank_mod(refs, susp, ["trm_suspension_spring_leaf"])
+            v_tur = resolve_turret_for_chassis(refs, parent_arch)
+            tank_gun_set = {g["weapon_id"] for g in refs["guns"]}
+            v_ammo = f"bicekr_ammo_apcbc_{v_gun.replace('trm_weapon_', '', 1)}" if v_gun in tank_gun_set else "empty"
+
             chassis_lines.append(f"""\t{eq_id} = {{
 		abbreviation = "{tag}"
 		year = {yr}
@@ -1037,6 +1109,17 @@ bicekr_fra_has_zero_cr_armor = {
 		visual_level = {min(4, idx + 1)}
 		is_convertable = yes
 		sprite = {n['style']}
+		module_slots = inherit
+		default_modules = {{
+			fixed_trm_tank_turret_slot = {v_tur}
+			fixed_trm_tank_main_gun_slot = {v_gun}
+			fixed_trm_tank_ammunition_slot = {v_ammo}
+			fixed_trm_tank_engine_slot = {v_eng}
+			fixed_trm_tank_transmission_slot = {v_trans}
+			fixed_trm_tank_suspension_slot = {v_susp}
+			fixed_trm_tank_armor_thickness_slot = {v_arm}
+			fixed_trm_tank_radio_slot = {v_rad}
+		}}
 	}}""")
 
             path_blk = ""
@@ -1060,19 +1143,9 @@ bicekr_fra_has_zero_cr_armor = {
 			name = {folder}
 			position = {{ x = {fx_chs} y = {y} }}
 		}}
-		categories = {{ armor_tech }}
-		ai_will_do = {{ factor = 1.5 }}
+		categories = {{ {chassis_categories(parent_arch)} }}
+		ai_will_do = {{ factor = 1.8 }}
 	}}""")
-
-            v_arm = resolve_armour(refs, arm)
-            v_gun = gun if gun in refs["tank_mod_ids"] else "trm_weapon_c_gen_75_cannon"
-            v_rad = rad if rad in refs["tank_mod_ids"] else "trm_radio_2"
-            v_eng = resolve_engine(refs, eng)
-            v_trans = pick_valid_tank_mod(refs, trans, ["trm_transmission_differential_front", "trm_transmission_brake_front"])
-            v_susp = pick_valid_tank_mod(refs, susp, ["trm_suspension_spring_leaf"])
-            v_tur = resolve_turret_for_chassis(refs, parent_arch)
-            tank_gun_set = {g["weapon_id"] for g in refs["guns"]}
-            v_ammo = f"bicekr_ammo_apcbc_{v_gun.replace('trm_weapon_', '', 1)}" if v_gun in tank_gun_set else "empty"
 
             htd_lines.append(f"""\tcreate_equipment_variant = {{
 		name = "{cen}"
@@ -1183,8 +1256,8 @@ bicekr_fra_has_zero_cr_armor = {
 			name = mtg_navaltechs_folder
 			position = {{ x = {nx} y = {y} }}
 		}}
-		categories = {{ naval_equipment }}
-		ai_will_do = {{ factor = 1.2 }}
+		categories = {{ {naval_categories(nid)} }}
+		ai_will_do = {{ factor = 1.4 }}
 	}}""")
             total_nav_techs += 1
             loc_zh.append(f' {mod_id}:0 "{nzh}"')
@@ -1208,10 +1281,12 @@ bicekr_fra_has_zero_cr_armor = {
 		abbreviation = "{sclass}"
 		year = {1938 + sidx}
 		archetype = {hull_arch}
+		parent = {hull_arch}
 		priority = 120
+		module_slots = inherit
 	}}""")
 
-            # Verified BICE 12.10.1 ship modules by hull class
+            # Verified BICE 12.10.1 ship modules by hull class (including submarine & carrier flightdeck slots!)
             ps = refs["pick_ship"]
             if sclass == "BB":
                 smods = {
@@ -1237,6 +1312,7 @@ bicekr_fra_has_zero_cr_armor = {
                     "fixed_ship_range_slot": ps(["nrm_range_capital_3", "nrm_range_capital_2h"]),
                     "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
                     "fixed_ship_secondary_slot": ps(["nrm_capital_secondary_DP_5_2_x08", "nrm_capital_secondary_SB_5_1_x08"]),
+                    "fixed_ship_flightdeck_slot": ps(["nrm_carrier_flightdeck_EH_050", "nrm_carrier_flightdeck_AH_040", "nrm_carrier_flightdeck_AHL_030"]) if sclass == "CV" else ps(["nrm_carrier_flightdeck_AHL_030", "nrm_carrier_flightdeck_AHL_025"]),
                 }
             elif sclass in ("CA", "CL"):
                 smods = {
@@ -1252,7 +1328,7 @@ bicekr_fra_has_zero_cr_armor = {
                 }
             elif sclass in ("DD", "DE"):
                 smods = {
-                    "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_destroyer_3", "nrm_ship_hullform_destroyer_2"]),
+                    "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_destroyer_escort_2", "nrm_ship_hullform_destroyer_2"]) if sclass == "DE" else ps(["nrm_ship_hullform_destroyer_3", "nrm_ship_hullform_destroyer_2"]),
                     "fixed_ship_engine_slot": ps(["nrm_destroyer_engine_S2_040", "nrm_destroyer_engine_S2_020", "nrm_destroyer_engine_S2_003"]),
                     "fixed_ship_subdivision_slot": ps(["nrm_subdivision_2", "nrm_subdivision_1"]),
                     "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_2", "nrm_damagecontrol_1"]),
@@ -1260,12 +1336,16 @@ bicekr_fra_has_zero_cr_armor = {
                     "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_2", "nrm_fire_control_1"]),
                     "fixed_ship_battery_slot": ps(["nrm_destroyer_battery_5_1_x3", "nrm_destroyer_battery_5_1_x2"]),
                 }
-            else:  # SS
+            else:  # SS (uses fixed_ship_sub_hull_slot!)
                 smods = {
-                    "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_submarine_3", "nrm_ship_hullform_submarine_2"]),
+                    "fixed_ship_sub_hull_slot": ps(["nrm_submarine_hull_3", "nrm_submarine_hull_2"]),
                     "fixed_ship_engine_slot": ps(["nrm_submarine_engine_D2_006", "nrm_submarine_engine_D2_004"]),
+                    "fixed_ship_sonar_slot": ps(["nrm_submarine_sonar_2", "nrm_submarine_sonar_1"]),
+                    "fixed_ship_noise_slot": ps(["nrm_submarine_noise_1", "nrm_submarine_noise_0"]),
+                    "fixed_ship_subdivision_slot": ps(["nrm_subdivision_2", "nrm_subdivision_1"]),
                     "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_2", "nrm_damagecontrol_1"]),
                     "fixed_ship_range_slot": ps(["nrm_range_submarine_3", "nrm_range_submarine_2"]),
+                    "fixed_ship_torpedo_slot": ps(["nrm_submarine_TRP_21_2_x4", "nrm_submarine_TRP_18_1_x4"]),
                 }
 
             mod_block = "\n".join(f"\t\t\t{k} = {v}" for k, v in smods.items())
@@ -1293,6 +1373,233 @@ bicekr_fra_has_zero_cr_armor = {
     write_txt("common/technologies/bicekr_naval_10nations.txt", "\n".join(nav_tech_lines))
     write_txt("common/scripted_effects/bicekr_hsd_naval_effects.txt", "\n".join(hsd_lines))
     write_txt("common/synchronized_dynamic_tokens/bicekr_tokens.txt", "\n".join(tok_lines) + "\n")
+
+    # ------------------------------------------------------------------
+    # D2. AI Templates, AI Equipment (Naval 10 Nations), AI Production Strategies
+    # ------------------------------------------------------------------
+    ai_tpl_lines = [
+        "# BICE-KR 10-Nation AI Armor Division Templates (17 KR tags)",
+        "# Uses 100% verified BICE 12.10.1 trm_* battalion & support unit IDs.",
+    ]
+    ai_eq_lines = [
+        "# BICE-KR 10-Nation AI Naval Equipment Blueprints (40 designs across 17 KR tags)",
+    ]
+    ai_strat_lines = [
+        "# BICE-KR 10-Nation AI Armor & Naval Production / Role Ratio Strategies",
+    ]
+    role_map = {
+        "BB": "naval_capital_bb",
+        "CV": "naval_carrier",
+        "CVL": "naval_carrier_light",
+        "CA": "naval_cruiser_heavy",
+        "CL": "naval_cruiser_light",
+        "DD": "naval_screen",
+        "DE": "naval_escort",
+        "SS": "naval_submarine",
+    }
+    doctrine_ratios = {
+        "GER": (16, 6, 180, 12, 6, 36, 20),
+        "RUS": (18, 8, 185, 8, 2, 24, 18),
+        "FRA": (15, 6, 175, 10, 6, 30, 18),
+        "ENG": (12, 5, 165, 14, 12, 44, 12),
+        "USA": (16, 4, 180, 14, 14, 46, 16),
+        "AUS": (10, 4, 150, 6, 0, 20, 14),
+        "ITA": (10, 4, 145, 10, 4, 34, 18),
+        "CAN": (10, 2, 145, 4, 4, 40, 8),
+        "JAP": (8, 2, 135, 14, 14, 42, 16),
+        "NFA": (10, 3, 145, 8, 4, 32, 12),
+    }
+
+    ai_tpl_count = 0
+    ai_eq_count = 0
+    ai_strat_count = 0
+
+    for n in NATIONS:
+        tag = n["tag"]
+        tl = tag.lower()
+        avail = " ".join(n["tags"])
+
+        # 1. AI Templates: Medium Armor + Heavy Armor (doctrine-aligned)
+        med_bn = "trm_cavalry_armor" if tag in ("ENG", "AUS") else "trm_medium_armor"
+        sup_bn = "trm_medium_tank_destroyer" if tag in ("GER", "USA", "AUS") else (
+            "trm_heavy_assault_gun" if tag == "RUS" else (
+                "trm_medium_sp_artillery" if tag in ("CAN", "ITA") else "trm_medium_armor"
+            )
+        )
+        ai_tpl_lines.append(f"""
+bicekr_{tl}_medium_armor_role = {{
+	available_for = {{ {avail} }}
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_{tl}_medium_armor_1 = {{
+		upgrade_prio = {{
+			base = 5
+			modifier = {{ add = 10 date > 1939.1.1 }}
+		}}
+		reinforce_prio = 11
+		target_template = {{
+			support = {{
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}}
+			regiments = {{
+				motorized = 5
+				{med_bn} = 4
+				{sup_bn} = 1
+				artillery_brigade_mot_med = 2
+			}}
+		}}
+	}}
+}}
+
+bicekr_{tl}_heavy_armor_role = {{
+	available_for = {{ {avail} }}
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_{tl}_heavy_armor_1 = {{
+		upgrade_prio = {{
+			base = 2
+			modifier = {{ add = 8 date > 1941.6.1 }}
+		}}
+		reinforce_prio = 13
+		target_template = {{
+			support = {{
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}}
+			regiments = {{
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}}
+		}}
+	}}
+}}""")
+        ai_tpl_count += 2
+
+        # 2. AI Naval Equipment designs for every BICE-KR ship hull
+        ps = refs["pick_ship"]
+        for sidx, (sid, hull_arch, szh, sen, sclass, sgrp) in enumerate(n["ships"]):
+            eq_id = f"bicekr_ship_{sid}"
+            nrole = role_map.get(sclass, "naval_screen")
+            if sclass == "BB":
+                smods = {
+                    "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_capital_3", "nrm_ship_hullform_capital_2"]),
+                    "fixed_ship_engine_slot": ps(["nrm_capital_engine_S2_120", "nrm_capital_engine_S2_100"]),
+                    "fixed_ship_armor_layout_slot": ps(["nrm_armour_layout_BB_3", "nrm_armour_layout_BB_2"]),
+                    "fixed_ship_armor_slot": ps(["nrm_capital_armour_12_3", "nrm_capital_armour_12_2"]),
+                    "fixed_ship_subdivision_slot": ps(["nrm_subdivision_3", "nrm_subdivision_2"]),
+                    "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_3", "nrm_damagecontrol_2"]),
+                    "fixed_ship_range_slot": ps(["nrm_range_capital_3", "nrm_range_capital_2h"]),
+                    "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_4", "nrm_fire_control_3"]),
+                    "fixed_ship_battery_slot": ps(["nrm_capital_battery_15_2_2x4", "nrm_capital_battery_15_1_2x4"]),
+                    "fixed_ship_secondary_slot": ps(["nrm_capital_secondary_DP_5_2_x16", "nrm_capital_secondary_SB_5_1_x12"]),
+                }
+            elif sclass in ("CV", "CVL"):
+                smods = {
+                    "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_carrier_3", "nrm_ship_hullform_carrier_2"]),
+                    "fixed_ship_engine_slot": ps(["nrm_capital_engine_S2_120", "nrm_cruiser_engine_S2_060"]),
+                    "fixed_ship_armor_layout_slot": ps(["nrm_armour_layout_CV_3", "nrm_armour_layout_CV_2"]),
+                    "fixed_ship_armor_slot": ps(["nrm_carrier_armour_01h_3", "nrm_carrier_armour_01_2", "empty"]),
+                    "fixed_ship_subdivision_slot": ps(["nrm_subdivision_3", "nrm_subdivision_2"]),
+                    "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_3", "nrm_damagecontrol_2"]),
+                    "fixed_ship_range_slot": ps(["nrm_range_capital_3", "nrm_range_capital_2h"]),
+                    "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
+                    "fixed_ship_secondary_slot": ps(["nrm_capital_secondary_DP_5_2_x08", "nrm_capital_secondary_SB_5_1_x08"]),
+                    "fixed_ship_flightdeck_slot": ps(["nrm_carrier_flightdeck_EH_050", "nrm_carrier_flightdeck_AH_040", "nrm_carrier_flightdeck_AHL_030"]) if sclass == "CV" else ps(["nrm_carrier_flightdeck_AHL_030", "nrm_carrier_flightdeck_AHL_025"]),
+                }
+            elif sclass in ("CA", "CL"):
+                smods = {
+                    "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_cruiser_3", "nrm_ship_hullform_cruiser_2"]),
+                    "fixed_ship_engine_slot": ps(["nrm_cruiser_engine_S2_080", "nrm_cruiser_engine_S2_060"]),
+                    "fixed_ship_armor_layout_slot": ps(["nrm_armour_layout_CA_3" if sclass == "CA" else "nrm_armour_layout_CL_3", "nrm_armour_layout_AC_2", "nrm_armour_layout_BB_1"]),
+                    "fixed_ship_armor_slot": ps(["nrm_cruiser_armour_04_2", "nrm_cruiser_armour_04_1"]),
+                    "fixed_ship_subdivision_slot": ps(["nrm_subdivision_3", "nrm_subdivision_2"]),
+                    "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_3", "nrm_damagecontrol_2"]),
+                    "fixed_ship_range_slot": ps(["nrm_range_cruiser_3", "nrm_range_cruiser_2"]),
+                    "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
+                    "fixed_ship_battery_slot": ps(["nrm_cruiser_battery_8_1_x08" if sclass == "CA" else "nrm_cruiser_battery_6_1_x08", "nrm_cruiser_battery_6_1_x06"]),
+                }
+            elif sclass in ("DD", "DE"):
+                smods = {
+                    "fixed_ship_hullform_slot": ps(["nrm_ship_hullform_destroyer_escort_2", "nrm_ship_hullform_destroyer_2"]) if sclass == "DE" else ps(["nrm_ship_hullform_destroyer_3", "nrm_ship_hullform_destroyer_2"]),
+                    "fixed_ship_engine_slot": ps(["nrm_destroyer_engine_S2_040", "nrm_destroyer_engine_S2_020", "nrm_destroyer_engine_S2_003"]),
+                    "fixed_ship_subdivision_slot": ps(["nrm_subdivision_2", "nrm_subdivision_1"]),
+                    "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_2", "nrm_damagecontrol_1"]),
+                    "fixed_ship_range_slot": ps(["nrm_range_destroyer_2", "nrm_range_destroyer_1"]),
+                    "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_2", "nrm_fire_control_1"]),
+                    "fixed_ship_battery_slot": ps(["nrm_destroyer_battery_5_1_x3", "nrm_destroyer_battery_5_1_x2"]),
+                }
+            else:
+                smods = {
+                    "fixed_ship_sub_hull_slot": ps(["nrm_submarine_hull_3", "nrm_submarine_hull_2"]),
+                    "fixed_ship_engine_slot": ps(["nrm_submarine_engine_D2_006", "nrm_submarine_engine_D2_004"]),
+                    "fixed_ship_sonar_slot": ps(["nrm_submarine_sonar_2", "nrm_submarine_sonar_1"]),
+                    "fixed_ship_noise_slot": ps(["nrm_submarine_noise_1", "nrm_submarine_noise_0"]),
+                    "fixed_ship_subdivision_slot": ps(["nrm_subdivision_2", "nrm_subdivision_1"]),
+                    "fixed_ship_damagecontrol_slot": ps(["nrm_damagecontrol_2", "nrm_damagecontrol_1"]),
+                    "fixed_ship_range_slot": ps(["nrm_range_submarine_3", "nrm_range_submarine_2"]),
+                    "fixed_ship_torpedo_slot": ps(["nrm_submarine_TRP_21_2_x4", "nrm_submarine_TRP_18_1_x4"]),
+                }
+            mod_str = "\n".join(f"\t\t\t\t{k} = {v}" for k, v in smods.items())
+            ai_eq_lines.append(f"""
+bicekr_ai_eq_{sid} = {{
+	category = naval
+	available_for = {{ {avail} }}
+	roles = {{ {nrole} }}
+	priority = {{ base = 5 }}
+
+	bicekr_ai_eq_{sid}_design = {{
+		priority = {{ base = 5 }}
+		target_variant = {{
+			type = {eq_id}
+			match_value = 1000
+			modules = {{
+{mod_str}
+			}}
+		}}
+	}}
+}}""")
+            ai_eq_count += 1
+
+        # 3. AI Production & Role Ratio Strategy (non-blocking, tungsten-safe)
+        r_med, r_hvy, eq_arm, r_cap, r_cv, r_scr, r_sub = doctrine_ratios[tag]
+        first_chs = f"bicekr_chassis_{n['chassis'][0][0]}"
+        ai_strat_lines.append(f"""
+bicekr_{tl}_armor_naval_production = {{
+	allowed = {{ {n['allow_expr']} }}
+	enable = {{
+		OR = {{
+			date > 1937.1.1
+			has_war = yes
+		}}
+	}}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {{ type = role_ratio id = medium_armor value = {r_med} }}
+	ai_strategy = {{ type = role_ratio id = heavy_armor value = {r_hvy} }}
+	ai_strategy = {{ type = equipment_production_factor id = armor value = {eq_arm} }}
+	ai_strategy = {{ type = equipment_variant_production_factor id = {first_chs} value = 40 }}
+	ai_strategy = {{ type = unit_ratio id = capital_ship value = {r_cap} }}
+	ai_strategy = {{ type = unit_ratio id = carrier value = {r_cv} }}
+	ai_strategy = {{ type = unit_ratio id = screen_ship value = {r_scr} }}
+	ai_strategy = {{ type = unit_ratio id = submarine value = {r_sub} }}
+}}""")
+        ai_strat_count += 1
+
+    write_txt("common/ai_templates/bicekr_ai_templates_10nations.txt", "\n".join(ai_tpl_lines) + "\n")
+    write_txt("common/ai_equipment/bicekr_ai_equipment_10nations.txt", "\n".join(ai_eq_lines) + "\n")
+    write_txt("common/ai_strategy/bicekr_ai_production_10nations.txt", "\n".join(ai_strat_lines) + "\n")
 
     # ------------------------------------------------------------------
     # E. Localisation (UTF-8 BOM)
@@ -1404,6 +1711,7 @@ bicekr_fra_has_zero_cr_armor = {
     print(f"  Tank chassis / HTD variants: {total_chassis}")
     print(f"  Naval flavor techs/modules: {total_nav_techs}")
     print(f"  Ship hulls / HSD variants: {total_ships}")
+    print(f"  AI templates / AI naval blueprints / AI strategies: {ai_tpl_count} / {ai_eq_count} / {ai_strat_count}")
     print(f"  Art manifest entries: {len(art_manifest)}")
 
 

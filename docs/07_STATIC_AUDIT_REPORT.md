@@ -5,13 +5,16 @@
 ## 汇总指标
 | 校验项 | 结果 |
 |---|---:|
-| 语法大括号检查文件数（`.txt`/`.gfx`/`.gui`） | 25 |
+| 语法大括号检查文件数（`.txt`/`.gfx`/`.gui`） | 28 |
 | 本地化 BOM 检查文件数（`.yml`） | 2 |
 | 新增模块数（`equipment_modules`） | 338 |
 | 新增底盘/船体数（`equipments`） | 84 |
 | 新增科技数（`technologies`） | 178 |
 | HTD / HSD 史实预设数（`create_equipment_variant`） | 84 |
 | 注册精灵与 `.dds` 校验数 | 480 |
+| AI 编制营连校验条目（`common/ai_templates/`） | 190 |
+| AI 舰船蓝图校验条目（`common/ai_equipment/`） | 40 |
+| AI 生产策略装备引用校验（`common/ai_strategy/`） | 10 |
 | 审核科技树分页数 | 13 |
 | 像素级卡片重叠数（含 KR vs 原生宽卡最严校验） | **0** |
 | **总错误数（Errors）** | **0** |

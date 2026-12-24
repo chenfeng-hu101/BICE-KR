@@ -15,6 +15,7 @@ bicekr_init_hsd_eng = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
 	create_equipment_variant = {
@@ -103,6 +104,7 @@ bicekr_init_hsd_fra = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
 	create_equipment_variant = {
@@ -191,6 +193,7 @@ bicekr_init_hsd_ger = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
 	create_equipment_variant = {
@@ -199,10 +202,14 @@ bicekr_init_hsd_ger = {
 		icon = "GFX_bicekr_ship_ger_imp_ss_type21_medium"
 		allow_without_tech = yes
 		modules = {
-			fixed_ship_hullform_slot = empty
+			fixed_ship_sub_hull_slot = nrm_submarine_hull_3
 			fixed_ship_engine_slot = nrm_submarine_engine_D2_006
+			fixed_ship_sonar_slot = nrm_submarine_sonar_2
+			fixed_ship_noise_slot = nrm_submarine_noise_1
+			fixed_ship_subdivision_slot = nrm_subdivision_2
 			fixed_ship_damagecontrol_slot = nrm_damagecontrol_2
 			fixed_ship_range_slot = nrm_range_submarine_3
+			fixed_ship_torpedo_slot = nrm_submarine_TRP_21_2_x4
 		}
 	}
 }
@@ -264,10 +271,14 @@ bicekr_init_hsd_aus = {
 		icon = "GFX_bicekr_ship_aus_emp_ss_u40_medium"
 		allow_without_tech = yes
 		modules = {
-			fixed_ship_hullform_slot = empty
+			fixed_ship_sub_hull_slot = nrm_submarine_hull_3
 			fixed_ship_engine_slot = nrm_submarine_engine_D2_006
+			fixed_ship_sonar_slot = nrm_submarine_sonar_2
+			fixed_ship_noise_slot = nrm_submarine_noise_1
+			fixed_ship_subdivision_slot = nrm_subdivision_2
 			fixed_ship_damagecontrol_slot = nrm_damagecontrol_2
 			fixed_ship_range_slot = nrm_range_submarine_3
+			fixed_ship_torpedo_slot = nrm_submarine_TRP_21_2_x4
 		}
 	}
 }
@@ -329,10 +340,14 @@ bicekr_init_hsd_rus = {
 		icon = "GFX_bicekr_ship_rus_emp_ss_shch_medium"
 		allow_without_tech = yes
 		modules = {
-			fixed_ship_hullform_slot = empty
+			fixed_ship_sub_hull_slot = nrm_submarine_hull_3
 			fixed_ship_engine_slot = nrm_submarine_engine_D2_006
+			fixed_ship_sonar_slot = nrm_submarine_sonar_2
+			fixed_ship_noise_slot = nrm_submarine_noise_1
+			fixed_ship_subdivision_slot = nrm_subdivision_2
 			fixed_ship_damagecontrol_slot = nrm_damagecontrol_2
 			fixed_ship_range_slot = nrm_range_submarine_3
+			fixed_ship_torpedo_slot = nrm_submarine_TRP_21_2_x4
 		}
 	}
 }
@@ -371,6 +386,7 @@ bicekr_init_hsd_ita = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
 	create_equipment_variant = {
@@ -423,6 +439,7 @@ bicekr_init_hsd_usa = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
 	create_equipment_variant = {
@@ -493,6 +510,7 @@ bicekr_init_hsd_can = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_AHL_030
 		}
 	}
 	create_equipment_variant = {
@@ -533,7 +551,7 @@ bicekr_init_hsd_can = {
 		icon = "GFX_bicekr_ship_can_dom_de_flower_medium"
 		allow_without_tech = yes
 		modules = {
-			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_3
+			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_escort_2
 			fixed_ship_engine_slot = nrm_destroyer_engine_S2_040
 			fixed_ship_subdivision_slot = nrm_subdivision_2
 			fixed_ship_damagecontrol_slot = nrm_damagecontrol_2
@@ -578,6 +596,7 @@ bicekr_init_hsd_jap = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
 	create_equipment_variant = {
@@ -648,6 +667,7 @@ bicekr_init_hsd_nfa = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_AHL_030
 		}
 	}
 	create_equipment_variant = {

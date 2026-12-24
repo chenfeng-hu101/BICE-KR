@@ -20,7 +20,7 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 58 y = 0 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_armor armor_tech_armor_construction }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_can_ws19_can = {
@@ -42,7 +42,7 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 58 y = 2 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_can_dd_wading = {
@@ -64,7 +64,7 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 58 y = 4 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_can_firefly_rack = {
@@ -86,7 +86,7 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 58 y = 6 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_can_sexton_hull = {
@@ -108,7 +108,7 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 58 y = 8 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_suspension }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_can_skink_turret = {
@@ -126,7 +126,7 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 58 y = 10 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_chs_can_dom_ram2 = {
@@ -148,8 +148,8 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 62 y = 0 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor }
+		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_can_dom_grizzly_ff = {
 		custom_modifier_tooltip = tech_bicekr_chs_can_dom_grizzly_ff_tooltip
@@ -170,8 +170,8 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 62 y = 2 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor }
+		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_can_dom_sexton = {
 		custom_modifier_tooltip = tech_bicekr_chs_can_dom_sexton_tooltip
@@ -192,8 +192,8 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 62 y = 4 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components }
+		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_can_dom_skink = {
 		custom_modifier_tooltip = tech_bicekr_chs_can_dom_skink_tooltip
@@ -210,7 +210,7 @@ technologies = {
 			name = trm_armour_eng_folder
 			position = { x = 62 y = 6 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components }
+		ai_will_do = { factor = 1.8 }
 	}
 }

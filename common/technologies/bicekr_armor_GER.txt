@@ -20,7 +20,7 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 47 y = 0 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_ger_fug5 = {
@@ -42,7 +42,7 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 47 y = 2 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_ger_olvar = {
@@ -64,7 +64,7 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 47 y = 4 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_transmission }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_ger_man_torsion = {
@@ -86,7 +86,7 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 47 y = 6 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_suspension }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_ger_maybach_hl230 = {
@@ -108,7 +108,7 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 47 y = 8 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_gasoline }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_ger_krupp_facehard = {
@@ -126,7 +126,7 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 47 y = 10 }
 		}
-		categories = { armor_tech }
+		categories = { armor_tech armor_tech_component armor_tech_armor armor_tech_armor_construction }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_chs_ger_imp_lk3 = {
@@ -148,8 +148,8 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 51 y = 0 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor }
+		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_ger_imp_pz3_k = {
 		custom_modifier_tooltip = tech_bicekr_chs_ger_imp_pz3_k_tooltip
@@ -170,8 +170,8 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 51 y = 2 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor }
+		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_ger_imp_pz4_k = {
 		custom_modifier_tooltip = tech_bicekr_chs_ger_imp_pz4_k_tooltip
@@ -192,8 +192,8 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 51 y = 4 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor }
+		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_ger_imp_panther_g = {
 		custom_modifier_tooltip = tech_bicekr_chs_ger_imp_panther_g_tooltip
@@ -214,8 +214,8 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 51 y = 6 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor }
+		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_ger_imp_tiger_1 = {
 		custom_modifier_tooltip = tech_bicekr_chs_ger_imp_tiger_1_tooltip
@@ -236,8 +236,8 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 51 y = 8 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_heavy_armor }
+		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_ger_imp_jagdpanther = {
 		custom_modifier_tooltip = tech_bicekr_chs_ger_imp_jagdpanther_tooltip
@@ -254,7 +254,7 @@ technologies = {
 			name = trm_armour_ger_folder
 			position = { x = 51 y = 10 }
 		}
-		categories = { armor_tech }
-		ai_will_do = { factor = 1.5 }
+		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components cat_anti_tank }
+		ai_will_do = { factor = 1.8 }
 	}
 }

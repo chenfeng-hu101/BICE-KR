@@ -1,0 +1,592 @@
+# BICE-KR 10-Nation AI Armor Division Templates (17 KR tags)
+# Uses 100% verified BICE 12.10.1 trm_* battalion & support unit IDs.
+
+bicekr_eng_medium_armor_role = {
+	available_for = { ENG }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_eng_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_cavalry_armor = 4
+				trm_medium_armor = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_eng_heavy_armor_role = {
+	available_for = { ENG }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_eng_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_fra_medium_armor_role = {
+	available_for = { FRA }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_fra_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_armor = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_fra_heavy_armor_role = {
+	available_for = { FRA }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_fra_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_ger_medium_armor_role = {
+	available_for = { GER }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_ger_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_tank_destroyer = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_ger_heavy_armor_role = {
+	available_for = { GER }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_ger_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_aus_medium_armor_role = {
+	available_for = { AUS }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_aus_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_cavalry_armor = 4
+				trm_medium_tank_destroyer = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_aus_heavy_armor_role = {
+	available_for = { AUS }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_aus_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_rus_medium_armor_role = {
+	available_for = { RUS }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_rus_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_heavy_assault_gun = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_rus_heavy_armor_role = {
+	available_for = { RUS }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_rus_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_ita_medium_armor_role = {
+	available_for = { ITA SRI SIC VNC }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_ita_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_sp_artillery = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_ita_heavy_armor_role = {
+	available_for = { ITA SRI SIC VNC }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_ita_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_usa_medium_armor_role = {
+	available_for = { USA CSA TEX PSA NEE }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_usa_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_tank_destroyer = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_usa_heavy_armor_role = {
+	available_for = { USA CSA TEX PSA NEE }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_usa_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_can_medium_armor_role = {
+	available_for = { CAN }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_can_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_sp_artillery = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_can_heavy_armor_role = {
+	available_for = { CAN }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_can_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_jap_medium_armor_role = {
+	available_for = { JAP }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_jap_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_armor = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_jap_heavy_armor_role = {
+	available_for = { JAP }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_jap_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_nfa_medium_armor_role = {
+	available_for = { NFA }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_nfa_medium_armor_1 = {
+		upgrade_prio = {
+			base = 5
+			modifier = { add = 10 date > 1939.1.1 }
+		}
+		reinforce_prio = 11
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_armor = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_nfa_heavy_armor_role = {
+	available_for = { NFA }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_nfa_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = { add = 8 date > 1941.6.1 }
+		}
+		reinforce_prio = 13
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_ac = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
