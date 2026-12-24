@@ -26,28 +26,48 @@ from pathlib import Path
 from env_paths import get_repo_root, read_text_safe, resolve_bice_dir, write_txt_lf
 
 
+_RE_BRACE = re.compile(r"[{}]")
+_RE_NUM_KV = re.compile(r"\b([a-zA-Z0-9_]+)\s*=\s*(-?\d+(?:\.\d+)?)")
+_RE_CAT = re.compile(r"\bcategory\s*=\s*([a-zA-Z0-9_]+)")
+_RE_TYPE = re.compile(r"\btype\s*=\s*([a-zA-Z0-9_]+)")
+_RE_NAME = re.compile(r'name\s*=\s*"([^"]+)"')
+_RE_MOD_KV = re.compile(r"([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)")
+_RE_VARIANT_HDR = re.compile(r"create_equipment_variant\s*=\s*\{")
+
+
 def strip_c(t: str) -> str:
     return "\n".join(line.split("#", 1)[0] for line in t.splitlines())
+
+
+def brace_body(text: str, open_idx: int) -> str:
+    """Extract balanced `{ ... }` body starting at `open_idx` using C-speed brace jumps."""
+    d = 0
+    for bm in _RE_BRACE.finditer(text, open_idx):
+        if bm.group(0) == "{":
+            d += 1
+        else:
+            d -= 1
+            if d == 0:
+                return text[open_idx + 1 : bm.start()]
+    return ""
 
 
 def extract_blocks(text: str, indent: str = "\t") -> dict[str, str]:
     out = {}
     for m in re.finditer(rf"^{indent}([a-zA-Z0-9_]+)\s*=\s*\{{", text, re.M):
         name = m.group(1)
-        i = m.start()
+        open_idx = m.end() - 1
         d = 0
-        started = False
         end = len(text)
-        for j in range(i, len(text)):
-            if text[j] == "{":
+        for bm in _RE_BRACE.finditer(text, open_idx):
+            if bm.group(0) == "{":
                 d += 1
-                started = True
-            elif text[j] == "}":
+            else:
                 d -= 1
-                if started and d == 0:
-                    end = j + 1
+                if d == 0:
+                    end = bm.end()
                     break
-        out[name] = text[i:end]
+        out[name] = text[m.start() : end]
     return out
 
 
@@ -55,20 +75,11 @@ def sub(blk: str, key: str) -> str:
     m = re.search(rf"\b{re.escape(key)}\s*=\s*\{{", blk)
     if not m:
         return ""
-    i = blk.index("{", m.start())
-    d = 0
-    for j in range(i, len(blk)):
-        if blk[j] == "{":
-            d += 1
-        elif blk[j] == "}":
-            d -= 1
-            if d == 0:
-                return blk[i + 1 : j]
-    return ""
+    return brace_body(blk, m.end() - 1)
 
 
 def parse_nums(blk: str) -> dict[str, float]:
-    return {m.group(1): float(m.group(2)) for m in re.finditer(r"\b([a-zA-Z0-9_]+)\s*=\s*(-?\d+(?:\.\d+)?)", blk)}
+    return {m.group(1): float(m.group(2)) for m in _RE_NUM_KV.finditer(blk)}
 
 
 def rx1(pat: str, txt: str, default: str = "") -> str:
@@ -108,8 +119,9 @@ def assemble_design(base_stats: dict[str, float], mod_ids: list[str], all_mods: 
 def parse_module_dict(txt: str) -> dict[str, dict]:
     out = {}
     for mid, blk in extract_blocks(strip_c(txt)).items():
+        cm = _RE_CAT.search(blk)
         out[mid] = {
-            "category": rx1(r"\bcategory\s*=\s*([a-zA-Z0-9_]+)", blk),
+            "category": cm.group(1) if cm else "",
             "add": parse_nums(sub(blk, "add_stats")),
             "avg": parse_nums(sub(blk, "add_average_stats")),
             "mul": parse_nums(sub(blk, "multiply_stats")),
@@ -314,11 +326,13 @@ def main() -> int:
     kr_chs_blks = extract_blocks(strip_c(read_text_safe(root / "common/units/equipment/zz_bicekr_tank_chassis.txt")))
     htd_txt = strip_c(read_text_safe(root / "common/scripted_effects/bicekr_htd_armor_effects.txt"))
     kr_htd_assembled = []
-    for m in re.finditer(r"create_equipment_variant\s*=\s*\{", htd_txt):
-        vb = sub(htd_txt[m.start() :], "create_equipment_variant")
-        eq = rx1(r"\btype\s*=\s*([a-zA-Z0-9_]+)", vb)
-        vname = rx1(r'name\s*=\s*"([^"]+)"', vb)
-        mods = [mm.group(2) for mm in re.finditer(r"([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)", sub(vb, "modules"))]
+    for m in _RE_VARIANT_HDR.finditer(htd_txt):
+        vb = brace_body(htd_txt, m.end() - 1)
+        tm = _RE_TYPE.search(vb)
+        eq = tm.group(1) if tm else ""
+        nm = _RE_NAME.search(vb)
+        vname = nm.group(1) if nm else ""
+        mods = [mm.group(2) for mm in _RE_MOD_KV.finditer(sub(vb, "modules"))]
         st = assemble_design(get_base_eq_stats(eq, kr_chs_blks), mods, all_tmods)
         arch = rx1(r"\barchetype\s*=\s*([a-zA-Z0-9_]+)", kr_chs_blks[eq])
         yr = int(rx1(r"\byear\s*=\s*(\d+)", kr_chs_blks[eq], "1940"))
@@ -329,27 +343,31 @@ def main() -> int:
         if st.get("reliability", 0) < 0.52 or st.get("reliability", 0) > 0.95:
             failures.append(f"HTD_REL_OUTLIER: {eq} rel={st.get('reliability')}")
 
-    # Benchmark native BICE 12.10.1 historical variants from HTD_scripted_effects.txt
+    # Benchmark native BICE 12.10.1 historical variants from HTD_scripted_effects.txt (O(N) zero-slice scan!)
     bice_htd_txt = strip_c(read_text_safe(bice / "common/scripted_effects/HTD_scripted_effects.txt"))
     bice_benchmarks = []
-    bench_targets = [
+    bench_targets = {
         "trm_medium_tank_chassis_ger_panzer4_4",
         "trm_medium_advanced_tank_chassis_ger_panther_1",
         "trm_heavy_tank_chassis_ger_tiger_1",
         "trm_medium_tank_chassis_sov_t34_2",
         "trm_medium_tank_chassis_usa_m4_2",
         "trm_heavy_tank_chassis_eng_churchill_3",
-    ]
-    seen_bt = set()
-    for m in re.finditer(r"create_equipment_variant\s*=\s*\{", bice_htd_txt):
-        vb = sub(bice_htd_txt[m.start() :], "create_equipment_variant")
-        eq = rx1(r"\btype\s*=\s*([a-zA-Z0-9_]+)", vb)
+    }
+    seen_bt: set[str] = set()
+    for m in _RE_VARIANT_HDR.finditer(bice_htd_txt):
+        vb = brace_body(bice_htd_txt, m.end() - 1)
+        tm = _RE_TYPE.search(vb)
+        eq = tm.group(1) if tm else ""
         if eq in bench_targets and eq not in seen_bt:
             seen_bt.add(eq)
-            vname = rx1(r'name\s*=\s*"([^"]+)"', vb)
-            mods = [mm.group(2) for mm in re.finditer(r"([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)", sub(vb, "modules"))]
+            nm = _RE_NAME.search(vb)
+            vname = nm.group(1) if nm else ""
+            mods = [mm.group(2) for mm in _RE_MOD_KV.finditer(sub(vb, "modules"))]
             st = assemble_design(get_base_eq_stats(eq, {}), mods, bice_tmods)
             bice_benchmarks.append((eq, vname, st))
+            if len(seen_bt) == len(bench_targets):
+                break
 
     # ------------------------------------------------------------------
     # 5. ASSEMBLED 40 HSD SHIPS BY CLASS
@@ -357,11 +375,13 @@ def main() -> int:
     kr_ship_blks = extract_blocks(strip_c(read_text_safe(root / "common/units/equipment/zz_bicekr_ship_hulls.txt")))
     hsd_txt = strip_c(read_text_safe(root / "common/scripted_effects/bicekr_hsd_naval_effects.txt"))
     hsd_by_cls = defaultdict(list)
-    for m in re.finditer(r"create_equipment_variant\s*=\s*\{", hsd_txt):
-        vb = sub(hsd_txt[m.start() :], "create_equipment_variant")
-        eq = rx1(r"\btype\s*=\s*([a-zA-Z0-9_]+)", vb)
-        vname = rx1(r'name\s*=\s*"([^"]+)"', vb)
-        mods = [mm.group(2) for mm in re.finditer(r"([a-zA-Z0-9_]+)\s*=\s*([a-zA-Z0-9_]+)", sub(vb, "modules"))]
+    for m in _RE_VARIANT_HDR.finditer(hsd_txt):
+        vb = brace_body(hsd_txt, m.end() - 1)
+        tm = _RE_TYPE.search(vb)
+        eq = tm.group(1) if tm else ""
+        nm = _RE_NAME.search(vb)
+        vname = nm.group(1) if nm else ""
+        mods = [mm.group(2) for mm in _RE_MOD_KV.finditer(sub(vb, "modules"))]
         st = assemble_design(get_base_eq_stats(eq, kr_ship_blks), mods, all_smods)
         scls = rx1(r'abbreviation\s*=\s*"([^"]+)"', kr_ship_blks[eq], "?")
         hsd_by_cls[scls].append((eq, vname, st))

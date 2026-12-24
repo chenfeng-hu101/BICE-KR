@@ -5,9 +5,9 @@ bicekr_ai_tank_assembly_bootstrap_eng = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 39
 		tank_assembly < 6
+		num_of_military_factories > 39
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -21,10 +21,10 @@ bicekr_ai_armor_core_eng = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 2
 		num_divisions < 145
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -44,10 +44,10 @@ bicekr_ai_armor_scale_t2_eng = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 145
+		has_capitulated = no
 		has_design_based_on = trm_cavalry_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -58,9 +58,9 @@ bicekr_ai_armor_soft_taper_eng = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 90
 		num_divisions < 145
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -71,9 +71,9 @@ bicekr_ai_tracked_support_eng = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 2
+		has_capitulated = no
 		has_design_based_on = trm_infantry_tank_chassis
 		check_expr = {
 			value = num_equipment@trm_infantry_tank_chassis
@@ -91,9 +91,9 @@ bicekr_ai_tracked_support_t2_eng = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_infantry_tank_chassis
 		check_expr = {
 			value = num_equipment@trm_infantry_tank_chassis
@@ -110,9 +110,8 @@ bicekr_ai_upg_bicekr_chassis_eng_uob_inf_valiant = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1939.12.31
 		has_tech = tech_bicekr_chs_eng_uob_inf_valiant
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_eng_uob_inf_valiant value = 100 }
@@ -123,9 +122,8 @@ bicekr_ai_upg_bicekr_chassis_eng_uob_cruiser_mk4 = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1940.12.31
 		has_tech = tech_bicekr_chs_eng_uob_cruiser_mk4
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_eng_uob_cruiser_mk4 value = 100 }
@@ -136,9 +134,8 @@ bicekr_ai_upg_bicekr_chassis_eng_uob_comet = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_eng_uob_comet
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_eng_uob_comet value = 100 }
@@ -149,9 +146,8 @@ bicekr_ai_upg_bicekr_chassis_eng_uob_centurion = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1944.12.31
 		has_tech = tech_bicekr_chs_eng_uob_centurion
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_eng_uob_centurion value = 100 }
@@ -162,9 +158,9 @@ bicekr_ai_tank_assembly_bootstrap_fra = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 39
 		tank_assembly < 6
+		num_of_military_factories > 39
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -178,10 +174,10 @@ bicekr_ai_armor_core_fra = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 2
 		num_divisions < 175
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -200,10 +196,10 @@ bicekr_ai_armor_scale_t2_fra = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 175
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -214,9 +210,9 @@ bicekr_ai_armor_soft_taper_fra = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 110
 		num_divisions < 175
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -227,9 +223,9 @@ bicekr_ai_tracked_support_fra = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 2
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_artillery_chassis
@@ -247,9 +243,9 @@ bicekr_ai_tracked_support_t2_fra = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_artillery_chassis
@@ -266,9 +262,9 @@ bicekr_ai_upg_bicekr_chassis_fra_com_somua_s40 = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1938.12.31
 		has_tech = tech_bicekr_chs_fra_com_somua_s40
+		NOT = { has_tech = tech_bicekr_chs_fra_com_g1p }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_fra_com_somua_s40 value = 100 }
@@ -279,9 +275,8 @@ bicekr_ai_upg_bicekr_chassis_fra_com_g1p = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1940.12.31
 		has_tech = tech_bicekr_chs_fra_com_g1p
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_fra_com_g1p value = 100 }
@@ -292,9 +287,8 @@ bicekr_ai_upg_bicekr_chassis_fra_com_arl44 = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_fra_com_arl44
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_fra_com_arl44 value = 100 }
@@ -305,9 +299,8 @@ bicekr_ai_upg_bicekr_chassis_fra_com_lorraine_40t = {
 	allowed = { original_tag = FRA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_fra_com_lorraine_40t
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_fra_com_lorraine_40t value = 100 }
@@ -318,9 +311,9 @@ bicekr_ai_tank_assembly_bootstrap_ger = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 39
 		tank_assembly < 6
+		num_of_military_factories > 39
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -334,10 +327,10 @@ bicekr_ai_armor_core_ger = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 2
 		num_divisions < 220
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -356,10 +349,10 @@ bicekr_ai_armor_scale_t2_ger = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 220
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -370,9 +363,9 @@ bicekr_ai_armor_soft_taper_ger = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 140
 		num_divisions < 220
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -383,9 +376,9 @@ bicekr_ai_tracked_support_ger = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 2
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_destroyer_chassis
@@ -403,9 +396,9 @@ bicekr_ai_tracked_support_t2_ger = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_destroyer_chassis
@@ -422,9 +415,9 @@ bicekr_ai_upg_bicekr_chassis_ger_imp_lk3 = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1935.12.31
 		has_tech = tech_bicekr_chs_ger_imp_lk3
+		NOT = { has_tech = tech_bicekr_chs_ger_imp_pz3_k }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ger_imp_lk3 value = 100 }
@@ -435,9 +428,9 @@ bicekr_ai_upg_bicekr_chassis_ger_imp_pz3_k = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1938.12.31
 		has_tech = tech_bicekr_chs_ger_imp_pz3_k
+		NOT = { has_tech = tech_bicekr_chs_ger_imp_pz4_k }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ger_imp_pz3_k value = 100 }
@@ -448,9 +441,8 @@ bicekr_ai_upg_bicekr_chassis_ger_imp_pz4_k = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1940.12.31
 		has_tech = tech_bicekr_chs_ger_imp_pz4_k
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ger_imp_pz4_k value = 100 }
@@ -461,9 +453,8 @@ bicekr_ai_upg_bicekr_chassis_ger_imp_tiger_1 = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1941.12.31
 		has_tech = tech_bicekr_chs_ger_imp_tiger_1
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ger_imp_tiger_1 value = 100 }
@@ -474,9 +465,8 @@ bicekr_ai_upg_bicekr_chassis_ger_imp_panther_g = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_ger_imp_panther_g
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ger_imp_panther_g value = 100 }
@@ -487,9 +477,8 @@ bicekr_ai_upg_bicekr_chassis_ger_imp_jagdpanther = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_ger_imp_jagdpanther
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ger_imp_jagdpanther value = 100 }
@@ -500,9 +489,9 @@ bicekr_ai_tank_assembly_bootstrap_aus = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 19
 		tank_assembly < 3
+		num_of_military_factories > 19
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -516,10 +505,10 @@ bicekr_ai_armor_core_aus = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 19
 		tank_assembly > 0
 		num_divisions < 135
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -539,10 +528,10 @@ bicekr_ai_armor_scale_t2_aus = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 135
+		has_capitulated = no
 		has_design_based_on = trm_cavalry_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -553,9 +542,9 @@ bicekr_ai_armor_soft_taper_aus = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 85
 		num_divisions < 135
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -566,9 +555,9 @@ bicekr_ai_tracked_support_aus = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 27
 		tank_assembly > 1
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_destroyer_chassis
@@ -586,9 +575,9 @@ bicekr_ai_tracked_support_t2_aus = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_destroyer_chassis
@@ -605,9 +594,8 @@ bicekr_ai_upg_bicekr_chassis_aus_emp_lt38 = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1937.12.31
 		has_tech = tech_bicekr_chs_aus_emp_lt38
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_aus_emp_lt38 value = 100 }
@@ -618,9 +606,9 @@ bicekr_ai_upg_bicekr_chassis_aus_emp_t21 = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1939.12.31
 		has_tech = tech_bicekr_chs_aus_emp_t21
+		NOT = { has_tech = tech_bicekr_chs_aus_emp_t25 }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_aus_emp_t21 value = 100 }
@@ -631,9 +619,8 @@ bicekr_ai_upg_bicekr_chassis_aus_emp_t25 = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_aus_emp_t25
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_aus_emp_t25 value = 100 }
@@ -644,9 +631,8 @@ bicekr_ai_upg_bicekr_chassis_aus_emp_bohler_td = {
 	allowed = { original_tag = AUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_aus_emp_bohler_td
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_aus_emp_bohler_td value = 100 }
@@ -657,9 +643,9 @@ bicekr_ai_tank_assembly_bootstrap_rus = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 39
 		tank_assembly < 6
+		num_of_military_factories > 39
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -673,10 +659,10 @@ bicekr_ai_armor_core_rus = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 2
 		num_divisions < 280
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -696,10 +682,10 @@ bicekr_ai_armor_scale_t2_rus = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 280
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -710,9 +696,9 @@ bicekr_ai_armor_soft_taper_rus = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 180
 		num_divisions < 280
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -723,9 +709,9 @@ bicekr_ai_tracked_support_rus = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 2
+		has_capitulated = no
 		has_design_based_on = trm_heavy_tank_assault_gun_chassis
 		check_expr = {
 			value = num_equipment@trm_heavy_tank_assault_gun_chassis
@@ -743,9 +729,9 @@ bicekr_ai_tracked_support_t2_rus = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_heavy_tank_assault_gun_chassis
 		check_expr = {
 			value = num_equipment@trm_heavy_tank_assault_gun_chassis
@@ -762,9 +748,9 @@ bicekr_ai_upg_bicekr_chassis_rus_emp_r34_76 = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1939.12.31
 		has_tech = tech_bicekr_chs_rus_emp_r34_76
+		NOT = { has_tech = tech_bicekr_chs_rus_emp_r34_57 }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_rus_emp_r34_76 value = 100 }
@@ -775,9 +761,9 @@ bicekr_ai_upg_bicekr_chassis_rus_emp_r34_57 = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1940.12.31
 		has_tech = tech_bicekr_chs_rus_emp_r34_57
+		NOT = { has_tech = tech_bicekr_chs_rus_emp_r34_85 }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_rus_emp_r34_57 value = 100 }
@@ -788,9 +774,8 @@ bicekr_ai_upg_bicekr_chassis_rus_emp_r34_85 = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_rus_emp_r34_85
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_rus_emp_r34_85 value = 100 }
@@ -801,9 +786,9 @@ bicekr_ai_upg_bicekr_chassis_rus_emp_suvorov_1 = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_rus_emp_suvorov_1
+		NOT = { has_tech = tech_bicekr_chs_rus_emp_suvorov_3 }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_rus_emp_suvorov_1 value = 100 }
@@ -814,9 +799,8 @@ bicekr_ai_upg_bicekr_chassis_rus_emp_isu152 = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_rus_emp_isu152
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_rus_emp_isu152 value = 100 }
@@ -827,9 +811,8 @@ bicekr_ai_upg_bicekr_chassis_rus_emp_suvorov_3 = {
 	allowed = { original_tag = RUS }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1944.12.31
 		has_tech = tech_bicekr_chs_rus_emp_suvorov_3
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_rus_emp_suvorov_3 value = 100 }
@@ -840,9 +823,9 @@ bicekr_ai_tank_assembly_bootstrap_ita = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 14
 		tank_assembly < 3
+		num_of_military_factories > 14
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -856,10 +839,10 @@ bicekr_ai_armor_core_ita = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 14
 		tank_assembly > 0
 		num_divisions < 130
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -878,10 +861,10 @@ bicekr_ai_armor_scale_t2_ita = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 130
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -892,9 +875,9 @@ bicekr_ai_armor_soft_taper_ita = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 80
 		num_divisions < 130
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -905,9 +888,9 @@ bicekr_ai_tracked_support_ita = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 27
 		tank_assembly > 1
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_assault_gun_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_assault_gun_chassis
@@ -925,9 +908,9 @@ bicekr_ai_tracked_support_t2_ita = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_assault_gun_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_assault_gun_chassis
@@ -944,9 +927,8 @@ bicekr_ai_upg_bicekr_chassis_ita_kr_m15_42 = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1940.12.31
 		has_tech = tech_bicekr_chs_ita_kr_m15_42
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ita_kr_m15_42 value = 100 }
@@ -957,9 +939,8 @@ bicekr_ai_upg_bicekr_chassis_ita_kr_semovente_75 = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1941.12.31
 		has_tech = tech_bicekr_chs_ita_kr_semovente_75
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ita_kr_semovente_75 value = 100 }
@@ -970,9 +951,8 @@ bicekr_ai_upg_bicekr_chassis_ita_kr_semovente_90 = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1941.12.31
 		has_tech = tech_bicekr_chs_ita_kr_semovente_90
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ita_kr_semovente_90 value = 100 }
@@ -983,9 +963,8 @@ bicekr_ai_upg_bicekr_chassis_ita_kr_p40 = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_ita_kr_p40
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_ita_kr_p40 value = 100 }
@@ -996,9 +975,9 @@ bicekr_ai_tank_assembly_bootstrap_usa = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 39
 		tank_assembly < 6
+		num_of_military_factories > 39
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -1012,10 +991,10 @@ bicekr_ai_armor_core_usa = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 1
 		num_divisions < 240
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -1035,10 +1014,10 @@ bicekr_ai_armor_scale_t2_usa = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 240
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -1049,9 +1028,9 @@ bicekr_ai_armor_soft_taper_usa = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 140
 		num_divisions < 240
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -1062,9 +1041,9 @@ bicekr_ai_tracked_support_usa = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 1
+		has_capitulated = no
 		has_design_based_on = trm_cavalry_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_cavalry_tank_destroyer_chassis
@@ -1082,9 +1061,9 @@ bicekr_ai_tracked_support_t2_usa = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_cavalry_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_cavalry_tank_destroyer_chassis
@@ -1101,9 +1080,9 @@ bicekr_ai_upg_bicekr_chassis_usa_kr_m4a3 = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1941.12.31
 		has_tech = tech_bicekr_chs_usa_kr_m4a3
+		NOT = { has_tech = tech_bicekr_chs_usa_kr_m4a3e8 }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_usa_kr_m4a3 value = 100 }
@@ -1114,9 +1093,8 @@ bicekr_ai_upg_bicekr_chassis_usa_kr_m18_td = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_usa_kr_m18_td
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_usa_kr_m18_td value = 100 }
@@ -1127,9 +1105,8 @@ bicekr_ai_upg_bicekr_chassis_usa_kr_m4a3e8 = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_usa_kr_m4a3e8
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_usa_kr_m4a3e8 value = 100 }
@@ -1140,9 +1117,8 @@ bicekr_ai_upg_bicekr_chassis_usa_kr_m26 = {
 	allowed = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_usa_kr_m26
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_usa_kr_m26 value = 100 }
@@ -1153,9 +1129,9 @@ bicekr_ai_tank_assembly_bootstrap_can = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 39
 		tank_assembly < 4
+		num_of_military_factories > 39
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -1169,10 +1145,10 @@ bicekr_ai_armor_core_can = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 1
 		num_divisions < 100
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -1192,10 +1168,10 @@ bicekr_ai_armor_scale_t2_can = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 100
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -1206,9 +1182,9 @@ bicekr_ai_armor_soft_taper_can = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 60
 		num_divisions < 100
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -1219,9 +1195,9 @@ bicekr_ai_tracked_support_can = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 1
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_artillery_chassis
@@ -1239,9 +1215,9 @@ bicekr_ai_tracked_support_t2_can = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_medium_tank_artillery_chassis
@@ -1258,9 +1234,9 @@ bicekr_ai_upg_bicekr_chassis_can_dom_ram2 = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1940.12.31
 		has_tech = tech_bicekr_chs_can_dom_ram2
+		NOT = { has_tech = tech_bicekr_chs_can_dom_grizzly_ff }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_can_dom_ram2 value = 100 }
@@ -1271,9 +1247,8 @@ bicekr_ai_upg_bicekr_chassis_can_dom_sexton = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1941.12.31
 		has_tech = tech_bicekr_chs_can_dom_sexton
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_can_dom_sexton value = 100 }
@@ -1284,9 +1259,8 @@ bicekr_ai_upg_bicekr_chassis_can_dom_grizzly_ff = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_can_dom_grizzly_ff
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_can_dom_grizzly_ff value = 100 }
@@ -1297,9 +1271,8 @@ bicekr_ai_upg_bicekr_chassis_can_dom_skink = {
 	allowed = { OR = { original_tag = IMP original_tag = CAN } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_can_dom_skink
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_can_dom_skink value = 100 }
@@ -1310,9 +1283,9 @@ bicekr_ai_tank_assembly_bootstrap_jap = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 39
 		tank_assembly < 4
+		num_of_military_factories > 39
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -1326,10 +1299,10 @@ bicekr_ai_armor_core_jap = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 1
 		num_divisions < 170
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -1348,10 +1321,10 @@ bicekr_ai_armor_scale_t2_jap = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 170
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -1362,9 +1335,9 @@ bicekr_ai_armor_soft_taper_jap = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 110
 		num_divisions < 170
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -1375,9 +1348,9 @@ bicekr_ai_tracked_support_jap = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 39
 		tank_assembly > 1
+		has_capitulated = no
 		has_design_based_on = trm_light_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_light_tank_artillery_chassis
@@ -1395,9 +1368,9 @@ bicekr_ai_tracked_support_t2_jap = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_light_tank_artillery_chassis
 		check_expr = {
 			value = num_equipment@trm_light_tank_artillery_chassis
@@ -1414,9 +1387,9 @@ bicekr_ai_upg_bicekr_chassis_jap_emp_chihe = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1940.12.31
 		has_tech = tech_bicekr_chs_jap_emp_chihe
+		NOT = { has_tech = tech_bicekr_chs_jap_emp_chinu }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_jap_emp_chihe value = 100 }
@@ -1427,9 +1400,8 @@ bicekr_ai_upg_bicekr_chassis_jap_emp_kami = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1941.12.31
 		has_tech = tech_bicekr_chs_jap_emp_kami
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_jap_emp_kami value = 100 }
@@ -1440,9 +1412,8 @@ bicekr_ai_upg_bicekr_chassis_jap_emp_chinu = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1942.12.31
 		has_tech = tech_bicekr_chs_jap_emp_chinu
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_jap_emp_chinu value = 100 }
@@ -1453,9 +1424,8 @@ bicekr_ai_upg_bicekr_chassis_jap_emp_chito = {
 	allowed = { original_tag = JAP }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_jap_emp_chito
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_jap_emp_chito value = 100 }
@@ -1466,9 +1436,9 @@ bicekr_ai_tank_assembly_bootstrap_nfa = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > 19
 		tank_assembly < 3
+		num_of_military_factories > 19
+		has_capitulated = no
 		OR = {
 			date > 1936.6.1
 			has_war = yes
@@ -1482,10 +1452,10 @@ bicekr_ai_armor_core_nfa = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 19
 		tank_assembly > 0
 		num_divisions < 110
+		has_capitulated = no
 		OR = {
 			date > 1937.6.1
 			has_war = yes
@@ -1504,10 +1474,10 @@ bicekr_ai_armor_scale_t2_nfa = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < 110
+		has_capitulated = no
 		has_design_based_on = trm_medium_tank_chassis
 	}
 	abort_when_not_enabled = yes
@@ -1518,9 +1488,9 @@ bicekr_ai_armor_soft_taper_nfa = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > 65
 		num_divisions < 110
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_army id = medium_armor value = -4 }
@@ -1531,9 +1501,9 @@ bicekr_ai_tracked_support_nfa = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 27
 		tank_assembly > 1
+		has_capitulated = no
 		has_design_based_on = trm_light_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_light_tank_destroyer_chassis
@@ -1551,9 +1521,9 @@ bicekr_ai_tracked_support_t2_nfa = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = trm_light_tank_destroyer_chassis
 		check_expr = {
 			value = num_equipment@trm_light_tank_destroyer_chassis
@@ -1570,9 +1540,8 @@ bicekr_ai_upg_bicekr_chassis_nfa_rep_h39 = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1937.12.31
 		has_tech = tech_bicekr_chs_nfa_rep_h39
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_nfa_rep_h39 value = 100 }
@@ -1583,9 +1552,9 @@ bicekr_ai_upg_bicekr_chassis_nfa_rep_d2_desert = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1938.12.31
 		has_tech = tech_bicekr_chs_nfa_rep_d2_desert
+		NOT = { has_tech = tech_bicekr_chs_nfa_rep_m4a2 }
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_nfa_rep_d2_desert value = 100 }
@@ -1596,9 +1565,8 @@ bicekr_ai_upg_bicekr_chassis_nfa_rep_m4a2 = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1941.12.31
 		has_tech = tech_bicekr_chs_nfa_rep_m4a2
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_nfa_rep_m4a2 value = 100 }
@@ -1609,23 +1577,22 @@ bicekr_ai_upg_bicekr_chassis_nfa_rep_arl44_ret = {
 	allowed = { original_tag = NFA }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1943.12.31
 		has_tech = tech_bicekr_chs_nfa_rep_arl44_ret
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = production_upgrade_desire_offset id = bicekr_chassis_nfa_rep_arl44_ret value = 100 }
 	ai_strategy = { type = equipment_variant_production_factor id = bicekr_chassis_nfa_rep_arl44_ret value = 45 }
 }
 
-# --- Stateless Naval Shipyard & Fleet Doctrines (Modern KR 1.5+ Tags) ---
+# --- Stateless Naval Shipyard & Fleet Doctrines (Modern KR 1.5+ Tags, 0 State Loops, Strict `allowed`) ---
 
 bicekr_ai_naval_powers_shipbuilding = {
+	allowed = { OR = { original_tag = ENG original_tag = GBP original_tag = FRA original_tag = GER original_tag = AUS original_tag = RUS original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE original_tag = IMP original_tag = CAN original_tag = JAP original_tag = NFA } }
 	enable = {
 		is_ai = yes
-		exists = yes
+		num_of_naval_factories > 0
 		has_capitulated = no
-		bicekr_is_naval_power = yes
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = dockyard_to_military_factory_ratio value = 20 }
@@ -1653,9 +1620,9 @@ bicekr_ai_naval_doctrine_blue_water = {
 	}
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		any_owned_state = { is_coastal = yes }
 		has_war = yes
+		num_of_naval_factories > 0
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_ship id = carrier value = 80 }
@@ -1679,9 +1646,9 @@ bicekr_ai_naval_doctrine_continental = {
 	}
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		any_owned_state = { is_coastal = yes }
 		has_war = yes
+		num_of_naval_factories > 0
+		has_capitulated = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = build_ship id = screen_ship value = 70 }
@@ -1693,8 +1660,9 @@ bicekr_ai_naval_doctrine_ger_raider = {
 	allowed = { original_tag = GER }
 	enable = {
 		is_ai = yes
+		has_war = yes
+		num_of_naval_factories > 0
 		has_capitulated = no
-		any_owned_state = { is_coastal = yes }
 		OR = {
 			has_war_with = ENG
 			has_war_with = GBP
@@ -1712,13 +1680,14 @@ bicekr_ai_eng_continental_armor = {
 	allowed = { OR = { original_tag = ENG original_tag = GBP } }
 	enable = {
 		is_ai = yes
+		has_war = yes
 		has_capitulated = no
 		has_war_with = GER
 		FRA = {
 			exists = yes
 			has_capitulated = no
-			is_in_faction_with = PREV
 			has_war_with = GER
+			is_in_faction_with = PREV
 		}
 	}
 	abort_when_not_enabled = yes

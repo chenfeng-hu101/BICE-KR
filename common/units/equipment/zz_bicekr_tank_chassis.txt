@@ -33,30 +33,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0140
 					trm_engine_G_0160
 					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
-					trm_engine_G_0275
-					trm_engine_G_0300
-					trm_engine_D_0140
 					trm_engine_D_0160
 					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
-					trm_engine_D_0275
-					trm_engine_D_0300
-					trm_engine_RG_0140
-					trm_engine_RG_0160
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -65,8 +51,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_070
-					trm_armour_075
 					trm_armour_080
 					trm_armour_090
 					trm_armour_100
@@ -148,30 +132,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0525
 					trm_engine_G_0550
 					trm_engine_G_0575
 					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
-					trm_engine_G_0750
-					trm_engine_G_0800
-					trm_engine_D_0525
 					trm_engine_D_0550
 					trm_engine_D_0575
 					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
-					trm_engine_D_0750
-					trm_engine_D_0800
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -180,8 +150,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_055
-					trm_armour_060
 					trm_armour_065
 					trm_armour_070
 					trm_armour_075
@@ -263,30 +231,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0525
 					trm_engine_G_0550
 					trm_engine_G_0575
 					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
-					trm_engine_G_0750
-					trm_engine_G_0800
-					trm_engine_D_0525
 					trm_engine_D_0550
 					trm_engine_D_0575
 					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
-					trm_engine_D_0750
-					trm_engine_D_0800
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -295,8 +249,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_070
-					trm_armour_075
 					trm_armour_080
 					trm_armour_090
 					trm_armour_100
@@ -378,30 +330,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0550
 					trm_engine_G_0575
 					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
 					trm_engine_G_0750
-					trm_engine_G_0800
-					trm_engine_G_0850
-					trm_engine_D_0550
 					trm_engine_D_0575
 					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
 					trm_engine_D_0750
-					trm_engine_D_0800
-					trm_engine_D_0850
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
-					trm_engine_RG_0850
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -410,8 +348,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_080
-					trm_armour_090
 					trm_armour_100
 					trm_armour_110
 					trm_armour_120
@@ -494,30 +430,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0160
 					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
 					trm_engine_G_0275
-					trm_engine_G_0300
-					trm_engine_G_0325
-					trm_engine_D_0160
 					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
 					trm_engine_D_0275
-					trm_engine_D_0300
-					trm_engine_D_0325
-					trm_engine_RG_0160
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -526,8 +448,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -609,30 +529,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0275
 					trm_engine_G_0300
 					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
-					trm_engine_G_0425
-					trm_engine_G_0450
-					trm_engine_D_0275
 					trm_engine_D_0300
 					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
-					trm_engine_D_0425
-					trm_engine_D_0450
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
-					trm_engine_RG_0375
-					trm_engine_RG_0400
-					trm_engine_RG_0425
-					trm_engine_RG_0450
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -641,8 +547,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_060
-					trm_armour_065
 					trm_armour_070
 					trm_armour_075
 					trm_armour_080
@@ -724,30 +628,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0525
 					trm_engine_G_0550
 					trm_engine_G_0575
 					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
-					trm_engine_G_0750
-					trm_engine_G_0800
-					trm_engine_D_0525
 					trm_engine_D_0550
 					trm_engine_D_0575
 					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
-					trm_engine_D_0750
-					trm_engine_D_0800
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -756,8 +646,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_080
-					trm_armour_090
 					trm_armour_100
 					trm_armour_110
 					trm_armour_120
@@ -839,27 +727,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
 					trm_engine_G_0750
 					trm_engine_G_0800
 					trm_engine_G_0850
-					trm_engine_G_0900
-					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
 					trm_engine_D_0750
 					trm_engine_D_0800
 					trm_engine_D_0850
-					trm_engine_D_0900
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
-					trm_engine_RG_0850
-					trm_engine_RG_0900
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -868,8 +745,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_065
-					trm_armour_070
 					trm_armour_075
 					trm_armour_080
 					trm_armour_090
@@ -952,30 +827,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
 					trm_engine_G_0275
 					trm_engine_G_0300
-					trm_engine_G_0325
-					trm_engine_G_0350
-					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
 					trm_engine_D_0275
 					trm_engine_D_0300
-					trm_engine_D_0325
-					trm_engine_D_0350
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -984,8 +845,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_015
-					trm_armour_020
 					trm_armour_025
 					trm_armour_030
 					trm_armour_035
@@ -1067,30 +926,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0225
 					trm_engine_G_0250
 					trm_engine_G_0275
 					trm_engine_G_0300
 					trm_engine_G_0325
 					trm_engine_G_0350
-					trm_engine_G_0375
-					trm_engine_G_0400
-					trm_engine_D_0225
 					trm_engine_D_0250
 					trm_engine_D_0275
 					trm_engine_D_0300
 					trm_engine_D_0325
 					trm_engine_D_0350
-					trm_engine_D_0375
-					trm_engine_D_0400
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
-					trm_engine_RG_0375
-					trm_engine_RG_0400
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -1099,8 +944,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -1182,30 +1025,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0225
 					trm_engine_G_0250
 					trm_engine_G_0275
 					trm_engine_G_0300
 					trm_engine_G_0325
 					trm_engine_G_0350
-					trm_engine_G_0375
-					trm_engine_G_0400
-					trm_engine_D_0225
 					trm_engine_D_0250
 					trm_engine_D_0275
 					trm_engine_D_0300
 					trm_engine_D_0325
 					trm_engine_D_0350
-					trm_engine_D_0375
-					trm_engine_D_0400
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
-					trm_engine_RG_0375
-					trm_engine_RG_0400
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -1214,8 +1043,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_060
-					trm_armour_065
 					trm_armour_070
 					trm_armour_075
 					trm_armour_080
@@ -1297,30 +1124,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0575
 					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
 					trm_engine_G_0750
 					trm_engine_G_0800
-					trm_engine_G_0850
-					trm_engine_G_0900
-					trm_engine_D_0575
 					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
 					trm_engine_D_0750
 					trm_engine_D_0800
-					trm_engine_D_0850
-					trm_engine_D_0900
-					trm_engine_RG_0575
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
-					trm_engine_RG_0850
-					trm_engine_RG_0900
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -1329,8 +1142,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_070
-					trm_armour_075
 					trm_armour_080
 					trm_armour_090
 					trm_armour_100
@@ -1412,30 +1223,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0575
 					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
 					trm_engine_G_0750
 					trm_engine_G_0800
-					trm_engine_G_0850
-					trm_engine_G_0900
-					trm_engine_D_0575
 					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
 					trm_engine_D_0750
 					trm_engine_D_0800
-					trm_engine_D_0850
-					trm_engine_D_0900
-					trm_engine_RG_0575
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
-					trm_engine_RG_0850
-					trm_engine_RG_0900
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -1444,8 +1241,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_070
-					trm_armour_075
 					trm_armour_080
 					trm_armour_090
 					trm_armour_100
@@ -1528,30 +1323,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0575
 					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
 					trm_engine_G_0750
 					trm_engine_G_0800
-					trm_engine_G_0850
-					trm_engine_G_0900
-					trm_engine_D_0575
 					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
 					trm_engine_D_0750
 					trm_engine_D_0800
-					trm_engine_D_0850
-					trm_engine_D_0900
-					trm_engine_RG_0575
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
-					trm_engine_RG_0850
-					trm_engine_RG_0900
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -1560,8 +1341,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_070
-					trm_armour_075
 					trm_armour_080
 					trm_armour_090
 					trm_armour_100
@@ -1649,22 +1428,11 @@ equipments = {
 					trm_engine_G_0140
 					trm_engine_G_0160
 					trm_engine_G_0180
-					trm_engine_G_0200
-					trm_engine_G_0225
 					trm_engine_D_0100
 					trm_engine_D_0120
 					trm_engine_D_0140
 					trm_engine_D_0160
 					trm_engine_D_0180
-					trm_engine_D_0200
-					trm_engine_D_0225
-					trm_engine_RG_0100
-					trm_engine_RG_0120
-					trm_engine_RG_0140
-					trm_engine_RG_0160
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -1673,8 +1441,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_030
-					trm_armour_035
 					trm_armour_040
 					trm_armour_045
 					trm_armour_050
@@ -1756,30 +1522,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
 					trm_engine_G_0275
 					trm_engine_G_0300
-					trm_engine_G_0325
-					trm_engine_G_0350
-					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
 					trm_engine_D_0275
 					trm_engine_D_0300
-					trm_engine_D_0325
-					trm_engine_D_0350
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -1788,8 +1540,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -1871,30 +1621,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0375
 					trm_engine_G_0400
 					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
-					trm_engine_G_0525
-					trm_engine_G_0550
-					trm_engine_D_0375
 					trm_engine_D_0400
 					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
-					trm_engine_D_0525
-					trm_engine_D_0550
-					trm_engine_RG_0375
-					trm_engine_RG_0400
-					trm_engine_RG_0425
-					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
-					trm_engine_RG_0525
-					trm_engine_RG_0550
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -1903,8 +1639,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_060
-					trm_armour_065
 					trm_armour_070
 					trm_armour_075
 					trm_armour_080
@@ -1986,30 +1720,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0275
 					trm_engine_G_0300
 					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
-					trm_engine_G_0425
-					trm_engine_G_0450
-					trm_engine_D_0275
 					trm_engine_D_0300
 					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
-					trm_engine_D_0425
-					trm_engine_D_0450
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
-					trm_engine_RG_0375
-					trm_engine_RG_0400
-					trm_engine_RG_0425
-					trm_engine_RG_0450
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2018,8 +1738,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_060
-					trm_armour_065
 					trm_armour_070
 					trm_armour_075
 					trm_armour_080
@@ -2101,30 +1819,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
-					trm_engine_G_0575
-					trm_engine_G_0600
-					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
-					trm_engine_D_0575
-					trm_engine_D_0600
-					trm_engine_RG_0425
-					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2133,8 +1837,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -2216,30 +1918,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
-					trm_engine_G_0575
-					trm_engine_G_0600
-					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
-					trm_engine_D_0575
-					trm_engine_D_0600
-					trm_engine_RG_0425
-					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2248,8 +1936,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -2331,30 +2017,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
-					trm_engine_G_0575
-					trm_engine_G_0600
-					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
-					trm_engine_D_0575
-					trm_engine_D_0600
-					trm_engine_RG_0425
-					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2363,8 +2035,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_065
-					trm_armour_070
 					trm_armour_075
 					trm_armour_080
 					trm_armour_090
@@ -2446,30 +2116,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
-					trm_engine_G_0575
-					trm_engine_G_0600
-					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
-					trm_engine_D_0575
-					trm_engine_D_0600
-					trm_engine_RG_0425
-					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2478,8 +2134,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_080
-					trm_armour_090
 					trm_armour_100
 					trm_armour_110
 					trm_armour_120
@@ -2561,30 +2215,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
-					trm_engine_G_0575
-					trm_engine_G_0600
-					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
-					trm_engine_D_0575
-					trm_engine_D_0600
-					trm_engine_RG_0425
-					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2593,8 +2233,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_065
-					trm_armour_070
 					trm_armour_075
 					trm_armour_080
 					trm_armour_090
@@ -2676,30 +2314,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
 					trm_engine_G_0575
 					trm_engine_G_0600
-					trm_engine_G_0650
-					trm_engine_G_0700
-					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
 					trm_engine_D_0575
 					trm_engine_D_0600
-					trm_engine_D_0650
-					trm_engine_D_0700
-					trm_engine_RG_0475
-					trm_engine_RG_0500
-					trm_engine_RG_0525
-					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
-					trm_engine_RG_0650
-					trm_engine_RG_0700
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2708,7 +2332,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_100
 					trm_armour_110
 					trm_armour_120
 					trm_armour_130
@@ -2790,30 +2413,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0140
 					trm_engine_G_0160
 					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
-					trm_engine_G_0275
-					trm_engine_G_0300
-					trm_engine_D_0140
 					trm_engine_D_0160
 					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
-					trm_engine_D_0275
-					trm_engine_D_0300
-					trm_engine_RG_0140
-					trm_engine_RG_0160
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2822,8 +2431,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_030
-					trm_armour_035
 					trm_armour_040
 					trm_armour_045
 					trm_armour_050
@@ -2905,30 +2512,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0140
 					trm_engine_G_0160
 					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
-					trm_engine_G_0275
-					trm_engine_G_0300
-					trm_engine_D_0140
 					trm_engine_D_0160
 					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
-					trm_engine_D_0275
-					trm_engine_D_0300
-					trm_engine_RG_0140
-					trm_engine_RG_0160
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -2937,8 +2530,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -3020,30 +2611,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0140
 					trm_engine_G_0160
 					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
-					trm_engine_G_0275
-					trm_engine_G_0300
-					trm_engine_D_0140
 					trm_engine_D_0160
 					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
-					trm_engine_D_0275
-					trm_engine_D_0300
-					trm_engine_RG_0140
-					trm_engine_RG_0160
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3052,8 +2629,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_030
-					trm_armour_035
 					trm_armour_040
 					trm_armour_045
 					trm_armour_050
@@ -3135,30 +2710,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0275
 					trm_engine_G_0300
 					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
-					trm_engine_G_0425
-					trm_engine_G_0450
-					trm_engine_D_0275
 					trm_engine_D_0300
 					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
-					trm_engine_D_0425
-					trm_engine_D_0450
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
-					trm_engine_RG_0375
-					trm_engine_RG_0400
-					trm_engine_RG_0425
-					trm_engine_RG_0450
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3167,8 +2728,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -3250,30 +2809,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
-					trm_engine_G_0575
-					trm_engine_G_0600
-					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
-					trm_engine_D_0575
-					trm_engine_D_0600
-					trm_engine_RG_0425
 					trm_engine_RG_0450
 					trm_engine_RG_0475
 					trm_engine_RG_0500
 					trm_engine_RG_0525
 					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3282,8 +2832,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -3365,30 +2913,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
 					trm_engine_G_0425
 					trm_engine_G_0450
-					trm_engine_G_0475
-					trm_engine_G_0500
-					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
 					trm_engine_D_0425
 					trm_engine_D_0450
-					trm_engine_D_0475
-					trm_engine_D_0500
-					trm_engine_RG_0325
 					trm_engine_RG_0350
 					trm_engine_RG_0375
 					trm_engine_RG_0400
 					trm_engine_RG_0425
 					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3397,7 +2936,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_012
 					trm_armour_015
 					trm_armour_020
 					trm_armour_025
@@ -3479,30 +3017,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
-					trm_engine_G_0575
-					trm_engine_G_0600
-					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
-					trm_engine_D_0575
-					trm_engine_D_0600
-					trm_engine_RG_0425
 					trm_engine_RG_0450
 					trm_engine_RG_0475
 					trm_engine_RG_0500
 					trm_engine_RG_0525
 					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3511,8 +3040,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_060
-					trm_armour_065
 					trm_armour_070
 					trm_armour_075
 					trm_armour_080
@@ -3594,30 +3121,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0425
 					trm_engine_G_0450
 					trm_engine_G_0475
 					trm_engine_G_0500
 					trm_engine_G_0525
 					trm_engine_G_0550
-					trm_engine_G_0575
-					trm_engine_G_0600
-					trm_engine_D_0425
 					trm_engine_D_0450
 					trm_engine_D_0475
 					trm_engine_D_0500
 					trm_engine_D_0525
 					trm_engine_D_0550
-					trm_engine_D_0575
-					trm_engine_D_0600
-					trm_engine_RG_0425
 					trm_engine_RG_0450
 					trm_engine_RG_0475
 					trm_engine_RG_0500
 					trm_engine_RG_0525
 					trm_engine_RG_0550
-					trm_engine_RG_0575
-					trm_engine_RG_0600
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3626,8 +3144,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_070
-					trm_armour_075
 					trm_armour_080
 					trm_armour_090
 					trm_armour_100
@@ -3710,30 +3226,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
 					trm_engine_G_0425
 					trm_engine_G_0450
-					trm_engine_G_0475
-					trm_engine_G_0500
-					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
 					trm_engine_D_0425
 					trm_engine_D_0450
-					trm_engine_D_0475
-					trm_engine_D_0500
-					trm_engine_RG_0325
 					trm_engine_RG_0350
 					trm_engine_RG_0375
 					trm_engine_RG_0400
 					trm_engine_RG_0425
 					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3742,8 +3249,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_060
-					trm_armour_065
 					trm_armour_070
 					trm_armour_075
 					trm_armour_080
@@ -3825,30 +3330,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
 					trm_engine_G_0425
 					trm_engine_G_0450
-					trm_engine_G_0475
-					trm_engine_G_0500
-					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
 					trm_engine_D_0425
 					trm_engine_D_0450
-					trm_engine_D_0475
-					trm_engine_D_0500
-					trm_engine_RG_0325
 					trm_engine_RG_0350
 					trm_engine_RG_0375
 					trm_engine_RG_0400
 					trm_engine_RG_0425
 					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3857,8 +3353,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_030
-					trm_armour_035
 					trm_armour_040
 					trm_armour_045
 					trm_armour_050
@@ -3940,30 +3434,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
 					trm_engine_G_0425
 					trm_engine_G_0450
-					trm_engine_G_0475
-					trm_engine_G_0500
-					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
 					trm_engine_D_0425
 					trm_engine_D_0450
-					trm_engine_D_0475
-					trm_engine_D_0500
-					trm_engine_RG_0325
 					trm_engine_RG_0350
 					trm_engine_RG_0375
 					trm_engine_RG_0400
 					trm_engine_RG_0425
 					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -3972,8 +3457,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_060
-					trm_armour_065
 					trm_armour_070
 					trm_armour_075
 					trm_armour_080
@@ -4055,30 +3538,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
 					trm_engine_G_0425
 					trm_engine_G_0450
-					trm_engine_G_0475
-					trm_engine_G_0500
-					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
 					trm_engine_D_0425
 					trm_engine_D_0450
-					trm_engine_D_0475
-					trm_engine_D_0500
-					trm_engine_RG_0325
 					trm_engine_RG_0350
 					trm_engine_RG_0375
 					trm_engine_RG_0400
 					trm_engine_RG_0425
 					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4087,8 +3561,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -4170,30 +3642,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
 					trm_engine_G_0275
 					trm_engine_G_0300
-					trm_engine_G_0325
-					trm_engine_G_0350
-					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
 					trm_engine_D_0275
 					trm_engine_D_0300
-					trm_engine_D_0325
-					trm_engine_D_0350
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4202,8 +3660,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_030
-					trm_armour_035
 					trm_armour_040
 					trm_armour_045
 					trm_armour_050
@@ -4290,19 +3746,11 @@ equipments = {
 					trm_engine_G_0140
 					trm_engine_G_0160
 					trm_engine_G_0180
-					trm_engine_G_0200
 					trm_engine_D_0100
 					trm_engine_D_0120
 					trm_engine_D_0140
 					trm_engine_D_0160
 					trm_engine_D_0180
-					trm_engine_D_0200
-					trm_engine_RG_0100
-					trm_engine_RG_0120
-					trm_engine_RG_0140
-					trm_engine_RG_0160
-					trm_engine_RG_0180
-					trm_engine_RG_0200
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4392,30 +3840,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0180
 					trm_engine_G_0200
 					trm_engine_G_0225
 					trm_engine_G_0250
 					trm_engine_G_0275
 					trm_engine_G_0300
-					trm_engine_G_0325
-					trm_engine_G_0350
-					trm_engine_D_0180
 					trm_engine_D_0200
 					trm_engine_D_0225
 					trm_engine_D_0250
 					trm_engine_D_0275
 					trm_engine_D_0300
-					trm_engine_D_0325
-					trm_engine_D_0350
-					trm_engine_RG_0180
-					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
-					trm_engine_RG_0275
-					trm_engine_RG_0300
-					trm_engine_RG_0325
-					trm_engine_RG_0350
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4424,8 +3858,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -4507,30 +3939,16 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
 					trm_engine_G_0425
 					trm_engine_G_0450
-					trm_engine_G_0475
-					trm_engine_G_0500
-					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
 					trm_engine_D_0425
 					trm_engine_D_0450
-					trm_engine_D_0475
-					trm_engine_D_0500
-					trm_engine_RG_0325
-					trm_engine_RG_0350
-					trm_engine_RG_0375
-					trm_engine_RG_0400
-					trm_engine_RG_0425
-					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4539,8 +3957,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_055
-					trm_armour_060
 					trm_armour_065
 					trm_armour_070
 					trm_armour_075
@@ -4628,19 +4044,16 @@ equipments = {
 					trm_engine_G_0140
 					trm_engine_G_0160
 					trm_engine_G_0180
-					trm_engine_G_0200
 					trm_engine_D_0100
 					trm_engine_D_0120
 					trm_engine_D_0140
 					trm_engine_D_0160
 					trm_engine_D_0180
-					trm_engine_D_0200
 					trm_engine_RG_0100
 					trm_engine_RG_0120
 					trm_engine_RG_0140
 					trm_engine_RG_0160
 					trm_engine_RG_0180
-					trm_engine_RG_0200
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4649,8 +4062,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_020
-					trm_armour_025
 					trm_armour_030
 					trm_armour_035
 					trm_armour_040
@@ -4732,30 +4143,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0100
 					trm_engine_G_0120
 					trm_engine_G_0140
 					trm_engine_G_0160
 					trm_engine_G_0180
 					trm_engine_G_0200
-					trm_engine_G_0225
-					trm_engine_G_0250
-					trm_engine_D_0100
 					trm_engine_D_0120
 					trm_engine_D_0140
 					trm_engine_D_0160
 					trm_engine_D_0180
 					trm_engine_D_0200
-					trm_engine_D_0225
-					trm_engine_D_0250
-					trm_engine_RG_0100
 					trm_engine_RG_0120
 					trm_engine_RG_0140
 					trm_engine_RG_0160
 					trm_engine_RG_0180
 					trm_engine_RG_0200
-					trm_engine_RG_0225
-					trm_engine_RG_0250
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4764,8 +4166,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_025
-					trm_armour_030
 					trm_armour_035
 					trm_armour_040
 					trm_armour_045
@@ -4847,30 +4247,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0325
 					trm_engine_G_0350
 					trm_engine_G_0375
 					trm_engine_G_0400
 					trm_engine_G_0425
 					trm_engine_G_0450
-					trm_engine_G_0475
-					trm_engine_G_0500
-					trm_engine_D_0325
 					trm_engine_D_0350
 					trm_engine_D_0375
 					trm_engine_D_0400
 					trm_engine_D_0425
 					trm_engine_D_0450
-					trm_engine_D_0475
-					trm_engine_D_0500
-					trm_engine_RG_0325
 					trm_engine_RG_0350
 					trm_engine_RG_0375
 					trm_engine_RG_0400
 					trm_engine_RG_0425
 					trm_engine_RG_0450
-					trm_engine_RG_0475
-					trm_engine_RG_0500
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4879,8 +4270,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_040
-					trm_armour_045
 					trm_armour_050
 					trm_armour_055
 					trm_armour_060
@@ -4962,30 +4351,21 @@ equipments = {
 			fixed_trm_tank_engine_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_engine_G_0525
 					trm_engine_G_0550
 					trm_engine_G_0575
 					trm_engine_G_0600
 					trm_engine_G_0650
 					trm_engine_G_0700
-					trm_engine_G_0750
-					trm_engine_G_0800
-					trm_engine_D_0525
 					trm_engine_D_0550
 					trm_engine_D_0575
 					trm_engine_D_0600
 					trm_engine_D_0650
 					trm_engine_D_0700
-					trm_engine_D_0750
-					trm_engine_D_0800
-					trm_engine_RG_0525
 					trm_engine_RG_0550
 					trm_engine_RG_0575
 					trm_engine_RG_0600
 					trm_engine_RG_0650
 					trm_engine_RG_0700
-					trm_engine_RG_0750
-					trm_engine_RG_0800
 				}
 			}
 			fixed_trm_tank_transmission_slot = inherit
@@ -4994,8 +4374,6 @@ equipments = {
 			fixed_trm_tank_armor_thickness_slot = {
 				required = yes
 				allowed_module_categories = {
-					trm_armour_080
-					trm_armour_090
 					trm_armour_100
 					trm_armour_110
 					trm_armour_120

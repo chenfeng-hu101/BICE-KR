@@ -22,7 +22,17 @@ technologies = {
 			position = { x = 40 y = 0 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_suspension }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1937.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_eng_merritt_brown = {
 		custom_modifier_tooltip = tech_bicekr_sub_eng_merritt_brown_tooltip
@@ -44,7 +54,17 @@ technologies = {
 			position = { x = 40 y = 2 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_transmission }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1939.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_eng_ws19 = {
 		custom_modifier_tooltip = tech_bicekr_sub_eng_ws19_tooltip
@@ -66,7 +86,17 @@ technologies = {
 			position = { x = 40 y = 4 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1939.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_eng_meteor = {
 		custom_modifier_tooltip = tech_bicekr_sub_eng_meteor_tooltip
@@ -88,7 +118,17 @@ technologies = {
 			position = { x = 40 y = 6 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_gasoline }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1940.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_eng_metrovick = {
 		custom_modifier_tooltip = tech_bicekr_sub_eng_metrovick_tooltip
@@ -110,7 +150,17 @@ technologies = {
 			position = { x = 40 y = 8 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1942.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_eng_centurion_kit = {
 		custom_modifier_tooltip = tech_bicekr_sub_eng_centurion_kit_tooltip
@@ -128,7 +178,17 @@ technologies = {
 			position = { x = 40 y = 10 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1944.6.1
+			}
+		}
 	}
 	tech_bicekr_chs_eng_uob_inf_valiant = {
 		custom_modifier_tooltip = tech_bicekr_chs_eng_uob_inf_valiant_tooltip
@@ -153,7 +213,17 @@ technologies = {
 			position = { x = 44 y = 0 }
 		}
 		categories = { armor_tech armor_chassis cat_heavy_armor }
-		ai_will_do = { factor = 1.8 }
+		ai_will_do = {
+			base = 8000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1939.6.1
+			}
+		}
 	}
 	tech_bicekr_chs_eng_uob_cruiser_mk4 = {
 		custom_modifier_tooltip = tech_bicekr_chs_eng_uob_cruiser_mk4_tooltip
@@ -178,7 +248,17 @@ technologies = {
 			position = { x = 44 y = 2 }
 		}
 		categories = { armor_tech armor_chassis cat_light_armor }
-		ai_will_do = { factor = 1.8 }
+		ai_will_do = {
+			base = 8000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1940.6.1
+			}
+		}
 	}
 	tech_bicekr_chs_eng_uob_comet = {
 		custom_modifier_tooltip = tech_bicekr_chs_eng_uob_comet_tooltip
@@ -203,7 +283,17 @@ technologies = {
 			position = { x = 44 y = 4 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
-		ai_will_do = { factor = 1.8 }
+		ai_will_do = {
+			base = 8000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1943.6.1
+			}
+		}
 	}
 	tech_bicekr_chs_eng_uob_centurion = {
 		custom_modifier_tooltip = tech_bicekr_chs_eng_uob_centurion_tooltip
@@ -224,6 +314,16 @@ technologies = {
 			position = { x = 44 y = 6 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
-		ai_will_do = { factor = 1.8 }
+		ai_will_do = {
+			base = 8000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1944.6.1
+			}
+		}
 	}
 }

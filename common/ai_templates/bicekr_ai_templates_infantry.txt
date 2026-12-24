@@ -35,20 +35,20 @@ bicekr_eng_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -67,21 +67,21 @@ bicekr_eng_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -127,20 +127,20 @@ bicekr_fra_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -159,21 +159,21 @@ bicekr_fra_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -219,20 +219,20 @@ bicekr_ger_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -251,21 +251,21 @@ bicekr_ger_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -311,20 +311,20 @@ bicekr_aus_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -343,21 +343,21 @@ bicekr_aus_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -403,20 +403,20 @@ bicekr_rus_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -435,21 +435,21 @@ bicekr_rus_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -495,20 +495,20 @@ bicekr_ita_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -527,21 +527,21 @@ bicekr_ita_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -587,20 +587,20 @@ bicekr_usa_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -619,21 +619,21 @@ bicekr_usa_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -679,20 +679,20 @@ bicekr_can_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -711,21 +711,21 @@ bicekr_can_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -771,20 +771,20 @@ bicekr_jap_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -803,21 +803,21 @@ bicekr_jap_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {
@@ -863,20 +863,20 @@ bicekr_nfa_infantry_role = {
 			modifier = {
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = { num_equipment@infantry_equipment > 2200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}
 		target_template = {
 			regiments = {
@@ -895,21 +895,21 @@ bicekr_nfa_infantry_role = {
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = { num_equipment@infantry_equipment > 3200 }
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}
 		}
 		reinforce_prio = 1
 		can_upgrade_in_field = {
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
+			bicekr_ready_tier3_signals = yes
 		}
 		target_template = {
 			regiments = {

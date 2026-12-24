@@ -11,11 +11,12 @@
 | 新增底盘/船体数（`equipments`，100% 科技解锁） | 84 |
 | 新增科技数（`technologies`） | 178 |
 | HTD / HSD 史实预设数（`on_research_complete` 驱动） | 84 |
-| 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 严格大小写 `.dds` 校验数 | 818 / 338 / 302 |
+| 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 唯一 `.dds` 贴图数（总显存） | 818 / 338 / 188 (5.19 MiB, 重复 0) |
+| 运行时性能门禁：每日 `ai_strategy` 块 / `can_research` / 缺失 `allowed` / 州循环 | **111 / 2 / 0 / 0** |
 | AI 编制营连校验条目（`common/ai_templates/`） | 569 |
 | AI 舰船蓝图校验条目（`common/ai_equipment/`） | 40 |
 | AI 生产策略装备引用校验（`common/ai_strategy/`） | 148 |
-| AI 策略与触发器科技引用校验（`has_tech`/`research_*`） | 779 |
+| AI 策略与触发器科技引用校验（`has_tech`/`research_*`） | 78 |
 | AI 模板嵌套 `modifier` 语法缺陷 | **0** |
 | 科技链年代倒挂（`leads_to_tech` `year` 校验） | **0** |
 | 无状态 AI 门禁：未写入旗标 / 未赋值变量 / 废弃 KR TAG | **0 / 0 / 0** |

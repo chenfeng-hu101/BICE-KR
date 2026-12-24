@@ -48,7 +48,7 @@ bicekr_is_major_kr_tag = {
 
 bicekr_is_naval_power = {
 	bicekr_is_major_kr_tag = yes
-	any_owned_state = { is_coastal = yes }
+	num_of_naval_factories > 0
 }
 
 # RUS KhPZ V-2 diesel gate (industrial-multiplier-independent native triggers)
@@ -120,8 +120,5 @@ bicekr_ready_medium_armor = {
 
 bicekr_ready_heavy_armor = {
 	bicekr_ready_mot_support = yes
-	OR = {
-		has_design_based_on = trm_heavy_tank_chassis
-		has_design_based_on = trm_medium_advanced_tank_chassis
-	}
+	has_design_based_on = trm_heavy_tank_chassis
 }

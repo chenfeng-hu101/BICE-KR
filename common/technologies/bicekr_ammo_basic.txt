@@ -26,7 +26,13 @@ technologies = {
 			position = { x = 21 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_cze_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_cze_basic_aphe_tooltip
@@ -49,7 +55,17 @@ technologies = {
 			position = { x = 21 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_eng_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_eng_basic_apcbc_tooltip
@@ -85,7 +101,13 @@ technologies = {
 			position = { x = 48 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_eng_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_eng_basic_aphe_tooltip
@@ -117,7 +139,17 @@ technologies = {
 			position = { x = 48 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_fra_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_fra_basic_apcbc_tooltip
@@ -154,7 +186,13 @@ technologies = {
 			position = { x = 39 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_fra_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_fra_basic_aphe_tooltip
@@ -187,7 +225,17 @@ technologies = {
 			position = { x = 39 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_gen_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_gen_basic_apcbc_tooltip
@@ -215,7 +263,17 @@ technologies = {
 			position = { x = 32 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				bicekr_is_major_kr_tag = yes
+			}
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+		}
 	}
 	tech_bicekr_ammo_gen_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_gen_basic_aphe_tooltip
@@ -239,7 +297,21 @@ technologies = {
 			position = { x = 32 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				bicekr_is_major_kr_tag = yes
+			}
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_ger_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_ger_basic_apcbc_tooltip
@@ -280,7 +352,13 @@ technologies = {
 			position = { x = 55 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_ger_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_ger_basic_aphe_tooltip
@@ -317,7 +395,17 @@ technologies = {
 			position = { x = 55 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_hun_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_hun_basic_apcbc_tooltip
@@ -345,7 +433,13 @@ technologies = {
 			position = { x = 15 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_hun_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_hun_basic_aphe_tooltip
@@ -369,7 +463,17 @@ technologies = {
 			position = { x = 15 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_ita_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_ita_basic_apcbc_tooltip
@@ -402,7 +506,13 @@ technologies = {
 			position = { x = 35 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_ita_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_ita_basic_aphe_tooltip
@@ -431,7 +541,17 @@ technologies = {
 			position = { x = 35 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_jap_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_jap_basic_apcbc_tooltip
@@ -466,7 +586,13 @@ technologies = {
 			position = { x = 35 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_jap_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_jap_basic_aphe_tooltip
@@ -497,7 +623,17 @@ technologies = {
 			position = { x = 35 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_pol_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_pol_basic_apcbc_tooltip
@@ -506,7 +642,7 @@ technologies = {
 		xp_boost_cost = 15
 		xp_research_bonus = 0.20
 		allow_branch = {
-			always = yes
+			original_tag = POL
 		}
 		enable_equipment_modules = {
 			bicekr_ammo_apcbc_c_pol_20_wz38
@@ -524,7 +660,13 @@ technologies = {
 			position = { x = 13 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_pol_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_pol_basic_aphe_tooltip
@@ -533,7 +675,7 @@ technologies = {
 		xp_boost_cost = 15
 		xp_research_bonus = 0.20
 		allow_branch = {
-			always = yes
+			original_tag = POL
 		}
 		enable_equipment_modules = {
 			bicekr_ammo_aphe_c_pol_20_wz38
@@ -547,7 +689,17 @@ technologies = {
 			position = { x = 13 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_sov_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_sov_basic_apcbc_tooltip
@@ -589,7 +741,13 @@ technologies = {
 			position = { x = 47 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_sov_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_sov_basic_aphe_tooltip
@@ -627,7 +785,17 @@ technologies = {
 			position = { x = 47 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_swe_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_swe_basic_apcbc_tooltip
@@ -636,7 +804,7 @@ technologies = {
 		xp_boost_cost = 15
 		xp_research_bonus = 0.20
 		allow_branch = {
-			always = yes
+			original_tag = SWE
 		}
 		enable_equipment_modules = {
 			bicekr_ammo_apcbc_c_swe_37_m34
@@ -655,7 +823,13 @@ technologies = {
 			position = { x = 18 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_swe_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_swe_basic_aphe_tooltip
@@ -664,7 +838,7 @@ technologies = {
 		xp_boost_cost = 15
 		xp_research_bonus = 0.20
 		allow_branch = {
-			always = yes
+			original_tag = SWE
 		}
 		enable_equipment_modules = {
 			bicekr_ammo_aphe_c_swe_37_m34
@@ -679,7 +853,17 @@ technologies = {
 			position = { x = 18 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 	tech_bicekr_ammo_usa_basic_apcbc = {
 		custom_modifier_tooltip = tech_bicekr_ammo_usa_basic_apcbc_tooltip
@@ -719,7 +903,13 @@ technologies = {
 			position = { x = 55 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+		}
 	}
 	tech_bicekr_ammo_usa_basic_aphe = {
 		custom_modifier_tooltip = tech_bicekr_ammo_usa_basic_aphe_tooltip
@@ -755,6 +945,16 @@ technologies = {
 			position = { x = 55 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
-		ai_will_do = { factor = 2 }
+		ai_will_do = {
+			base = 8500
+			modifier = {
+				factor = 0
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 0
+				date < 1937.1.1
+			}
+		}
 	}
 }

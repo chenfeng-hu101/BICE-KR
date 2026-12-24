@@ -41,20 +41,20 @@ bicekr_eng_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_cavalry_tank_chassis
 				has_design_based_on = trm_infantry_tank_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_cavalry_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_cavalry_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_cavalry_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -87,16 +87,15 @@ bicekr_eng_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -157,20 +156,20 @@ bicekr_fra_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_medium_tank_chassis
 				has_design_based_on = trm_medium_tank_artillery_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -203,16 +202,15 @@ bicekr_fra_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -273,20 +271,20 @@ bicekr_ger_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_medium_tank_chassis
 				has_design_based_on = trm_medium_tank_destroyer_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -319,16 +317,15 @@ bicekr_ger_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -389,20 +386,20 @@ bicekr_aus_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_cavalry_tank_chassis
 				has_design_based_on = trm_medium_tank_destroyer_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_cavalry_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_cavalry_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_cavalry_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -435,16 +432,15 @@ bicekr_aus_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -505,20 +501,20 @@ bicekr_rus_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_medium_tank_chassis
 				has_design_based_on = trm_heavy_tank_assault_gun_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -551,16 +547,15 @@ bicekr_rus_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -621,20 +616,20 @@ bicekr_ita_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_medium_tank_chassis
 				has_design_based_on = trm_medium_tank_assault_gun_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -667,16 +662,15 @@ bicekr_ita_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -737,20 +731,20 @@ bicekr_usa_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_medium_tank_chassis
 				has_design_based_on = trm_cavalry_tank_destroyer_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -783,16 +777,15 @@ bicekr_usa_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -853,20 +846,20 @@ bicekr_can_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_medium_tank_chassis
 				has_design_based_on = trm_medium_tank_artillery_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -899,16 +892,15 @@ bicekr_can_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -969,20 +961,20 @@ bicekr_jap_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_medium_tank_chassis
 				has_design_based_on = trm_light_tank_artillery_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -1015,16 +1007,15 @@ bicekr_jap_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {
@@ -1085,20 +1076,20 @@ bicekr_nfa_medium_armor_role = {
 			modifier = {
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = trm_medium_tank_chassis
 				has_design_based_on = trm_light_tank_destroyer_chassis
-				has_tech = tech_signal_company
 			}
 		}
 		reinforce_prio = 12
 		can_upgrade_in_field = {
-			bicekr_ready_mot_support = yes
-			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -1131,16 +1122,15 @@ bicekr_nfa_heavy_armor_role = {
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}
 		}
 		reinforce_prio = 13
 		can_upgrade_in_field = {
-			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
 				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
+			bicekr_ready_heavy_armor = yes
 		}
 		target_template = {
 			support = {

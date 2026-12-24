@@ -26,6 +26,7 @@ Outputs:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import struct
@@ -49,28 +50,42 @@ VALID_3D_ARMOR_SPRITES = {
 DEPRECATED_KR_TAGS = {"CSA", "TEX", "PSA"}
 
 
+_RE_BRACE = re.compile(r"[{}]")
+
+
 def strip_comments(text: str) -> str:
     return "\n".join(line.split("#", 1)[0] for line in text.splitlines())
+
+
+def _extract_brace_body(text: str, open_brace_idx: int) -> str:
+    """Extract content inside balanced `{ ... }` starting at `open_brace_idx` using C-speed brace jumps."""
+    depth = 0
+    for bm in _RE_BRACE.finditer(text, open_brace_idx):
+        if bm.group(0) == "{":
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0:
+                return text[open_brace_idx + 1 : bm.start()]
+    return ""
 
 
 def extract_top_blocks(text: str, indent: str = "\t") -> dict[str, str]:
     out = {}
     for m in re.finditer(rf"^{indent}([a-zA-Z0-9_]+)\s*=\s*\{{", text, flags=re.M):
         name = m.group(1)
-        i = m.start()
+        open_idx = m.end() - 1
         depth = 0
-        started = False
         end = len(text)
-        for j in range(i, len(text)):
-            if text[j] == "{":
+        for bm in _RE_BRACE.finditer(text, open_idx):
+            if bm.group(0) == "{":
                 depth += 1
-                started = True
-            elif text[j] == "}":
+            else:
                 depth -= 1
-                if started and depth == 0:
-                    end = j + 1
+                if depth == 0:
+                    end = bm.end()
                     break
-        out[name] = text[i:end]
+        out[name] = text[m.start() : end]
     return out
 
 
@@ -87,20 +102,12 @@ def rects_overlap(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) ->
     return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
 
 
-def _extract_subblock(blk: str, key: str) -> str:
-    m = re.search(rf"\b{re.escape(key)}\s*=\s*\{{", blk)
+def _extract_subblock(blk: str, key: str, start: int = 0) -> str:
+    m = re.search(rf"\b{re.escape(key)}\s*=\s*\{{", blk[start:] if start else blk)
     if not m:
         return ""
-    i = blk.index("{", m.start())
-    depth = 0
-    for j in range(i, len(blk)):
-        if blk[j] == "{":
-            depth += 1
-        elif blk[j] == "}":
-            depth -= 1
-            if depth == 0:
-                return blk[i + 1 : j]
-    return ""
+    open_idx = (start + m.end() - 1) if start else (m.end() - 1)
+    return _extract_brace_body(blk, open_idx)
 
 
 def load_bice_ids(root: Path, bice_dir: Path | None):
@@ -109,8 +116,11 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
         b_mods = set()
         b_mod_cats: dict[str, str] = {}
         turret_catalog: dict[str, dict] = {}
+        tank_modules_txt = ""
         for p in (bice_dir / "common/units/equipment/modules").glob("*.txt"):
             txt = strip_comments(read_text_safe(p))
+            if p.name == "00_tank_modules.txt":
+                tank_modules_txt = txt
             for mid, blk in extract_top_blocks(txt).items():
                 b_mods.add(mid)
                 cm = re.search(r"\bcategory\s*=\s*([a-zA-Z0-9_]+)", blk)
@@ -162,7 +172,8 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
             if ms and ms.strip() != "inherit":
                 for sm in re.finditer(r"\b([a-zA-Z0-9_]+slot[a-zA-Z0-9_]*)\s*=\s*\{", ms):
                     sn = sm.group(1)
-                    amc = set(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(_extract_subblock(ms[sm.start() :], sn), "allowed_module_categories")))
+                    slot_body = _extract_brace_body(ms, sm.end() - 1)
+                    amc = set(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(slot_body, "allowed_module_categories")))
                     if amc:
                         slots[sn] = amc
             return slots
@@ -174,9 +185,10 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
             if k.startswith("trm_"):
                 for amc in re.finditer(r"allowed_module_categories\s*=\s*\{([^}]*)\}", _extract_subblock(blk, "module_slots")):
                     all_tank_slot_cats.update(re.findall(r"[a-zA-Z0-9_]+", amc.group(1)))
-        for p in (bice_dir / "common/units/equipment/modules").glob("00_tank_modules.txt"):
-            for amc in re.finditer(r"allowed_module_categories\s*=\s*\{", strip_comments(read_text_safe(p))):
-                all_tank_slot_cats.update(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(strip_comments(read_text_safe(p))[amc.start() :], "allowed_module_categories")))
+        # Reuse already-loaded `tank_modules_txt` (O(N) single pass instead of O(N^2) re-reading!)
+        if tank_modules_txt:
+            for amc in re.finditer(r"allowed_module_categories\s*=\s*\{", tank_modules_txt):
+                all_tank_slot_cats.update(re.findall(r"[a-zA-Z0-9_]+", _extract_brace_body(tank_modules_txt, amc.end() - 1)))
         all_ship_slot_cats = {c for sl in ship_hull_slots.values() for cs in sl.values() for c in cs}
 
         b_techs = set()
@@ -434,7 +446,8 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                 if ms and ms.strip() != "inherit":
                     for sm_m in re.finditer(r"\b([a-zA-Z0-9_]+slot[a-zA-Z0-9_]*)\s*=\s*\{", ms):
                         sn = sm_m.group(1)
-                        amc = set(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(_extract_subblock(ms[sm_m.start() :], sn), "allowed_module_categories")))
+                        slot_body = _extract_brace_body(ms, sm_m.end() - 1)
+                        amc = set(re.findall(r"[a-zA-Z0-9_]+", _extract_subblock(slot_body, "allowed_module_categories")))
                         if amc:
                             eff_slots[sn] = amc
                 # Ensure chassis populates the 4 required empty-on-archetype TRM slots!
@@ -559,9 +572,10 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         if eid not in en_keys:
             errors.append(f"MISSING_LOC_EQ: {eid}")
 
-    # 5. Sprites, strict case-sensitive paths, and macOS/Win GPU-safe DDS validation
+    # 5. Sprites, strict case-sensitive paths, GPU-safe DDS validation & VRAM deduplication gate
     sprites: dict[str, str] = {}
     dds_checked: set[str] = set()
+    dir_cache: dict[Path, set[str]] = {}
     for p in sorted((root / "interface").glob("*.gfx")):
         txt = read_text_safe(p)
         for m in re.finditer(r'name\s*=\s*"([^"]+)"\s*texturefile\s*=\s*"([^"]+)"', txt, flags=re.S):
@@ -571,7 +585,7 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             sprites[sname] = tfile
             if "\\" in tfile:
                 errors.append(f"BACKSLASH_PATH: {sname} -> {tfile}")
-            elif not path_exists_exact_case(root, tfile):
+            elif not path_exists_exact_case(root, tfile, dir_cache):
                 errors.append(f"MISSING_OR_CASE_MISMATCH_TEXTURE: {sname} -> {tfile}")
             elif tfile.lower().endswith(".dds") and tfile not in dds_checked:
                 dds_checked.add(tfile)
@@ -585,6 +599,21 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                         errors.append(f"BAD_DDS_SIZE: {tfile} got={len(data)} expected={expected} ({w}x{h})")
                     if w % 4 != 0 or h % 4 != 0:
                         errors.append(f"BAD_DDS_ALIGN_MOD4: {tfile} ({w}x{h})")
+
+    # Verify zero duplicate .dds textures on disk (VRAM & startup texture handle hygiene)
+    dds_hashes: dict[str, str] = {}
+    duplicate_dds_files = 0
+    gfx_total_bytes = 0
+    for dp in sorted((root / "gfx").rglob("*.dds")):
+        raw = dp.read_bytes()
+        gfx_total_bytes += len(raw)
+        h = hashlib.sha256(raw).hexdigest()
+        rel = dp.relative_to(root).as_posix()
+        if h in dds_hashes:
+            duplicate_dds_files += 1
+            errors.append(f"DUPLICATE_DDS_BLOAT: {rel} duplicates {dds_hashes[h]}")
+        else:
+            dds_hashes[h] = rel
 
     for tid in sorted(kr_techs):
         if f"GFX_{tid}_medium" not in sprites:
@@ -698,6 +727,10 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
 
     ai_strat_checked = 0
     ai_tech_refs_checked = 0
+    ai_strategy_blocks = 0
+    ai_strategy_can_research = 0
+    ai_strategy_missing_allowed = 0
+    state_loop_triggers = 0
     valid_eq_cats = {
         "armor", "infantry", "artillery", "fighter", "cas", "tactical_bomber",
         "naval_bomber", "strategic_bomber", "capital_ship", "carrier", "screen_ship",
@@ -705,6 +738,17 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
     }
     for p in sorted((root / "common/ai_strategy").glob("*.txt")):
         txt = strip_comments(read_text_safe(p))
+        # Performance Gate A: every ai_strategy block MUST have `allowed = { ... }` (0 ~160-nation global leaks!)
+        for sname, sblk in extract_top_blocks(txt, indent="").items():
+            ai_strategy_blocks += 1
+            if not re.search(r"\ballowed\s*=\s*\{", sblk):
+                ai_strategy_missing_allowed += 1
+                errors.append(f"AI_STRATEGY_MISSING_ALLOWED: {p.name} -> {sname} (leaks daily tick to all ~160 countries)")
+        # Performance Gate B: zero expensive state-iteration triggers inside daily ai_strategy!
+        for slm in re.finditer(r"\b(any_owned_state|every_owned_state|any_state|every_state)\s*=\s*\{", txt):
+            state_loop_triggers += 1
+            errors.append(f"EXPENSIVE_STATE_LOOP_TRIGGER: {p.name} uses `{slm.group(1)}` (use O(1) counters like `num_of_naval_factories`)")
+        ai_strategy_can_research += len(re.findall(r"\bcan_research\s*=", txt))
         for vm in re.finditer(r"type\s*=\s*(?:equipment_variant_production_factor|production_upgrade_desire_offset|equipment_production_min_factories_archetype)\s+id\s*=\s*([a-zA-Z0-9_]+)", txt):
             ai_strat_checked += 1
             if vm.group(1) not in all_eqs and vm.group(1) not in valid_eq_cats:
@@ -728,6 +772,9 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
 
     for p in sorted((root / "common/scripted_triggers").glob("*.txt")):
         txt = strip_comments(read_text_safe(p))
+        for slm in re.finditer(r"\b(any_owned_state|every_owned_state|any_state|every_state)\s*=\s*\{", txt):
+            state_loop_triggers += 1
+            errors.append(f"EXPENSIVE_STATE_LOOP_TRIGGER: {p.name} uses `{slm.group(1)}` (use O(1) counters)")
         for ht in re.finditer(r"\bhas_tech\s*=\s*([a-zA-Z0-9_]+)", txt):
             ai_tech_refs_checked += 1
             if ht.group(1) not in all_techs:
@@ -815,6 +862,13 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         "sprites": len(sprites),
         "module_emi_sprites": emi_count,
         "dds_files_verified": len(dds_checked),
+        "unique_dds_files": len(dds_hashes),
+        "duplicate_dds_files": duplicate_dds_files,
+        "gfx_total_kib": round(gfx_total_bytes / 1024.0, 1),
+        "ai_strategy_blocks": ai_strategy_blocks,
+        "ai_strategy_can_research": ai_strategy_can_research,
+        "ai_strategy_missing_allowed": ai_strategy_missing_allowed,
+        "state_loop_triggers": state_loop_triggers,
         "ai_template_units_checked": ai_tpl_units_checked,
         "ai_equipment_designs_checked": ai_eq_designs_checked,
         "ai_strategy_eq_refs_checked": ai_strat_checked,
@@ -846,7 +900,8 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
 | 新增底盘/船体数（`equipments`，100% 科技解锁） | {len(kr_eqs)} |
 | 新增科技数（`technologies`） | {len(kr_techs)} |
 | HTD / HSD 史实预设数（`on_research_complete` 驱动） | {variant_count} |
-| 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 严格大小写 `.dds` 校验数 | {len(sprites)} / {emi_count} / {len(dds_checked)} |
+| 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 唯一 `.dds` 贴图数（总显存） | {len(sprites)} / {emi_count} / {len(dds_hashes)} ({gfx_total_bytes / 1048576.0:.2f} MiB, 重复 {duplicate_dds_files}) |
+| 运行时性能门禁：每日 `ai_strategy` 块 / `can_research` / 缺失 `allowed` / 州循环 | **{ai_strategy_blocks} / {ai_strategy_can_research} / {ai_strategy_missing_allowed} / {state_loop_triggers}** |
 | AI 编制营连校验条目（`common/ai_templates/`） | {ai_tpl_units_checked} |
 | AI 舰船蓝图校验条目（`common/ai_equipment/`） | {ai_eq_designs_checked} |
 | AI 生产策略装备引用校验（`common/ai_strategy/`） | {ai_strat_checked} |
@@ -873,6 +928,8 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
     for k in (
         "syntax_files_checked", "yml_files_checked", "modules", "equipments", "technologies",
         "variants", "sprites", "module_emi_sprites", "dds_files_verified",
+        "unique_dds_files", "duplicate_dds_files", "gfx_total_kib",
+        "ai_strategy_blocks", "ai_strategy_can_research", "ai_strategy_missing_allowed", "state_loop_triggers",
         "ai_template_units_checked", "ai_equipment_designs_checked",
         "ai_strategy_eq_refs_checked", "ai_tech_refs_checked",
         "nested_modifier_bugs", "tech_year_inversions",

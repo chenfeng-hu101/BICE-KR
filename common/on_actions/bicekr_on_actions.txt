@@ -1,15 +1,14 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			# Single-pass startup check (no player double-init, no 1945 day-1 tech leaks).
+			# Direct O(1) tag scope (zero global country scan, no player double-init, no 1945 leaks).
 			# All 1937-1945 HTD & HSD presets are created cleanly on technology `on_research_complete`,
 			# automatically supporting human players, AI, and dynamically spawned 2ACW tags (WCA/APG/ACC/NEE).
-			every_country = {
-				limit = {
-					bicekr_is_ger = yes
-					has_tech = tech_bicekr_chs_ger_imp_lk3
+			GER = {
+				if = {
+					limit = { has_tech = tech_bicekr_chs_ger_imp_lk3 }
+					bicekr_create_htd_ger_imp_lk3 = yes
 				}
-				bicekr_create_htd_ger_imp_lk3 = yes
 			}
 		}
 	}

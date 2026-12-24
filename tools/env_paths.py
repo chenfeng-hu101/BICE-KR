@@ -144,11 +144,16 @@ def read_text_safe(path: Path) -> str:
     return path.read_text(encoding="utf-8-sig", errors="replace")
 
 
-def path_exists_exact_case(root: Path, rel_posix: str) -> bool:
+def path_exists_exact_case(
+    root: Path,
+    rel_posix: str,
+    dir_cache: Optional[dict[Path, set[str]]] = None,
+) -> bool:
     """
     Strictly verify that `rel_posix` exists beneath `root` with EXACT filename casing.
     Catches macOS case-sensitive APFS / Linux ext4 failures even when auditing on
     case-insensitive Windows NTFS or default macOS APFS!
+    Pass `dir_cache` when checking many paths to avoid repeated `os.listdir()` syscalls.
     """
     if "\\" in rel_posix:
         return False
@@ -156,12 +161,16 @@ def path_exists_exact_case(root: Path, rel_posix: str) -> bool:
     for part in Path(rel_posix).parts:
         if part in ("", "."):
             continue
-        if not cur.is_dir():
-            return False
-        try:
-            entries = os.listdir(cur)
-        except OSError:
-            return False
+        entries = dir_cache.get(cur) if dir_cache is not None else None
+        if entries is None:
+            if not cur.is_dir():
+                return False
+            try:
+                entries = set(os.listdir(cur))
+            except OSError:
+                return False
+            if dir_cache is not None:
+                dir_cache[cur] = entries
         if part not in entries:
             return False
         cur = cur / part

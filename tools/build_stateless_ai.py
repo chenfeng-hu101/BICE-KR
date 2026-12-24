@@ -225,20 +225,20 @@ bicekr_{tl}_infantry_role = {{
 			modifier = {{
 				add = 200
 				date > 1938.12.31
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
 				check_variable = {{ num_equipment@infantry_equipment > 2200 }}
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
 			}}
 		}}
 		reinforce_prio = 1
 		can_upgrade_in_field = {{
-			bicekr_ready_basic_infantry = yes
-			bicekr_ready_tier3_signals = yes
 			OR = {{
 				has_war = no
 				check_variable = {{ num_equipment@infantry_equipment > 3200 }}
 			}}
+			bicekr_ready_tier3_signals = yes
+			bicekr_ready_basic_infantry = yes
 		}}
 		target_template = {{
 			regiments = {{
@@ -257,21 +257,21 @@ bicekr_{tl}_infantry_role = {{
 				add = 215
 				date > 1940.12.31
 				has_tech = antitank2
-				bicekr_ready_basic_infantry = yes
-				bicekr_ready_tier2_support = yes
-				bicekr_ready_tier3_signals = yes
-				has_design_based_on = medanti_tank_equipment
 				check_variable = {{ num_equipment@infantry_equipment > 3200 }}
+				bicekr_ready_tier3_signals = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_basic_infantry = yes
+				has_design_based_on = medanti_tank_equipment
 			}}
 		}}
 		reinforce_prio = 1
 		can_upgrade_in_field = {{
 			has_tech = antitank2
-			bicekr_ready_tier3_signals = yes
 			OR = {{
 				has_war = no
 				check_variable = {{ num_equipment@infantry_equipment > 3500 }}
 			}}
+			bicekr_ready_tier3_signals = yes
 		}}
 		target_template = {{
 			regiments = {{
@@ -340,20 +340,20 @@ bicekr_{tl}_medium_armor_role = {{
 			modifier = {{
 				add = 125
 				date > 1939.6.1
+				has_tech = tech_signal_company
 				bicekr_ready_mot_support = yes
 				has_design_based_on = {med_chs}
 				has_design_based_on = {sup_chs}
-				has_tech = tech_signal_company
 			}}
 		}}
 		reinforce_prio = 12
 		can_upgrade_in_field = {{
-			bicekr_ready_mot_support = yes
-			has_design_based_on = {med_chs}
 			OR = {{
 				has_war = no
 				check_variable = {{ num_equipment@{med_chs} > 48 }}
 			}}
+			bicekr_ready_mot_support = yes
+			has_design_based_on = {med_chs}
 		}}
 		target_template = {{
 			support = {{
@@ -386,16 +386,15 @@ bicekr_{tl}_heavy_armor_role = {{
 				add = 115
 				date > 1941.6.1
 				bicekr_ready_heavy_armor = yes
-				has_design_based_on = trm_heavy_tank_chassis
 			}}
 		}}
 		reinforce_prio = 13
 		can_upgrade_in_field = {{
-			bicekr_ready_heavy_armor = yes
 			OR = {{
 				has_war = no
 				check_variable = {{ num_equipment@trm_heavy_tank_chassis > 48 }}
 			}}
+			bicekr_ready_heavy_armor = yes
 		}}
 		target_template = {{
 			support = {{
@@ -419,45 +418,51 @@ bicekr_{tl}_heavy_armor_role = {{
     return "\n".join(lines) + "\n", count
 
 
-def build_naval_ai_equipment(refs: dict) -> tuple[str, int]:
-    """Generate 10-nation BICE-KR naval blueprints (all 40 ships) gated cleanly on native `has_tech`."""
+def build_naval_ai_equipment(refs: dict) -> tuple[str, int, int]:
+    """
+    Generate 10-nation BICE-KR naval blueprints (all 40 ships) grouped by `(nation, naval_role)`
+    with ascending year-ordered priorities so newer hulls supersede older ones cleanly with fewer
+    top-level AI role evaluations.
+    """
     lines = [
         "# BICE-KR Stateless 10-Nation Naval AI Equipment Blueprints (Native HOI4 Triggers Only)",
-        "# Modern KR 1.5+ tags; all 40 blueprints gated on the exact naval tech unlocking their hull.",
+        "# Modern KR 1.5+ tags; grouped by (nation, naval_role) matching BICE 12.10.1 ai_equipment layout.",
         "# Cruisers use verified BICE 12.10.1 `nrm_armour_layout_1/2/3` (zero BB armor slot conflicts).",
     ]
-    count = 0
+    design_count = 0
+    role_block_count = 0
     for n in NATIONS:
+        tl = n["tag"].lower()
         avail = " ".join(n["tags"])
-        # Map each ship ID to the naval tech that unlocks it
         unlock_tech_by_ship = {}
         for nid, _nzh, _nen, _yr, _cost, _rk, usid in n["naval_techs"]:
             if usid:
                 unlock_tech_by_ship[usid] = f"tech_bicekr_nav_{nid}"
 
-        for sid, hull_arch, _szh, _sen, sclass, _sgrp, _syr in n["ships"]:
-            eq_id = f"bicekr_ship_{sid}"
-            nrole = ROLE_MAP.get(sclass, "naval_screen")
-            req_tech = unlock_tech_by_ship.get(sid)
-            enable_line = f"\n\t\tenable = {{ has_tech = {req_tech} }}" if req_tech else ""
-            smods = build_ship_modules_for_class(refs, sclass, hull_arch)
-            mod_str = "\n".join(f"\t\t\t\t{k} = {v}" for k, v in smods.items())
+        # Group ships by naval role while preserving deterministic chronological order
+        by_role: dict[str, list[tuple]] = {}
+        for ship in sorted(n["ships"], key=lambda s: (s[6], s[0])):
+            nrole = ROLE_MAP.get(ship[4], "naval_screen")
+            by_role.setdefault(nrole, []).append(ship)
 
-            lines.append(f"""
-bicekr_ai_eq_{sid} = {{
-	category = naval
-	available_for = {{ {avail} }}
-	roles = {{ {nrole} }}
-	priority = {{
-		base = 0
-		modifier = {{
-			add = 10
-			has_tech = {req_tech}
-		}}
-	}}
+        for nrole, ships in by_role.items():
+            req_techs = [unlock_tech_by_ship[s[0]] for s in ships if s[0] in unlock_tech_by_ship]
+            if len(req_techs) == 1:
+                role_gate = f"\t\t\thas_tech = {req_techs[0]}"
+            else:
+                inner = "\n".join(f"\t\t\t\thas_tech = {t}" for t in req_techs)
+                role_gate = f"\t\t\tOR = {{\n{inner}\n\t\t\t}}"
 
-	bicekr_ai_eq_{sid}_design = {{
-		priority = {{ base = 10 }}{enable_line}
+            design_blocks = []
+            for idx, (sid, hull_arch, _szh, _sen, sclass, _sgrp, _syr) in enumerate(ships):
+                eq_id = f"bicekr_ship_{sid}"
+                req_tech = unlock_tech_by_ship.get(sid)
+                enable_line = f"\n\t\tenable = {{ has_tech = {req_tech} }}" if req_tech else ""
+                smods = build_ship_modules_for_class(refs, sclass, hull_arch)
+                mod_str = "\n".join(f"\t\t\t\t{k} = {v}" for k, v in smods.items())
+                prio = 10 * (idx + 1)
+                design_blocks.append(f"""\tbicekr_ai_eq_{sid}_design = {{
+		priority = {{ base = {prio} }}{enable_line}
 		target_variant = {{
 			type = {eq_id}
 			match_value = 1000
@@ -465,120 +470,49 @@ bicekr_ai_eq_{sid} = {{
 {mod_str}
 			}}
 		}}
+	}}""")
+                design_count += 1
+
+            designs_joined = "\n\n".join(design_blocks)
+            lines.append(f"""
+bicekr_ai_eq_{tl}_{nrole} = {{
+	category = naval
+	available_for = {{ {avail} }}
+	roles = {{ {nrole} }}
+	priority = {{
+		base = 0
+		modifier = {{
+			add = 10
+{role_gate}
+		}}
 	}}
+
+{designs_joined}
 }}""")
-            count += 1
-    return "\n".join(lines) + "\n", count
+            role_block_count += 1
+    return "\n".join(lines) + "\n", design_count, role_block_count
 
 
 def build_stateless_research_strategies(root: Path) -> tuple[str, int]:
-    """Deduplicated, strictly year-aligned AI research strategies (0 ahead-of-time spam!)."""
+    """
+    Ultra-lean AI research strategies (ONLY for native BICE techs we do not define).
+    All 178 BICE-KR technologies (ammo/armor/naval) use BICE 12.10.1-scaled native `ai_will_do`
+    evaluated lazily ONLY when an AI research slot opens — eliminating 178 daily `ai_strategy`
+    blocks, 178 daily `can_research` tree scans, and 50 daily `any_owned_state` loops!
+    """
     lines = [
-        "# BICE-KR Stateless AI Research Guidance (Native HOI4 Triggers Only)",
-        "# Strictly year-aligned (starts at most 6 months before `start_year`); zero duplicate rules.",
+        "# BICE-KR Ultra-Lean AI Research Guidance (Native HOI4 Triggers Only)",
+        "# All 178 BICE-KR techs drive AI research natively via lazy BICE-scaled `ai_will_do` in common/technologies/.",
+        "# Only the 2 native BICE Italian motorization techs remain here (0 daily overhead on the other 178 techs).",
     ]
-    count = 0
-
-    def extract_allow_branch(blk: str) -> str:
-        ab_m = re.search(r"allow_branch\s*=\s*\{", blk)
-        if not ab_m:
-            return "always = yes"
-        o = blk.index("{", ab_m.start())
-        depth = 0
-        for j in range(o, len(blk)):
-            if blk[j] == "{":
-                depth += 1
-            elif blk[j] == "}":
-                depth -= 1
-                if depth == 0:
-                    return blk[o + 1:j].strip()
-        return "always = yes"
-
-    # 1. All 10 nations' armor subsystems & chassis techs
-    for n in NATIONS:
-        tag = n["tag"]
-        allow_expr = allow_expr_from_tags(n["tags"])
-        txt = read_text_safe(root / f"common/technologies/bicekr_armor_{tag}.txt")
-        for m in re.finditer(r"^\t(tech_bicekr_[a-zA-Z0-9_]+)\s*=\s*\{(.*?)^\t\}", txt, flags=re.M | re.S):
-            tid, blk = m.group(1), m.group(2)
-            yr_m = re.search(r"start_year\s*=\s*(\d+)", blk)
-            yr = int(yr_m.group(1)) if yr_m else 1938
-            is_chassis = "enable_equipments" in blk
-            weight = 900 if is_chassis else 650
-            start_gate = f"date > {yr - 1}.6.1" if yr > 1936 else "date > 1935.12.31"
-
-            lines.append(f"""
-bicekr_ai_res_{tid} = {{
-	allowed = {{ {allow_expr} }}
-	enable = {{
-		is_ai = yes
-		has_capitulated = no
-		{start_gate}
-		NOT = {{ has_tech = {tid} }}
-		can_research = {tid}
-	}}
-	abort_when_not_enabled = yes
-	ai_strategy = {{ type = research_tech id = {tid} value = {weight} }}
-	ai_strategy = {{ type = research_weight_factor id = {tid} value = {weight} }}
-}}""")
-            count += 1
-
-    # 2. High-priority 0-tungsten APCBC/APHE basic ammo research
-    ammo_txt = read_text_safe(root / "common/technologies/bicekr_ammo_basic.txt")
-    for m in re.finditer(r"^\t(tech_bicekr_ammo_[a-zA-Z0-9_]+)\s*=\s*\{(.*?)^\t\}", ammo_txt, flags=re.M | re.S):
-        tid, blk = m.group(1), m.group(2)
-        allow_in = extract_allow_branch(blk)
-        yr_m = re.search(r"start_year\s*=\s*(\d+)", blk)
-        yr = int(yr_m.group(1)) if yr_m else 1936
-        lines.append(f"""
-bicekr_ai_res_{tid} = {{
-	allowed = {{ {allow_in} }}
-	enable = {{
-		is_ai = yes
-		has_capitulated = no
-		date > {yr - 1}.12.31
-		NOT = {{ has_tech = {tid} }}
-		can_research = {tid}
-	}}
-	abort_when_not_enabled = yes
-	ai_strategy = {{ type = research_tech id = {tid} value = 1100 }}
-	ai_strategy = {{ type = research_weight_factor id = {tid} value = 1100 }}
-}}""")
-        count += 1
-
-    # 3. 10-nation naval flavor techs (gated natively on coastal naval power — covers AUS/VNC/WCA/APG/ACC/NEE/IMP!)
-    nav_txt = read_text_safe(root / "common/technologies/bicekr_naval_10nations.txt")
-    for m in re.finditer(r"^\t(tech_bicekr_nav_[a-zA-Z0-9_]+)\s*=\s*\{(.*?)^\t\}", nav_txt, flags=re.M | re.S):
-        tid, blk = m.group(1), m.group(2)
-        allow_in = extract_allow_branch(blk)
-        yr_m = re.search(r"start_year\s*=\s*(\d+)", blk)
-        yr = int(yr_m.group(1)) if yr_m else 1937
-        lines.append(f"""
-bicekr_ai_res_{tid} = {{
-	allowed = {{ {allow_in} }}
-	enable = {{
-		is_ai = yes
-		has_capitulated = no
-		bicekr_is_naval_power = yes
-		date > {yr - 1}.12.31
-		NOT = {{ has_tech = {tid} }}
-		can_research = {tid}
-	}}
-	abort_when_not_enabled = yes
-	ai_strategy = {{ type = research_tech id = {tid} value = 550 }}
-	ai_strategy = {{ type = research_weight_factor id = {tid} value = 550 }}
-}}""")
-        count += 1
-
-    # 4. Essential motorization support for Italian states (replaces KR_SRI_armour_676.txt cleanly)
     lines.append("""
 bicekr_ai_res_ita_semi_motorised = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1936.1.1
 		NOT = { has_tech = semi_motorised_infantry }
+		date > 1936.1.1
+		has_capitulated = no
 		can_research = semi_motorised_infantry
 	}
 	abort_when_not_enabled = yes
@@ -590,17 +524,16 @@ bicekr_ai_res_ita_motorised = {
 	allowed = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC } }
 	enable = {
 		is_ai = yes
-		has_capitulated = no
-		date > 1937.12.31
 		NOT = { has_tech = motorised_infantry }
+		date > 1937.12.31
+		has_capitulated = no
 		can_research = motorised_infantry
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = research_tech id = motorised_infantry value = 800 }
 	ai_strategy = { type = research_weight_factor id = motorised_infantry value = 800 }
 }""")
-    count += 2
-    return "\n".join(lines) + "\n", count
+    return "\n".join(lines) + "\n", 2
 
 
 def build_stateless_production_and_quotas(root: Path) -> tuple[str, int]:
@@ -636,9 +569,9 @@ bicekr_ai_tank_assembly_bootstrap_{tl} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
 		is_ai = yes
-		has_capitulated = no
-		num_of_military_factories > {core_mil}
 		tank_assembly < {tasm_target}
+		num_of_military_factories > {core_mil}
+		has_capitulated = no
 		OR = {{
 			date > 1936.6.1
 			has_war = yes
@@ -652,10 +585,10 @@ bicekr_ai_armor_core_{tl} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > {core_mil}
 		tank_assembly > {core_tasm}
 		num_divisions < {hard_cap}
+		has_capitulated = no
 		OR = {{
 			date > 1937.6.1
 			has_war = yes
@@ -674,10 +607,10 @@ bicekr_ai_armor_scale_t2_{tl} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
 		num_divisions < {hard_cap}
+		has_capitulated = no
 		has_design_based_on = {med_chs}
 	}}
 	abort_when_not_enabled = yes
@@ -688,9 +621,9 @@ bicekr_ai_armor_soft_taper_{tl} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
 		is_ai = yes
-		has_capitulated = no
 		num_divisions > {soft_cap}
 		num_divisions < {hard_cap}
+		has_capitulated = no
 	}}
 	abort_when_not_enabled = yes
 	ai_strategy = {{ type = build_army id = medium_armor value = -4 }}
@@ -701,9 +634,9 @@ bicekr_ai_tracked_support_{tl} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > {max(27, core_mil)}
 		tank_assembly > {max(1, core_tasm)}
+		has_capitulated = no
 		has_design_based_on = {sup_chs}
 		check_expr = {{
 			value = num_equipment@{sup_chs}
@@ -721,9 +654,9 @@ bicekr_ai_tracked_support_t2_{tl} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
 		is_ai = yes
-		has_capitulated = no
 		num_of_military_factories > 119
 		tank_assembly > 5
+		has_capitulated = no
 		has_design_based_on = {sup_chs}
 		check_expr = {{
 			value = num_equipment@{sup_chs}
@@ -738,23 +671,30 @@ bicekr_ai_tracked_support_t2_{tl} = {{
         count += 6
 
         # 2. All 44 BICE-KR chassis upgrade & production desire rules
-        txt = read_text_safe(root / f"common/technologies/bicekr_armor_{tag}.txt")
-        for m in re.finditer(r"^\t(tech_bicekr_chs_[a-zA-Z0-9_]+)\s*=\s*\{(.*?)^\t\}", txt, flags=re.M | re.S):
-            tid, blk = m.group(1), m.group(2)
-            yr_m = re.search(r"start_year\s*=\s*(\d+)", blk)
-            yr = int(yr_m.group(1)) if yr_m else 1938
-            eq_m = re.search(r"enable_equipments\s*=\s*\{\s*([a-zA-Z0-9_]+)", blk)
-            if not eq_m:
-                continue
-            eq_id = eq_m.group(1)
+        #    O(1) `has_tech` placed immediately after `is_ai` for fast short-circuit, and
+        #    automatically aborted once superseded by a newer same-archetype chassis!
+        ch_sorted = sorted(n["chassis"], key=lambda r: r[4])
+        superseded_by: dict[str, str] = {}
+        for idx, ch in enumerate(ch_sorted):
+            cid, arch = ch[0], ch[1]
+            for nxt in ch_sorted[idx + 1 :]:
+                if nxt[1] == arch:
+                    superseded_by[cid] = f"tech_bicekr_chs_{nxt[0]}"
+                    break
+
+        for ch in ch_sorted:
+            cid = ch[0]
+            tid = f"tech_bicekr_chs_{cid}"
+            eq_id = f"bicekr_chassis_{cid}"
+            next_tid = superseded_by.get(cid)
+            supersede_line = f"\n\t\tNOT = {{ has_tech = {next_tid} }}" if next_tid else ""
             lines.append(f"""
 bicekr_ai_upg_{eq_id} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
 		is_ai = yes
+		has_tech = {tid}{supersede_line}
 		has_capitulated = no
-		date > {yr - 1}.12.31
-		has_tech = {tid}
 	}}
 	abort_when_not_enabled = yes
 	ai_strategy = {{ type = production_upgrade_desire_offset id = {eq_id} value = 100 }}
@@ -762,29 +702,30 @@ bicekr_ai_upg_{eq_id} = {{
 }}""")
             count += 1
 
-    # 3. Stateless 10-nation naval shipyard & fleet doctrines (modern KR 1.5+ tags)
-    lines.append("""
-# --- Stateless Naval Shipyard & Fleet Doctrines (Modern KR 1.5+ Tags) ---
+    # 3. Stateless 10-nation naval shipyard & fleet doctrines (O(1) triggers, strict `allowed` blocks!)
+    all_major_allow = allow_expr_from_tags([t for n in NATIONS for t in n["tags"]])
+    lines.append(f"""
+# --- Stateless Naval Shipyard & Fleet Doctrines (Modern KR 1.5+ Tags, 0 State Loops, Strict `allowed`) ---
 
-bicekr_ai_naval_powers_shipbuilding = {
-	enable = {
+bicekr_ai_naval_powers_shipbuilding = {{
+	allowed = {{ {all_major_allow} }}
+	enable = {{
 		is_ai = yes
-		exists = yes
+		num_of_naval_factories > 0
 		has_capitulated = no
-		bicekr_is_naval_power = yes
-	}
+	}}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = dockyard_to_military_factory_ratio value = 20 }
-	ai_strategy = { type = building_target id = dockyard value = 24 }
-	ai_strategy = { type = build_ship id = screen_ship value = 70 }
-	ai_strategy = { type = build_ship id = capital_ship value = 45 }
-	ai_strategy = { type = build_ship id = carrier value = 35 }
-	ai_strategy = { type = build_ship id = submarine value = 30 }
-}
+	ai_strategy = {{ type = dockyard_to_military_factory_ratio value = 20 }}
+	ai_strategy = {{ type = building_target id = dockyard value = 24 }}
+	ai_strategy = {{ type = build_ship id = screen_ship value = 70 }}
+	ai_strategy = {{ type = build_ship id = capital_ship value = 45 }}
+	ai_strategy = {{ type = build_ship id = carrier value = 35 }}
+	ai_strategy = {{ type = build_ship id = submarine value = 30 }}
+}}
 
-bicekr_ai_naval_doctrine_blue_water = {
-	allowed = {
-		OR = {
+bicekr_ai_naval_doctrine_blue_water = {{
+	allowed = {{
+		OR = {{
 			original_tag = ENG
 			original_tag = GBP
 			original_tag = USA
@@ -795,23 +736,23 @@ bicekr_ai_naval_doctrine_blue_water = {
 			original_tag = JAP
 			original_tag = IMP
 			original_tag = CAN
-		}
-	}
-	enable = {
+		}}
+	}}
+	enable = {{
 		is_ai = yes
-		has_capitulated = no
-		any_owned_state = { is_coastal = yes }
 		has_war = yes
-	}
+		num_of_naval_factories > 0
+		has_capitulated = no
+	}}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_ship id = carrier value = 80 }
-	ai_strategy = { type = build_ship id = capital_ship value = 55 }
-	ai_strategy = { type = build_ship id = screen_ship value = 60 }
-}
+	ai_strategy = {{ type = build_ship id = carrier value = 80 }}
+	ai_strategy = {{ type = build_ship id = capital_ship value = 55 }}
+	ai_strategy = {{ type = build_ship id = screen_ship value = 60 }}
+}}
 
-bicekr_ai_naval_doctrine_continental = {
-	allowed = {
-		OR = {
+bicekr_ai_naval_doctrine_continental = {{
+	allowed = {{
+		OR = {{
 			original_tag = FRA
 			original_tag = NFA
 			original_tag = ITA
@@ -821,55 +762,57 @@ bicekr_ai_naval_doctrine_continental = {
 			original_tag = SRD
 			original_tag = AUS
 			original_tag = RUS
-		}
-	}
-	enable = {
+		}}
+	}}
+	enable = {{
 		is_ai = yes
-		has_capitulated = no
-		any_owned_state = { is_coastal = yes }
 		has_war = yes
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = { type = build_ship id = screen_ship value = 70 }
-	ai_strategy = { type = build_ship id = submarine value = 45 }
-	ai_strategy = { type = build_ship id = capital_ship value = 25 }
-}
-
-bicekr_ai_naval_doctrine_ger_raider = {
-	allowed = { original_tag = GER }
-	enable = {
-		is_ai = yes
+		num_of_naval_factories > 0
 		has_capitulated = no
-		any_owned_state = { is_coastal = yes }
-		OR = {
+	}}
+	abort_when_not_enabled = yes
+	ai_strategy = {{ type = build_ship id = screen_ship value = 70 }}
+	ai_strategy = {{ type = build_ship id = submarine value = 45 }}
+	ai_strategy = {{ type = build_ship id = capital_ship value = 25 }}
+}}
+
+bicekr_ai_naval_doctrine_ger_raider = {{
+	allowed = {{ original_tag = GER }}
+	enable = {{
+		is_ai = yes
+		has_war = yes
+		num_of_naval_factories > 0
+		has_capitulated = no
+		OR = {{
 			has_war_with = ENG
 			has_war_with = GBP
 			has_war_with = FRA
-		}
-	}
+		}}
+	}}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = build_ship id = submarine value = 90 }
-	ai_strategy = { type = build_ship id = screen_ship value = 40 }
-	ai_strategy = { type = build_ship id = carrier value = -30 }
-}
+	ai_strategy = {{ type = build_ship id = submarine value = 90 }}
+	ai_strategy = {{ type = build_ship id = screen_ship value = 40 }}
+	ai_strategy = {{ type = build_ship id = carrier value = -30 }}
+}}
 
 # British continental armor support when France & Britain fight Germany together
-bicekr_ai_eng_continental_armor = {
-	allowed = { OR = { original_tag = ENG original_tag = GBP } }
-	enable = {
+bicekr_ai_eng_continental_armor = {{
+	allowed = {{ OR = {{ original_tag = ENG original_tag = GBP }} }}
+	enable = {{
 		is_ai = yes
+		has_war = yes
 		has_capitulated = no
 		has_war_with = GER
-		FRA = {
+		FRA = {{
 			exists = yes
 			has_capitulated = no
-			is_in_faction_with = PREV
 			has_war_with = GER
-		}
-	}
+			is_in_faction_with = PREV
+		}}
+	}}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = front_armor_score id = GER value = 1000 }
-}""")
+	ai_strategy = {{ type = front_armor_score id = GER value = 1000 }}
+}}""")
     count += 5
     return "\n".join(lines) + "\n", count
 
@@ -881,7 +824,7 @@ def build_all(repo_root: Path | None = None, bice_dir: Path | None = None):
     removed = cleanup_legacy_stateful_files(root)
     inf_txt, inf_cnt = build_infantry_templates()
     arm_txt, arm_cnt = build_armor_templates()
-    nav_eq_txt, nav_eq_cnt = build_naval_ai_equipment(refs)
+    nav_eq_txt, nav_eq_cnt, nav_role_cnt = build_naval_ai_equipment(refs)
     res_txt, res_cnt = build_stateless_research_strategies(root)
     prod_txt, prod_cnt = build_stateless_production_and_quotas(root)
 
@@ -893,26 +836,26 @@ def build_all(repo_root: Path | None = None, bice_dir: Path | None = None):
 
     doc = f"""# 全局系统联动与无状态自包含 AI 架构报告（Stateless Native-Trigger AI）
 
-本报告记录 `BICE-KR`（`Blackice 12.10.1` × `Kaiserreich 1.5+`）全面重构为**零外部状态依赖、仅使用 HOI4 原生触发器、面向 macOS 与 Windows 双端性能优化**的自包含 AI 体系。
+本报告记录 `BICE-KR`（`Blackice 12.10.1` × `Kaiserreich 1.5+`）全面重构为**零外部状态依赖、仅使用 HOI4 原生触发器、面向 macOS 与 Windows 双端高性能运行**的自包含 AI 体系。
 
 ## 一、为何彻底替换旧版 `kr_blackice` 有状态 `KR_*` 体系
 
 在静态与语义审查中，旧 `kr_blackice` 移植文件暴露出以下不可忽视的运行时问题：
 1. **166 个自定义旗标与 67 个自定义变量从未在仓内写入**：如 `kr684_stock_*`、`kr412_selected_armor`、`kr381_armor_goal`、`HSD_GER_kr118_naval_*`，导致 23 套标准步兵、105 套奥地利装甲、33 艘德舰蓝图与装甲配额全部在实机中静默失活。
 2. **新旧 KR TAG 割裂与重复超前科研**：旧脚本混用 `CSA/TEX/PSA/CAN` 与 `WCA/APG/ACC/IMP`，且 `KR_GER_armor_116.txt` 叠加 5 条重复规则从 1936 年强推 1941–1942 年科技。
-3. **每日 AI 逻辑帧开销过高**：23 份超长 `scripted_triggers`（含 220 KB `KR_standards_684.txt` 与 171 KB `KR_US_armour_499.txt`）以及单行 71 KB 的 `KR_AUS_armor_412.txt` 显著拖慢 macOS/Windows 每日 tick。
+3. **每日 AI 逻辑帧开销过高**：23 份超长 `scripted_triggers`（含 220 KB `KR_standards_684.txt` 与 171 KB `KR_US_armour_499.txt`）、每日 180 条 `can_research` 策略以及 `any_owned_state` 状态遍历显著拖慢 macOS/Windows 每日 tick。
 
-本次重构彻底清除了原 **48 份**旧 `kr_blackice` 有状态 `KR_*.txt` 移植文件（23 份触发器、14 份策略、7 份编制、2 份自定义营连、1 份舰船蓝图及旧 `bicekr_ai_equipment_10nations.txt`），并重建为 5 个精简、人类与 Agent 均可清晰阅读的无状态模块。
+本次重构彻底清除了原 **48 份**旧 `kr_blackice` 有状态 `KR_*.txt` 移植文件，并进一步实施 Clausewitz 引擎级运行时性能优化（懒加载原生 `ai_will_do` 取代 178 条每日科研策略、全仓 0 处 `any_owned_state` 州遍历、100% 严格 `allowed` 标签过滤、O(1) 短路触发器排序、同型底盘自动退场防产线抖动）。
 
 ## 二、新架构子系统总览
 
-| 子系统 | 实现文件 | 规模 | 触发器与设计要点 |
+| 子系统 | 实现文件 | 规模 | 触发器与性能设计要点 |
 |---|---|---:|---|
-| **1. 原生触发器层** | [bicekr_triggers.txt](../common/scripted_triggers/bicekr_triggers.txt) | 20 个触发器 | 纯现代 KR 1.5+ TAG 路由（`ENG/GBP`、`USA/WCA/APG/ACC/NEE`、`IMP/CAN`、`ITA/SRI/SIC/VNC/PAP/SRD` 等）+ `has_tech`/`has_design_based_on`/`any_owned_state`/`controls_state` 零旗标判定 |
-| **2. 十国步兵 AI 模板** | [bicekr_ai_templates_infantry.txt](../common/ai_templates/bicekr_ai_templates_infantry.txt) | {inf_cnt} 套编制 | 10 国 × Tier 1/2/3，100% 选用 BICE `12.10.1` 原生营连（零未本地化全局污染单位）；Tier 1 保守禁野战换装，Tier 2/3 按我方工业体量开启库存门控（和平或步枪 `> 2200/3200/3500`） |
-| **3. 十国装甲 AI 模板** | [bicekr_ai_templates_armor.txt](../common/ai_templates/bicekr_ai_templates_armor.txt) | {arm_cnt} 套编制 | 10 国中坦基础/支援配齐/重坦三档编制，多行规范缩进、0 嵌套 `modifier`、底盘库存 `> 48` 或和平允许野战换装 |
-| **4. 十国舰船 AI 蓝图** | [bicekr_ai_equipment_naval.txt](../common/ai_equipment/bicekr_ai_equipment_naval.txt) | {nav_eq_cnt} 套蓝图 | 全部 40 艘新舰船与对应解锁海军科技 `has_tech` 严格绑定；全部舰型（`BB/CV/CVL/CA/CL/DD/DE/SS`）100% 严格匹配 BICE `12.10.1` 船体代次槽位 |
-| **5. 科研与产线/配额策略** | [bicekr_ai_research.txt](../common/ai_strategy/bicekr_ai_research.txt)<br>[bicekr_ai_production_and_quotas.txt](../common/ai_strategy/bicekr_ai_production_and_quotas.txt) | {res_cnt} 条科研<br>{prod_cnt} 条产线/配额 | 严格按 `start_year - 1` 对齐、0 重复叠加；使用原生 `tank_assembly` 建筑计数与 `building_target` 引导装配厂/船坞建设；增量式 `min_factories` 防叠加膨胀（`4→8`、`2→4`）；原生 `check_expr` 控制自行火炮/歼击车 `180/240` 辆平滑停产 |
+| **1. 原生触发器层** | [bicekr_triggers.txt](../common/scripted_triggers/bicekr_triggers.txt) | 20 个触发器 | 纯现代 KR 1.5+ TAG 路由 + O(1) `num_of_naval_factories > 0`（0 `any_owned_state` 循环）+ 精简去重 `has_design_based_on` |
+| **2. 十国步兵 AI 模板** | [bicekr_ai_templates_infantry.txt](../common/ai_templates/bicekr_ai_templates_infantry.txt) | {inf_cnt} 套编制 | 10 国 × Tier 1/2/3，O(1) `date`/`has_tech`/`has_war`/库存变量前置短路，避免无谓 `has_design_based_on` 扫描 |
+| **3. 十国装甲 AI 模板** | [bicekr_ai_templates_armor.txt](../common/ai_templates/bicekr_ai_templates_armor.txt) | {arm_cnt} 套编制 | 10 国中坦基础/支援配齐/重坦三档编制，0 嵌套 `modifier`、0 重复 `has_design_based_on`、和平或底盘库存 `> 48` 短路优先 |
+| **4. 十国舰船 AI 蓝图** | [bicekr_ai_equipment_naval.txt](../common/ai_equipment/bicekr_ai_equipment_naval.txt) | {nav_eq_cnt} 套蓝图<br>（{nav_role_cnt} 角色组） | 按 `(nation, naval_role)` 合并角色块并按年代升序设 `priority`（匹配 BICE 原生格式），全部 40 艘新舰船严格绑定解锁科技 `has_tech` |
+| **5. 科研与产线/配额策略** | [bicekr_ai_research.txt](../common/ai_strategy/bicekr_ai_research.txt)<br>[bicekr_ai_production_and_quotas.txt](../common/ai_strategy/bicekr_ai_production_and_quotas.txt) | {res_cnt} 条科研<br>{prod_cnt} 条产线/配额 | 全部 178 项 BICE-KR 科技下沉至科技文件原生 `ai_will_do`（仅槽位空闲时懒加载评估，每日开销归零）；全部 {res_cnt + prod_cnt} 条策略 100% 带 `allowed` 拦截（0 全球 160 国泄露）、0 `any_owned_state` 循环、同系旧底盘研究新底盘后自动 `abort` 防产线抖动 |
 """
     write_txt_lf(root / "docs/08_GLOBAL_SYSTEM_IMPACT_AUDIT.md", doc)
 
@@ -920,8 +863,8 @@ def build_all(repo_root: Path | None = None, bice_dir: Path | None = None):
     print(f"  Removed legacy stateful files: {len(removed)}")
     print(f"  Infantry templates: {inf_cnt}")
     print(f"  Armor templates: {arm_cnt}")
-    print(f"  Naval AI equipment blueprints: {nav_eq_cnt}")
-    print(f"  Research strategies: {res_cnt}")
+    print(f"  Naval AI equipment blueprints: {nav_eq_cnt} (grouped into {nav_role_cnt} role blocks)")
+    print(f"  Research strategies: {res_cnt} (178 BICE-KR techs driven natively via lazy ai_will_do)")
     print(f"  Production / upgrade / quota / naval strategies: {prod_cnt}")
 
 

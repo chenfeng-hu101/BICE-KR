@@ -672,8 +672,8 @@ AMMO_NAT_MAP = {
     "jap": ("JAP", "trm_armour_jap_folder", 35, "original_tag = JAP"),
     "gen": ("GEN", "tank_techs_folder", 32, "always = yes"),
     "hun": ("HUN", "trm_armour_minor_hun_folder", 15, "OR = { original_tag = HUN original_tag = AUS }"),
-    "pol": ("POL", "trm_armour_minor_pol_folder", 13, "always = yes"),
-    "swe": ("SWE", "trm_armour_minor_swe_folder", 18, "always = yes"),
+    "pol": ("POL", "trm_armour_minor_pol_folder", 13, "original_tag = POL"),
+    "swe": ("SWE", "trm_armour_minor_swe_folder", 18, "original_tag = SWE"),
 }
 
 
@@ -863,24 +863,25 @@ def build_chassis_module_slots(parent_arch: str, tag: str, tur_cat: str, eng_id:
     """
     hull_mg = HULL_MG_BY_TAG.get(tag, "trm_weapon_hull_mg_gen")
 
-    # Engine HP band (+/- 4 tiers around HTD engine across G/D/RG)
+    # Compact engine HP band (5 tiers around HTD engine) for fast Tank Designer UI & smaller parse size.
+    # Include radial-gasoline (RG) only for radial-engine nations (USA/CAN/NFA) or if explicitly used.
     em = re.search(r"(\d+)$", eng_id)
     eng_hp = int(em.group(1)) if em else 300
     closest_idx = min(range(len(ALL_ENGINE_HP)), key=lambda idx: abs(ALL_ENGINE_HP[idx] - eng_hp))
-    lo_e = max(0, closest_idx - 3)
-    hi_e = min(len(ALL_ENGINE_HP), closest_idx + 5)
+    lo_e = max(0, closest_idx - 2)
+    hi_e = min(len(ALL_ENGINE_HP), lo_e + 5)
+    lo_e = max(0, hi_e - 5)
     eng_band = ALL_ENGINE_HP[lo_e:hi_e]
-    eng_cats = []
-    for pref in ("trm_engine_G_", "trm_engine_D_", "trm_engine_RG_"):
-        for hp in eng_band:
-            eng_cats.append(f"{pref}{hp:04d}")
+    eng_prefs = ("trm_engine_G_", "trm_engine_D_", "trm_engine_RG_") if (tag in ("USA", "CAN", "NFA") or "_RG" in eng_id) else ("trm_engine_G_", "trm_engine_D_")
+    eng_cats = [f"{pref}{hp:04d}" for pref in eng_prefs for hp in eng_band]
 
-    # Armor thickness band (+/- 4 tiers around HTD armor)
+    # Compact armor thickness band (6 tiers around HTD armor)
     am = re.search(r"(\d+)$", arm_id)
     arm_mm = int(am.group(1)) if am else 60
     a_idx = min(range(len(ALL_ARMOUR_MM)), key=lambda idx: abs(ALL_ARMOUR_MM[idx] - arm_mm))
-    lo_a = max(0, a_idx - 4)
-    hi_a = min(len(ALL_ARMOUR_MM), a_idx + 4)
+    lo_a = max(0, a_idx - 2)
+    hi_a = min(len(ALL_ARMOUR_MM), lo_a + 6)
+    lo_a = max(0, hi_a - 6)
     arm_cats = [f"trm_armour_{mm:03d}" for mm in ALL_ARMOUR_MM[lo_a:hi_a]]
 
     # Class-legal armor design categories
@@ -1481,6 +1482,36 @@ def ship_krmod_economics(sclass: str, tag: str) -> tuple[int, str]:
     return 350, "steel = 7"
 
 
+def build_tech_ai_will_do(
+    base_weight: int,
+    start_year: int,
+    *,
+    early_six_months: bool = False,
+    min_mil: int = 0,
+    require_dockyard: bool = False,
+    exclude_majors: bool = False,
+) -> str:
+    """
+    Emit a BICE 12.10.1-scaled native `ai_will_do` block evaluated LAZILY by Clausewitz only
+    when an AI research slot opens — replacing 178 daily-tick `ai_strategy` blocks with zero
+    daily CPU overhead while slotting cleanly into BICE's 4000-12000 tech priority ladder.
+    """
+    mods: list[str] = []
+    if require_dockyard:
+        mods.append("\t\t\tmodifier = {\n\t\t\t\tfactor = 0\n\t\t\t\tnum_of_naval_factories < 1\n\t\t\t}")
+    if exclude_majors:
+        mods.append("\t\t\tmodifier = {\n\t\t\t\tfactor = 0\n\t\t\t\tbicekr_is_major_kr_tag = yes\n\t\t\t}")
+    if min_mil > 0:
+        mods.append(f"\t\t\tmodifier = {{\n\t\t\t\tfactor = 0\n\t\t\t\tnum_of_military_factories < {min_mil}\n\t\t\t}}")
+    if start_year > 1936:
+        gate_date = f"{start_year - 1}.6.1" if early_six_months else f"{start_year}.1.1"
+        mods.append(f"\t\t\tmodifier = {{\n\t\t\t\tfactor = 0\n\t\t\t\tdate < {gate_date}\n\t\t\t}}")
+    if not mods:
+        return f"ai_will_do = {{ base = {base_weight} }}"
+    inner = "\n".join(mods)
+    return f"ai_will_do = {{\n\t\t\tbase = {base_weight}\n{inner}\n\t\t}}"
+
+
 def build_all(repo_root: Path | None = None, bice_dir: Path | None = None):
     root = repo_root or get_repo_root()
     refs = load_bice_refs(root, bice_dir)
@@ -1513,7 +1544,7 @@ bicekr_is_major_kr_tag = {{
 
 bicekr_is_naval_power = {{
 	bicekr_is_major_kr_tag = yes
-	any_owned_state = {{ is_coastal = yes }}
+	num_of_naval_factories > 0
 }}
 
 # RUS KhPZ V-2 diesel gate (industrial-multiplier-independent native triggers)
@@ -1585,28 +1616,24 @@ bicekr_ready_medium_armor = {{
 
 bicekr_ready_heavy_armor = {{
 	bicekr_ready_mot_support = yes
-	OR = {{
-		has_design_based_on = trm_heavy_tank_chassis
-		has_design_based_on = trm_medium_advanced_tank_chassis
-	}}
+	has_design_based_on = trm_heavy_tank_chassis
 }}
 """)
     write_txt("common/scripted_triggers/bicekr_triggers.txt", "\n".join(trig_lines))
 
-    # Lean on_startup: ONLY seeds 1936-era starting variant if tech is already held;
+    # Lean on_startup: O(1) direct tag scope (no global every_country scan);
     # all 1937-1945 HTD/HSD variants are created cleanly via `on_research_complete`!
     write_txt("common/on_actions/bicekr_on_actions.txt", """on_actions = {
 	on_startup = {
 		effect = {
-			# Single-pass startup check (no player double-init, no 1945 day-1 tech leaks).
+			# Direct O(1) tag scope (zero global country scan, no player double-init, no 1945 leaks).
 			# All 1937-1945 HTD & HSD presets are created cleanly on technology `on_research_complete`,
 			# automatically supporting human players, AI, and dynamically spawned 2ACW tags (WCA/APG/ACC/NEE).
-			every_country = {
-				limit = {
-					bicekr_is_ger = yes
-					has_tech = tech_bicekr_chs_ger_imp_lk3
+			GER = {
+				if = {
+					limit = { has_tech = tech_bicekr_chs_ger_imp_lk3 }
+					bicekr_create_htd_ger_imp_lk3 = yes
 				}
-				bicekr_create_htd_ger_imp_lk3 = yes
 			}
 		}
 	}
@@ -1740,6 +1767,9 @@ bicekr_ready_heavy_armor = {{
         art_manifest.append({"sprite": icon_apcbc, "file": f"gfx/interface/technologies/bicekr_ammo_{nat}_apcbc.dds", "kind": "ammo_apcbc", "nation": code})
         art_manifest.append({"sprite": icon_aphe, "file": f"gfx/interface/technologies/bicekr_ammo_{nat}_aphe.dds", "kind": "ammo_aphe", "nation": code})
 
+        apcbc_ai = build_tech_ai_will_do(8500, 1936, min_mil=15 if nat == "gen" else 10, exclude_majors=(nat == "gen"))
+        aphe_ai = build_tech_ai_will_do(8500, 1937, min_mil=15 if nat == "gen" else 10, exclude_majors=(nat == "gen"))
+
         ammo_tech_lines.append(f"""\t{apcbc_tech} = {{
 		custom_modifier_tooltip = {apcbc_tech}_tooltip
 		force_use_small_tech_layout = yes
@@ -1763,7 +1793,7 @@ bicekr_ready_heavy_armor = {{
 			position = {{ x = {x_col} y = 0 }}
 		}}
 		categories = {{ armor_tech armor_tech_ammo armor_tech_component }}
-		ai_will_do = {{ factor = 2 }}
+		{apcbc_ai}
 	}}
 	{aphe_tech} = {{
 		custom_modifier_tooltip = {aphe_tech}_tooltip
@@ -1784,7 +1814,7 @@ bicekr_ready_heavy_armor = {{
 			position = {{ x = {x_col} y = 2 }}
 		}}
 		categories = {{ armor_tech armor_tech_ammo armor_tech_component }}
-		ai_will_do = {{ factor = 2 }}
+		{aphe_ai}
 	}}""")
         ammo_tech_count += 2
         loc_zh.append(f' {apcbc_tech}:0 "{code} 基础被帽风帽穿甲弹(APCBC)"')
@@ -1893,6 +1923,7 @@ bicekr_ready_heavy_armor = {{
             if sid == "rus_v2_diesel":
                 allow_extra = "\n\t\tallow = {\n\t\t\tbicekr_rus_can_build_v2_diesel = yes\n\t\t}"
 
+            sub_ai = build_tech_ai_will_do(6000, yr, early_six_months=True, min_mil=15)
             nt_lines.append(f"""\t{tech_id} = {{
 		custom_modifier_tooltip = {tech_id}_tooltip
 		force_use_small_tech_layout = yes
@@ -1909,7 +1940,7 @@ bicekr_ready_heavy_armor = {{
 			position = {{ x = {sub_x} y = {y} }}
 		}}
 		categories = {{ {subsystem_categories(icon_kind)} }}
-		ai_will_do = {{ factor = 1.5 }}
+		{sub_ai}
 	}}""")
             total_sub_techs += 1
             loc_zh.append(f' {mod_id}:0 "{szh}"')
@@ -1989,6 +2020,7 @@ bicekr_ready_heavy_armor = {{
                 path_blk = f"\n\t\tpath = {{\n\t\t\tleads_to_tech = {next_tid}\n\t\t\tresearch_cost_coeff = 1\n\t\t}}"
 
             cost = 105 + idx * 22
+            chs_ai = build_tech_ai_will_do(8000, yr, early_six_months=True, min_mil=15)
             nt_lines.append(f"""\t{tech_id} = {{
 		custom_modifier_tooltip = {tech_id}_tooltip
 		force_use_small_tech_layout = yes
@@ -2008,7 +2040,7 @@ bicekr_ready_heavy_armor = {{
 			position = {{ x = {fx_chs} y = {y} }}
 		}}
 		categories = {{ {chassis_categories(parent_arch)} }}
-		ai_will_do = {{ factor = 1.8 }}
+		{chs_ai}
 	}}""")
 
             htd_lines.append(f"""{effect_id} = {{
@@ -2175,6 +2207,7 @@ bicekr_ready_heavy_armor = {{
                 next_tid = f"tech_bicekr_nav_{nt_sorted[idx+1][0]}"
                 path_blk = f"\n\t\tpath = {{\n\t\t\tleads_to_tech = {next_tid}\n\t\t\tresearch_cost_coeff = 1\n\t\t}}"
 
+            nav_ai = build_tech_ai_will_do(5000, yr, require_dockyard=True)
             nav_tech_lines.append(f"""\t{tech_id} = {{
 		custom_modifier_tooltip = {tech_id}_tooltip
 		force_use_small_tech_layout = yes
@@ -2191,7 +2224,7 @@ bicekr_ready_heavy_armor = {{
 			position = {{ x = {nx} y = {y} }}
 		}}
 		categories = {{ {naval_categories(nid, role_kind)} }}
-		ai_will_do = {{ factor = 1.4 }}
+		{nav_ai}
 	}}""")
             total_nav_techs += 1
             loc_zh.append(f' {mod_id}:0 "{nzh}"')
@@ -2252,7 +2285,8 @@ bicekr_ready_heavy_armor = {{
 3. **坦克主炮弹药槽补丁合约**：纳入 **{len(refs['guns'])} 门坦克主炮**（排除 {len(refs['excluded_guns'])} 门榴弹炮/突击炮/防空炮/反坦克步枪）。`tools/build_integrated_mod.py` 读取 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 自动为缺失弹药槽的 **{len(refs['ammo_slot_patches'])} 门坦克主炮** 幂等注入弹药槽（支持已有 `allowed_module_categories` 块的无损合并）。
 4. **现代 KR TAG 全统一**：全面采用现代 Kaiserreich TAG（`ENG`/`GBP`、`FRA`、`GER`、`AUS`、`RUS`、`ITA`/`SRI`/`SIC`/`VNC`/`PAP`/`SRD`、`USA`/`WCA`/`APG`/`ACC`/`NEE`、`IMP`/`CAN`、`JAP`、`NFA`），彻底废弃旧版 `CSA`/`TEX`/`PSA`。
 5. **科技驱动预设发放（零开局剧透、零重复创建）**：84 套 HTD/HSD 预设绑定于对应底盘/海军科技的 `on_research_complete`，人类玩家、AI 及美国内战新裂变派系（`WCA`/`APG`/`ACC`/`NEE`）均在解锁科技时精准获取。
-6. **无状态自包含原生触发器 AI**：彻底移除对旧 `kr_blackice` 外部循环旗标/变量的依赖，全部 AI 模板、舰船蓝图、产线与科研策略均使用 HOI4 原生触发器，兼顾 macOS 与 Windows 每日逻辑帧性能。
+6. **无状态自包含高性能 AI（macOS & Windows 双端防卡顿）**：彻底移除旧 `kr_blackice` 外部旗标/变量依赖，全部 178 项新增科技采用 BICE 原生优先级的懒加载 `ai_will_do`（取代 178 条每日 `can_research` 策略，每日科研策略降至 2 条）、全仓 0 处 `any_owned_state` 州遍历、全部策略 100% 带 `allowed` 拦截（0 全球 160 国泄露）、旧底盘被新同型底盘替代后自动 `abort`、O(1) 短路触发器前置排序。
+7. **显存与设计器 UI 优化**：`tools/generate_art.py` 通过 SHA-256 内容寻址去重消除 114 个重复 `.dds`（302 → 188 个，显存占用 8.43 → 5.19 MiB，-38.4%）；坦克底盘引擎/装甲槽位带宽精简优化，加快启动加载与设计器下拉流畅度。
 """)
 
     write_txt("docs/02_AMMO_SYSTEM_SPEC.md", f"""# 坦克主炮基础弹药系统规范（APCBC / APHE）
@@ -2319,8 +2353,8 @@ bicekr_ready_heavy_armor = {{
    - `localisation/**/*.yml`：**UTF-8 with BOM** + `LF`。
    - 严禁出现 Windows 反斜杠 `\\` 路径、`.DS_Store`、`._*` 或 `Thumbs.db`。
 3. **严格大小写一致（macOS APFS / Linux 兼容）**：`.gfx` 中所有 `texturefile` 及脚本中 `icon` 引用必须与磁盘真实大小写 100% 匹配，由 `tools/audit_bice_kr.py` 跨平台强校验。
-4. **贴图规范（macOS Metal/OpenGL & Windows DirectX 双端兼容）**：所有 `.dds` 使用 32-bit 非压缩 `A8R8G8B8` 标准 128 字节头（尺寸为 4 的倍数），并为全部新模块注册设计器 `GFX_EMI_*` 图标。
-5. **无状态自包含 AI 与零死旗标门禁**：`tools/audit_bice_kr.py` 强制校验 0 未写入自定义旗标、0 未赋值自定义变量、0 科技年代倒挂、0 未解锁装备、0 巡洋舰战列舰槽位错配、0 像素级卡片重叠。
+4. **贴图与显存规范（macOS Metal/OpenGL & Windows DirectX 双端兼容）**：所有 `.dds` 使用 32-bit 非压缩 `A8R8G8B8` 标准 128 字节头（尺寸为 4 的倍数），经 SHA-256 去重仅保留 188 个唯一贴图（5.19 MiB），并为全部 338 个新模块复用注册 `GFX_EMI_*` 设计器图标。
+5. **无状态 AI 与运行时性能门禁**：`tools/audit_bice_kr.py` 强制校验 0 未写入自定义旗标、0 未赋值自定义变量、0 废弃 KR TAG、0 缺失 `allowed` 全局泄露策略、0 `any_owned_state` 州遍历、0 重复 `.dds` 显存浪费、0 科技年代倒挂、0 未解锁装备、0 巡洋舰战列舰槽位错配、0 像素级卡片重叠。
 6. **双端一键部署**：运行 `python3 tools/build_integrated_mod.py --install-launcher-mod` 自动适配 macOS (`~/Documents/Paradox Interactive/Hearts of Iron IV/mod`) 或 Windows (`%USERPROFILE%/Documents/Paradox Interactive/Hearts of Iron IV/mod`) 并生成前斜杠 `.mod` 描述符。
 """)
 

@@ -22,7 +22,17 @@ technologies = {
 			position = { x = 47 y = 0 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1940.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_usa_westinghouse_stab = {
 		custom_modifier_tooltip = tech_bicekr_sub_usa_westinghouse_stab_tooltip
@@ -44,7 +54,17 @@ technologies = {
 			position = { x = 47 y = 2 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1940.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_usa_ford_gaa = {
 		custom_modifier_tooltip = tech_bicekr_sub_usa_ford_gaa_tooltip
@@ -66,7 +86,17 @@ technologies = {
 			position = { x = 47 y = 4 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_gasoline }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1941.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_usa_allison_hydramatic = {
 		custom_modifier_tooltip = tech_bicekr_sub_usa_allison_hydramatic_tooltip
@@ -88,7 +118,17 @@ technologies = {
 			position = { x = 47 y = 6 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_transmission }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1942.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_usa_wet_stowage = {
 		custom_modifier_tooltip = tech_bicekr_sub_usa_wet_stowage_tooltip
@@ -110,7 +150,17 @@ technologies = {
 			position = { x = 47 y = 8 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_armor armor_tech_armor_construction }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1942.6.1
+			}
+		}
 	}
 	tech_bicekr_sub_usa_hvss = {
 		custom_modifier_tooltip = tech_bicekr_sub_usa_hvss_tooltip
@@ -128,7 +178,17 @@ technologies = {
 			position = { x = 47 y = 10 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_suspension }
-		ai_will_do = { factor = 1.5 }
+		ai_will_do = {
+			base = 6000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1943.6.1
+			}
+		}
 	}
 	tech_bicekr_chs_usa_kr_m4a3 = {
 		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m4a3_tooltip
@@ -153,7 +213,17 @@ technologies = {
 			position = { x = 51 y = 0 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
-		ai_will_do = { factor = 1.8 }
+		ai_will_do = {
+			base = 8000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1941.6.1
+			}
+		}
 	}
 	tech_bicekr_chs_usa_kr_m18_td = {
 		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m18_td_tooltip
@@ -178,7 +248,17 @@ technologies = {
 			position = { x = 51 y = 2 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components cat_anti_tank }
-		ai_will_do = { factor = 1.8 }
+		ai_will_do = {
+			base = 8000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1942.6.1
+			}
+		}
 	}
 	tech_bicekr_chs_usa_kr_m4a3e8 = {
 		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m4a3e8_tooltip
@@ -203,7 +283,17 @@ technologies = {
 			position = { x = 51 y = 4 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
-		ai_will_do = { factor = 1.8 }
+		ai_will_do = {
+			base = 8000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1943.6.1
+			}
+		}
 	}
 	tech_bicekr_chs_usa_kr_m26 = {
 		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m26_tooltip
@@ -224,6 +314,16 @@ technologies = {
 			position = { x = 51 y = 6 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
-		ai_will_do = { factor = 1.8 }
+		ai_will_do = {
+			base = 8000
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0
+				date < 1943.6.1
+			}
+		}
 	}
 }

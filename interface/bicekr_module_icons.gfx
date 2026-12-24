@@ -917,7 +917,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_eng_merritt_brown"
-		texturefile = "gfx/interface/technologies/bicekr_sub_eng_merritt_brown.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_eng_horstmann.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_eng_ws19"
@@ -949,7 +949,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_fra_no_cr_ap_alloy"
-		texturefile = "gfx/interface/technologies/bicekr_sub_fra_no_cr_ap_alloy.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_fra_somua_cast.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_fra_fl10_autoloader"
@@ -957,7 +957,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_fra_lorraine_std"
-		texturefile = "gfx/interface/technologies/bicekr_sub_fra_lorraine_std.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_fra_somua_cast.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_ger_zeiss_tzf"
@@ -977,7 +977,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_ger_man_torsion"
-		texturefile = "gfx/interface/technologies/bicekr_sub_ger_man_torsion.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_ger_olvar.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_ger_maybach_hl230"
@@ -1029,7 +1029,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_rus_d10_100mm"
-		texturefile = "gfx/interface/technologies/bicekr_sub_rus_d10_100mm.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_rus_57_focus_line.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_ita_ansaldo_leaf"
@@ -1053,7 +1053,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_ita_p40_welded"
-		texturefile = "gfx/interface/technologies/bicekr_sub_ita_p40_welded.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_ita_semovente_casemate.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_usa_scr508_fm"
@@ -1077,7 +1077,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_usa_hvss"
-		texturefile = "gfx/interface/technologies/bicekr_sub_usa_hvss.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_usa_allison_hydramatic.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_can_montreal_cast"
@@ -1101,7 +1101,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_can_skink_turret"
-		texturefile = "gfx/interface/technologies/bicekr_sub_can_skink_turret.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_can_firefly_rack.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_jap_bridge_light"
@@ -1145,11 +1145,11 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_nfa_m4a2_refit"
-		texturefile = "gfx/interface/technologies/bicekr_sub_nfa_m4a2_refit.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_nfa_sahara_filter.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_mod_nfa_arl44_return"
-		texturefile = "gfx/interface/technologies/bicekr_sub_nfa_arl44_return.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_nfa_renault_exile.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_eng_red_fleet_doctrine"
@@ -1157,19 +1157,19 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_eng_armored_deck_cv"
-		texturefile = "gfx/interface/technologies/bicekr_nav_eng_armored_deck_cv.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_eng_red_fleet_doctrine.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_eng_pompom_director"
-		texturefile = "gfx/interface/technologies/bicekr_nav_eng_pompom_director.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_eng_metrovick.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_eng_centimetric_radar"
-		texturefile = "gfx/interface/technologies/bicekr_nav_eng_centimetric_radar.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_eng_ws19.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_eng_battle_class_dd"
-		texturefile = "gfx/interface/technologies/bicekr_nav_eng_battle_class_dd.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_eng_metrovick.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_fra_jeune_ecole_rev"
@@ -1181,15 +1181,15 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_fra_high_speed_dd"
-		texturefile = "gfx/interface/technologies/bicekr_nav_fra_high_speed_dd.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_fra_quad_turret_eng.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_fra_surcouf_sub"
-		texturefile = "gfx/interface/technologies/bicekr_nav_fra_surcouf_sub.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_fra_quad_turret_eng.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_fra_joffre_cv"
-		texturefile = "gfx/interface/technologies/bicekr_nav_fra_joffre_cv.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_fra_quad_turret_eng.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ger_diesel_raider"
@@ -1197,23 +1197,23 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ger_zplan_capital"
-		texturefile = "gfx/interface/technologies/bicekr_nav_ger_zplan_capital.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_ger_diesel_raider.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ger_opt_rangefinder"
-		texturefile = "gfx/interface/technologies/bicekr_nav_ger_opt_rangefinder.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_ger_diesel_raider.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ger_h39_super_bb"
-		texturefile = "gfx/interface/technologies/bicekr_nav_ger_h39_super_bb.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_ger_diesel_raider.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ger_type21_elec_ss"
-		texturefile = "gfx/interface/technologies/bicekr_nav_ger_type21_elec_ss.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_ger_zeiss_tzf.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_aus_adriatic_coast"
-		texturefile = "gfx/interface/technologies/bicekr_nav_aus_adriatic_coast.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_aus_skoda_gunwork.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_aus_pula_dockyard"
@@ -1221,15 +1221,15 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_aus_skoda_naval_gun"
-		texturefile = "gfx/interface/technologies/bicekr_nav_aus_skoda_naval_gun.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_aus_pula_dockyard.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_aus_danube_escort"
-		texturefile = "gfx/interface/technologies/bicekr_nav_aus_danube_escort.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_aus_skoda_gunwork.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_aus_ersatz_monarch"
-		texturefile = "gfx/interface/technologies/bicekr_nav_aus_ersatz_monarch.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_aus_pula_dockyard.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_rus_baltic_black_sea"
@@ -1237,11 +1237,11 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_rus_b13_130mm"
-		texturefile = "gfx/interface/technologies/bicekr_nav_rus_b13_130mm.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_rus_baltic_black_sea.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_rus_chapayev_cl"
-		texturefile = "gfx/interface/technologies/bicekr_nav_rus_chapayev_cl.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_rus_baltic_black_sea.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_rus_arctic_hull"
@@ -1249,7 +1249,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_rus_rossiya_bb"
-		texturefile = "gfx/interface/technologies/bicekr_nav_rus_rossiya_bb.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_rus_baltic_black_sea.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ita_mare_nostrum_opt"
@@ -1257,7 +1257,7 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ita_pugliese_torp"
-		texturefile = "gfx/interface/technologies/bicekr_nav_ita_pugliese_torp.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_ita_mare_nostrum_opt.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ita_maiale_xmas"
@@ -1265,11 +1265,11 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ita_capitani_romani"
-		texturefile = "gfx/interface/technologies/bicekr_nav_ita_capitani_romani.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_ita_mare_nostrum_opt.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_ita_aquila_cv"
-		texturefile = "gfx/interface/technologies/bicekr_nav_ita_aquila_cv.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_ita_mare_nostrum_opt.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_usa_fletcher_mass"
@@ -1277,19 +1277,19 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_usa_essex_mass_prod"
-		texturefile = "gfx/interface/technologies/bicekr_nav_usa_essex_mass_prod.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_usa_fletcher_mass.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_usa_cic_combat_net"
-		texturefile = "gfx/interface/technologies/bicekr_nav_usa_cic_combat_net.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_usa_scr508_fm.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_usa_iowa_fast_bb"
-		texturefile = "gfx/interface/technologies/bicekr_nav_usa_iowa_fast_bb.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_usa_fletcher_mass.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_usa_vt_proximity"
-		texturefile = "gfx/interface/technologies/bicekr_nav_usa_vt_proximity.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_usa_westinghouse_stab.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_can_flower_corvette"
@@ -1301,15 +1301,15 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_can_asdic_escort"
-		texturefile = "gfx/interface/technologies/bicekr_nav_can_asdic_escort.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_can_flower_corvette.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_can_tribal_can"
-		texturefile = "gfx/interface/technologies/bicekr_nav_can_tribal_can.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_can_halifax_repair.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_can_home_fleet_cvl"
-		texturefile = "gfx/interface/technologies/bicekr_nav_can_home_fleet_cvl.dds"
+		texturefile = "gfx/interface/technologies/bicekr_sub_can_ws19_can.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_jap_long_lance"
@@ -1317,15 +1317,15 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_jap_decisive_optics"
-		texturefile = "gfx/interface/technologies/bicekr_nav_jap_decisive_optics.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_jap_long_lance.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_jap_shokaku_carrier"
-		texturefile = "gfx/interface/technologies/bicekr_nav_jap_shokaku_carrier.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_jap_long_lance.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_jap_yamato_460mm"
-		texturefile = "gfx/interface/technologies/bicekr_nav_jap_yamato_460mm.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_jap_long_lance.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_jap_i400_sub_cv"
@@ -1337,11 +1337,11 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_nfa_dakar_base"
-		texturefile = "gfx/interface/technologies/bicekr_nav_nfa_dakar_base.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_nfa_algiers_fleet.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_nfa_richelieu_exile"
-		texturefile = "gfx/interface/technologies/bicekr_nav_nfa_richelieu_exile.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_nfa_algiers_fleet.dds"
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_nfa_entente_escort"
@@ -1349,6 +1349,6 @@ spriteTypes = {
 	}
 	SpriteType = {
 		name = "GFX_EMI_bicekr_nmod_nfa_med_landing"
-		texturefile = "gfx/interface/technologies/bicekr_nav_nfa_med_landing.dds"
+		texturefile = "gfx/interface/technologies/bicekr_nav_nfa_algiers_fleet.dds"
 	}
 }
