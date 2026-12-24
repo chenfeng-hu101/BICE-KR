@@ -1,6 +1,6 @@
 # BICE-KR 跨平台静态与语义审核报告（Static & Semantic Audit Report）
 
-> 说明：本报告由 [audit_bice_kr.py](../tools/audit_bice_kr.py) 在 `live_bice_12_10_1` 模式下生成（支持 macOS / Windows / Linux 离线与实盘双模式校验），未启动 HOI4 实机运行。
+> 说明：本报告由 [audit_bice_kr.py](../tools/audit_bice_kr.py) 在 `offline_snapshot` 模式下生成（支持 macOS / Windows / Linux 离线与实盘双模式校验），未启动 HOI4 实机运行。
 
 ## 汇总指标
 | 校验项 | 结果 |
@@ -14,8 +14,8 @@
 | 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 严格大小写 `.dds` 校验数 | 818 / 338 / 302 |
 | AI 编制营连校验条目（`common/ai_templates/`） | 569 |
 | AI 舰船蓝图校验条目（`common/ai_equipment/`） | 40 |
-| AI 生产策略装备引用校验（`common/ai_strategy/`） | 118 |
-| AI 策略与触发器科技引用校验（`has_tech`/`research_*`） | 778 |
+| AI 生产策略装备引用校验（`common/ai_strategy/`） | 148 |
+| AI 策略与触发器科技引用校验（`has_tech`/`research_*`） | 779 |
 | AI 模板嵌套 `modifier` 语法缺陷 | **0** |
 | 科技链年代倒挂（`leads_to_tech` `year` 校验） | **0** |
 | 无状态 AI 门禁：未写入旗标 / 未赋值变量 / 废弃 KR TAG | **0 / 0 / 0** |

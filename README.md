@@ -37,6 +37,7 @@
 - [06_ART_GENERATION_MANIFEST.md](docs/06_ART_GENERATION_MANIFEST.md) — 美术原画与 `.dds` / `GFX_EMI_*` 图标清单
 - [07_STATIC_AUDIT_REPORT.md](docs/07_STATIC_AUDIT_REPORT.md) — 跨平台静态与语义审核报告
 - [08_GLOBAL_SYSTEM_IMPACT_AUDIT.md](docs/08_GLOBAL_SYSTEM_IMPACT_AUDIT.md) — 无状态原生触发器 AI 架构报告
+- [09_INDUSTRIAL_BASELINE_CALIBRATION.md](docs/09_INDUSTRIAL_BASELINE_CALIBRATION.md) — 工业基线与经济机制统一校准规范（锚定我方 `kr_blackice` 工业设定）
 
 早期考据蓝图归档于 `docs/reference/`。
 

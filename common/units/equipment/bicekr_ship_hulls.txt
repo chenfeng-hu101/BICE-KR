@@ -6,6 +6,8 @@ equipments = {
 		archetype = nrm_ship_hull_carrier_3
 		parent = nrm_ship_hull_carrier_3
 		priority = 120
+		build_cost_ic = 2650
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_eng_uob_cl_swiftsure = {
@@ -14,6 +16,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_3
 		parent = nrm_ship_hull_cruiser_3
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_eng_uob_bb_canguard = {
@@ -22,6 +26,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_3
 		parent = nrm_ship_hull_capital_3
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_eng_uob_dd_battle = {
@@ -30,6 +36,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_3
 		parent = nrm_ship_hull_destroyer_3
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_fra_com_bb_dunkerque_r = {
@@ -38,6 +46,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_3
 		parent = nrm_ship_hull_capital_3
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 11 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_fra_com_dd_mogador = {
@@ -46,6 +56,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_3
 		parent = nrm_ship_hull_destroyer_3
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_fra_com_ca_saint_louis = {
@@ -54,6 +66,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_3
 		parent = nrm_ship_hull_cruiser_3
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 9 }
 		module_slots = inherit
 	}
 	bicekr_ship_fra_com_cv_joffre = {
@@ -62,6 +76,8 @@ equipments = {
 		archetype = nrm_ship_hull_carrier_3
 		parent = nrm_ship_hull_carrier_3
 		priority = 120
+		build_cost_ic = 2650
+		resources = { steel = 11 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_ger_imp_bb_bismarck = {
@@ -70,6 +86,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_3
 		parent = nrm_ship_hull_capital_3
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_ger_imp_cv_zeppelin = {
@@ -78,6 +96,8 @@ equipments = {
 		archetype = nrm_ship_hull_carrier_3
 		parent = nrm_ship_hull_carrier_3
 		priority = 120
+		build_cost_ic = 2650
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_ger_imp_bb_h39 = {
@@ -86,6 +106,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_4
 		parent = nrm_ship_hull_capital_4
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_ger_imp_ss_type21 = {
@@ -94,6 +116,8 @@ equipments = {
 		archetype = nrm_ship_hull_submarine_4
 		parent = nrm_ship_hull_submarine_4
 		priority = 120
+		build_cost_ic = 350
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_aus_emp_ss_u40 = {
@@ -102,6 +126,8 @@ equipments = {
 		archetype = nrm_ship_hull_submarine_2
 		parent = nrm_ship_hull_submarine_2
 		priority = 120
+		build_cost_ic = 350
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_aus_emp_ca_triest = {
@@ -110,6 +136,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_2
 		parent = nrm_ship_hull_cruiser_2
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_aus_emp_dd_tatra = {
@@ -118,6 +146,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_2
 		parent = nrm_ship_hull_destroyer_2
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_aus_emp_bb_monarch = {
@@ -126,6 +156,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_3
 		parent = nrm_ship_hull_capital_3
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_rus_emp_dd_gnevny = {
@@ -134,6 +166,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_2
 		parent = nrm_ship_hull_destroyer_2
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_rus_emp_cl_pobeda = {
@@ -142,6 +176,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_3
 		parent = nrm_ship_hull_cruiser_3
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_rus_emp_ss_shch = {
@@ -150,6 +186,8 @@ equipments = {
 		archetype = nrm_ship_hull_submarine_3
 		parent = nrm_ship_hull_submarine_3
 		priority = 120
+		build_cost_ic = 350
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_rus_emp_bb_rossiya = {
@@ -158,6 +196,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_3
 		parent = nrm_ship_hull_capital_3
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_ita_kr_dd_soldati = {
@@ -166,6 +206,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_2
 		parent = nrm_ship_hull_destroyer_2
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_ita_kr_bb_veneto = {
@@ -174,6 +216,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_3
 		parent = nrm_ship_hull_capital_3
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_ita_kr_cl_romani = {
@@ -182,6 +226,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_3
 		parent = nrm_ship_hull_cruiser_3
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_ita_kr_cv_aquila = {
@@ -190,6 +236,8 @@ equipments = {
 		archetype = nrm_ship_hull_carrier_2
 		parent = nrm_ship_hull_carrier_2
 		priority = 120
+		build_cost_ic = 2650
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_usa_kr_dd_fletcher = {
@@ -198,6 +246,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_3
 		parent = nrm_ship_hull_destroyer_3
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_usa_kr_cv_essex = {
@@ -206,6 +256,8 @@ equipments = {
 		archetype = nrm_ship_hull_carrier_3
 		parent = nrm_ship_hull_carrier_3
 		priority = 120
+		build_cost_ic = 2650
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_usa_kr_cl_cleveland = {
@@ -214,6 +266,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_3
 		parent = nrm_ship_hull_cruiser_3
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_usa_kr_bb_iowa = {
@@ -222,6 +276,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_4
 		parent = nrm_ship_hull_capital_4
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_can_dom_de_flower = {
@@ -230,6 +286,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_escort_2
 		parent = nrm_ship_hull_destroyer_escort_2
 		priority = 120
+		build_cost_ic = 400
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_can_dom_cl_uganda = {
@@ -238,6 +296,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_2
 		parent = nrm_ship_hull_cruiser_2
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_can_dom_dd_tribal = {
@@ -246,6 +306,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_2
 		parent = nrm_ship_hull_destroyer_2
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_can_dom_cvl_warrior = {
@@ -254,6 +316,8 @@ equipments = {
 		archetype = nrm_ship_hull_carrier_light_2
 		parent = nrm_ship_hull_carrier_light_2
 		priority = 120
+		build_cost_ic = 2300
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_jap_emp_ca_takao = {
@@ -262,6 +326,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_2
 		parent = nrm_ship_hull_cruiser_2
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_jap_emp_cv_shokaku = {
@@ -270,6 +336,8 @@ equipments = {
 		archetype = nrm_ship_hull_carrier_3
 		parent = nrm_ship_hull_carrier_3
 		priority = 120
+		build_cost_ic = 2650
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_jap_emp_bb_yamato = {
@@ -278,6 +346,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_4
 		parent = nrm_ship_hull_capital_4
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_jap_emp_dd_akizuki = {
@@ -286,6 +356,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_3
 		parent = nrm_ship_hull_destroyer_3
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_nfa_rep_cl_emile = {
@@ -294,6 +366,8 @@ equipments = {
 		archetype = nrm_ship_hull_cruiser_2
 		parent = nrm_ship_hull_cruiser_2
 		priority = 120
+		build_cost_ic = 1050
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 	bicekr_ship_nfa_rep_bb_richelieu = {
@@ -302,6 +376,8 @@ equipments = {
 		archetype = nrm_ship_hull_capital_3
 		parent = nrm_ship_hull_capital_3
 		priority = 120
+		build_cost_ic = 3500
+		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
 	}
 	bicekr_ship_nfa_rep_dd_fantasque = {
@@ -310,6 +386,8 @@ equipments = {
 		archetype = nrm_ship_hull_destroyer_3
 		parent = nrm_ship_hull_destroyer_3
 		priority = 120
+		build_cost_ic = 550
+		resources = { steel = 7 }
 		module_slots = inherit
 	}
 	bicekr_ship_nfa_rep_cvl_bearn = {
@@ -318,6 +396,8 @@ equipments = {
 		archetype = nrm_ship_hull_carrier_light_2
 		parent = nrm_ship_hull_carrier_light_2
 		priority = 120
+		build_cost_ic = 2300
+		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
 	}
 }

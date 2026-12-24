@@ -38,7 +38,7 @@ bicekr_eng_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -47,7 +47,7 @@ bicekr_eng_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -71,7 +71,7 @@ bicekr_eng_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -80,7 +80,7 @@ bicekr_eng_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -130,7 +130,7 @@ bicekr_fra_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -139,7 +139,7 @@ bicekr_fra_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -163,7 +163,7 @@ bicekr_fra_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -172,7 +172,7 @@ bicekr_fra_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -222,7 +222,7 @@ bicekr_ger_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -231,7 +231,7 @@ bicekr_ger_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -255,7 +255,7 @@ bicekr_ger_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -264,7 +264,7 @@ bicekr_ger_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -314,7 +314,7 @@ bicekr_aus_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -323,7 +323,7 @@ bicekr_aus_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -347,7 +347,7 @@ bicekr_aus_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -356,7 +356,7 @@ bicekr_aus_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -406,7 +406,7 @@ bicekr_rus_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -415,7 +415,7 @@ bicekr_rus_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -439,7 +439,7 @@ bicekr_rus_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -448,7 +448,7 @@ bicekr_rus_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -498,7 +498,7 @@ bicekr_ita_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -507,7 +507,7 @@ bicekr_ita_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -531,7 +531,7 @@ bicekr_ita_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -540,7 +540,7 @@ bicekr_ita_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -590,7 +590,7 @@ bicekr_usa_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -599,7 +599,7 @@ bicekr_usa_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -623,7 +623,7 @@ bicekr_usa_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -632,7 +632,7 @@ bicekr_usa_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -682,7 +682,7 @@ bicekr_can_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -691,7 +691,7 @@ bicekr_can_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -715,7 +715,7 @@ bicekr_can_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -724,7 +724,7 @@ bicekr_can_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -774,7 +774,7 @@ bicekr_jap_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -783,7 +783,7 @@ bicekr_jap_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -807,7 +807,7 @@ bicekr_jap_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -816,7 +816,7 @@ bicekr_jap_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {
@@ -866,7 +866,7 @@ bicekr_nfa_infantry_role = {
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = { num_equipment@infantry_equipment > 1500 }
+				check_variable = { num_equipment@infantry_equipment > 2200 }
 			}
 		}
 		reinforce_prio = 1
@@ -875,7 +875,7 @@ bicekr_nfa_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		target_template = {
@@ -899,7 +899,7 @@ bicekr_nfa_infantry_role = {
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3200 }
 			}
 		}
 		reinforce_prio = 1
@@ -908,7 +908,7 @@ bicekr_nfa_infantry_role = {
 			bicekr_ready_tier3_signals = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@infantry_equipment > 2200 }
+				check_variable = { num_equipment@infantry_equipment > 3500 }
 			}
 		}
 		target_template = {

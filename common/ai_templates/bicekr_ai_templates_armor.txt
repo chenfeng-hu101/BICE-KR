@@ -53,7 +53,7 @@ bicekr_eng_medium_armor_role = {
 			has_design_based_on = trm_cavalry_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_cavalry_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_cavalry_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -95,7 +95,7 @@ bicekr_eng_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -169,7 +169,7 @@ bicekr_fra_medium_armor_role = {
 			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -211,7 +211,7 @@ bicekr_fra_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -285,7 +285,7 @@ bicekr_ger_medium_armor_role = {
 			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -327,7 +327,7 @@ bicekr_ger_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -401,7 +401,7 @@ bicekr_aus_medium_armor_role = {
 			has_design_based_on = trm_cavalry_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_cavalry_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_cavalry_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -443,7 +443,7 @@ bicekr_aus_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -517,7 +517,7 @@ bicekr_rus_medium_armor_role = {
 			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -559,7 +559,7 @@ bicekr_rus_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -633,7 +633,7 @@ bicekr_ita_medium_armor_role = {
 			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -675,7 +675,7 @@ bicekr_ita_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -749,7 +749,7 @@ bicekr_usa_medium_armor_role = {
 			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -791,7 +791,7 @@ bicekr_usa_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -865,7 +865,7 @@ bicekr_can_medium_armor_role = {
 			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -907,7 +907,7 @@ bicekr_can_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -981,7 +981,7 @@ bicekr_jap_medium_armor_role = {
 			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -1023,7 +1023,7 @@ bicekr_jap_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -1097,7 +1097,7 @@ bicekr_nfa_medium_armor_role = {
 			has_design_based_on = trm_medium_tank_chassis
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_medium_tank_chassis > 48 }
 			}
 		}
 		target_template = {
@@ -1139,7 +1139,7 @@ bicekr_nfa_heavy_armor_role = {
 			bicekr_ready_heavy_armor = yes
 			OR = {
 				has_war = no
-				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 48 }
 			}
 		}
 		target_template = {

@@ -1,5 +1,5 @@
 {
-  "audit_mode": "live_bice_12_10_1",
+  "audit_mode": "offline_snapshot",
   "syntax_files_checked": 33,
   "yml_files_checked": 2,
   "modules": 338,
@@ -11,8 +11,8 @@
   "dds_files_verified": 302,
   "ai_template_units_checked": 569,
   "ai_equipment_designs_checked": 40,
-  "ai_strategy_eq_refs_checked": 118,
-  "ai_tech_refs_checked": 778,
+  "ai_strategy_eq_refs_checked": 148,
+  "ai_tech_refs_checked": 779,
   "nested_modifier_bugs": 0,
   "tech_year_inversions": 0,
   "dead_unset_flags": 0,

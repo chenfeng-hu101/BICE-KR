@@ -604,7 +604,7 @@ AMMO_NAT_MAP = {
     "fra": ("FRA", "trm_armour_fra_folder", 39, "OR = { original_tag = FRA original_tag = NFA }"),
     "ger": ("GER", "trm_armour_ger_folder", 55, "original_tag = GER"),
     "cze": ("AUS", "trm_armour_minor_cze_folder", 21, "OR = { original_tag = AUS original_tag = CZE }"),
-    "sov": ("RUS", "trm_armour_sov_folder", 43, "original_tag = RUS"),
+    "sov": ("RUS", "trm_armour_sov_folder", 47, "original_tag = RUS"),
     "ita": ("ITA", "trm_armour_ita_folder", 35, "OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }"),
     "usa": ("USA", "trm_armour_usa_folder", 55, "OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }"),
     "jap": ("JAP", "trm_armour_jap_folder", 35, "original_tag = JAP"),
@@ -961,6 +961,62 @@ def build_ship_modules_for_class(refs: dict, sclass: str) -> dict[str, str]:
     }
 
 
+def chassis_krmod_economics(parent_arch: str, tag: str, flavor: dict, idx: int) -> tuple[float, float, str]:
+    """
+    Calibrate tank chassis base IC, reliability, and resources to OUR mod's (kr_blackice)
+    TRM assembly-plant baseline (`steel` + `tank_production` + optional `chromium`/`aluminium`/`rubber`).
+    FRA strictly uses 0 chromium per lore.
+    """
+    is_fra = (tag == "FRA")
+    if "amph" in parent_arch:
+        base_ic, steel, tprod, cr, rub = 2.85 + idx * 0.25, 4, 4, 0, 1
+    elif "light" in parent_arch:
+        base_ic, steel, tprod, cr, rub = 2.55 + idx * 0.25, 4, 4, 0, 0
+    elif "cavalry" in parent_arch:
+        base_ic, steel, tprod, cr, rub = 3.25 + idx * 0.30, 4, 4, 0, 0
+    elif "infantry" in parent_arch:
+        base_ic, steel, tprod, cr, rub = 3.75 + idx * 0.30, 5, 5, 0, 0
+    elif "medium_advanced" in parent_arch:
+        base_ic, steel, tprod, cr, rub = 4.85 + idx * 0.30, 6, 6, 0 if is_fra else 1, 0
+    elif "heavy" in parent_arch:
+        base_ic, steel, tprod, cr, rub = 5.45 + idx * 0.40, 7 if idx >= 2 else 6, 7 if idx >= 2 else 6, 0 if is_fra else 1, 0
+    else:  # medium + medium TD/SPG/AG/AA variants
+        base_ic, steel, tprod, cr, rub = 3.75 + idx * 0.30, 5, 5, 0, 0
+
+    ic_adj = round(base_ic + flavor["ic_delta"] * 0.35, 2)
+    rel_adj = round(max(0.72, min(0.92, 0.80 + flavor["rel_delta"])), 2)
+
+    parts = [f"steel = {steel}", f"tank_production = {tprod}"]
+    if cr > 0:
+        parts.append(f"chromium = {cr}")
+    if flavor.get("aluminium", 0) > 0:
+        parts.append(f"aluminium = {flavor['aluminium']}")
+    if rub > 0:
+        parts.append(f"rubber = {rub}")
+    return ic_adj, rel_adj, " ".join(parts)
+
+
+def ship_krmod_economics(sclass: str, tag: str) -> tuple[int, str]:
+    """
+    Calibrate ship hull base IC & resources to OUR mod's (kr_blackice) NRM shipyard baseline
+    (capital ships & fleet carriers consume `shipyard_capital = 5`; FRA uses 0 chromium).
+    """
+    is_fra = (tag == "FRA")
+    if sclass == "BB":
+        return 3500, ("steel = 11 shipyard_capital = 5" if is_fra else "steel = 10 chromium = 1 shipyard_capital = 5")
+    if sclass == "CV":
+        return 2650, ("steel = 11 shipyard_capital = 5" if is_fra else "steel = 10 chromium = 1 shipyard_capital = 5")
+    if sclass == "CVL":
+        return 2300, ("steel = 9" if is_fra else "steel = 8 chromium = 1")
+    if sclass in ("CA", "CL"):
+        return 1050, ("steel = 9" if is_fra else "steel = 8 chromium = 1")
+    if sclass == "DD":
+        return 550, "steel = 7"
+    if sclass == "DE":
+        return 400, "steel = 7"
+    return 350, "steel = 7"
+
+
 def build_all(repo_root: Path | None = None, bice_dir: Path | None = None):
     root = repo_root or get_repo_root()
     refs = load_bice_refs(root, bice_dir)
@@ -996,13 +1052,18 @@ bicekr_is_naval_power = {{
 	any_owned_state = {{ is_coastal = yes }}
 }}
 
-# RUS KhPZ V-2 diesel gate (pure native triggers — no external flag loop required)
+# RUS KhPZ V-2 diesel gate (industrial-multiplier-independent native triggers)
+# Note: Our mod (kr_blackice) gives RUS 150 military factories at 1936 start, so
+# factory-count thresholds MUST NOT be used here.
 bicekr_rus_can_build_v2_diesel = {{
 	bicekr_is_rus = yes
 	OR = {{
 		controls_state = 221
 		date > 1941.6.1
-		num_of_military_factories > 55
+		AND = {{
+			date > 1940.1.1
+			has_tech = assembly_line_production
+		}}
 	}}
 }}
 
@@ -1282,7 +1343,7 @@ bicekr_ready_heavy_armor = {{
         tl = tag.lower()
         allow_expr = allow_expr_from_tags(n["tags"])
         fx_sub = n["x_base"]
-        fx_chs = fx_sub + 4
+        fx_chs = fx_sub + 8 if tag == "RUS" else fx_sub + 4
         folder = n["folder"]
         flavor = n["chassis_flavor"]
 
@@ -1298,7 +1359,17 @@ bicekr_ready_heavy_armor = {{
         for idx, (sid, szh, sen, yr, cost, icon_kind) in enumerate(subs):
             mod_id = f"bicekr_mod_{sid}"
             tech_id = f"tech_bicekr_sub_{sid}"
-            y = idx * 2
+            # For RUS, offset Kharkov-gated V-2 diesel to side column (fx_sub+2, y=2) so
+            # Christie (fx_sub, 0) -> Sloped Welded (fx_sub, 2) never crosses through V-2's card!
+            if tag == "RUS":
+                if sid == "rus_v2_diesel":
+                    sub_x, y = fx_sub + 4, 2
+                elif idx == 0:
+                    sub_x, y = fx_sub, 0
+                else:
+                    sub_x, y = fx_sub, (idx - 1) * 2
+            else:
+                sub_x, y = fx_sub, idx * 2
             sprite = f"GFX_bicekr_sub_{sid}"
             art_manifest.append({"sprite": sprite, "file": f"gfx/interface/technologies/bicekr_sub_{sid}.dds", "kind": icon_kind, "nation": tag})
 
@@ -1348,7 +1419,7 @@ bicekr_ready_heavy_armor = {{
 		start_year = {yr}
 		folder = {{
 			name = {folder}
-			position = {{ x = {fx_sub} y = {y} }}
+			position = {{ x = {sub_x} y = {y} }}
 		}}
 		categories = {{ {subsystem_categories(icon_kind)} }}
 		ai_will_do = {{ factor = 1.5 }}
@@ -1386,15 +1457,7 @@ bicekr_ready_heavy_armor = {{
             v_ammo = f"bicekr_ammo_apcbc_{v_gun.replace('trm_weapon_', '', 1)}" if v_gun in tank_gun_set else "empty"
             valid_sprite = resolve_valid_3d_sprite(parent_arch)
 
-            res_parts = [f"steel = {flavor['steel']}"]
-            if flavor["aluminium"] > 0:
-                res_parts.append(f"aluminium = {flavor['aluminium']}")
-            if flavor["chromium"] > 0:
-                res_parts.append(f"chromium = {flavor['chromium']}")
-            res_str = " ".join(res_parts)
-
-            base_ic = round(7.5 + idx * 1.8 + flavor["ic_delta"], 2)
-            base_rel = round(max(0.70, min(0.92, 0.80 + flavor["rel_delta"])), 2)
+            base_ic, base_rel, res_str = chassis_krmod_economics(parent_arch, tag, flavor, idx)
 
             chassis_lines.append(f"""\t{eq_id} = {{
 		abbreviation = "{tag}"
@@ -1529,12 +1592,15 @@ bicekr_ready_heavy_armor = {{
             art_manifest.append({"sprite": sprite, "file": f"gfx/interface/technologies/bicekr_ship_{sid}.dds", "kind": f"ship_{sclass}", "nation": tag})
             art_manifest.append({"sprite": eq_sprite, "file": f"gfx/interface/equipment/bicekr_ship_{sid}.dds", "kind": f"ship_{sclass}", "nation": tag})
 
+            ship_ic, ship_res = ship_krmod_economics(sclass, tag)
             nav_hull_lines.append(f"""\t{eq_id} = {{
 		abbreviation = "{sclass}"
 		year = {syr}
 		archetype = {hull_arch}
 		parent = {hull_arch}
 		priority = 120
+		build_cost_ic = {ship_ic}
+		resources = {{ {ship_res} }}
 		module_slots = inherit
 	}}""")
 

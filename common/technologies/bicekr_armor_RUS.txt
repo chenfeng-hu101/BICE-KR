@@ -44,7 +44,7 @@ technologies = {
 		start_year = 1939
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 35 y = 2 }
+			position = { x = 39 y = 2 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_diesel }
 		ai_will_do = { factor = 1.5 }
@@ -66,7 +66,7 @@ technologies = {
 		start_year = 1940
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 35 y = 4 }
+			position = { x = 35 y = 2 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_armor armor_tech_armor_construction }
 		ai_will_do = { factor = 1.5 }
@@ -88,7 +88,7 @@ technologies = {
 		start_year = 1941
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 35 y = 6 }
+			position = { x = 35 y = 4 }
 		}
 		categories = { armor_tech armor_tech_component cat_anti_tank cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
@@ -110,7 +110,7 @@ technologies = {
 		start_year = 1942
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 35 y = 8 }
+			position = { x = 35 y = 6 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
@@ -128,7 +128,7 @@ technologies = {
 		start_year = 1944
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 35 y = 10 }
+			position = { x = 35 y = 8 }
 		}
 		categories = { armor_tech armor_tech_component cat_anti_tank cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
@@ -153,7 +153,7 @@ technologies = {
 		start_year = 1940
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 39 y = 0 }
+			position = { x = 43 y = 0 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
@@ -178,7 +178,7 @@ technologies = {
 		start_year = 1941
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 39 y = 2 }
+			position = { x = 43 y = 2 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
@@ -203,7 +203,7 @@ technologies = {
 		start_year = 1943
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 39 y = 4 }
+			position = { x = 43 y = 4 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
@@ -228,7 +228,7 @@ technologies = {
 		start_year = 1943
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 39 y = 6 }
+			position = { x = 43 y = 6 }
 		}
 		categories = { armor_tech armor_chassis cat_heavy_armor }
 		ai_will_do = { factor = 1.8 }
@@ -253,7 +253,7 @@ technologies = {
 		start_year = 1943
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 39 y = 8 }
+			position = { x = 43 y = 8 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components }
 		ai_will_do = { factor = 1.8 }
@@ -274,7 +274,7 @@ technologies = {
 		start_year = 1945
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 39 y = 10 }
+			position = { x = 43 y = 10 }
 		}
 		categories = { armor_tech armor_chassis cat_heavy_armor }
 		ai_will_do = { factor = 1.8 }

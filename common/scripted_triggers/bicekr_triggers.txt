@@ -51,13 +51,18 @@ bicekr_is_naval_power = {
 	any_owned_state = { is_coastal = yes }
 }
 
-# RUS KhPZ V-2 diesel gate (pure native triggers — no external flag loop required)
+# RUS KhPZ V-2 diesel gate (industrial-multiplier-independent native triggers)
+# Note: Our mod (kr_blackice) gives RUS 150 military factories at 1936 start, so
+# factory-count thresholds MUST NOT be used here.
 bicekr_rus_can_build_v2_diesel = {
 	bicekr_is_rus = yes
 	OR = {
 		controls_state = 221
 		date > 1941.6.1
-		num_of_military_factories > 55
+		AND = {
+			date > 1940.1.1
+			has_tech = assembly_line_production
+		}
 	}
 }
 

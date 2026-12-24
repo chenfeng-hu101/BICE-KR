@@ -123,19 +123,22 @@ INFANTRY_DOCTRINES = {
     },
 }
 
-# Per-nation armor doctrine (regiment composition, tracked support archetype, wartime division soft/hard thresholds)
-# (med_bn, med_chassis, sup_bn, sup_chassis, soft_div_cap, hard_div_cap, med_ratio, hvy_ratio, cav_ratio, armor_prod)
+# Per-nation armor & industrial doctrine anchored to OUR mod's (kr_blackice) 1936 industrial baseline:
+# Opening mil / tank_asm in kr_blackice:
+#   GER 151/18, RUS 150/29, JAP 110/1, FRA 89/33, ENG 87/14, IMP 66/1, USA 62/1, NFA 37/0, SRI 29/1, AUS 25/4, ITA 17/0
+# Fields: (med_bn, med_chs, sup_bn, sup_chs, soft_div_cap, hard_div_cap, med_ratio, hvy_ratio, cav_ratio, armor_prod,
+#          core_mil_min, core_tprod_min, tasm_target_prod, main_min_fac_t1, main_min_fac_t2)
 ARMOR_DOCTRINES = {
-    "GER": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_tank_destroyer", "trm_medium_tank_destroyer_chassis", 140, 220, 14, 6, 0, 165),
-    "RUS": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_heavy_sp_artillery", "trm_heavy_tank_assault_gun_chassis", 180, 280, 16, 7, 4, 175),
-    "FRA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_sp_artillery", "trm_medium_tank_artillery_chassis", 110, 175, 13, 6, 0, 160),
-    "ENG": ("trm_cavalry_armor", "trm_cavalry_tank_chassis", "trm_infantry_armor", "trm_infantry_tank_chassis", 90, 145, 10, 5, 6, 150),
-    "USA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_tank_destroyer", "trm_cavalry_tank_destroyer_chassis", 140, 240, 14, 4, 4, 165),
-    "AUS": ("trm_cavalry_armor", "trm_cavalry_tank_chassis", "trm_medium_tank_destroyer", "trm_medium_tank_destroyer_chassis", 85, 135, 10, 4, 5, 140),
-    "ITA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_sp_artillery", "trm_medium_tank_assault_gun_chassis", 80, 130, 9, 3, 0, 135),
-    "CAN": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_sp_artillery", "trm_medium_tank_artillery_chassis", 60, 100, 9, 2, 4, 135),
-    "JAP": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_light_sp_artillery", "trm_light_tank_artillery_chassis", 110, 170, 7, 2, 0, 125),
-    "NFA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_light_tank_destroyer", "trm_light_tank_destroyer_chassis", 65, 110, 9, 3, 0, 135),
+    "GER": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_tank_destroyer", "trm_medium_tank_destroyer_chassis", 140, 220, 14, 6, 0, 165, 39, 15, 32, 4, 8),
+    "RUS": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_heavy_sp_artillery", "trm_heavy_tank_assault_gun_chassis", 180, 280, 16, 7, 4, 175, 39, 15, 32, 4, 8),
+    "FRA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_sp_artillery", "trm_medium_tank_artillery_chassis", 110, 175, 13, 6, 0, 160, 39, 15, 32, 4, 8),
+    "ENG": ("trm_cavalry_armor", "trm_cavalry_tank_chassis", "trm_infantry_armor", "trm_infantry_tank_chassis", 90, 145, 10, 5, 6, 150, 39, 15, 32, 4, 8),
+    "USA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_tank_destroyer", "trm_cavalry_tank_destroyer_chassis", 140, 240, 14, 4, 4, 165, 39, 7, 32, 4, 8),
+    "AUS": ("trm_cavalry_armor", "trm_cavalry_tank_chassis", "trm_medium_tank_destroyer", "trm_medium_tank_destroyer_chassis", 85, 135, 10, 4, 5, 140, 19, 3, 16, 2, 4),
+    "ITA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_sp_artillery", "trm_medium_tank_assault_gun_chassis", 80, 130, 9, 3, 0, 135, 14, 3, 16, 2, 4),
+    "CAN": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_sp_artillery", "trm_medium_tank_artillery_chassis", 60, 100, 9, 2, 4, 135, 39, 7, 24, 2, 4),
+    "JAP": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_light_sp_artillery", "trm_light_tank_artillery_chassis", 110, 170, 7, 2, 0, 125, 39, 7, 24, 2, 4),
+    "NFA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_light_tank_destroyer", "trm_light_tank_destroyer_chassis", 65, 110, 9, 3, 0, 135, 19, 3, 16, 2, 4),
 }
 
 ROLE_MAP = {
@@ -225,7 +228,7 @@ bicekr_{tl}_infantry_role = {{
 				bicekr_ready_basic_infantry = yes
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
-				check_variable = {{ num_equipment@infantry_equipment > 1500 }}
+				check_variable = {{ num_equipment@infantry_equipment > 2200 }}
 			}}
 		}}
 		reinforce_prio = 1
@@ -234,7 +237,7 @@ bicekr_{tl}_infantry_role = {{
 			bicekr_ready_tier3_signals = yes
 			OR = {{
 				has_war = no
-				check_variable = {{ num_equipment@infantry_equipment > 2200 }}
+				check_variable = {{ num_equipment@infantry_equipment > 3200 }}
 			}}
 		}}
 		target_template = {{
@@ -258,7 +261,7 @@ bicekr_{tl}_infantry_role = {{
 				bicekr_ready_tier2_support = yes
 				bicekr_ready_tier3_signals = yes
 				has_design_based_on = medanti_tank_equipment
-				check_variable = {{ num_equipment@infantry_equipment > 2200 }}
+				check_variable = {{ num_equipment@infantry_equipment > 3200 }}
 			}}
 		}}
 		reinforce_prio = 1
@@ -267,7 +270,7 @@ bicekr_{tl}_infantry_role = {{
 			bicekr_ready_tier3_signals = yes
 			OR = {{
 				has_war = no
-				check_variable = {{ num_equipment@infantry_equipment > 2200 }}
+				check_variable = {{ num_equipment@infantry_equipment > 3500 }}
 			}}
 		}}
 		target_template = {{
@@ -294,7 +297,7 @@ def build_armor_templates() -> tuple[str, int]:
         tag = n["tag"]
         tl = tag.lower()
         avail = " ".join(n["tags"])
-        med_bn, med_chs, sup_bn, sup_chs, _soft, _hard, _rm, _rh, _rc, _prod = ARMOR_DOCTRINES[tag]
+        med_bn, med_chs, sup_bn, sup_chs, *_rest = ARMOR_DOCTRINES[tag]
 
         lines.append(f"""
 bicekr_{tl}_medium_armor_role = {{
@@ -349,7 +352,7 @@ bicekr_{tl}_medium_armor_role = {{
 			has_design_based_on = {med_chs}
 			OR = {{
 				has_war = no
-				check_variable = {{ num_equipment@{med_chs} > 36 }}
+				check_variable = {{ num_equipment@{med_chs} > 48 }}
 			}}
 		}}
 		target_template = {{
@@ -391,7 +394,7 @@ bicekr_{tl}_heavy_armor_role = {{
 			bicekr_ready_heavy_armor = yes
 			OR = {{
 				has_war = no
-				check_variable = {{ num_equipment@trm_heavy_tank_chassis > 36 }}
+				check_variable = {{ num_equipment@trm_heavy_tank_chassis > 48 }}
 			}}
 		}}
 		target_template = {{
@@ -606,8 +609,8 @@ def build_stateless_production_and_quotas(root: Path) -> tuple[str, int]:
     smooth armor division quotas (native num_divisions), and 10-nation coastal naval doctrines.
     """
     lines = [
-        "# BICE-KR Stateless AI Production, Chassis Upgrade, Quota Taper & Naval Doctrine Strategies",
-        "# 100% native HOI4 triggers; zero unported custom flags or variables.",
+        "# BICE-KR Stateless AI Production, Assembly Bootstrap, Chassis Upgrade, Quota Taper & Naval Strategies",
+        "# Calibrated strictly to OUR mod's (kr_blackice) 1936 industrial & tank_assembly baseline.",
     ]
     count = 0
 
@@ -615,17 +618,38 @@ def build_stateless_production_and_quotas(root: Path) -> tuple[str, int]:
         tag = n["tag"]
         tl = tag.lower()
         allow_expr = allow_expr_from_tags(n["tags"])
-        med_bn, med_chs, _sup_bn, sup_chs, soft_cap, hard_cap, r_med, r_hvy, r_cav, arm_prod = ARMOR_DOCTRINES[tag]
+        (
+            med_bn, med_chs, _sup_bn, sup_chs,
+            soft_cap, hard_cap, r_med, r_hvy, r_cav, arm_prod,
+            core_mil, core_tprod, tasm_target, min_fac_t1, min_fac_t2,
+        ) = ARMOR_DOCTRINES[tag]
 
-        # 1. Core armor training & production continuity (active below hard division cap)
+        # 1. Core armor training & production continuity (gated on OUR mod's mil + tank_production)
         cav_line = f"\n\tai_strategy = {{ type = role_ratio id = cavalry_armor value = {r_cav} }}" if r_cav > 0 else ""
         lines.append(f"""
+bicekr_ai_tank_assembly_bootstrap_{tl} = {{
+	allowed = {{ {allow_expr} }}
+	enable = {{
+		is_ai = yes
+		has_capitulated = no
+		num_of_military_factories > {core_mil}
+		check_variable = {{ assembly_production@tank_production < {tasm_target} }}
+		OR = {{
+			date > 1936.6.1
+			has_war = yes
+		}}
+	}}
+	abort_when_not_enabled = yes
+	ai_strategy = {{ type = build_building id = tank_assembly value = 35 }}
+}}
+
 bicekr_ai_armor_core_{tl} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
 		is_ai = yes
 		has_capitulated = no
-		num_of_military_factories > 15
+		num_of_military_factories > {core_mil}
+		check_variable = {{ assembly_production@tank_production > {core_tprod} }}
 		num_divisions < {hard_cap}
 		OR = {{
 			date > 1937.6.1
@@ -638,6 +662,21 @@ bicekr_ai_armor_core_{tl} = {{
 	ai_strategy = {{ type = role_ratio id = heavy_armor value = {r_hvy} }}{cav_line}
 	ai_strategy = {{ type = equipment_production_factor id = armor value = {arm_prod} }}
 	ai_strategy = {{ type = equipment_variant_production_factor id = {med_chs} value = 75 }}
+	ai_strategy = {{ type = equipment_production_min_factories_archetype id = {med_chs} value = {min_fac_t1} }}
+}}
+
+bicekr_ai_armor_scale_t2_{tl} = {{
+	allowed = {{ {allow_expr} }}
+	enable = {{
+		is_ai = yes
+		has_capitulated = no
+		num_of_military_factories > 119
+		check_variable = {{ assembly_production@tank_production > 31 }}
+		num_divisions < {hard_cap}
+		has_design_based_on = {med_chs}
+	}}
+	abort_when_not_enabled = yes
+	ai_strategy = {{ type = equipment_production_min_factories_archetype id = {med_chs} value = {min_fac_t2} }}
 }}
 
 bicekr_ai_armor_soft_taper_{tl} = {{
@@ -658,7 +697,8 @@ bicekr_ai_tracked_support_{tl} = {{
 	enable = {{
 		is_ai = yes
 		has_capitulated = no
-		num_of_military_factories > 24
+		num_of_military_factories > {max(27, core_mil)}
+		check_variable = {{ assembly_production@tank_production > {max(7, core_tprod)} }}
 		has_design_based_on = {sup_chs}
 		check_expr = {{
 			value = num_equipment@{sup_chs}
@@ -669,9 +709,28 @@ bicekr_ai_tracked_support_{tl} = {{
 	}}
 	abort_when_not_enabled = yes
 	ai_strategy = {{ type = equipment_variant_production_factor id = {sup_chs} value = 65 }}
-	ai_strategy = {{ type = equipment_production_min_factories_archetype id = {sup_chs} value = 1 }}
+	ai_strategy = {{ type = equipment_production_min_factories_archetype id = {sup_chs} value = 2 }}
+}}
+
+bicekr_ai_tracked_support_t2_{tl} = {{
+	allowed = {{ {allow_expr} }}
+	enable = {{
+		is_ai = yes
+		has_capitulated = no
+		num_of_military_factories > 119
+		check_variable = {{ assembly_production@tank_production > 31 }}
+		has_design_based_on = {sup_chs}
+		check_expr = {{
+			value = num_equipment@{sup_chs}
+			add = num_equipment_in_armies@{sup_chs}
+			subtract = num_target_equipment_in_armies@{sup_chs}
+			less_than = 240
+		}}
+	}}
+	abort_when_not_enabled = yes
+	ai_strategy = {{ type = equipment_production_min_factories_archetype id = {sup_chs} value = 4 }}
 }}""")
-        count += 3
+        count += 6
 
         # 2. All 44 BICE-KR chassis upgrade & production desire rules
         txt = read_text_safe(root / f"common/technologies/bicekr_armor_{tag}.txt")

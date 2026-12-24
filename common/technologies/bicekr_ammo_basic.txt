@@ -586,7 +586,7 @@ technologies = {
 		start_year = 1936
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 43 y = 0 }
+			position = { x = 47 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
 		ai_will_do = { factor = 2 }
@@ -624,7 +624,7 @@ technologies = {
 		start_year = 1937
 		folder = {
 			name = trm_armour_sov_folder
-			position = { x = 43 y = 2 }
+			position = { x = 47 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
 		ai_will_do = { factor = 2 }
