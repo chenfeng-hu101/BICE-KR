@@ -1,0 +1,858 @@
+kr356_eng_tracked_role = {
+    available_for = { ENG }
+    role = heavy_infantry
+    kr356_eng_tracked_ag_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_eng_tracked_ag_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_eng_tracked_ag"
+            has_design_based_on = trm_cavalry_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_cavalry_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_cavalry_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_cavalry_tank_assault_gun_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_eng_tracked_ag_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 3 trm_cavalry_assault_gun = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_eng_tracked_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_eng_tracked_sp_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_eng_tracked_sp"
+            has_design_based_on = trm_infantry_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_infantry_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_infantry_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_infantry_tank_artillery_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_eng_tracked_sp_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 3 trm_infantry_sp_artillery = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_eng_tracked_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_eng_tracked_td_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_eng_tracked_td"
+            has_design_based_on = trm_infantry_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_infantry_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_infantry_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_infantry_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_eng_tracked_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 3 trm_infantry_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_eng_tracked_ag_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_eng_tracked_ag_sp_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_eng_tracked_ag_sp"
+            has_design_based_on = trm_cavalry_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_cavalry_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_cavalry_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_cavalry_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_infantry_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_infantry_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_infantry_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_infantry_tank_artillery_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_eng_tracked_ag_sp_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_cavalry_assault_gun = 1 trm_infantry_sp_artillery = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_eng_tracked_ag_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_eng_tracked_ag_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_eng_tracked_ag_td"
+            has_design_based_on = trm_cavalry_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_cavalry_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_cavalry_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_cavalry_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_infantry_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_infantry_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_infantry_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_infantry_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_eng_tracked_ag_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_cavalry_assault_gun = 1 trm_infantry_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_eng_tracked_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_eng_tracked_sp_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_eng_tracked_sp_td"
+            has_design_based_on = trm_infantry_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_infantry_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_infantry_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_infantry_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_infantry_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_infantry_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_infantry_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_infantry_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_eng_tracked_sp_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_infantry_sp_artillery = 1 trm_infantry_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_eng_tracked_ag_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_eng_tracked_ag_sp_td_profile = yes } }  base = 0 modifier = { add = 153
+            has_template = "kr356_eng_tracked_ag_sp_td"
+            has_design_based_on = trm_cavalry_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_cavalry_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_cavalry_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_cavalry_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_infantry_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_infantry_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_infantry_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_infantry_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_infantry_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_infantry_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_infantry_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_infantry_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_eng_tracked_ag_sp_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 1 trm_cavalry_assault_gun = 1 trm_infantry_sp_artillery = 1 trm_infantry_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+}
+
+kr356_fra_tracked_role = {
+    available_for = { FRA }
+    role = heavy_infantry
+    kr356_fra_tracked_ag_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_fra_tracked_ag_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_fra_tracked_ag"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_fra_tracked_ag_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 3 trm_medium_assault_gun = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_fra_tracked_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_fra_tracked_sp_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_fra_tracked_sp"
+            has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_fra_tracked_sp_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 3 trm_medium_sp_artillery = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_fra_tracked_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_fra_tracked_td_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_fra_tracked_td"
+            has_design_based_on = trm_medium_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_fra_tracked_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 3 trm_medium_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_fra_tracked_ag_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_fra_tracked_ag_sp_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_fra_tracked_ag_sp"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_fra_tracked_ag_sp_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_medium_assault_gun = 1 trm_medium_sp_artillery = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_fra_tracked_ag_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_fra_tracked_ag_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_fra_tracked_ag_td"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_fra_tracked_ag_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_medium_assault_gun = 1 trm_medium_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_fra_tracked_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_fra_tracked_sp_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_fra_tracked_sp_td"
+            has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_fra_tracked_sp_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_medium_sp_artillery = 1 trm_medium_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_fra_tracked_ag_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_fra_tracked_ag_sp_td_profile = yes } }  base = 0 modifier = { add = 153
+            has_template = "kr356_fra_tracked_ag_sp_td"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_fra_tracked_ag_sp_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 1 trm_medium_assault_gun = 1 trm_medium_sp_artillery = 1 trm_medium_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+}
+
+kr356_ger_tracked_role = {
+    available_for = { GER }
+    role = heavy_infantry
+    kr356_ger_tracked_ag_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_ger_tracked_ag_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_ger_tracked_ag"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_ger_tracked_ag_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_medium_assault_gun = 1 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_ger_tracked_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_ger_tracked_sp_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_ger_tracked_sp"
+            has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_ger_tracked_sp_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_medium_sp_artillery = 1 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_ger_tracked_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_ger_tracked_td_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_ger_tracked_td"
+            has_design_based_on = trm_light_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_light_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_ger_tracked_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 2 trm_light_tank_destroyer = 1 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_ger_tracked_ag_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_ger_tracked_ag_sp_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_ger_tracked_ag_sp"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_ger_tracked_ag_sp_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 1 trm_medium_assault_gun = 1 trm_medium_sp_artillery = 1 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_ger_tracked_ag_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_ger_tracked_ag_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_ger_tracked_ag_td"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_light_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_light_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_ger_tracked_ag_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 1 trm_medium_assault_gun = 1 trm_light_tank_destroyer = 1 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_ger_tracked_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_ger_tracked_sp_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_ger_tracked_sp_td"
+            has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_light_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_light_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_ger_tracked_sp_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade_med = 1 trm_medium_sp_artillery = 1 trm_light_tank_destroyer = 1 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr356_ger_tracked_ag_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_ger_tracked_ag_sp_td_profile = yes } }  base = 0 modifier = { add = 153
+            has_template = "kr356_ger_tracked_ag_sp_td"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_light_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_light_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_ger_tracked_ag_sp_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 trm_medium_assault_gun = 1 trm_medium_sp_artillery = 1 trm_light_tank_destroyer = 1 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+}
+
+kr356_rus_tracked_role = {
+    available_for = { RUS }
+    role = heavy_infantry
+    kr356_rus_tracked_ag_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_rus_tracked_ag_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_rus_tracked_ag"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_rus_tracked_ag_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 3 trm_medium_assault_gun = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr356_rus_tracked_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_rus_tracked_sp_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_rus_tracked_sp"
+            has_design_based_on = trm_light_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_light_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_artillery_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_rus_tracked_sp_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 3 trm_light_sp_artillery = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr356_rus_tracked_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_rus_tracked_td_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_rus_tracked_td"
+            has_design_based_on = trm_medium_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_rus_tracked_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 3 trm_medium_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr356_rus_tracked_ag_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_rus_tracked_ag_sp_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_rus_tracked_ag_sp"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_light_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_light_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_artillery_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_rus_tracked_ag_sp_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 2 trm_medium_assault_gun = 1 trm_light_sp_artillery = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr356_rus_tracked_ag_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_rus_tracked_ag_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_rus_tracked_ag_td"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_rus_tracked_ag_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 2 trm_medium_assault_gun = 1 trm_medium_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr356_rus_tracked_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_rus_tracked_sp_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_rus_tracked_sp_td"
+            has_design_based_on = trm_light_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_light_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_rus_tracked_sp_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 2 trm_light_sp_artillery = 1 trm_medium_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr356_rus_tracked_ag_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_rus_tracked_ag_sp_td_profile = yes } }  base = 0 modifier = { add = 153
+            has_template = "kr356_rus_tracked_ag_sp_td"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_light_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_light_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_destroyer_chassis
+        greater_than = 24
+    }
+        } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr356_rus_tracked_ag_sp_td_profile = yes OR = { has_war = no check_variable = { num_equipment@trm_medium_tank_chassis > 36 } check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 36 } } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 1 trm_medium_assault_gun = 1 trm_light_sp_artillery = 1 trm_medium_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+}
+
+kr356_aus_tracked_role = {
+    available_for = { AUS }
+    role = infantry
+    kr356_aus_tracked_ag_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_aus_tracked_ag_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_aus_tracked_ag"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+        }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr356_aus_tracked_ag_profile = yes  always = no }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 1 trm_medium_assault_gun = 1 }
+            support = { DIV_HQ = 1 engineer = 1 }
+        }
+    }
+    kr356_aus_tracked_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_aus_tracked_sp_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_aus_tracked_sp"
+            has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+        }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr356_aus_tracked_sp_profile = yes  always = no }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 1 trm_medium_sp_artillery = 1 }
+            support = { DIV_HQ = 1 engineer = 1 }
+        }
+    }
+    kr356_aus_tracked_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_aus_tracked_td_profile = yes } }  base = 0 modifier = { add = 151
+            has_template = "kr356_aus_tracked_td"
+            has_design_based_on = trm_light_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_light_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_destroyer_chassis
+        greater_than = 24
+    }
+        }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr356_aus_tracked_td_profile = yes  always = no }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 1 trm_light_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 }
+        }
+    }
+    kr356_aus_tracked_ag_sp_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_aus_tracked_ag_sp_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_aus_tracked_ag_sp"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+        }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr356_aus_tracked_ag_sp_profile = yes  always = no }
+        target_template = {
+            regiments = { infantry = 9 trm_medium_assault_gun = 1 trm_medium_sp_artillery = 1 }
+            support = { DIV_HQ = 1 engineer = 1 }
+        }
+    }
+    kr356_aus_tracked_ag_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_aus_tracked_ag_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_aus_tracked_ag_td"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_light_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_light_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_destroyer_chassis
+        greater_than = 24
+    }
+        }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr356_aus_tracked_ag_td_profile = yes  always = no }
+        target_template = {
+            regiments = { infantry = 9 trm_medium_assault_gun = 1 trm_light_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 }
+        }
+    }
+    kr356_aus_tracked_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_aus_tracked_sp_td_profile = yes } }  base = 0 modifier = { add = 152
+            has_template = "kr356_aus_tracked_sp_td"
+            has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_light_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_light_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_destroyer_chassis
+        greater_than = 24
+    }
+        }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr356_aus_tracked_sp_td_profile = yes  always = no }
+        target_template = {
+            regiments = { infantry = 9 trm_medium_sp_artillery = 1 trm_light_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 }
+        }
+    }
+    kr356_aus_tracked_ag_sp_td_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr356_aus_tracked_ag_sp_td_profile = yes } }  base = 0 modifier = { add = 153
+            has_template = "kr356_aus_tracked_ag_sp_td"
+            has_design_based_on = trm_medium_tank_assault_gun_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_assault_gun_chassis
+        add = num_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_assault_gun_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_medium_tank_artillery_chassis
+            check_expr = {
+        value = num_equipment@trm_medium_tank_artillery_chassis
+        add = num_equipment_in_armies@trm_medium_tank_artillery_chassis
+        subtract = num_target_equipment_in_armies@trm_medium_tank_artillery_chassis
+        greater_than = 24
+    }
+has_design_based_on = trm_light_tank_destroyer_chassis
+            check_expr = {
+        value = num_equipment@trm_light_tank_destroyer_chassis
+        add = num_equipment_in_armies@trm_light_tank_destroyer_chassis
+        subtract = num_target_equipment_in_armies@trm_light_tank_destroyer_chassis
+        greater_than = 24
+    }
+        }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr356_aus_tracked_ag_sp_td_profile = yes  always = no }
+        target_template = {
+            regiments = { infantry = 9 trm_medium_assault_gun = 1 trm_medium_sp_artillery = 1 trm_light_tank_destroyer = 1 }
+            support = { DIV_HQ = 1 engineer = 1 }
+        }
+    }
+}
+

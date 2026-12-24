@@ -1,0 +1,143 @@
+kr038_opening_has_socialist_government = {
+	OR = {
+		has_government = totalist
+		has_government = syndicalist
+		has_government = radical_socialist
+	}
+}
+
+kr038_opening_is_in_americas = {
+	OR = {
+		tag = AMA
+		tag = ARG
+		tag = BAH
+		tag = BOL
+		tag = BRA
+		tag = CHL
+		tag = COL
+		tag = ECU
+		tag = FOP
+		tag = GRP
+		tag = GYA
+		tag = GOY
+		tag = PAR
+		tag = PIR
+		tag = PRU
+		tag = VCR
+		tag = SPO
+		tag = SUR
+		tag = URG
+		tag = VEN
+		tag = ANT
+		tag = WIF
+		tag = CEN
+		tag = COS
+		tag = CUB
+		tag = DOM
+		tag = ELS
+		tag = GUA
+		tag = HAI
+		tag = HON
+		tag = JAM
+		tag = MEX
+		tag = NIC
+		tag = PAN
+		tag = PUE
+		tag = TRI
+		tag = YUC
+		tag = ACC
+		tag = CAN
+		tag = WCA
+		tag = NEE
+		tag = QUE
+		tag = APG
+		tag = USA
+	}
+}
+
+kr038_opening_is_in_asia = {
+	OR = {
+		tag = ANQ
+		tag = BHU
+		tag = BRM
+		tag = BUK
+		tag = CAM
+		tag = CEY
+		tag = CHI
+		tag = DEI
+		tag = ETS
+		tag = FER
+		tag = FNG
+		tag = GEA
+		tag = GXC
+		tag = HNN
+		tag = INC
+		tag = INS
+		tag = JAP
+		tag = KAC
+		tag = KOR
+		tag = KAZ
+		tag = KHI
+		tag = KUM
+		tag = LAO
+		tag = LEC
+		tag = TAI
+		tag = LEP
+		tag = MAN
+		tag = MAL
+		tag = MON
+		tag = NEP
+		tag = PHI
+		tag = QIE
+		tag = SAR
+		tag = SHA
+		tag = SHX
+		tag = SIA
+		tag = SIK
+		tag = SHD
+		tag = SZC
+		tag = TIB
+		tag = TRK
+		tag = VIN
+		tag = SKM
+		tag = XSM
+		tag = YUN
+		tag = ASM
+		tag = BNG
+		tag = BOM
+		tag = GUJ
+		tag = HIN
+		tag = HND
+		tag = HYD
+		tag = KAS
+		tag = KHA
+		tag = MDR
+		tag = MYS
+		tag = ORI
+		tag = PJB
+		tag = PTH
+		tag = PRF
+		tag = RAJ
+		tag = RJS
+		tag = TRV
+	}
+}
+
+kr038_opening_is_in_australia = {
+	OR = {
+		tag = AST
+		tag = NZL
+		tag = HAW
+		tag = PNG
+		tag = SSI
+	}
+}
+
+kr038_opening_is_central_asian_tag = {
+	OR = {
+		original_tag = KAZ
+		original_tag = TRK
+		original_tag = BUK
+		original_tag = KHI
+	}
+}

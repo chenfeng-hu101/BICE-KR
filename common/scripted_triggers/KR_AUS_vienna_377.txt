@@ -1,0 +1,4 @@
+kr377_valid_preparation = { tag = AUS check_variable = { kr377_readiness_phase = 1 } has_country_flag = kr377_entry_agreed GER = { exists = yes has_capitulated = no } }
+kr377_common_war_valid = { GER = { exists = yes has_capitulated = no OR = { has_war_with = RUS has_war_with = ENG has_war_with = FRA } } }
+kr377_unready = { OR = { check_variable = { kr377_readiness_phase = 1 } check_variable = { kr377_readiness_phase = 2 } } }
+kr377_is_socialist_italian_unifier = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } owns_state = 1004 controls_state = 1004 owns_state = 115 controls_state = 115 owns_state = 117 controls_state = 117 owns_state = 158 controls_state = 158 owns_state = 159 controls_state = 159 owns_state = 162 controls_state = 162 owns_state = 2 controls_state = 2 }

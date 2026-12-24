@@ -90,6 +90,15 @@ def load_bice_ids():
     for p in (BICE / "common" / "units").glob("*.txt"):
         txt = p.read_text(encoding="utf-8-sig", errors="replace")
         b_units.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M))
+    # Also include BICE-KR / ported KR custom support units
+    for p in (ROOT / "common" / "units").glob("*.txt"):
+        txt = p.read_text(encoding="utf-8-sig", errors="replace")
+        b_units.update(re.findall(r"^\s+([a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M))
+    b_eqs_indented = set()
+    for p in (BICE / "common" / "units" / "equipment").glob("*.txt"):
+        txt = p.read_text(encoding="utf-8-sig", errors="replace")
+        b_eqs_indented.update(re.findall(r"^\t+([a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M))
+    b_eqs |= b_eqs_indented
     b_tech_cats = set()
     tt = (BICE / "common" / "technology_tags" / "00_technology.txt").read_text(encoding="utf-8-sig", errors="replace")
     b_tech_cats.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*$", tt, flags=re.M))
@@ -281,17 +290,31 @@ def main():
                     if kv and kv.group(2) not in all_mods:
                         errors.append(f"BAD_VARIANT_MOD: {p.name} {kv.group(1)}={kv.group(2)}")
 
-    # 6b. AI Templates, AI Equipment & AI Strategy cross-checks
+    # 6b. AI Templates, AI Equipment, AI Strategy & Scripted Trigger cross-checks
     ai_tpl_units_checked = 0
+    nested_modifier_bugs = 0
     for p in (ROOT / "common" / "ai_templates").glob("*.txt"):
         txt = strip_comments(p.read_text(encoding="utf-8"))
-        for blk_m in re.finditer(r"(?:support|regiments)\s*=\s*\{([^}]*)\}", txt):
-            for line in blk_m.group(1).splitlines():
-                kv = re.match(r"\s*([a-zA-Z0-9_]+)\s*=\s*\d+", line)
-                if kv:
-                    ai_tpl_units_checked += 1
-                    if kv.group(1) not in b_units:
-                        errors.append(f"BAD_AI_TEMPLATE_UNIT: {p.name} -> {kv.group(1)}")
+        # Detect invalid nested `modifier = { ... modifier = {` syntax
+        for m in re.finditer(r"\bmodifier\s*=\s*\{", txt):
+            i = m.end()
+            depth = 1
+            for j in range(i, len(txt)):
+                if txt[j] == "{":
+                    depth += 1
+                elif txt[j] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        inner = txt[i:j]
+                        if re.search(r"\bmodifier\s*=\s*\{", inner):
+                            nested_modifier_bugs += 1
+                            errors.append(f"NESTED_MODIFIER_BUG: {p.name} at offset {m.start()}")
+                        break
+        for blk_m in re.finditer(r"(?:support|regiments|regimental_support)\s*=\s*\{([^}]*)\}", txt):
+            for u_m in re.finditer(r"([a-zA-Z0-9_]+)\s*=\s*\d+", blk_m.group(1)):
+                ai_tpl_units_checked += 1
+                if u_m.group(1) not in b_units:
+                    errors.append(f"BAD_AI_TEMPLATE_UNIT: {p.name} -> {u_m.group(1)}")
 
     ai_eq_designs_checked = 0
     for p in (ROOT / "common" / "ai_equipment").glob("*.txt"):
@@ -317,12 +340,35 @@ def main():
                         errors.append(f"BAD_AI_EQ_MOD: {p.name} {kv.group(1)}={kv.group(2)}")
 
     ai_strat_checked = 0
+    ai_tech_refs_checked = 0
+    valid_eq_cats = {
+        "armor", "infantry", "artillery", "fighter", "cas", "tactical_bomber",
+        "naval_bomber", "strategic_bomber", "capital_ship", "carrier", "screen_ship",
+        "submarine", "convoy", "mechanized", "motorized", "anti_tank", "anti_air", "support",
+        "kr667_trade_equipment",
+    }
     for p in (ROOT / "common" / "ai_strategy").glob("*.txt"):
         txt = strip_comments(p.read_text(encoding="utf-8"))
-        for vm in re.finditer(r"type\s*=\s*equipment_variant_production_factor\s+id\s*=\s*([a-zA-Z0-9_]+)", txt):
+        for vm in re.finditer(r"type\s*=\s*(?:equipment_variant_production_factor|production_upgrade_desire_offset)\s+id\s*=\s*([a-zA-Z0-9_]+)", txt):
             ai_strat_checked += 1
-            if vm.group(1) not in all_eqs:
+            if vm.group(1) not in all_eqs and vm.group(1) not in valid_eq_cats:
                 errors.append(f"BAD_AI_STRAT_EQ: {p.name} -> {vm.group(1)}")
+        for rm in re.finditer(r"type\s*=\s*(?:research_tech|research_weight_factor)\s+id\s*=\s*([a-zA-Z0-9_]+)", txt):
+            ai_tech_refs_checked += 1
+            if rm.group(1) not in all_techs:
+                errors.append(f"BAD_AI_STRAT_TECH: {p.name} -> {rm.group(1)}")
+        for ht in re.finditer(r"\b(?:has_tech|can_research|is_researching_technology)\s*=\s*([a-zA-Z0-9_]+)", txt):
+            ai_tech_refs_checked += 1
+            if ht.group(1) not in all_techs:
+                errors.append(f"BAD_AI_STRAT_HASTECH: {p.name} -> {ht.group(1)}")
+
+    # Verify all has_tech inside ported scripted_triggers resolve too
+    for p in (ROOT / "common" / "scripted_triggers").glob("*.txt"):
+        txt = strip_comments(p.read_text(encoding="utf-8"))
+        for ht in re.finditer(r"\bhas_tech\s*=\s*([a-zA-Z0-9_]+)", txt):
+            ai_tech_refs_checked += 1
+            if ht.group(1) not in all_techs:
+                errors.append(f"BAD_TRIG_HASTECH: {p.name} -> {ht.group(1)}")
 
     # 7. Pixel-accurate tech-card overlap check (KR vs KR AND KR vs native BICE 12.10.1)
     by_folder = {}
@@ -364,6 +410,8 @@ def main():
         "ai_template_units_checked": ai_tpl_units_checked,
         "ai_equipment_designs_checked": ai_eq_designs_checked,
         "ai_strategy_eq_refs_checked": ai_strat_checked,
+        "ai_tech_refs_checked": ai_tech_refs_checked,
+        "nested_modifier_bugs": nested_modifier_bugs,
         "folders_audited": len(by_folder),
         "overlaps": len(overlaps),
         "error_count": len(errors),
@@ -390,6 +438,8 @@ def main():
 | AI 编制营连校验条目（`common/ai_templates/`） | {ai_tpl_units_checked} |
 | AI 舰船蓝图校验条目（`common/ai_equipment/`） | {ai_eq_designs_checked} |
 | AI 生产策略装备引用校验（`common/ai_strategy/`） | {ai_strat_checked} |
+| AI 策略与触发器科技引用校验（`has_tech`/`research_*`） | {ai_tech_refs_checked} |
+| AI 模板嵌套 `modifier` 语法缺陷检出 | **{nested_modifier_bugs}** |
 | 审核科技树分页数 | {len(by_folder)} |
 | 像素级卡片重叠数（含 KR vs 原生宽卡最严校验） | **{len(overlaps)}** |
 | **总错误数（Errors）** | **{len(errors)}** |
@@ -406,7 +456,7 @@ def main():
     (ROOT / "docs" / "07_STATIC_AUDIT_REPORT.md").write_text(md, encoding="utf-8")
 
     print("=== STATIC AUDIT SUMMARY ===")
-    for k in ("syntax_files_checked", "yml_files_checked", "modules", "equipments", "technologies", "variants", "sprites", "ai_template_units_checked", "ai_equipment_designs_checked", "ai_strategy_eq_refs_checked", "folders_audited", "overlaps", "error_count"):
+    for k in ("syntax_files_checked", "yml_files_checked", "modules", "equipments", "technologies", "variants", "sprites", "ai_template_units_checked", "ai_equipment_designs_checked", "ai_strategy_eq_refs_checked", "ai_tech_refs_checked", "nested_modifier_bugs", "folders_audited", "overlaps", "error_count"):
         print(f"  {k}: {report[k]}")
     if errors:
         print("ERRORS:")

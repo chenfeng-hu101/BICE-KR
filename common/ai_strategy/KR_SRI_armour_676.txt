@@ -1,0 +1,15 @@
+# Motorised infantry is required by the existing medium/motorised division.
+kr676_sri_motorisation = {
+ enable = { is_ai = yes kr465_socialist_italian_main = yes
+  date > 1937.12.31 NOT = { has_tech = motorised_infantry } can_research = motorised_infantry }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = research_tech id = motorised_infantry value = 1000 }
+ ai_strategy = { type = research_weight_factor id = motorised_infantry value = 1000 }
+}
+kr676_sri_motorisation_prerequisite = {
+ enable = { is_ai = yes kr465_socialist_italian_main = yes
+  date > 1935.12.31 NOT = { has_tech = semi_motorised_infantry } can_research = semi_motorised_infantry }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = research_tech id = semi_motorised_infantry value = 1000 }
+ ai_strategy = { type = research_weight_factor id = semi_motorised_infantry value = 1000 }
+}

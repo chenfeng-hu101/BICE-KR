@@ -1,0 +1,10 @@
+kr542_spanish_home_remaining = {
+ exists = yes has_country_flag = kr085_spain_participant
+ OR = { tag = SPA tag = SPR tag = SWF }
+ any_owned_state = { has_state_flag = kr085_spain_core }
+}
+kr542_spanish_sole_home_owner = {
+ kr542_spanish_home_remaining = yes has_capitulated = no
+ any_owned_state = { has_state_flag = kr085_spain_core is_controlled_by = PREV }
+ NOT = { any_other_country = { kr542_spanish_home_remaining = yes } }
+}

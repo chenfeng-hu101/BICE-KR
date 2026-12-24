@@ -1,0 +1,29 @@
+kr356_needs_tracked_assembly = {
+    OR = {
+AND = { tag = ENG
+            num_of_military_factories > 27
+            check_variable = { assembly_production@tank_production < 16 }
+            OR = { has_design_based_on = trm_cavalry_tank_assault_gun_chassis has_design_based_on = trm_infantry_tank_artillery_chassis has_design_based_on = trm_infantry_tank_destroyer_chassis }
+        }
+AND = { tag = FRA
+            num_of_military_factories > 27
+            check_variable = { assembly_production@tank_production < 16 }
+            OR = { has_design_based_on = trm_medium_tank_assault_gun_chassis has_design_based_on = trm_medium_tank_artillery_chassis has_design_based_on = trm_medium_tank_destroyer_chassis }
+        }
+AND = { tag = GER
+            num_of_military_factories > 27
+            check_variable = { assembly_production@tank_production < 16 }
+            OR = { has_design_based_on = trm_medium_tank_assault_gun_chassis has_design_based_on = trm_medium_tank_artillery_chassis has_design_based_on = trm_light_tank_destroyer_chassis }
+        }
+AND = { tag = RUS
+            num_of_military_factories > 27
+            check_variable = { assembly_production@tank_production < 16 }
+            OR = { has_design_based_on = trm_medium_tank_assault_gun_chassis has_design_based_on = trm_light_tank_artillery_chassis has_design_based_on = trm_medium_tank_destroyer_chassis }
+        }
+AND = { tag = AUS
+            num_of_military_factories > 17
+            check_variable = { assembly_production@tank_production < 12 }
+            OR = { has_design_based_on = trm_medium_tank_assault_gun_chassis has_design_based_on = trm_medium_tank_artillery_chassis has_design_based_on = trm_light_tank_destroyer_chassis }
+        }
+    }
+}

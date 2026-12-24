@@ -1,0 +1,88 @@
+# Actual faction membership, not a historical ENT event target.
+kr462_entente_member = { exists = yes is_subject = no has_capitulated = no is_in_faction = yes has_faction_template = faction_template_entente }
+kr462_canadian_actor = { original_tag = IMP has_country_flag = IMP_is_canada }
+kr462_french_actor = { original_tag = NFA }
+kr462_ai_safe = { has_civil_war = no surrender_progress < 0.05 }
+
+kr462_enemy_ENG = { ENG = { exists = yes has_capitulated = no OR = { has_faction_template = faction_template_internationale AND = { is_subject = yes overlord = { has_faction_template = faction_template_internationale } } } } }
+kr462_entry_ENG = {
+ kr462_canadian_actor = yes kr462_entente_member = yes kr462_enemy_ENG = yes
+ can_declare_war_on = ENG
+ NOT = { OR = { has_war_with = ENG is_in_faction_with = ENG has_truce_with = ENG has_non_aggression_pact_with = ENG } }
+}
+kr462_opportunity_ENG = { OR = { kr567_european_war_active = yes threat > 0.75 ENG = { has_war_with = GER } GER = { exists = no } } }
+kr462_ai_ENG = {
+ kr668_western_war_active = yes kr462_ai_safe = yes
+ has_country_flag = { flag = kr667_entente_muster days > 59 }
+}
+kr462_partner_ENG = { any_country = { kr462_entente_member = yes is_in_faction_with = PREV has_war_with = ENG } }
+kr462_joinable_ENG = {
+ OR = {
+  is_ai = no
+  has_country_flag = { flag = kr667_entente_muster days > 89 }
+ }
+ kr462_entente_member = yes kr462_enemy_ENG = yes kr462_partner_ENG = yes
+ NOT = { OR = { has_war_with = ENG is_in_faction_with = ENG has_truce_with = ENG has_non_aggression_pact_with = ENG } }
+}
+
+kr462_enemy_GBP = { GBP = { exists = yes has_capitulated = no OR = { has_faction_template = faction_template_internationale AND = { is_subject = yes overlord = { has_faction_template = faction_template_internationale } } } } }
+kr462_entry_GBP = {
+ kr462_canadian_actor = yes kr462_entente_member = yes kr462_enemy_GBP = yes
+ can_declare_war_on = GBP
+ NOT = { OR = { has_war_with = GBP is_in_faction_with = GBP has_truce_with = GBP has_non_aggression_pact_with = GBP } }
+}
+kr462_opportunity_GBP = { OR = { kr567_european_war_active = yes threat > 0.75 GBP = { has_war_with = GER } GER = { exists = no } } }
+kr462_ai_GBP = {
+ kr668_western_war_active = yes kr462_ai_safe = yes
+ has_country_flag = { flag = kr667_entente_muster days > 59 }
+}
+kr462_partner_GBP = { any_country = { kr462_entente_member = yes is_in_faction_with = PREV has_war_with = GBP } }
+kr462_joinable_GBP = {
+ OR = {
+  is_ai = no
+  has_country_flag = { flag = kr667_entente_muster days > 89 }
+ }
+ kr462_entente_member = yes kr462_enemy_GBP = yes kr462_partner_GBP = yes
+ NOT = { OR = { has_war_with = GBP is_in_faction_with = GBP has_truce_with = GBP has_non_aggression_pact_with = GBP } }
+}
+
+kr462_enemy_FRA = { FRA = { exists = yes has_capitulated = no OR = { has_faction_template = faction_template_internationale AND = { is_subject = yes overlord = { has_faction_template = faction_template_internationale } } } } }
+kr462_entry_FRA = {
+ kr462_french_actor = yes kr462_entente_member = yes kr462_enemy_FRA = yes
+ can_declare_war_on = FRA
+ NOT = { OR = { has_war_with = FRA is_in_faction_with = FRA has_truce_with = FRA has_non_aggression_pact_with = FRA } }
+}
+kr462_opportunity_FRA = { OR = { kr567_european_war_active = yes threat > 0.75 FRA = { has_war_with = GER } GER = { exists = no } } }
+kr462_ai_FRA = {
+ kr668_western_war_active = yes kr462_ai_safe = yes
+ has_country_flag = { flag = kr667_entente_muster days > 59 }
+}
+kr462_partner_FRA = { any_country = { kr462_entente_member = yes is_in_faction_with = PREV has_war_with = FRA } }
+kr462_joinable_FRA = {
+ OR = {
+  is_ai = no
+  has_country_flag = { flag = kr667_entente_muster days > 89 }
+ }
+ kr462_entente_member = yes kr462_enemy_FRA = yes kr462_partner_FRA = yes
+ NOT = { OR = { has_war_with = FRA is_in_faction_with = FRA has_truce_with = FRA has_non_aggression_pact_with = FRA } }
+}
+
+kr667_european_muster = {
+ kr462_entente_member = yes is_ai = yes kr462_ai_safe = yes
+ NOT = { OR = { has_war_with = ENG has_war_with = GBP has_war_with = FRA } }
+ has_country_flag = kr667_entente_muster
+}
+kr667_portugal_staging = {
+ POR = { exists = yes has_capitulated = no is_in_faction_with = PREV
+  OR = {
+   AND = { owns_state = 112 controls_state = 112 }
+   AND = { owns_state = 180 controls_state = 180 }
+  }
+ }
+}
+
+kr668_western_war_active = {
+ GER = { exists = yes has_capitulated = no
+  OR = { has_war_with = FRA has_war_with = ENG has_war_with = GBP }
+ }
+}

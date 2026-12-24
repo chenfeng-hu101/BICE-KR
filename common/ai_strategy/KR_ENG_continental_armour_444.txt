@@ -1,0 +1,9 @@
+kr444_british_continental_armour = {
+ enable = { is_ai = yes tag = ENG has_capitulated = no has_war_with = GER
+  FRA = { exists = yes has_capitulated = no is_in_faction_with = ENG has_war_with = GER } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = front_armor_score id = GER value = 1000 }
+ ai_strategy = { type = front_unit_request strategic_region = 5 strategic_region = 19 strategic_region = 20
+  strategic_region = 164 strategic_region = 7 strategic_region = 8
+  country_trigger = { has_war_with = FROM } value = 60 }
+}

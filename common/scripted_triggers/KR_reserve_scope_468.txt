@@ -1,0 +1,55 @@
+# Scope only automatic380/381 cadres and their445future-formation forecast.
+kr468_us_family = { OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE } }
+kr468_chinese_family = { OR = { tag = ANQ tag = CHI tag = ETS tag = FNG tag = GXC tag = HNN tag = KUM tag = LEC tag = LEP tag = MAN tag = QIE tag = SHA tag = SHD tag = SHX tag = SIK tag = SZC tag = TIB tag = XSM tag = YUN } }
+kr468_indian_family = { OR = { tag = RAJ tag = HND tag = PRF } }
+kr468_italian_family = { OR = { original_tag = SRI original_tag = ITA original_tag = SIC original_tag = PAP original_tag = SRD original_tag = VNC } }
+kr468_spanish_family = { OR = { tag = SPA tag = SPR tag = SWF tag = CAR } }
+kr468_belgrade_family = { OR = { tag = SER tag = ROM tag = GRE } }
+kr468_southeast_family = { OR = { tag = GEA tag = INC tag = SIA tag = PHI tag = DEI tag = INS tag = BRM tag = CAM tag = LAO tag = VIN tag = MAL tag = KAC } }
+kr468_core_country = {
+ exists = yes any_owned_state = { always = yes }
+ OR = {
+  OR = { tag = GER tag = FRA tag = ENG tag = RUS tag = AUS tag = SRI tag = JAP tag = NFA }
+  AND = { original_tag = IMP OR = { has_country_flag = IMP_is_canada has_country_flag = IMP_is_britain } }
+  AND = { kr468_us_family = yes OR = {
+   AND = { has_country_flag = kr085_us_participant has_global_flag = kr085_us_real_war NOT = { has_global_flag = kr085_us_war_over } any_enemy_country = { kr468_us_family = yes } }
+   AND = { has_country_flag = kr085_us_winner has_global_flag = kr085_us_war_over }
+  } }
+  AND = { OR = { tag = QIE tag = FNG tag = CHI } is_subject = no }
+ }
+}
+kr468_major_opponent = {
+ exists = yes has_capitulated = no
+ OR = { kr468_core_country = yes AND = { is_major = yes any_country = { kr468_core_country = yes is_in_faction_with = PREV } } }
+}
+kr468_european_regional_opponent = {
+ OR = {
+  AND = { kr468_italian_family = yes ROOT = { kr468_italian_family = yes } }
+  AND = { kr468_spanish_family = yes ROOT = { kr468_spanish_family = yes } has_global_flag = kr085_spain_started NOT = { has_global_flag = kr085_spain_settled } }
+  AND = { tag = BUL ROOT = { kr468_belgrade_family = yes } has_global_flag = kr085_balkan_started NOT = { has_global_flag = kr085_balkan_settled } }
+ }
+}
+kr468_european_home_front = {
+ any_owned_state = {
+  is_core_of = ROOT is_controlled_by = ROOT is_on_continent = europe
+  any_neighbor_state = { controller = {
+   has_war_with = ROOT OR = { kr468_major_opponent = yes kr468_european_regional_opponent = yes }
+  } }
+ }
+}
+kr468_cadre_scope = {
+ exists = yes any_owned_state = { always = yes }
+ NOT = { AND = { OR = { tag = QIE tag = FNG tag = CHI } is_subject = yes } }
+ OR = {
+  kr468_core_country = yes
+  kr237_is_eastern_wall_member = yes
+  AND = { kr468_chinese_family = yes any_enemy_country = { exists = yes has_capitulated = no OR = { kr468_chinese_family = yes kr468_major_opponent = yes } } }
+  AND = { kr468_indian_family = yes any_enemy_country = { exists = yes has_capitulated = no OR = { kr468_indian_family = yes kr468_major_opponent = yes } } }
+  AND = { kr468_southeast_family = yes any_enemy_country = {
+   exists = yes has_capitulated = no OR = { kr468_major_opponent = yes AND = { tag = INC ROOT = { tag = GEA } } AND = { tag = GEA ROOT = { tag = INC } } }
+  } }
+  AND = { kr468_spanish_family = yes kr542_spanish_sole_home_owner = yes }
+  kr468_european_home_front = yes
+ }
+}
+kr468_automatic_armor_allowed = { kr468_cadre_scope = yes NOT = { OR = { original_tag = FIN original_tag = BAT original_tag = LIT original_tag = BLR original_tag = GEO original_tag = AZR AND = { OR = { original_tag = HUN original_tag = CZE original_tag = CRO original_tag = GAL original_tag = SLO original_tag = TRS } OR = { is_subject_of = AUS is_in_faction_with = AUS } } } } }

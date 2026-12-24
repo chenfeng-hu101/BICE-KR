@@ -1,0 +1,8 @@
+kr432_russian_procurement_reselection = {
+ enable = { is_ai = yes exists = yes tag = RUS has_capitulated = no }
+ abort_when_not_enabled = yes
+ # Add to existing global -100/0. Restore BICE's -99 variant weight and5000 reserve only for RUS.
+ ai_strategy = { type = equipment_variant_production_factor id = ai_debug_equipment value = 1 }
+ ai_strategy = { type = save_equipment id = ai_debug_equipment value = 5000 }
+ ai_strategy = { type = production_upgrade_desire_offset id = kr667_trade_equipment value = 1000 }
+}

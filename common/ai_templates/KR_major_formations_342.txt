@@ -1,0 +1,615 @@
+kr342_eng_infantry_role = {
+    available_for = { ENG }
+    role = infantry
+    kr342_eng_rifle_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_rifle_profile = yes } }  base = 0 modifier = { add = 110 has_country_flag = kr342_eng_rifle }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr342_eng_rifle_profile = yes 
+            has_country_flag = kr342_eng_rifle
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@infantry_uniforms > 971 }
+            check_variable = { num_equipment@artillery_equipment > 47 }
+            check_variable = { num_equipment@artyhorse_equipment > 77 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 29 }
+            check_variable = { num_equipment@infantrygun_equipment > 11 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 }
+            regimental_support = { kr330_reg_ig = 2 }
+        }
+    }
+    kr342_eng_rifle_war_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_rifle_war_profile = yes } }  base = 0 modifier = { add = 124 has_country_flag = kr342_eng_rifle_war }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr342_eng_rifle_war_profile = yes 
+            has_country_flag = kr342_eng_rifle_war
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@infantry_uniforms > 983 }
+            check_variable = { num_equipment@artillery_equipment > 47 }
+            check_variable = { num_equipment@artyhorse_equipment > 69 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 45 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@artytruck_equipment > 5 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 }
+        }
+    }
+}
+kr342_eng_heavy_infantry_role = {
+    available_for = { ENG }
+    role = heavy_infantry
+    kr342_eng_heavy_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_heavy_profile = yes } }  base = 0 modifier = { add = 120 has_country_flag = kr342_eng_heavy } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_eng_heavy_profile = yes 
+            has_country_flag = kr342_eng_heavy
+            check_variable = { num_equipment@infantry_equipment > 1379 }
+            check_variable = { num_equipment@infantry_uniforms > 1151 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 85 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 65 }
+            check_variable = { num_equipment@Hvartillery_equipment > 11 }
+            check_variable = { num_equipment@motorized_equipment > 11 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@artytruck_equipment > 7 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+        }
+        target_template = {
+            regiments = { infantry = 11 artillery_brigade_med = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr342_eng_heavy_tracked_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_heavy_tracked_profile = yes } }  base = 0 modifier = { add = 137 has_country_flag = kr342_eng_heavy_tracked } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_eng_heavy_tracked_profile = yes 
+            has_country_flag = kr342_eng_heavy_tracked
+            check_variable = { num_equipment@infantry_equipment > 1379 }
+            check_variable = { num_equipment@infantry_uniforms > 1145 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 85 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 65 }
+            check_variable = { num_equipment@Hvartillery_equipment > 11 }
+            check_variable = { num_equipment@motorized_equipment > 11 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+            check_variable = { num_equipment@trm_infantry_tank_artillery_chassis > 7 }
+            check_variable = { num_equipment@trm_infantry_tank_destroyer_chassis > 7 }
+        }
+        target_template = {
+            regiments = { infantry = 11 artillery_brigade_med = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr342_eng_reg_sp = 1 kr342_eng_reg_td = 1 }
+        }
+    }
+    kr342_eng_infantry_tanks_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_infantry_tanks_profile = yes } }  base = 0 modifier = { add = 131 has_country_flag = kr342_eng_infantry_tanks } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_eng_infantry_tanks_profile = yes 
+            has_country_flag = kr342_eng_infantry_tanks
+            check_variable = { num_equipment@infantry_equipment > 1254 }
+            check_variable = { num_equipment@infantry_uniforms > 1070 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 85 }
+            check_variable = { num_equipment@trm_infantry_tank_chassis > 39 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 65 }
+            check_variable = { num_equipment@Hvartillery_equipment > 11 }
+            check_variable = { num_equipment@motorized_equipment > 11 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@artytruck_equipment > 7 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+        }
+        target_template = {
+            regiments = { infantry = 10 artillery_brigade_med = 2 trm_infantry_armor = 1 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+}
+kr342_eng_medium_armor_role = {
+    available_for = { ENG }
+    role = medium_armor
+    kr342_eng_armor_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_armor_profile = yes } }  base = 0 modifier = { add = 121 has_country_flag = kr342_eng_armor } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_eng_armor_profile = yes 
+            has_country_flag = kr342_eng_armor
+            check_variable = { num_equipment@infantry_equipment > 664 }
+            check_variable = { num_equipment@motorized_equipment > 514 }
+            check_variable = { num_equipment@infantry_uniforms > 631 }
+            check_variable = { num_equipment@trm_cavalry_tank_chassis > 199 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 30 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 94 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+        }
+        target_template = {
+            regiments = { motorized = 6 trm_cavalry_armor = 5 artillery_brigade_mot_med = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr342_eng_armor_late_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_armor_late_profile = yes } }  base = 0 modifier = { add = 139 has_country_flag = kr342_eng_armor_late } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_eng_armor_late_profile = yes 
+            has_country_flag = kr342_eng_armor_late
+            check_variable = { num_equipment@infantry_equipment > 664 }
+            check_variable = { num_equipment@motorized_equipment > 514 }
+            check_variable = { num_equipment@infantry_uniforms > 643 }
+            check_variable = { num_equipment@trm_medium_tank_chassis > 199 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 30 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 110 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+        }
+        target_template = {
+            regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+}
+kr342_eng_motorized_role = {
+    available_for = { ENG }
+    role = motorized
+    kr342_eng_motor_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_motor_profile = yes } }  base = 0 modifier = { add = 122 has_country_flag = kr342_eng_motor } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_eng_motor_profile = yes 
+            has_country_flag = kr342_eng_motor
+            check_variable = { num_equipment@infantry_equipment > 1189 }
+            check_variable = { num_equipment@motorized_equipment > 914 }
+            check_variable = { num_equipment@infantry_uniforms > 963 }
+            check_variable = { num_equipment@artillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 26 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 94 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+        }
+        target_template = {
+            regiments = { motorized = 11 artillery_brigade_mot = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 }
+            regimental_support = { kr330_reg_at = 1 }
+        }
+    }
+}
+kr342_eng_marines_role = {
+    available_for = { ENG }
+    role = marines
+    kr342_eng_special_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_eng_special_profile = yes } }  base = 0 modifier = { add = 122 has_country_flag = kr342_eng_special } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr381_legal_kr342_eng_special_profile = yes 
+            has_country_flag = kr342_eng_special
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@amph_equipment > 1099 }
+            check_variable = { num_equipment@infantry_uniforms > 857 }
+            check_variable = { num_equipment@artillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 30 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 29 }
+            check_variable = { num_equipment@recon_equipment > 59 }
+        }
+        target_template = {
+            regiments = { marine = 11 artillery_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 recon = 1 }
+        }
+    }
+}
+kr342_fra_infantry_role = {
+    available_for = { FRA }
+    role = infantry
+    kr342_fra_rifle_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_fra_rifle_profile = yes } }  base = 0 modifier = { add = 110 has_country_flag = kr342_fra_rifle }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr342_fra_rifle_profile = yes 
+            has_country_flag = kr342_fra_rifle
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@infantry_uniforms > 971 }
+            check_variable = { num_equipment@artillery_equipment > 47 }
+            check_variable = { num_equipment@artyhorse_equipment > 77 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 29 }
+            check_variable = { num_equipment@infantrygun_equipment > 11 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 }
+            regimental_support = { kr330_reg_ig = 2 }
+        }
+    }
+    kr342_fra_rifle_war_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_fra_rifle_war_profile = yes } }  base = 0 modifier = { add = 124 has_country_flag = kr342_fra_rifle_war }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr342_fra_rifle_war_profile = yes 
+            has_country_flag = kr342_fra_rifle_war
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@infantry_uniforms > 983 }
+            check_variable = { num_equipment@artillery_equipment > 47 }
+            check_variable = { num_equipment@artyhorse_equipment > 69 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 45 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@artytruck_equipment > 5 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 }
+        }
+    }
+}
+kr342_fra_heavy_infantry_role = {
+    available_for = { FRA }
+    role = heavy_infantry
+    kr342_fra_heavy_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_fra_heavy_profile = yes } }  base = 0 modifier = { add = 120 has_country_flag = kr342_fra_heavy } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_fra_heavy_profile = yes 
+            has_country_flag = kr342_fra_heavy
+            check_variable = { num_equipment@infantry_equipment > 1379 }
+            check_variable = { num_equipment@infantry_uniforms > 1151 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 85 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 65 }
+            check_variable = { num_equipment@Hvartillery_equipment > 11 }
+            check_variable = { num_equipment@motorized_equipment > 11 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@artytruck_equipment > 7 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+        }
+        target_template = {
+            regiments = { infantry = 11 artillery_brigade_med = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr342_fra_heavy_tracked_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_fra_heavy_tracked_profile = yes } }  base = 0 modifier = { add = 137 has_country_flag = kr342_fra_heavy_tracked } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_fra_heavy_tracked_profile = yes 
+            has_country_flag = kr342_fra_heavy_tracked
+            check_variable = { num_equipment@infantry_equipment > 1379 }
+            check_variable = { num_equipment@infantry_uniforms > 1145 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 85 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 65 }
+            check_variable = { num_equipment@Hvartillery_equipment > 11 }
+            check_variable = { num_equipment@motorized_equipment > 11 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+            check_variable = { num_equipment@trm_medium_tank_artillery_chassis > 7 }
+            check_variable = { num_equipment@trm_medium_tank_destroyer_chassis > 7 }
+        }
+        target_template = {
+            regiments = { infantry = 11 artillery_brigade_med = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr342_fra_reg_sp = 1 kr342_fra_reg_td = 1 }
+        }
+    }
+}
+kr342_fra_medium_armor_role = {
+    available_for = { FRA }
+    role = medium_armor
+    kr342_fra_armor_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_fra_armor_profile = yes } }  base = 0 modifier = { add = 121 has_country_flag = kr342_fra_armor } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_fra_armor_profile = yes 
+            has_country_flag = kr342_fra_armor
+            check_variable = { num_equipment@infantry_equipment > 664 }
+            check_variable = { num_equipment@motorized_equipment > 514 }
+            check_variable = { num_equipment@infantry_uniforms > 631 }
+            check_variable = { num_equipment@trm_cavalry_tank_chassis > 199 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 30 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 94 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+        }
+        target_template = {
+            regiments = { motorized = 6 trm_cavalry_armor = 5 artillery_brigade_mot_med = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr342_fra_armor_late_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_fra_armor_late_profile = yes } }  base = 0 modifier = { add = 139 has_country_flag = kr342_fra_armor_late } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_fra_armor_late_profile = yes 
+            has_country_flag = kr342_fra_armor_late
+            check_variable = { num_equipment@infantry_equipment > 664 }
+            check_variable = { num_equipment@motorized_equipment > 514 }
+            check_variable = { num_equipment@infantry_uniforms > 643 }
+            check_variable = { num_equipment@trm_medium_tank_chassis > 199 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 30 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 110 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+        }
+        target_template = {
+            regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+}
+kr342_fra_motorized_role = {
+    available_for = { FRA }
+    role = motorized
+    kr342_fra_motor_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_fra_motor_profile = yes } }  base = 0 modifier = { add = 122 has_country_flag = kr342_fra_motor } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_fra_motor_profile = yes 
+            has_country_flag = kr342_fra_motor
+            check_variable = { num_equipment@infantry_equipment > 1189 }
+            check_variable = { num_equipment@motorized_equipment > 914 }
+            check_variable = { num_equipment@infantry_uniforms > 963 }
+            check_variable = { num_equipment@artillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 26 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 94 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+        }
+        target_template = {
+            regiments = { motorized = 11 artillery_brigade_mot = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 }
+            regimental_support = { kr330_reg_at = 1 }
+        }
+    }
+}
+kr342_fra_mountaineers_role = {
+    available_for = { FRA }
+    role = mountaineers
+    kr342_fra_special_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_fra_special_profile = yes } }  base = 0 modifier = { add = 122 has_country_flag = kr342_fra_special } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr381_legal_kr342_fra_special_profile = yes 
+            has_country_flag = kr342_fra_special
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@mount_equipment > 1099 }
+            check_variable = { num_equipment@infantry_uniforms > 857 }
+            check_variable = { num_equipment@mountain_artillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 30 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 29 }
+            check_variable = { num_equipment@recon_equipment > 59 }
+        }
+        target_template = {
+            regiments = { mountaineers = 11 mountain_artillery_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 recon = 1 }
+        }
+    }
+}
+kr342_ger_infantry_role = {
+    available_for = { GER }
+    role = infantry
+    kr342_ger_rifle_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_ger_rifle_profile = yes } }  base = 0 modifier = { add = 110 has_country_flag = kr342_ger_rifle }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr342_ger_rifle_profile = yes 
+            has_country_flag = kr342_ger_rifle
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@infantry_uniforms > 971 }
+            check_variable = { num_equipment@artillery_equipment > 47 }
+            check_variable = { num_equipment@artyhorse_equipment > 77 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 29 }
+            check_variable = { num_equipment@infantrygun_equipment > 11 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 }
+            regimental_support = { kr330_reg_ig = 2 }
+        }
+    }
+    kr342_ger_rifle_war_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_ger_rifle_war_profile = yes } }  base = 0 modifier = { add = 124 has_country_flag = kr342_ger_rifle_war }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr342_ger_rifle_war_profile = yes 
+            has_country_flag = kr342_ger_rifle_war
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@infantry_uniforms > 983 }
+            check_variable = { num_equipment@artillery_equipment > 47 }
+            check_variable = { num_equipment@artyhorse_equipment > 69 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 45 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@artytruck_equipment > 5 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 }
+        }
+    }
+}
+kr342_ger_heavy_infantry_role = {
+    available_for = { GER }
+    role = heavy_infantry
+    kr342_ger_heavy_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_ger_heavy_profile = yes } }  base = 0 modifier = { add = 120 has_country_flag = kr342_ger_heavy } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_ger_heavy_profile = yes 
+            has_country_flag = kr342_ger_heavy
+            check_variable = { num_equipment@infantry_equipment > 1254 }
+            check_variable = { num_equipment@infantry_uniforms > 1148 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 116 }
+            check_variable = { num_equipment@anti_tank_equipment > 53 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 65 }
+            check_variable = { num_equipment@Hvartillery_equipment > 11 }
+            check_variable = { num_equipment@motorized_equipment > 11 }
+            check_variable = { num_equipment@artytruck_equipment > 7 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+            check_variable = { num_equipment@infantrygun_equipment > 5 }
+        }
+        target_template = {
+            regiments = { infantry = 10 artillery_brigade_med = 2 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 kr330_reg_ig = 1 }
+        }
+    }
+    kr342_ger_heavy_tracked_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_ger_heavy_tracked_profile = yes } }  base = 0 modifier = { add = 137 has_country_flag = kr342_ger_heavy_tracked } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_ger_heavy_tracked_profile = yes 
+            has_country_flag = kr342_ger_heavy_tracked
+            check_variable = { num_equipment@infantry_equipment > 1254 }
+            check_variable = { num_equipment@infantry_uniforms > 1142 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 108 }
+            check_variable = { num_equipment@anti_tank_equipment > 53 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 65 }
+            check_variable = { num_equipment@Hvartillery_equipment > 11 }
+            check_variable = { num_equipment@motorized_equipment > 11 }
+            check_variable = { num_equipment@artytruck_equipment > 5 }
+            check_variable = { num_equipment@trm_medium_tank_artillery_chassis > 7 }
+            check_variable = { num_equipment@trm_light_tank_destroyer_chassis > 7 }
+        }
+        target_template = {
+            regiments = { infantry = 10 artillery_brigade_med = 2 anti_tank_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 artillery_heavy = 1 kr330_div_supply = 1 }
+            regimental_support = { kr330_reg_at = 1 kr342_ger_reg_sp = 1 kr342_ger_reg_td = 1 }
+        }
+    }
+}
+kr342_ger_medium_armor_role = {
+    available_for = { GER }
+    role = medium_armor
+    kr342_ger_armor_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_ger_armor_profile = yes } }  base = 0 modifier = { add = 121 has_country_flag = kr342_ger_armor }  modifier = { factor = 0 is_ai = yes OR = { tag = GER tag = RUS } has_country_flag = kr684_armour_quota_full } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { NOT = { AND = { is_ai = yes OR = { tag = GER tag = RUS } } }  kr381_legal_kr342_ger_armor_profile = yes 
+            has_country_flag = kr342_ger_armor
+            check_variable = { num_equipment@infantry_equipment > 664 }
+            check_variable = { num_equipment@motorized_equipment > 514 }
+            check_variable = { num_equipment@infantry_uniforms > 631 }
+            check_variable = { num_equipment@trm_medium_tank_chassis > 199 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 30 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 94 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+        }
+        target_template = {
+            regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr342_ger_armor_late_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_ger_armor_late_profile = yes } }  base = 0 modifier = { add = 139 has_country_flag = kr342_ger_armor_late }  modifier = { factor = 0 is_ai = yes OR = { tag = GER tag = RUS } has_country_flag = kr684_armour_quota_full } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { NOT = { AND = { is_ai = yes OR = { tag = GER tag = RUS } } }  kr381_legal_kr342_ger_armor_late_profile = yes 
+            has_country_flag = kr342_ger_armor_late
+            check_variable = { num_equipment@infantry_equipment > 544 }
+            check_variable = { num_equipment@mechanized_equipment > 479 }
+            check_variable = { num_equipment@infantry_uniforms > 565 }
+            check_variable = { num_equipment@trm_medium_tank_chassis > 199 }
+            check_variable = { num_equipment@medartillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 30 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 110 }
+            check_variable = { num_equipment@motorized_equipment > 34 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+            check_variable = { num_equipment@anti_air_equipment > 5 }
+        }
+        target_template = {
+            regiments = { mechanized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+}
+kr342_ger_motorized_role = {
+    available_for = { GER }
+    role = motorized
+    kr342_ger_motor_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_ger_motor_profile = yes } }  base = 0 modifier = { add = 122 has_country_flag = kr342_ger_motor } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr342_ger_motor_profile = yes 
+            has_country_flag = kr342_ger_motor
+            check_variable = { num_equipment@infantry_equipment > 1189 }
+            check_variable = { num_equipment@motorized_equipment > 914 }
+            check_variable = { num_equipment@infantry_uniforms > 963 }
+            check_variable = { num_equipment@artillery_equipment > 23 }
+            check_variable = { num_equipment@artytruck_equipment > 26 }
+            check_variable = { num_equipment@motorized_lia_equipment > 159 }
+            check_variable = { num_equipment@support_equipment > 94 }
+            check_variable = { num_equipment@recon_equipment > 99 }
+            check_variable = { num_equipment@recon_mot_equipment > 29 }
+            check_variable = { num_equipment@anti_tank_equipment > 5 }
+        }
+        target_template = {
+            regiments = { motorized = 11 artillery_brigade_mot = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 recon_mot = 1 maintenance_company = 1 logistics_company_car = 1 }
+            regimental_support = { kr330_reg_at = 1 }
+        }
+    }
+}
+kr342_ger_mountaineers_role = {
+    available_for = { GER }
+    role = mountaineers
+    kr342_ger_special_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr342_ger_special_profile = yes } }  base = 0 modifier = { add = 122 has_country_flag = kr342_ger_special } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr381_legal_kr342_ger_special_profile = yes 
+            has_country_flag = kr342_ger_special
+            check_variable = { num_equipment@infantry_equipment > 1129 }
+            check_variable = { num_equipment@mount_equipment > 1099 }
+            check_variable = { num_equipment@infantry_uniforms > 857 }
+            check_variable = { num_equipment@mountain_artillery_equipment > 23 }
+            check_variable = { num_equipment@artyhorse_equipment > 30 }
+            check_variable = { num_equipment@horse_equipment > 5 }
+            check_variable = { num_equipment@support_equipment > 29 }
+            check_variable = { num_equipment@recon_equipment > 59 }
+        }
+        target_template = {
+            regiments = { mountaineers = 11 mountain_artillery_brigade = 2 }
+            support = { DIV_HQ = 1 engineer = 1 recon = 1 }
+        }
+    }
+}

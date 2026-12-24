@@ -1,0 +1,11 @@
+kr676_recruitment_target_reached = {
+ is_ai = yes has_war = yes has_variable = kr340_recruitment_target
+ check_variable = { kr340_recruitment_target > 0 }
+ check_variable = { var = num_divisions value = kr340_recruitment_target compare = greater_than_or_equals }
+}
+kr676_automatic_recruitment_open = {
+ OR = { is_ai = no has_war = no AND = {
+  NOT = { has_country_flag = kr676_war_recruitment_complete }
+  kr676_recruitment_target_reached = no
+ } }
+}

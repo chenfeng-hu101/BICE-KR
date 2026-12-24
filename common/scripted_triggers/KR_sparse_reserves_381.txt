@@ -1,0 +1,39 @@
+kr381_sparse_eligible = {
+ NOT = { kr744_post_war_cutoff_reached = yes }
+ kr676_automatic_recruitment_open = yes
+
+ kr468_cadre_scope = yes
+ exists = yes is_ai = yes has_capitulated = no NOT = { date < 1938.1.1 }
+ kr396_knows_basic_infantry = yes NOT = { tag = AAA }
+ NOT = { has_country_flag = ui_ai_army_production_lock } NOT = { has_country_flag = kr315_eastwall_exiled }
+  
+ capital_scope = { is_owned_by = PREV is_controlled_by = PREV is_core_of = PREV }
+}
+kr381_primary_war = { any_enemy_country = { is_major = yes
+ NOT = { AND = { OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE } PREV = { OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE } } } }
+ NOT = { AND = { OR = { tag = SRI tag = ITA tag = SIC tag = PAP tag = SRD tag = VNC } PREV = { OR = { tag = SRI tag = ITA tag = SIC tag = PAP tag = SRD tag = VNC } } } }
+} }
+kr381_armor_producer = {
+ kr468_automatic_armor_allowed = yes
+ OR = { num_of_military_factories > 19
+ has_design_based_on = trm_medium_advanced_tank_chassis has_design_based_on = trm_medium_tank_chassis
+ has_design_based_on = trm_cavalry_tank_chassis has_design_based_on = trm_infantry_tank_chassis
+ has_design_based_on = trm_light_tank_chassis has_design_based_on = trm_heavy_tank_chassis has_design_based_on = trm_tankette_tank_chassis
+} }
+kr744_post_war_cutoff_reached = {
+ OR = {
+  has_global_flag = kr744_ww2_started
+  has_global_flag = second_weltkrieg_has_started
+  FRA = { has_war_with = GER }
+  GER = { has_war_with = ENG }
+  GER = { has_war_with = RUS }
+  AND = {
+   OR = { is_tag_in_china_area = yes kr468_chinese_family = yes }
+   OR = {
+    has_global_flag = kr744_sino_japanese_war_started
+    has_global_flag = JAP_defeated_by_china
+    JAP = { any_enemy_country = { kr468_chinese_family = yes } }
+   }
+  }
+ }
+}

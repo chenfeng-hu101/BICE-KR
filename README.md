@@ -40,8 +40,9 @@
 
 ## 常用脚本
 ```bash
-# 重新生成模组数据与规范文档
+# 重新生成模组数据、搬运优化原有 KR AI 体系与规范文档
 python tools/build_bicekr_content.py
+python tools/port_and_optimize_legacy_ai.py
 
 # 重新生成 .dds 贴图与 .gfx 定义
 python tools/generate_art.py

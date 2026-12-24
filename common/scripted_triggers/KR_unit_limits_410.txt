@@ -1,0 +1,7 @@
+kr410_reached_unit_limit = {
+ NOT = { kr744_post_war_cutoff_reached = yes }
+ is_ai = yes exists = yes has_variable = kr410_max_divisions
+ OR = { check_variable = { var = num_divisions value = kr410_max_divisions compare = greater_than_or_equals }
+  AND = { kr237_is_eastern_wall_member = yes has_country_flag = kr340_recruit_at_goal } }
+
+}

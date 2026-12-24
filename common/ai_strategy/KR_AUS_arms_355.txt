@@ -1,0 +1,33 @@
+kr355_austrian_air_production = {
+    allowed = { original_tag = AUS }
+    enable = { tag = AUS is_ai = yes has_capitulated = no }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_equipment value = 130 }
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_alt_equipment value = 130 }
+    ai_strategy = { type = equipment_variant_production_factor id = mr_fighter_equipment value = 122 }
+    ai_strategy = { type = equipment_variant_production_factor id = interceptor_equipment value = 116 }
+    ai_strategy = { type = equipment_variant_production_factor id = CAS_equipment value = 110 }
+    ai_strategy = { type = equipment_variant_production_factor id = tac_bomber_equipment value = 110 }
+}
+kr355_austrian_tank_production = {
+ allowed = { original_tag = AUS }
+ enable = { tag = AUS is_ai = yes has_capitulated = no }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = equipment_variant_production_factor id = trm_medium_tank_chassis value = 110 }
+ ai_strategy = { type = equipment_variant_production_factor id = trm_medium_advanced_tank_chassis value = 120 }
+ ai_strategy = { type = equipment_variant_production_factor id = trm_heavy_tank_chassis value = 12 }
+}
+
+kr692_aus_light_early = {
+ allowed = { original_tag = AUS }
+ enable = { tag = AUS is_ai = yes has_capitulated = no NOT = { has_tech = tech_bicekr_chs_aus_emp_t21 } NOT = { has_tech = tech_bicekr_chs_aus_emp_t25 } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = equipment_variant_production_factor id = trm_cavalry_tank_chassis value = 60 }
+}
+
+kr692_aus_light_reserve = {
+ allowed = { original_tag = AUS }
+ enable = { tag = AUS is_ai = yes has_capitulated = no OR = { has_tech = tech_bicekr_chs_aus_emp_t21 has_tech = tech_bicekr_chs_aus_emp_t25 } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = equipment_variant_production_factor id = trm_cavalry_tank_chassis value = 20 }
+}

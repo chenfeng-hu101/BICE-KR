@@ -1597,9 +1597,9 @@ bicekr_{tl}_armor_naval_production = {{
 }}""")
         ai_strat_count += 1
 
-    write_txt("common/ai_templates/bicekr_ai_templates_10nations.txt", "\n".join(ai_tpl_lines) + "\n")
     write_txt("common/ai_equipment/bicekr_ai_equipment_10nations.txt", "\n".join(ai_eq_lines) + "\n")
-    write_txt("common/ai_strategy/bicekr_ai_production_10nations.txt", "\n".join(ai_strat_lines) + "\n")
+    # Note: AI templates & AI production/research strategies are ported & adapted from legacy
+    # kr_blackice KR_* files via tools/port_and_optimize_legacy_ai.py (no competing standalone files).
 
     # ------------------------------------------------------------------
     # E. Localisation (UTF-8 BOM)

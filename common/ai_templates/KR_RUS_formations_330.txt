@@ -1,0 +1,170 @@
+kr330_rus_infantry_role = {
+    available_for = { RUS }
+    role = infantry
+    kr330_rifle_36_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_rifle_36_profile = yes } }  base = 0 modifier = { add = 34 has_template = "Pekhotnaya diviziya" }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 0
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr330_rifle_36_profile = yes  always = no }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 }
+            regimental_support = { kr330_reg_ig = 2 }
+        }
+    }
+    kr330_rifle_39_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_rifle_39_profile = yes } }  base = 0 modifier = { add = 50 has_country_flag = kr330_mid_formed }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr330_rifle_39_profile = yes 
+            has_country_flag = kr330_mid_formed
+            check_variable = { num_equipment@artillery_equipment > 95 }
+            check_variable = { num_equipment@anti_tank_equipment > 35 }
+            check_variable = { num_equipment@support_equipment > 95 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_ig = 2 kr330_reg_at = 1 }
+        }
+    }
+    kr330_rifle_war_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_rifle_war_profile = yes } }  base = 0 modifier = { add = 68 has_country_flag = kr330_war_formed }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr330_rifle_war_profile = yes 
+            has_country_flag = kr330_war_formed
+            check_variable = { num_equipment@artillery_equipment > 179 }
+            check_variable = { num_equipment@anti_tank_equipment > 47 }
+            check_variable = { num_equipment@support_equipment > 95 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 2 }
+        }
+    }
+    kr330_rifle_augmented_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_rifle_augmented_profile = yes } }  base = 0 modifier = { add = 75 has_country_flag = kr330_surplus_formed }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr330_rifle_augmented_profile = yes 
+            has_country_flag = kr330_surplus_formed
+            check_variable = { num_equipment@trm_light_tank_artillery_chassis > 199 }
+            check_variable = { num_equipment@trm_light_tank_destroyer_chassis > 199 }
+            kr330_surplus_ready = yes
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_at = 1 kr330_reg_su = 1 kr330_reg_td = 1 }
+        }
+    }
+
+kr330_rifle_36_profile_support411 = { upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_rifle_36_profile = yes } } base = 0 modifier = { add = 34 has_template = "Pekhotnaya diviziya" } modifier = { factor = 1.35 kr411_ready_infantry_support = yes } modifier = { factor = 0 kr411_ready_infantry_support = no }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } } reinforce_prio = 0 can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr330_rifle_36_profile = yes always = no kr411_ready_infantry_support = yes check_variable = { var = num_equipment@infantry_uniforms value = 115.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@infantry_equipment value = 40.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@support_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@artyhorse_equipment value = 150.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@radio_equipment value = 20.0 compare = greater_than_or_equals } } target_template = { regiments = { infantry = 9 artillery_brigade = 4 } support = { DIV_HQ = 1 engineer = 1 recon = 1 logistics_company = 1 signal_company = 1 } regimental_support = { kr330_reg_ig = 2 } } }
+kr330_rifle_39_profile_support411 = { upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_rifle_39_profile = yes } } base = 0 modifier = { add = 50 has_country_flag = kr330_mid_formed } modifier = { factor = 1.35 kr411_ready_infantry_support = yes } modifier = { factor = 0 kr411_ready_infantry_support = no }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } } reinforce_prio = 1 can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr330_rifle_39_profile = yes has_country_flag = kr330_mid_formed check_variable = { num_equipment@artillery_equipment > 95 } check_variable = { num_equipment@anti_tank_equipment > 35 } check_variable = { num_equipment@support_equipment > 95 } kr411_ready_infantry_support = yes check_variable = { var = num_equipment@infantry_uniforms value = 115.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@infantry_equipment value = 40.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@support_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@artyhorse_equipment value = 150.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@radio_equipment value = 20.0 compare = greater_than_or_equals } } target_template = { regiments = { infantry = 9 artillery_brigade = 4 } support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 recon = 1 logistics_company = 1 signal_company = 1 } regimental_support = { kr330_reg_ig = 2 kr330_reg_at = 1 } } }
+kr330_rifle_war_profile_support411 = { upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_rifle_war_profile = yes } } base = 0 modifier = { add = 68 has_country_flag = kr330_war_formed } modifier = { factor = 1.35 kr411_ready_infantry_support = yes } modifier = { factor = 0 kr411_ready_infantry_support = no }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } } reinforce_prio = 1 can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr330_rifle_war_profile = yes has_country_flag = kr330_war_formed check_variable = { num_equipment@artillery_equipment > 179 } check_variable = { num_equipment@anti_tank_equipment > 47 } check_variable = { num_equipment@support_equipment > 95 } kr411_ready_infantry_support = yes check_variable = { var = num_equipment@infantry_uniforms value = 115.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@infantry_equipment value = 40.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@support_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@artyhorse_equipment value = 150.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@radio_equipment value = 20.0 compare = greater_than_or_equals } } target_template = { regiments = { infantry = 9 artillery_brigade = 4 } support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 recon = 1 logistics_company = 1 signal_company = 1 } regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 2 } } }
+kr330_rifle_augmented_profile_support411 = { upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_rifle_augmented_profile = yes } } base = 0 modifier = { add = 75 has_country_flag = kr330_surplus_formed } modifier = { factor = 1.35 kr411_ready_infantry_support = yes } modifier = { factor = 0 kr411_ready_infantry_support = no }  modifier = { factor = 0 kr684_managed = yes has_country_flag = kr684_standard_available } } reinforce_prio = 1 can_upgrade_in_field = { kr684_managed = no  kr381_legal_kr330_rifle_augmented_profile = yes has_country_flag = kr330_surplus_formed check_variable = { num_equipment@trm_light_tank_artillery_chassis > 199 } check_variable = { num_equipment@trm_light_tank_destroyer_chassis > 199 } kr330_surplus_ready = yes kr411_ready_infantry_support = yes check_variable = { var = num_equipment@infantry_uniforms value = 115.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@infantry_equipment value = 40.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@support_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@artyhorse_equipment value = 150.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@radio_equipment value = 20.0 compare = greater_than_or_equals } } target_template = { regiments = { infantry = 9 artillery_brigade = 4 } support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 recon = 1 logistics_company = 1 signal_company = 1 } regimental_support = { kr330_reg_at = 1 kr330_reg_su = 1 kr330_reg_td = 1 } } }
+}
+
+kr330_rus_heavy_infantry_role = {
+    available_for = { RUS }
+    role = heavy_infantry
+    kr330_guard_36_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_guard_36_profile = yes } }  base = 0 modifier = { add = 34 has_template = "Gvardeyskaya diviziya" } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr330_guard_36_profile = yes  check_variable = { num_equipment@artillery_equipment > 95 } }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 recon_mot = 1 engineer = 1 }
+            regimental_support = { kr330_reg_ig = 2 }
+        }
+    }
+    kr330_heavy_towed_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_heavy_towed_profile = yes } }  base = 0 modifier = { add = 68 has_country_flag = kr330_war_formed } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr330_heavy_towed_profile = yes 
+            has_country_flag = kr330_war_formed
+            check_variable = { num_equipment@Hvartillery_equipment > 47 }
+            check_variable = { num_equipment@anti_air_equipment > 35 }
+            check_variable = { num_equipment@motorized_equipment > 95 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_ig = 1 kr330_reg_at = 1 kr330_reg_aa = 1 }
+        }
+    }
+    kr330_heavy_war_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_heavy_war_profile = yes } }  base = 0 modifier = { add = 72 has_country_flag = kr330_tracked_formed check_variable = { num_equipment@trm_light_tank_artillery_chassis > 7 } check_variable = { num_equipment@trm_light_tank_destroyer_chassis > 7 } } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { kr381_legal_kr330_heavy_war_profile = yes 
+            has_country_flag = kr330_tracked_formed
+            check_variable = { num_equipment@Hvartillery_equipment > 47 }
+            check_variable = { num_equipment@trm_light_tank_artillery_chassis > 23 }
+            check_variable = { num_equipment@trm_light_tank_destroyer_chassis > 23 }
+        }
+        target_template = {
+            regiments = { infantry = 9 artillery_brigade = 4 }
+            support = { DIV_HQ = 1 engineer = 1 kr330_div_observers = 1 kr330_div_supply = 1 artillery_heavy = 1 recon_mot = 1 maintenance_company = 1 }
+            regimental_support = { kr330_reg_su = 1 kr330_reg_td = 1 kr330_reg_aa = 1 }
+        }
+    }
+
+kr330_guard_36_profile_support411 = { upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_guard_36_profile = yes } } base = 0 modifier = { add = 34 has_template = "Gvardeyskaya diviziya" } modifier = { factor = 1.35 kr411_ready_infantry_support = yes } modifier = { factor = 0 kr411_ready_infantry_support = no } } reinforce_prio = 2 can_upgrade_in_field = { kr381_legal_kr330_guard_36_profile = yes check_variable = { num_equipment@artillery_equipment > 95 } kr411_ready_infantry_support = yes check_variable = { var = num_equipment@infantry_uniforms value = 115.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@infantry_equipment value = 40.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@support_equipment value = 60.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@artyhorse_equipment value = 150.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@radio_equipment value = 20.0 compare = greater_than_or_equals } } target_template = { regiments = { infantry = 9 artillery_brigade = 4 } support = { DIV_HQ = 1 recon_mot = 1 engineer = 1 recon = 1 logistics_company = 1 signal_company = 1 } regimental_support = { kr330_reg_ig = 2 } } }
+}
+
+kr330_rus_motorized_role = {
+    available_for = { RUS }
+    role = motorized
+    kr330_motor_39_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_motor_39_profile = yes } }  base = 0 modifier = { add = 50 has_country_flag = kr330_mid_formed } }
+        reinforce_prio = 1
+        can_upgrade_in_field = { kr381_legal_kr330_motor_39_profile = yes 
+            has_country_flag = kr330_mid_formed
+            check_variable = { num_equipment@motorized_equipment > 929 }
+            check_variable = { num_equipment@artytruck_equipment > 57 }
+            check_variable = { num_equipment@anti_tank_equipment > 35 }
+        }
+        target_template = {
+            regiments = { motorized = 11 artillery_brigade_mot = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_at = 1 }
+        }
+    }
+
+kr330_motor_39_profile_support411 = { upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_motor_39_profile = yes } } base = 0 modifier = { add = 50 has_country_flag = kr330_mid_formed } modifier = { factor = 1.35 kr411_ready_mobile_support = yes } modifier = { factor = 0 kr411_ready_mobile_support = no } } reinforce_prio = 1 can_upgrade_in_field = { kr381_legal_kr330_motor_39_profile = yes has_country_flag = kr330_mid_formed check_variable = { num_equipment@motorized_equipment > 929 } check_variable = { num_equipment@artytruck_equipment > 57 } check_variable = { num_equipment@anti_tank_equipment > 35 } kr411_ready_mobile_support = yes check_variable = { var = num_equipment@infantry_uniforms value = 140.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@infantry_equipment value = 55.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_equipment value = 100.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_mot_equipment value = 30.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@support_equipment value = 85.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@motorized_lia_equipment value = 160.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@motorized_equipment value = 10.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@radio_equipment value = 25.0 compare = greater_than_or_equals } } target_template = { regiments = { motorized = 11 artillery_brigade_mot = 2 } support = { DIV_HQ_car = 1 engineer_mot = 1 kr330_div_observers = 1 recon_mot = 1 logistics_company_car = 1 maintenance_company = 1 signal_company_mot = 1 } regimental_support = { kr330_reg_at = 1 } } }
+}
+
+kr330_rus_medium_armor_role = {
+    available_for = { RUS }
+    role = medium_armor
+    kr330_armor_40_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_armor_40_profile = yes } }  base = 0 modifier = { add = 55 has_country_flag = kr330_armor_formed }  modifier = { factor = 0 is_ai = yes OR = { tag = GER tag = RUS } NOT = { kr744_post_war_cutoff_reached = yes } OR = { has_country_flag = kr684_armour_quota_full check_variable = { kr381_live_armored > 34 } } } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { NOT = { AND = { is_ai = yes OR = { tag = GER tag = RUS } } }  kr381_legal_kr330_armor_40_profile = yes 
+            has_country_flag = kr330_armor_formed
+            check_variable = { num_equipment@trm_medium_tank_chassis > 199 }
+            check_variable = { num_equipment@motorized_equipment > 509 }
+            check_variable = { num_equipment@artytruck_equipment > 57 }
+        }
+        target_template = {
+            regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 kr330_div_observers = 1 }
+            regimental_support = { kr330_reg_at = 1 }
+        }
+    }
+    kr330_armor_war_profile = {
+        upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_armor_war_profile = yes } }  base = 0 modifier = { add = 72 has_country_flag = kr330_armor_war_formed }  modifier = { factor = 0 is_ai = yes OR = { tag = GER tag = RUS } NOT = { kr744_post_war_cutoff_reached = yes } OR = { has_country_flag = kr684_armour_quota_full check_variable = { kr381_live_armored > 34 } } } }
+        reinforce_prio = 2
+        can_upgrade_in_field = { NOT = { AND = { is_ai = yes OR = { tag = GER tag = RUS } } }  kr381_legal_kr330_armor_war_profile = yes 
+            has_country_flag = kr330_armor_war_formed
+            check_variable = { num_equipment@trm_medium_tank_chassis > 199 }
+            check_variable = { num_equipment@motorized_equipment > 549 }
+            check_variable = { num_equipment@anti_air_equipment > 47 }
+        }
+        target_template = {
+            regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }
+            support = { DIV_HQ_car = 1 engineer_mot = 1 kr330_div_observers = 1 kr330_div_supply = 1 maintenance_company = 1 recon_mot = 1 }
+            regimental_support = { kr330_reg_at = 2 kr330_reg_aa = 1 }
+        }
+    }
+
+kr330_armor_40_profile_support411 = { upgrade_prio = { modifier = { factor = 0 NOT = { kr381_legal_kr330_armor_40_profile = yes } } base = 0 modifier = { add = 55 has_country_flag = kr330_armor_formed } modifier = { factor = 1.35 kr411_ready_mobile_support = yes } modifier = { factor = 0 kr411_ready_mobile_support = no }  modifier = { factor = 0 is_ai = yes OR = { tag = GER tag = RUS } NOT = { kr744_post_war_cutoff_reached = yes } OR = { has_country_flag = kr684_armour_quota_full check_variable = { kr381_live_armored > 34 } } } } reinforce_prio = 2 can_upgrade_in_field = { NOT = { AND = { is_ai = yes OR = { tag = GER tag = RUS } } }  kr381_legal_kr330_armor_40_profile = yes has_country_flag = kr330_armor_formed check_variable = { num_equipment@trm_medium_tank_chassis > 199 } check_variable = { num_equipment@motorized_equipment > 509 } check_variable = { num_equipment@artytruck_equipment > 57 } kr411_ready_mobile_support = yes check_variable = { var = num_equipment@infantry_uniforms value = 140.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@infantry_equipment value = 55.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_equipment value = 100.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@recon_mot_equipment value = 30.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@support_equipment value = 85.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@motorized_lia_equipment value = 160.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@motorized_equipment value = 10.0 compare = greater_than_or_equals } check_variable = { var = num_equipment@radio_equipment value = 25.0 compare = greater_than_or_equals } } target_template = { regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 } support = { DIV_HQ_car = 1 engineer_mot = 1 kr330_div_observers = 1 recon_mot = 1 logistics_company_car = 1 maintenance_company = 1 signal_company_mot = 1 } regimental_support = { kr330_reg_at = 1 } } }
+}

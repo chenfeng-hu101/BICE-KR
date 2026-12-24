@@ -1,0 +1,78 @@
+kr558_major_armor_training = {
+ enable = { OR = { NOT = { kr744_post_war_cutoff_reached = yes } tag = GER } is_ai = yes exists = yes has_capitulated = no date > 1938.12.31 kr468_core_country = yes kr468_automatic_armor_allowed = yes
+  NOT = { has_country_flag = kr340_recruit_at_goal } NOT = { kr410_reached_unit_limit = yes } NOT = { has_country_flag = kr684_armour_quota_full }
+  check_variable = { kr381_live_armored < kr381_armor_goal?0 }
+  OR = { has_design_based_on = trm_medium_advanced_tank_chassis has_design_based_on = trm_medium_tank_chassis has_design_based_on = trm_cavalry_tank_chassis has_design_based_on = trm_infantry_tank_chassis has_design_based_on = trm_heavy_tank_chassis has_design_based_on = trm_light_tank_chassis has_design_based_on = trm_tankette_tank_chassis }
+ }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = role_ratio id = armor value = 8 }
+ ai_strategy = { type = build_army id = medium_armor value = 8 }
+}
+kr724_stop_excess_armor_training = {
+ enable = {
+  NOT = { kr744_post_war_cutoff_reached = yes }
+  is_ai = yes exists = yes has_capitulated = no
+  OR = {
+   has_country_flag = kr684_armour_quota_full
+   AND = { check_variable = { kr381_armor_goal?0 > 0 } NOT = { check_variable = { kr381_live_armored < kr381_armor_goal } } }
+   AND = { OR = { tag = POL tag = UKR } check_variable = { kr381_live_armored > 2 } }
+   AND = { OR = { kr377_is_socialist_italian_unifier = yes kr465_socialist_italian_main = yes } check_variable = { kr381_live_armored > 10 } }
+   AND = { tag = AUS check_variable = { kr381_live_armored > 24 } }
+   AND = { tag = RUS check_variable = { kr381_live_armored > 42 } }
+  }
+ }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = build_army id = armor_role value = -1000 }
+ ai_strategy = { type = build_army id = medium_armor value = -1000 }
+ ai_strategy = { type = build_army id = medium_armor_alt value = -1000 }
+ ai_strategy = { type = build_army id = light_armor value = -1000 }
+ ai_strategy = { type = build_army id = light_armor_alt value = -1000 }
+ ai_strategy = { type = build_army id = heavy_armor value = -1000 }
+ ai_strategy = { type = build_army id = cavalry_armor value = -1000 }
+ ai_strategy = { type = build_army id = armor value = -1000 }
+ ai_strategy = { type = role_ratio id = armor value = -100 }
+ ai_strategy = { type = role_ratio id = medium_armor value = -100 }
+ ai_strategy = { type = role_ratio id = light_armor value = -100 }
+ ai_strategy = { type = role_ratio id = heavy_armor value = -100 }
+ ai_strategy = { type = role_ratio id = cavalry_armor value = -100 }
+}
+
+# BICE-KR Optimization: Heavy & Cavalry armor training continuity once new BICE-KR chassis are unlocked
+kr558_bicekr_heavy_cavalry_training = {
+	enable = {
+		is_ai = yes exists = yes has_capitulated = no date > 1940.6.1
+		kr468_core_country = yes kr468_automatic_armor_allowed = yes
+		NOT = { has_country_flag = kr340_recruit_at_goal }
+		NOT = { kr410_reached_unit_limit = yes }
+		NOT = { has_country_flag = kr684_armour_quota_full }
+		check_variable = { kr381_live_armored < kr381_armor_goal?0 }
+		OR = {
+			has_design_based_on = trm_heavy_tank_chassis
+			has_design_based_on = trm_medium_advanced_tank_chassis
+			has_design_based_on = trm_cavalry_tank_chassis
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = heavy_armor value = 4 }
+	ai_strategy = { type = build_army id = heavy_armor value = 4 }
+	ai_strategy = { type = role_ratio id = cavalry_armor value = 4 }
+}
+
+# BICE-KR Optimization: Soft taper when approaching armor cap (prevents harsh bang-bang stop/start)
+kr724_bicekr_soft_taper_armor_training = {
+	enable = {
+		NOT = { kr744_post_war_cutoff_reached = yes }
+		is_ai = yes exists = yes has_capitulated = no
+		NOT = { has_country_flag = kr684_armour_quota_full }
+		check_variable = { kr381_armor_goal?0 > 4 }
+		check_expr = {
+			value = kr381_armor_goal
+			subtract = kr381_live_armored
+			less_than = 3
+		}
+		check_variable = { kr381_live_armored < kr381_armor_goal }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = build_army id = medium_armor value = -4 }
+	ai_strategy = { type = role_ratio id = medium_armor value = -15 }
+}
