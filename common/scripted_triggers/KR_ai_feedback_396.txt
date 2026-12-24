@@ -1,6 +1,0 @@
-kr396_knows_basic_infantry = {
- OR = { has_tech = infantry_weapons has_tech = infantry_weapons1 has_tech = infantry_weapons2 has_tech = improved_infantry_weapons }
-}
-kr396_naval_builder = {
- OR = { tag = ENG tag = FRA tag = GER tag = USA tag = JAP tag = CAN tag = NFA tag = SRI tag = ITA tag = SIC tag = RUS tag = IMP }
-}

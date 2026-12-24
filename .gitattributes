@@ -1,0 +1,18 @@
+# Enforce consistent LF line endings across macOS, Linux, and Windows
+* text=auto eol=lf
+*.txt text eol=lf
+*.gfx text eol=lf
+*.gui text eol=lf
+*.mod text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+
+# Binary assets
+*.dds binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary

@@ -1,34 +1,15 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			every_country = {
-				limit = { is_ai = no }
-				bicekr_route_startup_designs = yes
-			}
-			# Also initialize major AI tags cleanly
+			# Single-pass startup check (no player double-init, no 1945 day-1 tech leaks).
+			# All 1937-1945 HTD & HSD presets are created cleanly on technology `on_research_complete`,
+			# automatically supporting human players, AI, and dynamically spawned 2ACW tags (WCA/APG/ACC/NEE).
 			every_country = {
 				limit = {
-					OR = {
-						original_tag = ENG
-						original_tag = FRA
-						original_tag = GER
-						original_tag = AUS
-						original_tag = RUS
-						original_tag = ITA
-						original_tag = SRI
-						original_tag = SIC
-						original_tag = VNC
-						original_tag = USA
-						original_tag = CSA
-						original_tag = TEX
-						original_tag = PSA
-						original_tag = NEE
-						original_tag = CAN
-						original_tag = JAP
-						original_tag = NFA
-					}
+					bicekr_is_ger = yes
+					has_tech = tech_bicekr_chs_ger_imp_lk3
 				}
-				bicekr_route_startup_designs = yes
+				bicekr_create_htd_ger_imp_lk3 = yes
 			}
 		}
 	}

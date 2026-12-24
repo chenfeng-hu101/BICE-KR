@@ -1,31 +1,33 @@
-# BICE-KR 静态审核报告（Static Audit Report）
+# BICE-KR 跨平台静态与语义审核报告（Static & Semantic Audit Report）
 
-> 说明：本报告为离线脚本静态校验结果（[audit_bice_kr.py](../tools/audit_bice_kr.py)），未启动 HOI4 实机运行。
+> 说明：本报告由 [audit_bice_kr.py](../tools/audit_bice_kr.py) 在 `live_bice_12_10_1` 模式下生成（支持 macOS / Windows / Linux 离线与实盘双模式校验），未启动 HOI4 实机运行。
 
 ## 汇总指标
 | 校验项 | 结果 |
 |---|---:|
-| 语法大括号检查文件数（`.txt`/`.gfx`/`.gui`） | 73 |
-| 本地化 BOM 检查文件数（`.yml`） | 2 |
+| 语法大括号 + LF + 无 BOM 检查文件数（`.txt`/`.gfx`/`.gui`/`.mod`） | 33 |
+| 本地化 UTF-8 BOM + LF + 双语对齐检查文件数（`.yml`） | 2 |
 | 新增模块数（`equipment_modules`） | 338 |
-| 新增底盘/船体数（`equipments`） | 84 |
+| 新增底盘/船体数（`equipments`，100% 科技解锁） | 84 |
 | 新增科技数（`technologies`） | 178 |
-| HTD / HSD 史实预设数（`create_equipment_variant`） | 84 |
-| 注册精灵与 `.dds` 校验数 | 480 |
-| AI 编制营连校验条目（`common/ai_templates/`） | 1726 |
-| AI 舰船蓝图校验条目（`common/ai_equipment/`） | 73 |
-| AI 生产策略装备引用校验（`common/ai_strategy/`） | 223 |
-| AI 策略与触发器科技引用校验（`has_tech`/`research_*`） | 3973 |
-| AI 模板嵌套 `modifier` 语法缺陷检出 | **0** |
-| 审核科技树分页数 | 13 |
-| 像素级卡片重叠数（含 KR vs 原生宽卡最严校验） | **0** |
+| HTD / HSD 史实预设数（`on_research_complete` 驱动） | 84 |
+| 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 严格大小写 `.dds` 校验数 | 818 / 338 / 302 |
+| AI 编制营连校验条目（`common/ai_templates/`） | 569 |
+| AI 舰船蓝图校验条目（`common/ai_equipment/`） | 40 |
+| AI 生产策略装备引用校验（`common/ai_strategy/`） | 118 |
+| AI 策略与触发器科技引用校验（`has_tech`/`research_*`） | 778 |
+| AI 模板嵌套 `modifier` 语法缺陷 | **0** |
+| 科技链年代倒挂（`leads_to_tech` `year` 校验） | **0** |
+| 无状态 AI 门禁：未写入旗标 / 未赋值变量 / 废弃 KR TAG | **0 / 0 / 0** |
+| 审核科技树分页数 / 像素级最严宽卡重叠数 | 13 / **0** |
 | **总错误数（Errors）** | **0** |
 | 总警告数（Warnings） | 0 |
 
-## 校验方法
-1. 按 `BICE 12.10.1` `countrytechtreeview.gui` 真实尺寸建模：`slotsize = 70×70 px`，小卡片 `72×72 px`，`trm_armour_*` 宽卡片 `203×84 px`（偏移 `-66, -7`），`mtg_navaltechs_folder` 宽卡片 `204×72 px`（偏移 `-131, +1`）。
-2. 所有 `create_equipment_variant` 的 `type` / `icon` / `modules` 全部对照 `BICE 12.10.1 ∪ BICE-KR` 实盘全集校验。
-3. 所有 `.dds` 贴图逐文件校验 `b"DDS "` 头及 `128 + W×H×4` 字节精确匹配。
+## 校验维度
+1. **macOS / Windows / Linux 跨平台兼容性**：强制校验全仓 `LF` 换行、`.yml` UTF-8 BOM、零反斜杠路径、零 `.DS_Store`/`._*`/`Thumbs.db` 垃圾文件、基于 `os.listdir()` 的严格区分大小写 `.dds` 路径存在性，以及 `128 + W×H×4` 且宽高为 4 倍数的无压缩 `A8R8G8B8` DDS 文件头。
+2. **语义与槽位安全**：校验全部 84 项新底盘/船体均被科技 `enable_equipments` 解锁、全部 44 坦克底盘 `sprite` 为合法 3D 模型、全部巡洋舰禁用战列舰 `nrm_armour_layout_BB_*`、全部 338 模块拥有 `GFX_EMI_*` 设计器图标。
+3. **无状态自包含 AI 不变量**：强制校验全仓 0 个未写入自定义旗标、0 个未赋值自定义变量、0 个旧版废弃 KR TAG（`CSA`/`TEX`/`PSA`）以及 0 处科技链年代倒挂。
+4. **最严宽卡像素零重叠**：即使引擎忽略 `force_use_small_tech_layout = yes` 按宽卡（`203×84` / `204×72`）渲染，与 KR 内部及原生 BICE `12.10.1` 依然零重叠。
 
 ## 错误明细
 无错误 ✅

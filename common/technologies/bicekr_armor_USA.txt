@@ -1,20 +1,21 @@
 # BICE-KR Flavor Armor Tree: USA (American Factions)
+# Modern KR tags: USA, WCA, APG, ACC, NEE
 # Placed strictly outside native BICE 12.10.1 trm_armour_usa_folder bounds.
 technologies = {
-	tech_bicekr_sub_usa_westinghouse_stab = {
-		custom_modifier_tooltip = tech_bicekr_sub_usa_westinghouse_stab_tooltip
+	tech_bicekr_sub_usa_scr508_fm = {
+		custom_modifier_tooltip = tech_bicekr_sub_usa_scr508_fm_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipment_modules = {
-			bicekr_mod_usa_westinghouse_stab
+			bicekr_mod_usa_scr508_fm
 		}
 		path = {
-			leads_to_tech = tech_bicekr_sub_usa_scr508_fm
+			leads_to_tech = tech_bicekr_sub_usa_westinghouse_stab
 			research_cost_coeff = 1
 		}
-		research_cost = 148
+		research_cost = 110
 		start_year = 1941
 		folder = {
 			name = trm_armour_usa_folder
@@ -23,20 +24,20 @@ technologies = {
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
-	tech_bicekr_sub_usa_scr508_fm = {
-		custom_modifier_tooltip = tech_bicekr_sub_usa_scr508_fm_tooltip
+	tech_bicekr_sub_usa_westinghouse_stab = {
+		custom_modifier_tooltip = tech_bicekr_sub_usa_westinghouse_stab_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipment_modules = {
-			bicekr_mod_usa_scr508_fm
+			bicekr_mod_usa_westinghouse_stab
 		}
 		path = {
-			leads_to_tech = tech_bicekr_sub_usa_hvss
+			leads_to_tech = tech_bicekr_sub_usa_ford_gaa
 			research_cost_coeff = 1
 		}
-		research_cost = 110
+		research_cost = 148
 		start_year = 1941
 		folder = {
 			name = trm_armour_usa_folder
@@ -45,33 +46,11 @@ technologies = {
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
-	tech_bicekr_sub_usa_hvss = {
-		custom_modifier_tooltip = tech_bicekr_sub_usa_hvss_tooltip
-		force_use_small_tech_layout = yes
-		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
-		}
-		enable_equipment_modules = {
-			bicekr_mod_usa_hvss
-		}
-		path = {
-			leads_to_tech = tech_bicekr_sub_usa_ford_gaa
-			research_cost_coeff = 1
-		}
-		research_cost = 152
-		start_year = 1944
-		folder = {
-			name = trm_armour_usa_folder
-			position = { x = 47 y = 4 }
-		}
-		categories = { armor_tech armor_tech_component armor_tech_suspension }
-		ai_will_do = { factor = 1.5 }
-	}
 	tech_bicekr_sub_usa_ford_gaa = {
 		custom_modifier_tooltip = tech_bicekr_sub_usa_ford_gaa_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipment_modules = {
 			bicekr_mod_usa_ford_gaa
@@ -84,7 +63,7 @@ technologies = {
 		start_year = 1942
 		folder = {
 			name = trm_armour_usa_folder
-			position = { x = 47 y = 6 }
+			position = { x = 47 y = 4 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_gasoline }
 		ai_will_do = { factor = 1.5 }
@@ -93,7 +72,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_usa_allison_hydramatic_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipment_modules = {
 			bicekr_mod_usa_allison_hydramatic
@@ -106,7 +85,7 @@ technologies = {
 		start_year = 1943
 		folder = {
 			name = trm_armour_usa_folder
-			position = { x = 47 y = 8 }
+			position = { x = 47 y = 6 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_transmission }
 		ai_will_do = { factor = 1.5 }
@@ -115,31 +94,56 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_usa_wet_stowage_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipment_modules = {
 			bicekr_mod_usa_wet_stowage
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_usa_hvss
+			research_cost_coeff = 1
 		}
 		research_cost = 126
 		start_year = 1943
 		folder = {
 			name = trm_armour_usa_folder
-			position = { x = 47 y = 10 }
+			position = { x = 47 y = 8 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_armor armor_tech_armor_construction }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_usa_hvss = {
+		custom_modifier_tooltip = tech_bicekr_sub_usa_hvss_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
+		}
+		enable_equipment_modules = {
+			bicekr_mod_usa_hvss
+		}
+		research_cost = 152
+		start_year = 1944
+		folder = {
+			name = trm_armour_usa_folder
+			position = { x = 47 y = 10 }
+		}
+		categories = { armor_tech armor_tech_component armor_tech_suspension }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_chs_usa_kr_m4a3 = {
 		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m4a3_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipments = {
 			bicekr_chassis_usa_kr_m4a3
 		}
+		on_research_complete = {
+			bicekr_create_htd_usa_kr_m4a3 = yes
+		}
 		path = {
-			leads_to_tech = tech_bicekr_chs_usa_kr_m4a3e8
+			leads_to_tech = tech_bicekr_chs_usa_kr_m18_td
 			research_cost_coeff = 1
 		}
 		research_cost = 105
@@ -151,39 +155,45 @@ technologies = {
 		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
 	}
-	tech_bicekr_chs_usa_kr_m4a3e8 = {
-		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m4a3e8_tooltip
+	tech_bicekr_chs_usa_kr_m18_td = {
+		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m18_td_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipments = {
-			bicekr_chassis_usa_kr_m4a3e8
+			bicekr_chassis_usa_kr_m18_td
+		}
+		on_research_complete = {
+			bicekr_create_htd_usa_kr_m18_td = yes
 		}
 		path = {
-			leads_to_tech = tech_bicekr_chs_usa_kr_m26
+			leads_to_tech = tech_bicekr_chs_usa_kr_m4a3e8
 			research_cost_coeff = 1
 		}
 		research_cost = 127
-		start_year = 1944
+		start_year = 1943
 		folder = {
 			name = trm_armour_usa_folder
 			position = { x = 51 y = 2 }
 		}
-		categories = { armor_tech armor_chassis cat_medium_armor }
+		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components cat_anti_tank }
 		ai_will_do = { factor = 1.8 }
 	}
-	tech_bicekr_chs_usa_kr_m26 = {
-		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m26_tooltip
+	tech_bicekr_chs_usa_kr_m4a3e8 = {
+		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m4a3e8_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipments = {
-			bicekr_chassis_usa_kr_m26
+			bicekr_chassis_usa_kr_m4a3e8
+		}
+		on_research_complete = {
+			bicekr_create_htd_usa_kr_m4a3e8 = yes
 		}
 		path = {
-			leads_to_tech = tech_bicekr_chs_usa_kr_m18_td
+			leads_to_tech = tech_bicekr_chs_usa_kr_m26
 			research_cost_coeff = 1
 		}
 		research_cost = 149
@@ -195,22 +205,25 @@ technologies = {
 		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
 	}
-	tech_bicekr_chs_usa_kr_m18_td = {
-		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m18_td_tooltip
+	tech_bicekr_chs_usa_kr_m26 = {
+		custom_modifier_tooltip = tech_bicekr_chs_usa_kr_m26_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = USA original_tag = CSA original_tag = TEX original_tag = PSA original_tag = NEE }
+			OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }
 		}
 		enable_equipments = {
-			bicekr_chassis_usa_kr_m18_td
+			bicekr_chassis_usa_kr_m26
+		}
+		on_research_complete = {
+			bicekr_create_htd_usa_kr_m26 = yes
 		}
 		research_cost = 171
-		start_year = 1943
+		start_year = 1944
 		folder = {
 			name = trm_armour_usa_folder
 			position = { x = 51 y = 6 }
 		}
-		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components cat_anti_tank }
+		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
 	}
 }

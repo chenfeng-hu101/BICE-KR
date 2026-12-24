@@ -1,4 +1,5 @@
 # BICE-KR Flavor Armor Tree: NFA (National France)
+# Modern KR tags: NFA
 # Placed strictly outside native BICE 12.10.1 trm_armour_fra_folder bounds.
 technologies = {
 	tech_bicekr_sub_nfa_sahara_filter = {
@@ -138,6 +139,9 @@ technologies = {
 		enable_equipments = {
 			bicekr_chassis_nfa_rep_h39
 		}
+		on_research_complete = {
+			bicekr_create_htd_nfa_rep_h39 = yes
+		}
 		path = {
 			leads_to_tech = tech_bicekr_chs_nfa_rep_d2_desert
 			research_cost_coeff = 1
@@ -159,6 +163,9 @@ technologies = {
 		}
 		enable_equipments = {
 			bicekr_chassis_nfa_rep_d2_desert
+		}
+		on_research_complete = {
+			bicekr_create_htd_nfa_rep_d2_desert = yes
 		}
 		path = {
 			leads_to_tech = tech_bicekr_chs_nfa_rep_m4a2
@@ -182,6 +189,9 @@ technologies = {
 		enable_equipments = {
 			bicekr_chassis_nfa_rep_m4a2
 		}
+		on_research_complete = {
+			bicekr_create_htd_nfa_rep_m4a2 = yes
+		}
 		path = {
 			leads_to_tech = tech_bicekr_chs_nfa_rep_arl44_ret
 			research_cost_coeff = 1
@@ -203,6 +213,9 @@ technologies = {
 		}
 		enable_equipments = {
 			bicekr_chassis_nfa_rep_arl44_ret
+		}
+		on_research_complete = {
+			bicekr_create_htd_nfa_rep_arl44_ret = yes
 		}
 		research_cost = 171
 		start_year = 1944

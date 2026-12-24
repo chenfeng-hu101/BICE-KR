@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bice-kr-tools"
+version = "0.3.0"
+description = "Cross-platform build, art, stateless-AI, and static-audit toolchain for BICE-KR (BlackICE 12.10.1 x Kaiserreich 1.5+)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

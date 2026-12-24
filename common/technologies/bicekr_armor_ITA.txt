@@ -1,55 +1,56 @@
 # BICE-KR Flavor Armor Tree: ITA (Italian States)
+# Modern KR tags: ITA, SRI, SIC, VNC, PAP, SRD
 # Placed strictly outside native BICE 12.10.1 trm_armour_ita_folder bounds.
 technologies = {
-	tech_bicekr_sub_ita_spa_diesel = {
-		custom_modifier_tooltip = tech_bicekr_sub_ita_spa_diesel_tooltip
-		force_use_small_tech_layout = yes
-		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
-		}
-		enable_equipment_modules = {
-			bicekr_mod_ita_spa_diesel
-		}
-		path = {
-			leads_to_tech = tech_bicekr_sub_ita_ansaldo_leaf
-			research_cost_coeff = 1
-		}
-		research_cost = 108
-		start_year = 1938
-		folder = {
-			name = trm_armour_ita_folder
-			position = { x = 27 y = 0 }
-		}
-		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_diesel }
-		ai_will_do = { factor = 1.5 }
-	}
 	tech_bicekr_sub_ita_ansaldo_leaf = {
 		custom_modifier_tooltip = tech_bicekr_sub_ita_ansaldo_leaf_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
 		}
 		enable_equipment_modules = {
 			bicekr_mod_ita_ansaldo_leaf
 		}
 		path = {
-			leads_to_tech = tech_bicekr_sub_ita_marenco_radio
+			leads_to_tech = tech_bicekr_sub_ita_spa_diesel
 			research_cost_coeff = 1
 		}
 		research_cost = 94
 		start_year = 1937
 		folder = {
 			name = trm_armour_ita_folder
-			position = { x = 27 y = 2 }
+			position = { x = 27 y = 0 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_suspension }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_ita_spa_diesel = {
+		custom_modifier_tooltip = tech_bicekr_sub_ita_spa_diesel_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+		}
+		enable_equipment_modules = {
+			bicekr_mod_ita_spa_diesel
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_ita_marenco_radio
+			research_cost_coeff = 1
+		}
+		research_cost = 108
+		start_year = 1938
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 27 y = 2 }
+		}
+		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_diesel }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_ita_marenco_radio = {
 		custom_modifier_tooltip = tech_bicekr_sub_ita_marenco_radio_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
 		}
 		enable_equipment_modules = {
 			bicekr_mod_ita_marenco_radio
@@ -71,7 +72,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_ita_semovente_casemate_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
 		}
 		enable_equipment_modules = {
 			bicekr_mod_ita_semovente_casemate
@@ -93,7 +94,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_ita_90_53_aa_adapt_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
 		}
 		enable_equipment_modules = {
 			bicekr_mod_ita_90_53_aa_adapt
@@ -108,14 +109,14 @@ technologies = {
 			name = trm_armour_ita_folder
 			position = { x = 27 y = 8 }
 		}
-		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
+		categories = { armor_tech armor_tech_component cat_anti_tank cat_medium_armor_component }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_ita_p40_welded = {
 		custom_modifier_tooltip = tech_bicekr_sub_ita_p40_welded_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
 		}
 		enable_equipment_modules = {
 			bicekr_mod_ita_p40_welded
@@ -133,13 +134,16 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_m15_42_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
 		}
 		enable_equipments = {
 			bicekr_chassis_ita_kr_m15_42
 		}
+		on_research_complete = {
+			bicekr_create_htd_ita_kr_m15_42 = yes
+		}
 		path = {
-			leads_to_tech = tech_bicekr_chs_ita_kr_p40
+			leads_to_tech = tech_bicekr_chs_ita_kr_semovente_75
 			research_cost_coeff = 1
 		}
 		research_cost = 105
@@ -151,46 +155,27 @@ technologies = {
 		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
 	}
-	tech_bicekr_chs_ita_kr_p40 = {
-		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_p40_tooltip
-		force_use_small_tech_layout = yes
-		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
-		}
-		enable_equipments = {
-			bicekr_chassis_ita_kr_p40
-		}
-		path = {
-			leads_to_tech = tech_bicekr_chs_ita_kr_semovente_75
-			research_cost_coeff = 1
-		}
-		research_cost = 127
-		start_year = 1943
-		folder = {
-			name = trm_armour_ita_folder
-			position = { x = 31 y = 2 }
-		}
-		categories = { armor_tech armor_chassis cat_heavy_armor }
-		ai_will_do = { factor = 1.8 }
-	}
 	tech_bicekr_chs_ita_kr_semovente_75 = {
 		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_semovente_75_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
 		}
 		enable_equipments = {
 			bicekr_chassis_ita_kr_semovente_75
+		}
+		on_research_complete = {
+			bicekr_create_htd_ita_kr_semovente_75 = yes
 		}
 		path = {
 			leads_to_tech = tech_bicekr_chs_ita_kr_semovente_90
 			research_cost_coeff = 1
 		}
-		research_cost = 149
+		research_cost = 127
 		start_year = 1942
 		folder = {
 			name = trm_armour_ita_folder
-			position = { x = 31 y = 4 }
+			position = { x = 31 y = 2 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components }
 		ai_will_do = { factor = 1.8 }
@@ -199,18 +184,46 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_semovente_90_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
 		}
 		enable_equipments = {
 			bicekr_chassis_ita_kr_semovente_90
 		}
-		research_cost = 171
+		on_research_complete = {
+			bicekr_create_htd_ita_kr_semovente_90 = yes
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_ita_kr_p40
+			research_cost_coeff = 1
+		}
+		research_cost = 149
 		start_year = 1942
+		folder = {
+			name = trm_armour_ita_folder
+			position = { x = 31 y = 4 }
+		}
+		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components cat_anti_tank }
+		ai_will_do = { factor = 1.8 }
+	}
+	tech_bicekr_chs_ita_kr_p40 = {
+		custom_modifier_tooltip = tech_bicekr_chs_ita_kr_p40_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+		}
+		enable_equipments = {
+			bicekr_chassis_ita_kr_p40
+		}
+		on_research_complete = {
+			bicekr_create_htd_ita_kr_p40 = yes
+		}
+		research_cost = 171
+		start_year = 1943
 		folder = {
 			name = trm_armour_ita_folder
 			position = { x = 31 y = 6 }
 		}
-		categories = { armor_tech armor_chassis cat_medium_armor cat_spg_components cat_anti_tank }
+		categories = { armor_tech armor_chassis cat_heavy_armor }
 		ai_will_do = { factor = 1.8 }
 	}
 }

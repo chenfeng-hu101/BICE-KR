@@ -1,4 +1,6 @@
-# BICE-KR Startup Design Router (HTD + HSD)
+# BICE-KR Optional Scenario / Debug Preset Router (tech-gated, stateless)
+
+# Normal gameplay creates each HTD & HSD automatically on `on_research_complete`.
 
 bicekr_route_startup_designs = {
 	if = { limit = { bicekr_is_eng = yes } bicekr_init_htd_eng = yes bicekr_init_hsd_eng = yes }

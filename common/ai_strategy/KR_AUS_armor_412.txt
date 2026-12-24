@@ -1,5 +1,0 @@
-kr412_aus_main_armor = {
- enable = { NOT = { kr744_post_war_cutoff_reached = yes } original_tag = AUS is_ai = yes NOT = { has_country_flag = kr684_armour_quota_full } check_variable = { kr381_live_armored < 14 } }
- abort_when_not_enabled = yes
- ai_strategy = { type = role_ratio id = medium_armor value = 7 }
-}

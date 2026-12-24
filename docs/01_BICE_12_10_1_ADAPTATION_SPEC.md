@@ -1,12 +1,14 @@
-# BICE 12.10.1 适配规范（HOI4 1.20.2.0）
+# BICE 12.10.1 适配规范（HOI4 1.20.2.0 × Kaiserreich 1.5+）
 
-## 基线版本
-- 上游基线：`Blackice HOI IV TEST 12.10.1`（创意工坊 `1851181613`，支持 `1.20.2.0`）
-- 历史迁移源：`kr_blackice`（基于 `12.4.0` / `stage773`）
-- 差异清单：[bice_12_4_vs_12_10_1_manifest.json](../adaptation/bice_12_4_vs_12_10_1_manifest.json)（共检出 105 处三方冲突文件）
+## 基线版本与跨平台支持
+- 上游基线：`Blackice HOI IV TEST 12.10.1`（创意工坊 `1851181613`，支持 `1.20.2.0`）× `Kaiserreich 1.5+`
+- 运行平台：**macOS（Apple Silicon / Intel）+ Windows + Linux** 全平台一致构建与运行（`LF` 换行、严格区分大小写路径、无 `.DS_Store` 污染、32-bit `A8R8G8B8` DDS、支持离线快照复现）
+- 差异清单：[bice_12_4_vs_12_10_1_manifest.json](../adaptation/bice_12_4_vs_12_10_1_manifest.json)（105 处三方冲突文件）
 
 ## 关键架构变更
-1. **`research_cost` 天数制**：`12.10.1` 将 `RESEARCH_BASE_DAYS = 100`，所有科技成本改为真实基础天数（例如 `78–215` 天），严禁沿用 `12.4.0` 的 `0.8–1.6` 系数。
-2. **零侵入 Overlay 设计**：本仓库不复制 `00_tank_modules.txt`（909 KB）、`00_ship_modules.txt`（1.4 MB）等巨型原版文件；全部新增模块、科技、底盘、船体均通过独立 `bicekr_*.txt` 文件挂载。
-3. **坦克主炮弹药槽补丁合约**：`12.10.1` 共筛选出 **114 门坦克主炮**（排除 62 门近距支援榴弹炮/突击炮/防空炮/野战炮/反坦克步枪）。`tools/build_integrated_mod.py` 读取 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 自动为其中缺失弹药槽的 **59 门坦克主炮** 幂等注入弹药槽。
-4. **像素级零重叠坐标规划**：所有 `bicekr_*` 科技启用 `force_use_small_tech_layout = yes`（`72×72 px`），并放置在原生文件夹 `max_x + 4` 之外，`dx >= 4`（`280 px`）或 `dy >= 2`（`140 px`）。
+1. **`research_cost` 天数制**：`12.10.1` 将 `RESEARCH_BASE_DAYS = 100`，所有科技成本改为真实基础天数（`78–215` 天）。
+2. **零侵入 Overlay 设计**：本仓库不复制 `00_tank_modules.txt`、`00_ship_modules.txt` 等巨型上游文件；全部新增内容通过独立 `bicekr_*.txt` 挂载。
+3. **坦克主炮弹药槽补丁合约**：纳入 **114 门坦克主炮**（排除 62 门榴弹炮/突击炮/防空炮/反坦克步枪）。`tools/build_integrated_mod.py` 读取 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 自动为缺失弹药槽的 **59 门坦克主炮** 幂等注入弹药槽（支持已有 `allowed_module_categories` 块的无损合并）。
+4. **现代 KR TAG 全统一**：全面采用现代 Kaiserreich TAG（`ENG`/`GBP`、`FRA`、`GER`、`AUS`、`RUS`、`ITA`/`SRI`/`SIC`/`VNC`/`PAP`/`SRD`、`USA`/`WCA`/`APG`/`ACC`/`NEE`、`IMP`/`CAN`、`JAP`、`NFA`），彻底废弃旧版 `CSA`/`TEX`/`PSA`。
+5. **科技驱动预设发放（零开局剧透、零重复创建）**：84 套 HTD/HSD 预设绑定于对应底盘/海军科技的 `on_research_complete`，人类玩家、AI 及美国内战新裂变派系（`WCA`/`APG`/`ACC`/`NEE`）均在解锁科技时精准获取。
+6. **无状态自包含原生触发器 AI**：彻底移除对旧 `kr_blackice` 外部循环旗标/变量的依赖，全部 AI 模板、舰船蓝图、产线与科研策略均使用 HOI4 原生触发器，兼顾 macOS 与 Windows 每日逻辑帧性能。

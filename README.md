@@ -1,8 +1,9 @@
-# BICE-KR (`Blackice HOI IV TEST 12.10.1` × `Kaiserreich`)
+# BICE-KR (`Blackice HOI IV TEST 12.10.1` × `Kaiserreich 1.5+`)
 
-基于 **Blackice HOI IV TEST `12.10.1`（HOI4 `1.20.2.0`）** 适配的 Kaiserreich 特色装甲、全口径基础弹药（APCBC/APHE）、十国特色海军与历史设计（HTD/HSD）叠加模组仓库与规范库。
+基于 **Blackice HOI IV TEST `12.10.1`（HOI4 `1.20.2.0`）** 与 **现代 Kaiserreich `1.5+` TAG 体系** 适配的十国特色装甲、全口径零钨基础弹药（APCBC/APHE）、十国特色海军、科技驱动史实设计（HTD/HSD）及**无状态原生触发器 AI** 叠加模组仓库。
 
-> 说明：本仓库为**干净的 Overlay 源码与规范仓库**，不包含 `BICE 12.10.1`（2.8 GB）或 `kr_blackice`（3.4 GB）的未修改上游大文件。如需本地合成完整可测试模组，请使用 [tools/build_integrated_mod.py](tools/build_integrated_mod.py)。
+> **跨平台与双端优化**：全套工具链与模组产物全面适配 **macOS（Apple Silicon / Intel）+ Windows + Linux**（零 Windows 硬编码路径、内置 BICE `12.10.1` 离线快照支持无工坊复现、全仓强制 `LF`、严格区分大小写路径审计、零 `.DS_Store` 污染、32-bit `A8R8G8B8` 双端兼容 DDS、支持一键部署至 macOS/Windows HOI4 启动器）。
+> 跨平台 Agent 协作规范请见 [AGENTS.md](AGENTS.md)。
 
 ## 主视觉预览
 
@@ -10,49 +11,57 @@
 ![KR 特色装甲谱系蓝图](docs/art/tank_banner.png)
 ![海军舰艇谱系蓝图](docs/art/naval_banner.png)
 
-## 核心内容与静态审核指标
+## 核心内容与静态/语义审核指标
 
 | 指标 | 数量 |
 |---|---:|
-| 扫描并纳入 `BICE 12.10.1` 坦克主炮数 | 114（排除 62 门火炮/榴弹炮/防空炮/反坦克步枪，59 门记录于弹药槽自动补丁清单） |
+| 纳入 `BICE 12.10.1` 坦克主炮数 | 114（排除 62 门榴弹炮/突击炮/防空炮/反坦克步枪，59 门记录于弹药槽自动补丁清单） |
 | 坦克主炮基础弹药模块（APCBC/APCBC-T & APHE/APHE-I，0 钨） | 228 |
-| 新增模块总数（弹药 + 装甲子系统 + 海军模块） | 338 |
-| 新增底盘 / 船体（`equipments`） | 84（44 坦克底盘 + 40 舰艇船体） |
-| 新增科技（`technologies`，含天数制 `research_cost`） | 178（24 弹药 + 60 装甲子系统 + 44 底盘 + 50 海军） |
-| HTD / HSD 史实预设（`create_equipment_variant`） | 84（44 坦克 + 40 舰艇） |
-| 生成 32-bit `A8R8G8B8` `.dds` 贴图 | 302 |
-| 注册 `GFX_*` 精灵（含 `GFX_<tech_id>_medium`） | 480 |
-| 静态审核错误 / 像素级科技卡片重叠 | **0 / 0** |
+| 新增模块总数（弹药 + 分化装甲子系统 + 分化海军模块） | 338（100% 配齐 `GFX_EMI_*` 设计器图标） |
+| 新增底盘 / 船体（`equipments`，100% 由科技解锁） | 84（44 坦克底盘 + 40 舰艇船体） |
+| 新增科技（`technologies`，天数制，0 年代倒挂） | 178（24 弹药 + 60 装甲子系统 + 44 底盘 + 50 海军） |
+| HTD / HSD 史实预设（`on_research_complete` 按科技触发） | 84（44 坦克 + 40 舰艇） |
+| 无状态原生触发器 AI（0 死旗标 / 0 死变量 / 0 废弃 TAG） | 60 师级模板 + 40 舰船蓝图 + 180 科研策略 + 79 产线/配额策略 |
+| 生成 32-bit `A8R8G8B8` `.dds` 贴图 / 注册 `GFX_*` 精灵 | 302 / 818（含 338 条 `GFX_EMI_*`） |
+| 静态与语义审核错误 / 像素级最严宽卡重叠 | **0 / 0** |
 
-覆盖国家 / 多政权路由：`ENG`、`FRA`、`GER`、`AUS`、`RUS`、`ITA`（`ITA/SRI/SIC/VNC`）、`USA`（`USA/CSA/TEX/PSA/NEE`）、`CAN`、`JAP`、`NFA`。
+覆盖现代 **Kaiserreich 1.5+** 国家与多政权路由：`ENG`/`GBP`、`FRA`、`GER`、`AUS`、`RUS`、`ITA`（`ITA/SRI/SIC/VNC/PAP/SRD`）、`USA`（`USA/WCA/APG/ACC/NEE`）、`IMP`/`CAN`、`JAP`、`NFA`。
 
 ## 规范文档索引
-- [01_BICE_12_10_1_ADAPTATION_SPEC.md](docs/01_BICE_12_10_1_ADAPTATION_SPEC.md) — BICE `12.4.0 → 12.10.1` 适配规范与天数制说明
+- [AGENTS.md](AGENTS.md) — 跨平台 Agent 开发规范与 macOS/Windows 优化守则
+- [01_BICE_12_10_1_ADAPTATION_SPEC.md](docs/01_BICE_12_10_1_ADAPTATION_SPEC.md) — BICE `12.4.0 → 12.10.1` 适配与双端支持规范
 - [02_AMMO_SYSTEM_SPEC.md](docs/02_AMMO_SYSTEM_SPEC.md) — 全口径 APCBC / APHE 基础弹药系统规范
 - [03_ARMOR_10NATIONS_SPEC.md](docs/03_ARMOR_10NATIONS_SPEC.md) — 十国特色装甲谱系与 HTD 设计规范
 - [04_NAVAL_10NATIONS_SPEC.md](docs/04_NAVAL_10NATIONS_SPEC.md) — 十国特色海军与 HSD 设计规范
-- [05_PORTING_AND_LOCALIZATION_STANDARDS.md](docs/05_PORTING_AND_LOCALIZATION_STANDARDS.md) — 移植、编码与本地化规范
-- [06_ART_GENERATION_MANIFEST.md](docs/06_ART_GENERATION_MANIFEST.md) — 美术原画与 `.dds` 图标生成清单
-- [07_STATIC_AUDIT_REPORT.md](docs/07_STATIC_AUDIT_REPORT.md) — 静态审核与像素级布局校验报告
-- [08_GLOBAL_SYSTEM_IMPACT_AUDIT.md](docs/08_GLOBAL_SYSTEM_IMPACT_AUDIT.md) — 全局系统联动审查报告（编制 / AI 刷兵 / 装备生产 / 国策加速卡 / MIO）
+- [05_PORTING_AND_LOCALIZATION_STANDARDS.md](docs/05_PORTING_AND_LOCALIZATION_STANDARDS.md) — 移植、跨平台开发与本地化规范
+- [06_ART_GENERATION_MANIFEST.md](docs/06_ART_GENERATION_MANIFEST.md) — 美术原画与 `.dds` / `GFX_EMI_*` 图标清单
+- [07_STATIC_AUDIT_REPORT.md](docs/07_STATIC_AUDIT_REPORT.md) — 跨平台静态与语义审核报告
+- [08_GLOBAL_SYSTEM_IMPACT_AUDIT.md](docs/08_GLOBAL_SYSTEM_IMPACT_AUDIT.md) — 无状态原生触发器 AI 架构报告
 
 早期考据蓝图归档于 `docs/reference/`。
 
-## 常用脚本
+## 跨平台常用命令（macOS / Windows / Linux 通用）
+
 ```bash
-# 重新生成模组数据、搬运优化原有 KR AI 体系与规范文档
-python tools/build_bicekr_content.py
-python tools/port_and_optimize_legacy_ai.py
+# 安装最小依赖（Pillow）
+python3 -m pip install -r requirements.txt
 
-# 重新生成 .dds 贴图与 .gfx 定义
-python tools/generate_art.py
+# 1. 重新生成模组内容与无状态原生触发器 AI（自动检测本机 BICE 12.10.1，缺省自动回退离线快照）
+python3 tools/build_bicekr_content.py
+python3 tools/build_stateless_ai.py
 
-# 运行完整静态审核与像素级科技树重叠校验
-python tools/audit_bice_kr.py
+# 2. 重新生成 .dds 贴图与科技/装备/模块(GFX_EMI_*)精灵定义
+python3 tools/generate_art.py
 
-# 本地合成 BICE 12.10.1 + BICE-KR（并自动注入 59 门缺失坦克主炮弹药槽）
-python tools/build_integrated_mod.py --out "E:/SteamLibrary/mod_projects/BICE-KR_local_test"
+# 3. 运行全量静态 + 语义 + 严格大小写 + 零死旗标 + 像素级最严宽卡重叠校验
+python3 tools/audit_bice_kr.py
+
+# 4. 本地打包并自动安装到当前系统（macOS 或 Windows）的 HOI4 Launcher mod 目录
+python3 tools/build_integrated_mod.py --install-launcher-mod
+
+# 也可手动指定路径（支持环境变量 BICE_DIR / HOI4_MOD_DIR）
+python3 tools/build_integrated_mod.py --bice "/path/to/1851181613" --out "./dist/BICE-KR_local_test"
 ```
 
 ## 校验范围说明
-当前已完成离线全量静态审核（语法、BOM、重复 ID、跨文件引用、HTD/HSD 模块有效性、`.dds` 文件头与尺寸、13 个科技页最严宽卡边界零重叠），**尚未启动 HOI4 实机运行测试**。
+当前已完成跨平台离线全量静态与语义审核（语法、LF、BOM、严格大小写路径、DDS 文件头与 4 倍数对齐、装备科技解锁闭环、年代单调性、槽位合法性、无状态 AI 零死旗标/零死变量、现代 KR TAG 校验、13 个科技页最严宽卡边界零重叠），尚未启动 HOI4 实机运行测试。

@@ -1,13 +1,11 @@
-# 移植与本地化规范
+# 移植、跨平台开发与本地化规范（macOS / Windows / Linux）
 
-1. **命名规范**：所有新增对象使用 `bicekr_` 前缀（科技 `tech_bicekr_*`、模块 `bicekr_mod_*`/`bicekr_nmod_*`/`bicekr_ammo_*`、底盘 `bicekr_chassis_*`、舰船 `bicekr_ship_*`、图标 `GFX_bicekr_*`）。
-2. **编码规范**：`.txt`/`.gfx`/`.gui` 使用 UTF-8（无 BOM）；`.yml` 必须使用 **UTF-8 with BOM**。
-3. **贴图规范**：所有 `.dds` 使用 32-bit 非压缩 `A8R8G8B8` 格式写入，确保与 HOI4 `1.20.2.0` 渲染器 100% 兼容且无压缩色带伪影。
-4. **静态审核标准**：每次提交前必须运行 `python tools/audit_bice_kr.py`，达到：
-   - 大括号失衡 = `0`
-   - `.yml` 缺 BOM = `0`
-   - 重复 ID = `0`
-   - 失效引用 / 跨 folder `leads_to_tech` = `0`
-   - 缺失 `GFX_*` 或 `.dds` = `0`
-   - 像素级科技卡片重叠（含与原生 `BICE 12.10.1` 对比）= `0`
-5. **本地集成测试**：运行 `python tools/build_integrated_mod.py --out <目标目录>` 可在本地将 `1851181613` + `BICE-KR` 合成完整可启动模组，同时自动打入火炮弹药槽补丁。
+1. **命名规范**：所有新增对象使用 `bicekr_` 前缀（科技 `tech_bicekr_*`、模块 `bicekr_mod_*`/`bicekr_nmod_*`/`bicekr_ammo_*`、底盘 `bicekr_chassis_*`、舰船 `bicekr_ship_*`、图标 `GFX_bicekr_*` / `GFX_EMI_bicekr_*`）。
+2. **跨平台编码与换行规范**：
+   - `.txt`/`.gfx`/`.gui`/`.mod`/`.py`/`.md`/`.json`：UTF-8（无 BOM）+ `LF`。
+   - `localisation/**/*.yml`：**UTF-8 with BOM** + `LF`。
+   - 严禁出现 Windows 反斜杠 `\` 路径、`.DS_Store`、`._*` 或 `Thumbs.db`。
+3. **严格大小写一致（macOS APFS / Linux 兼容）**：`.gfx` 中所有 `texturefile` 及脚本中 `icon` 引用必须与磁盘真实大小写 100% 匹配，由 `tools/audit_bice_kr.py` 跨平台强校验。
+4. **贴图规范（macOS Metal/OpenGL & Windows DirectX 双端兼容）**：所有 `.dds` 使用 32-bit 非压缩 `A8R8G8B8` 标准 128 字节头（尺寸为 4 的倍数），并为全部新模块注册设计器 `GFX_EMI_*` 图标。
+5. **无状态自包含 AI 与零死旗标门禁**：`tools/audit_bice_kr.py` 强制校验 0 未写入自定义旗标、0 未赋值自定义变量、0 科技年代倒挂、0 未解锁装备、0 巡洋舰战列舰槽位错配、0 像素级卡片重叠。
+6. **双端一键部署**：运行 `python3 tools/build_integrated_mod.py --install-launcher-mod` 自动适配 macOS (`~/Documents/Paradox Interactive/Hearts of Iron IV/mod`) 或 Windows (`%USERPROFILE%/Documents/Paradox Interactive/Hearts of Iron IV/mod`) 并生成前斜杠 `.mod` 描述符。

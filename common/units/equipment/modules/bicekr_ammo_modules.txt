@@ -1,5 +1,5 @@
 # BICE-KR Basic Ammunition Modules (APCBC / APHE, 0 tungsten)
-# Covers every main tank gun in BICE 12.10.1 across all nations + KR lines.
+# Covers all 114 direct-fire tank main guns in BICE 12.10.1.
 equipment_modules = {
 	bicekr_ammo_apcbc_ac_ger_20_kwk30 = { # 20mm APCBC (0 Tungsten)
 		category = trm_ammo_ac_ger_20_kwk30

@@ -1,6 +1,0 @@
-# Start preparations when hostilities actually exist.
-kr567_european_war_active = {
- GER = { exists = yes has_capitulated = no OR = {
-  has_war_with = FRA has_war_with = ENG has_war_with = GBP has_war_with = RUS
- } }
-}

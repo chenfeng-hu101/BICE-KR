@@ -1,30 +1,37 @@
 # -*- coding: utf-8 -*-
 """
-BICE-KR Art & Icon Generator
-- Copies the 3 generated hero showcase illustrations into docs/art/ (.jpg + .png)
-- Crops/composites per-nation tinted HOI4 icons with PIL 11.1.0
-- Encodes pure-Python uncompressed 32-bit A8R8G8B8 .dds files (128-byte DDS header)
-- Emits interface/bicekr_tech_icons.gfx & interface/bicekr_equipment_icons.gfx
-  (including automatic GFX_<tech_id>_medium aliases so every tech card displays properly)
+BICE-KR Cross-Platform Art & Icon Generator (macOS / Windows / Linux)
+
+- Reads hero showcase artwork directly from repo `docs/art/*.png` (no external machine paths!)
+- Crops/composites per-nation tinted HOI4 icons using Pillow
+- Encodes pure-Python uncompressed 32-bit A8R8G8B8 .dds files (128-byte header, multiple-of-4 dims,
+  compatible with both macOS OpenGL/Metal and Windows DirectX HOI4 1.20.2.0 renderers)
+- Supports headless / offline agents via `--gfx-only` (or automatic fallback when Pillow is not
+  installed and all manifest `.dds` textures already exist on disk)
+- Emits:
+  - interface/bicekr_tech_icons.gfx (incl. GFX_<tech_id>_medium auto-bindings)
+  - interface/bicekr_equipment_icons.gfx (84 chassis/ship equipment sprites)
+  - interface/bicekr_module_icons.gfx (338 GFX_EMI_<module_id> designer icons, reusing DDS assets for low VRAM)
 - Writes docs/06_ART_GENERATION_MANIFEST.md
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import re
-import shutil
 import struct
+import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageEnhance, ImageOps
 
-OUT = Path(r"E:\SteamLibrary\mod_projects\BICE-KR")
-ART_DIR = OUT / "docs" / "art"
-MANIFEST_PATH = OUT / "adaptation" / "bicekr_art_manifest.json"
+from env_paths import get_repo_root, read_text_safe, write_txt_lf
 
-HERO_SRCS = {
-    "ammo_cutaway": Path(r"C:\Users\admin\.gemini\antigravity\brain\186c56bb-8b92-4309-9a17-2c9d81a6a4f2\wwii_tank_ammo_cutaway_1798055176441.jpg"),
-    "tank_banner": Path(r"C:\Users\admin\.gemini\antigravity\brain\186c56bb-8b92-4309-9a17-2c9d81a6a4f2\hoi4_kr_tank_tech_banner_1798055183393.jpg"),
-    "naval_banner": Path(r"C:\Users\admin\.gemini\antigravity\brain\186c56bb-8b92-4309-9a17-2c9d81a6a4f2\hoi4_naval_tech_banner_1798055180109.jpg"),
-}
+try:
+    from PIL import Image, ImageDraw, ImageEnhance, ImageOps
+    HAS_PILLOW = True
+except ImportError:
+    Image = ImageDraw = ImageEnhance = ImageOps = None  # type: ignore[assignment]
+    HAS_PILLOW = False
 
 NATION_COLORS = {
     "ENG": (195, 58, 52),
@@ -35,6 +42,7 @@ NATION_COLORS = {
     "ITA": (92, 162, 108),
     "USA": (72, 118, 172),
     "CAN": (184, 72, 64),
+    "IMP": (184, 72, 64),
     "JAP": (198, 134, 62),
     "NFA": (122, 146, 186),
     "GEN": (140, 140, 140),
@@ -44,24 +52,21 @@ NATION_COLORS = {
 }
 
 
-def save_dds_a8r8g8b8(img: Image.Image, path: Path):
-    """Write a standard uncompressed 32-bit A8R8G8B8 DDS texture (128-byte header)."""
+def save_dds_a8r8g8b8(img, path: Path) -> None:
+    """Write a standard uncompressed 32-bit A8R8G8B8 DDS texture (128-byte header, Mac & Win safe)."""
     rgba = img.convert("RGBA")
     w, h = rgba.size
-    # Convert RGBA -> BGRA bytes for A8R8G8B8 little-endian memory order
+    assert w % 4 == 0 and h % 4 == 0, f"DDS dimensions must be multiple of 4 for GPU compatibility: {w}x{h}"
     r, g, b, a = rgba.split()
     bgra = Image.merge("RGBA", (b, g, r, a)).tobytes()
 
-    # DDS_HEADER (124 bytes) preceded by magic b'DDS ' (4 bytes)
     dwSize = 124
-    # DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PITCH | DDSD_PIXELFORMAT
-    dwFlags = 0x1 | 0x2 | 0x4 | 0x8 | 0x1000
+    dwFlags = 0x1 | 0x2 | 0x4 | 0x8 | 0x1000  # CAPS | HEIGHT | WIDTH | PITCH | PIXELFORMAT
     dwPitchOrLinearSize = w * 4
     dwDepth = 0
     dwMipMapCount = 0
     reserved1 = (0,) * 11
 
-    # DDS_PIXELFORMAT (32 bytes)
     pf_size = 32
     pf_flags = 0x41  # DDPF_ALPHAPIXELS | DDPF_RGB
     pf_fourcc = b"\x00\x00\x00\x00"
@@ -104,12 +109,22 @@ def save_dds_a8r8g8b8(img: Image.Image, path: Path):
     path.write_bytes(header + bgra)
 
 
-def norm_crop(img: Image.Image, fx0, fy0, fx1, fy1) -> Image.Image:
+def verify_existing_dds(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    hdr = path.read_bytes()[:20]
+    if len(hdr) < 20 or hdr[:4] != b"DDS ":
+        return False
+    h, w = struct.unpack_from("<II", hdr, 12)
+    return w > 0 and h > 0 and (w % 4 == 0) and (h % 4 == 0)
+
+
+def norm_crop(img, fx0: float, fy0: float, fx1: float, fy1: float):
     w, h = img.size
     return img.crop((int(w * fx0), int(h * fy0), int(w * fx1), int(h * fy1)))
 
 
-def tint_and_frame(base: Image.Image, size: tuple, accent: tuple, tag: str, label: str = "", pad_bg=None) -> Image.Image:
+def tint_and_frame(base, size: tuple[int, int], accent: tuple[int, int, int], tag: str, label: str = "", pad_bg=None):
     tw, th = size
     bar_h = 13 if label else 0
     inner_h = th - bar_h
@@ -128,17 +143,15 @@ def tint_and_frame(base: Image.Image, size: tuple, accent: tuple, tag: str, labe
         d.rectangle([0, th - bar_h, tw, th], fill=(accent[0] // 2, accent[1] // 2, accent[2] // 2, 225))
         d.text((5, th - bar_h + 1), label[:8], fill=(246, 246, 242, 255))
     d.rectangle([0, 0, tw - 1, th - 1], outline=(*accent, 235), width=1)
-    # Corner pip for quick nation readability
     d.rectangle([1, 1, 22, 12], fill=(accent[0], accent[1], accent[2], 225))
     d.text((3, 1), tag[:3], fill=(248, 248, 248, 255))
     return Image.alpha_composite(im.convert("RGBA"), overlay)
 
 
-def draw_subsystem_icon(size: tuple, kind: str, accent: tuple, tag: str) -> Image.Image:
+def draw_subsystem_icon(size: tuple[int, int], kind: str, accent: tuple[int, int, int], tag: str):
     tw, th = size
     im = Image.new("RGBA", (tw, th), (24, 30, 38, 255))
     d = ImageDraw.Draw(im)
-    # Blueprint grid
     for x in range(0, tw, 12):
         d.line([(x, 0), (x, th)], fill=(38, 52, 68, 255), width=1)
     for y in range(0, th, 12):
@@ -148,7 +161,7 @@ def draw_subsystem_icon(size: tuple, kind: str, accent: tuple, tag: str) -> Imag
     col = (210, 224, 240, 255)
     acc = (*accent, 255)
 
-    if "radio" in kind:
+    if "radio" in kind or "radar" in kind:
         d.rectangle([cx - 18, cy - 10, cx + 18, cy + 12], outline=col, width=2, fill=(38, 48, 60, 255))
         d.ellipse([cx - 12, cy - 4, cx - 2, cy + 6], outline=acc, width=2)
         d.rectangle([cx + 3, cy - 4, cx + 13, cy + 6], outline=col, width=1)
@@ -159,12 +172,12 @@ def draw_subsystem_icon(size: tuple, kind: str, accent: tuple, tag: str) -> Imag
         for dx in (-12, 0, 12):
             d.rectangle([cx + dx - 4, cy - 16, cx + dx + 4, cy - 10], outline=acc, width=2)
             d.ellipse([cx + dx - 3, cy - 2, cx + dx + 3, cy + 4], outline=col, width=1)
-    elif "gyro" in kind or "optics" in kind:
+    elif "gyro" in kind or "optics" in kind or "aa_fc" in kind or "sonar" in kind:
         d.ellipse([cx - 18, cy - 18, cx + 18, cy + 18], outline=col, width=2)
         d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], outline=acc, width=2)
         d.line([(cx - 24, cy), (cx + 24, cy)], fill=acc, width=1)
         d.line([(cx, cy - 22), (cx, cy + 22)], fill=acc, width=1)
-    elif "autoloader" in kind:
+    elif "autoloader" in kind or "gun_upgrade" in kind:
         d.rectangle([cx - 22, cy - 8, cx + 6, cy + 8], outline=col, width=2, fill=(44, 50, 58, 255))
         d.rectangle([cx + 6, cy - 3, cx + 28, cy + 3], outline=col, width=2, fill=acc)
         for dy in (-4, 0, 4):
@@ -174,8 +187,11 @@ def draw_subsystem_icon(size: tuple, kind: str, accent: tuple, tag: str) -> Imag
             d.ellipse([cx + dx - 7, cy - 2, cx + dx + 7, cy + 12], outline=col, width=2)
         d.line([(cx - 22, cy + 5), (cx + 22, cy + 5)], fill=acc, width=3)
         d.line([(cx - 18, cy - 10), (cx + 18, cy - 10)], fill=col, width=2)
+    elif "amphibious" in kind:
+        d.polygon([(cx - 24, cy + 4), (cx + 24, cy + 4), (cx + 18, cy + 12), (cx - 18, cy + 12)], outline=col, fill=(38, 66, 94, 255))
+        d.rectangle([cx - 14, cy - 8, cx + 14, cy + 4], outline=col, width=2, fill=(48, 58, 68, 255))
+        d.line([(cx - 28, cy + 14), (cx + 28, cy + 14)], fill=acc, width=2)
     elif "submarine" in kind:
-        # Crisp submarine blueprint silhouette
         d.rectangle([0, 0, tw, th], fill=(22, 46, 74, 255))
         for x in range(0, tw, 12):
             d.line([(x, 0), (x, th)], fill=(34, 66, 102, 255), width=1)
@@ -192,7 +208,6 @@ def draw_subsystem_icon(size: tuple, kind: str, accent: tuple, tag: str) -> Imag
         d.line([(cx + 6, cy - 8), (cx + 20, cy - 12)], fill=acc, width=2)
         d.line([(cx - 2, cy - 14), (cx - 2, cy - 24)], fill=col, width=1)
     else:
-        # Sloped armor / universal MBT / metallurgy
         d.polygon([(cx - 20, cy + 12), (cx + 22, cy + 12), (cx + 10, cy - 12), (cx - 10, cy - 12)], outline=col, fill=(48, 56, 66, 255))
         d.line([(cx - 10, cy - 12), (cx + 22, cy + 12)], fill=acc, width=2)
         d.line([(cx - 24, cy + 12), (cx + 24, cy + 12)], fill=col, width=2)
@@ -205,86 +220,128 @@ def draw_subsystem_icon(size: tuple, kind: str, accent: tuple, tag: str) -> Imag
     return im
 
 
-def main():
-    ART_DIR.mkdir(parents=True, exist_ok=True)
-    heroes = {}
-    for key, src in HERO_SRCS.items():
-        if not src.exists():
-            raise FileNotFoundError(f"Missing hero artwork: {src}")
-        dst_jpg = ART_DIR / f"{key}.jpg"
-        dst_png = ART_DIR / f"{key}.png"
-        shutil.copy2(src, dst_jpg)
-        im = Image.open(src).convert("RGB")
-        im.save(dst_png, format="PNG")
-        heroes[key] = im
-        print(f"Copied hero art: {key} ({im.size[0]}x{im.size[1]})")
+def load_hero_image(art_dir: Path, key: str):
+    for ext in (".png", ".jpg", ".jpeg"):
+        p = art_dir / f"{key}{ext}"
+        if p.is_file():
+            return Image.open(p).convert("RGB")
+    raise FileNotFoundError(f"Missing hero artwork in {art_dir}: expected {key}.png or {key}.jpg")
 
-    # Prepared crop regions from the 3 verified hero illustrations (visually aligned!)
-    ammo_crops = {
-        "ammo_apcbc": norm_crop(heroes["ammo_cutaway"], 0.06, 0.05, 0.34, 0.94),
-        "ammo_aphe": norm_crop(heroes["ammo_cutaway"], 0.36, 0.07, 0.64, 0.94),
-        "ammo_apit": norm_crop(heroes["ammo_cutaway"], 0.67, 0.21, 0.92, 0.94),
-    }
-    tank_crops = {
-        "tank_ger_heavy": norm_crop(heroes["tank_banner"], 0.02, 0.39, 0.26, 0.63),
-        "tank_cast_med": norm_crop(heroes["tank_banner"], 0.22, 0.39, 0.42, 0.63),
-        "tank_cruiser_inf": norm_crop(heroes["tank_banner"], 0.41, 0.39, 0.61, 0.63),
-        "tank_rus_sloped": norm_crop(heroes["tank_banner"], 0.60, 0.39, 0.82, 0.63),
-        "tank_aus_mtn": norm_crop(heroes["tank_banner"], 0.80, 0.39, 0.98, 0.63),
-        "tank_ita_std": norm_crop(heroes["tank_banner"], 0.23, 0.39, 0.42, 0.63),
-        "tank_usa_mass": norm_crop(heroes["tank_banner"], 0.41, 0.39, 0.60, 0.63),
-        "tank_can_entente": norm_crop(heroes["tank_banner"], 0.41, 0.39, 0.61, 0.63),
-        "tank_jap_island": norm_crop(heroes["tank_banner"], 0.79, 0.39, 0.97, 0.63),
-        "tank_nfa_sahara": norm_crop(heroes["tank_banner"], 0.22, 0.39, 0.41, 0.63),
-    }
-    ship_crops = {
-        "ship_DD": norm_crop(heroes["naval_banner"], 0.25, 0.09, 0.50, 0.24),
-        "ship_DE": norm_crop(heroes["naval_banner"], 0.03, 0.09, 0.25, 0.24),
-        "ship_BB": norm_crop(heroes["naval_banner"], 0.03, 0.72, 0.50, 0.92),
-        "ship_BB_alt": norm_crop(heroes["naval_banner"], 0.50, 0.72, 0.97, 0.92),
-        "ship_CV": norm_crop(heroes["naval_banner"], 0.02, 0.49, 0.47, 0.69),
-        "ship_CVL": norm_crop(heroes["naval_banner"], 0.02, 0.49, 0.47, 0.69),
-        "ship_CA": norm_crop(heroes["naval_banner"], 0.55, 0.26, 0.93, 0.47),
-        "ship_CL": norm_crop(heroes["naval_banner"], 0.47, 0.49, 0.72, 0.69),
-    }
 
-    with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
-        manifest = json.load(f)
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--gfx-only",
+        action="store_true",
+        help="Skip DDS pixel regeneration and only emit .gfx sprite files + art manifest (no Pillow needed).",
+    )
+    parser.add_argument(
+        "--rebuild-dds",
+        action="store_true",
+        help="Force DDS regeneration from docs/art/*.png (requires Pillow).",
+    )
+    args = parser.parse_args()
+
+    root = get_repo_root()
+    art_dir = root / "docs" / "art"
+    manifest_path = root / "adaptation" / "bicekr_art_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    render_dds = not args.gfx_only
+    if args.rebuild_dds and not HAS_PILLOW:
+        print("[ERROR] --rebuild-dds requires Pillow (`pip install pillow`).", file=sys.stderr)
+        return 1
+
+    if render_dds and not HAS_PILLOW:
+        missing = [it["file"].replace("\\", "/") for it in manifest if not verify_existing_dds(root / it["file"].replace("\\", "/"))]
+        if not missing:
+            print(
+                f"[INFO] Pillow not installed; all {len(manifest)} committed .dds textures already exist and pass "
+                "32-bit/mod-4 header checks. Falling back to --gfx-only mode."
+            )
+            render_dds = False
+        else:
+            print(
+                f"[ERROR] Pillow is required to generate {len(missing)} missing .dds file(s), e.g. {missing[0]}. "
+                "Install with `pip install pillow` or `uv run --with pillow python tools/generate_art.py`.",
+                file=sys.stderr,
+            )
+            return 1
+
+    ammo_crops = tank_crops = ship_crops = {}
+    if render_dds:
+        heroes = {}
+        for key in ("ammo_cutaway", "tank_banner", "naval_banner"):
+            heroes[key] = load_hero_image(art_dir, key)
+            print(f"Loaded repo hero art: docs/art/{key}.png ({heroes[key].size[0]}x{heroes[key].size[1]})")
+
+        ammo_crops = {
+            "ammo_apcbc": norm_crop(heroes["ammo_cutaway"], 0.06, 0.05, 0.34, 0.94),
+            "ammo_aphe": norm_crop(heroes["ammo_cutaway"], 0.36, 0.07, 0.64, 0.94),
+            "ammo_apit": norm_crop(heroes["ammo_cutaway"], 0.67, 0.21, 0.92, 0.94),
+        }
+        tank_crops = {
+            "tank_ger_heavy": norm_crop(heroes["tank_banner"], 0.02, 0.39, 0.26, 0.63),
+            "tank_cast_med": norm_crop(heroes["tank_banner"], 0.22, 0.39, 0.42, 0.63),
+            "tank_cruiser_inf": norm_crop(heroes["tank_banner"], 0.41, 0.39, 0.61, 0.63),
+            "tank_rus_sloped": norm_crop(heroes["tank_banner"], 0.60, 0.39, 0.82, 0.63),
+            "tank_aus_mtn": norm_crop(heroes["tank_banner"], 0.80, 0.39, 0.98, 0.63),
+            "tank_ita_std": norm_crop(heroes["tank_banner"], 0.23, 0.39, 0.42, 0.63),
+            "tank_usa_mass": norm_crop(heroes["tank_banner"], 0.41, 0.39, 0.60, 0.63),
+            "tank_can_entente": norm_crop(heroes["tank_banner"], 0.41, 0.39, 0.61, 0.63),
+            "tank_jap_island": norm_crop(heroes["tank_banner"], 0.79, 0.39, 0.97, 0.63),
+            "tank_nfa_sahara": norm_crop(heroes["tank_banner"], 0.22, 0.39, 0.41, 0.63),
+        }
+        ship_crops = {
+            "ship_DD": norm_crop(heroes["naval_banner"], 0.25, 0.09, 0.50, 0.24),
+            "ship_DE": norm_crop(heroes["naval_banner"], 0.03, 0.09, 0.25, 0.24),
+            "ship_BB": norm_crop(heroes["naval_banner"], 0.03, 0.72, 0.50, 0.92),
+            "ship_BB_alt": norm_crop(heroes["naval_banner"], 0.50, 0.72, 0.97, 0.92),
+            "ship_CV": norm_crop(heroes["naval_banner"], 0.02, 0.49, 0.47, 0.69),
+            "ship_CVL": norm_crop(heroes["naval_banner"], 0.02, 0.49, 0.47, 0.69),
+            "ship_CA": norm_crop(heroes["naval_banner"], 0.55, 0.26, 0.93, 0.47),
+            "ship_CL": norm_crop(heroes["naval_banner"], 0.47, 0.49, 0.72, 0.69),
+        }
 
     tech_gfx = ["spriteTypes = {"]
     eq_gfx = ["spriteTypes = {"]
-    seen_tech_sprites = set()
-    seen_eq_sprites = set()
+    mod_gfx = ["spriteTypes = {"]
+    seen_tech_sprites: set[str] = set()
+    seen_eq_sprites: set[str] = set()
+    seen_mod_sprites: set[str] = set()
     dds_count = 0
 
     for item in manifest:
         sprite = item["sprite"]
-        rel = item["file"]
+        rel = item["file"].replace("\\", "/")
         kind = item["kind"]
         nat = item["nation"]
         accent = NATION_COLORS.get(nat, (130, 140, 150))
-        dst = OUT / rel
+        dst = root / rel
         is_eq = rel.startswith("gfx/interface/equipment/")
         sz = (160, 64) if is_eq else (96, 64)
 
-        if kind in ammo_crops:
-            lbl = "APCBC" if kind == "ammo_apcbc" else "APHE"
-            img = tint_and_frame(ammo_crops[kind], sz, accent, nat, lbl, pad_bg=(34, 38, 34))
-        elif kind in tank_crops:
-            img = tint_and_frame(tank_crops[kind], sz, accent, nat)
-        elif kind == "ship_SS":
-            img = draw_subsystem_icon(sz, "submarine", accent, nat)
-            d = ImageDraw.Draw(img)
-            d.rectangle([0, sz[1] - 13, sz[0], sz[1]], fill=(accent[0] // 2, accent[1] // 2, accent[2] // 2, 225))
-            d.text((5, sz[1] - 12), "SS", fill=(246, 246, 242, 255))
-        elif kind in ship_crops:
-            lbl = kind.replace("ship_", "")
-            src_crop = ship_crops["ship_BB_alt"] if (kind == "ship_BB" and nat in ("GER", "FRA", "ENG", "USA")) else ship_crops[kind]
-            img = tint_and_frame(src_crop, sz, accent, nat, lbl)
+        if render_dds:
+            if kind in ammo_crops:
+                lbl = "APCBC" if kind == "ammo_apcbc" else "APHE"
+                img = tint_and_frame(ammo_crops[kind], sz, accent, nat, lbl, pad_bg=(34, 38, 34))
+            elif kind in tank_crops:
+                img = tint_and_frame(tank_crops[kind], sz, accent, nat)
+            elif kind == "ship_SS":
+                img = draw_subsystem_icon(sz, "submarine", accent, nat)
+                d = ImageDraw.Draw(img)
+                d.rectangle([0, sz[1] - 13, sz[0], sz[1]], fill=(accent[0] // 2, accent[1] // 2, accent[2] // 2, 225))
+                d.text((5, sz[1] - 12), "SS", fill=(246, 246, 242, 255))
+            elif kind in ship_crops:
+                lbl = kind.replace("ship_", "")
+                src_crop = ship_crops["ship_BB_alt"] if (kind == "ship_BB" and nat in ("GER", "FRA", "ENG", "USA")) else ship_crops[kind]
+                img = tint_and_frame(src_crop, sz, accent, nat, lbl)
+            else:
+                img = draw_subsystem_icon(sz, kind, accent, nat)
+            save_dds_a8r8g8b8(img, dst)
         else:
-            img = draw_subsystem_icon(sz, kind, accent, nat)
-
-        save_dds_a8r8g8b8(img, dst)
+            if not verify_existing_dds(dst):
+                raise FileNotFoundError(f"Missing or invalid DDS texture in --gfx-only mode: {rel}")
         dds_count += 1
 
         if is_eq:
@@ -297,16 +354,14 @@ def main():
                 seen_tech_sprites.add(sprite)
 
     # Auto-register GFX_<tech_id>_medium for EVERY tech in common/technologies/bicekr_*.txt
-    # pointing to its matching generated .dds texture
     alias_count = 0
-    for tp in sorted((OUT / "common" / "technologies").glob("bicekr_*.txt")):
-        txt = tp.read_text(encoding="utf-8")
+    for tp in sorted((root / "common/technologies").glob("bicekr_*.txt")):
+        txt = read_text_safe(tp)
         for m in re.finditer(r"^\t(tech_bicekr_[a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M):
             tid = m.group(1)
             medium = f"GFX_{tid}_medium"
             if medium in seen_tech_sprites:
                 continue
-            # Match file path
             if tid.startswith("tech_bicekr_ammo_"):
                 rest = tid.replace("tech_bicekr_ammo_", "")
                 nat = rest.split("_")[0]
@@ -323,34 +378,68 @@ def main():
                 rel = f"gfx/interface/technologies/bicekr_nav_{nid}.dds"
             else:
                 continue
-            if not (OUT / rel).exists():
+            if not (root / rel).is_file():
                 raise FileNotFoundError(f"Expected texture missing for {tid}: {rel}")
             tech_gfx.append(f'\tSpriteType = {{\n\t\tname = "{medium}"\n\t\ttexturefile = "{rel}"\n\t}}')
             seen_tech_sprites.add(medium)
             alias_count += 1
 
+    # Register GFX_EMI_<module_id> designer icons for EVERY BICE-KR module (reusing existing DDS for low VRAM!)
+    for mp in sorted((root / "common/units/equipment/modules").glob("bicekr_*.txt")):
+        txt = read_text_safe(mp)
+        for m in re.finditer(r"^\t(bicekr_[a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M):
+            mid = m.group(1)
+            emi = f"GFX_EMI_{mid}"
+            if emi in seen_mod_sprites:
+                continue
+            if mid.startswith("bicekr_ammo_"):
+                sh = "apcbc" if mid.startswith("bicekr_ammo_apcbc_") else "aphe"
+                m_nat = re.match(r"bicekr_ammo_(?:apcbc|aphe)_(?:aa_)?(?:ac|c)_([a-z]+)_", mid)
+                nat = m_nat.group(1) if m_nat else "gen"
+                cand = f"gfx/interface/technologies/bicekr_ammo_{nat}_{sh}.dds"
+                rel = cand if (root / cand).is_file() else f"gfx/interface/technologies/bicekr_ammo_gen_{sh}.dds"
+            elif mid.startswith("bicekr_mod_"):
+                sid = mid.replace("bicekr_mod_", "", 1)
+                rel = f"gfx/interface/technologies/bicekr_sub_{sid}.dds"
+            elif mid.startswith("bicekr_nmod_"):
+                nid = mid.replace("bicekr_nmod_", "", 1)
+                rel = f"gfx/interface/technologies/bicekr_nav_{nid}.dds"
+            else:
+                continue
+            if not (root / rel).is_file():
+                raise FileNotFoundError(f"Expected module icon texture missing for {mid}: {rel}")
+            mod_gfx.append(f'\tSpriteType = {{\n\t\tname = "{emi}"\n\t\ttexturefile = "{rel}"\n\t}}')
+            seen_mod_sprites.add(emi)
+
     tech_gfx.append("}\n")
     eq_gfx.append("}\n")
-    (OUT / "interface").mkdir(parents=True, exist_ok=True)
-    (OUT / "interface" / "bicekr_tech_icons.gfx").write_text("\n".join(tech_gfx), encoding="utf-8")
-    (OUT / "interface" / "bicekr_equipment_icons.gfx").write_text("\n".join(eq_gfx), encoding="utf-8")
+    mod_gfx.append("}\n")
+    write_txt_lf(root / "interface/bicekr_tech_icons.gfx", "\n".join(tech_gfx))
+    write_txt_lf(root / "interface/bicekr_equipment_icons.gfx", "\n".join(eq_gfx))
+    write_txt_lf(root / "interface/bicekr_module_icons.gfx", "\n".join(mod_gfx))
 
-    # Manifest doc
-    doc = f"""# BICE-KR 美术与图标生成清单
+    doc = f"""# BICE-KR 美术与图标生成清单（macOS & Windows 双端兼容）
 
-## 主视觉原画（已保存至 `docs/art/`）
-- [ammo_cutaway.jpg](art/ammo_cutaway.jpg) / [ammo_cutaway.png](art/ammo_cutaway.png) — APCBC / APHE / API-T 炮弹剖面
-- [tank_banner.jpg](art/tank_banner.jpg) / [tank_banner.png](art/tank_banner.png) — 五系坦克侧视蓝图横幅
-- [naval_banner.jpg](art/naval_banner.jpg) / [naval_banner.png](art/naval_banner.png) — 海军主力舰与驱逐/潜艇蓝图横幅
+## 主视觉原画（仓内自包含 `docs/art/`）
+- [ammo_cutaway.png](art/ammo_cutaway.png) — APCBC / APHE / API-T 炮弹剖面
+- [tank_banner.png](art/tank_banner.png) — 五系坦克侧视蓝图横幅
+- [naval_banner.png](art/naval_banner.png) — 海军主力舰与驱逐/潜艇蓝图横幅
 
 ## 生成统计
-- 生成 `.dds` 贴图文件：**{dds_count}** 个（全部为 32-bit 非压缩 `A8R8G8B8` 标准 DDS 头 `128 + W×H×4` 字节）
+- 校验 / 生成 `.dds` 贴图文件：**{dds_count}** 个（32-bit 非压缩 `A8R8G8B8`，128 字节头，尺寸均为 4 的倍数，macOS Metal/OpenGL 与 Windows DirectX 双端兼容）
 - 科技图标定义（`interface/bicekr_tech_icons.gfx`）：**{len(seen_tech_sprites)}** 条（含 **{alias_count}** 条 `GFX_<tech_id>_medium` 自动绑定）
 - 装备图标定义（`interface/bicekr_equipment_icons.gfx`）：**{len(seen_eq_sprites)}** 条
+- 设计器模块图标定义（`interface/bicekr_module_icons.gfx`）：**{len(seen_mod_sprites)}** 条（全覆盖 338 个 `GFX_EMI_*` 模块图标并复用 `.dds` 零额外显存开销）
 """
-    (OUT / "docs" / "06_ART_GENERATION_MANIFEST.md").write_text(doc, encoding="utf-8")
-    print(f"Generated {dds_count} DDS textures, {len(seen_tech_sprites)} tech sprites ({alias_count} medium aliases), {len(seen_eq_sprites)} equipment sprites.")
+    write_txt_lf(root / "docs/06_ART_GENERATION_MANIFEST.md", doc)
+    mode_lbl = "rendered" if render_dds else "verified existing"
+    print(
+        f"Art pipeline complete ({mode_lbl} {dds_count} DDS textures): "
+        f"{len(seen_tech_sprites)} tech sprites ({alias_count} medium aliases), "
+        f"{len(seen_eq_sprites)} equipment sprites, {len(seen_mod_sprites)} GFX_EMI_* module sprites."
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

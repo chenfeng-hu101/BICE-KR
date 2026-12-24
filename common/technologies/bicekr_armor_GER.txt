@@ -1,4 +1,5 @@
 # BICE-KR Flavor Armor Tree: GER (German Empire)
+# Modern KR tags: GER
 # Placed strictly outside native BICE 12.10.1 trm_armour_ger_folder bounds.
 technologies = {
 	tech_bicekr_sub_ger_zeiss_tzf = {
@@ -33,7 +34,7 @@ technologies = {
 			bicekr_mod_ger_fug5
 		}
 		path = {
-			leads_to_tech = tech_bicekr_sub_ger_olvar
+			leads_to_tech = tech_bicekr_sub_ger_krupp_facehard
 			research_cost_coeff = 1
 		}
 		research_cost = 96
@@ -43,6 +44,28 @@ technologies = {
 			position = { x = 47 y = 2 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_special cat_medium_armor_component }
+		ai_will_do = { factor = 1.5 }
+	}
+	tech_bicekr_sub_ger_krupp_facehard = {
+		custom_modifier_tooltip = tech_bicekr_sub_ger_krupp_facehard_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = GER
+		}
+		enable_equipment_modules = {
+			bicekr_mod_ger_krupp_facehard
+		}
+		path = {
+			leads_to_tech = tech_bicekr_sub_ger_olvar
+			research_cost_coeff = 1
+		}
+		research_cost = 124
+		start_year = 1940
+		folder = {
+			name = trm_armour_ger_folder
+			position = { x = 47 y = 4 }
+		}
+		categories = { armor_tech armor_tech_component armor_tech_armor armor_tech_armor_construction }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_sub_ger_olvar = {
@@ -62,7 +85,7 @@ technologies = {
 		start_year = 1941
 		folder = {
 			name = trm_armour_ger_folder
-			position = { x = 47 y = 4 }
+			position = { x = 47 y = 6 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_transmission }
 		ai_will_do = { factor = 1.5 }
@@ -84,7 +107,7 @@ technologies = {
 		start_year = 1942
 		folder = {
 			name = trm_armour_ger_folder
-			position = { x = 47 y = 6 }
+			position = { x = 47 y = 8 }
 		}
 		categories = { armor_tech armor_tech_component armor_tech_suspension }
 		ai_will_do = { factor = 1.5 }
@@ -98,35 +121,13 @@ technologies = {
 		enable_equipment_modules = {
 			bicekr_mod_ger_maybach_hl230
 		}
-		path = {
-			leads_to_tech = tech_bicekr_sub_ger_krupp_facehard
-			research_cost_coeff = 1
-		}
 		research_cost = 158
 		start_year = 1942
 		folder = {
 			name = trm_armour_ger_folder
-			position = { x = 47 y = 8 }
-		}
-		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_gasoline }
-		ai_will_do = { factor = 1.5 }
-	}
-	tech_bicekr_sub_ger_krupp_facehard = {
-		custom_modifier_tooltip = tech_bicekr_sub_ger_krupp_facehard_tooltip
-		force_use_small_tech_layout = yes
-		allow_branch = {
-			original_tag = GER
-		}
-		enable_equipment_modules = {
-			bicekr_mod_ger_krupp_facehard
-		}
-		research_cost = 124
-		start_year = 1940
-		folder = {
-			name = trm_armour_ger_folder
 			position = { x = 47 y = 10 }
 		}
-		categories = { armor_tech armor_tech_component armor_tech_armor armor_tech_armor_construction }
+		categories = { armor_tech armor_tech_component armor_tech_engine armor_tech_engine_gasoline }
 		ai_will_do = { factor = 1.5 }
 	}
 	tech_bicekr_chs_ger_imp_lk3 = {
@@ -137,6 +138,9 @@ technologies = {
 		}
 		enable_equipments = {
 			bicekr_chassis_ger_imp_lk3
+		}
+		on_research_complete = {
+			bicekr_create_htd_ger_imp_lk3 = yes
 		}
 		path = {
 			leads_to_tech = tech_bicekr_chs_ger_imp_pz3_k
@@ -160,6 +164,9 @@ technologies = {
 		enable_equipments = {
 			bicekr_chassis_ger_imp_pz3_k
 		}
+		on_research_complete = {
+			bicekr_create_htd_ger_imp_pz3_k = yes
+		}
 		path = {
 			leads_to_tech = tech_bicekr_chs_ger_imp_pz4_k
 			research_cost_coeff = 1
@@ -182,8 +189,11 @@ technologies = {
 		enable_equipments = {
 			bicekr_chassis_ger_imp_pz4_k
 		}
+		on_research_complete = {
+			bicekr_create_htd_ger_imp_pz4_k = yes
+		}
 		path = {
-			leads_to_tech = tech_bicekr_chs_ger_imp_panther_g
+			leads_to_tech = tech_bicekr_chs_ger_imp_tiger_1
 			research_cost_coeff = 1
 		}
 		research_cost = 149
@@ -191,28 +201,6 @@ technologies = {
 		folder = {
 			name = trm_armour_ger_folder
 			position = { x = 51 y = 4 }
-		}
-		categories = { armor_tech armor_chassis cat_medium_armor }
-		ai_will_do = { factor = 1.8 }
-	}
-	tech_bicekr_chs_ger_imp_panther_g = {
-		custom_modifier_tooltip = tech_bicekr_chs_ger_imp_panther_g_tooltip
-		force_use_small_tech_layout = yes
-		allow_branch = {
-			original_tag = GER
-		}
-		enable_equipments = {
-			bicekr_chassis_ger_imp_panther_g
-		}
-		path = {
-			leads_to_tech = tech_bicekr_chs_ger_imp_tiger_1
-			research_cost_coeff = 1
-		}
-		research_cost = 171
-		start_year = 1943
-		folder = {
-			name = trm_armour_ger_folder
-			position = { x = 51 y = 6 }
 		}
 		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
@@ -226,17 +214,45 @@ technologies = {
 		enable_equipments = {
 			bicekr_chassis_ger_imp_tiger_1
 		}
+		on_research_complete = {
+			bicekr_create_htd_ger_imp_tiger_1 = yes
+		}
+		path = {
+			leads_to_tech = tech_bicekr_chs_ger_imp_panther_g
+			research_cost_coeff = 1
+		}
+		research_cost = 171
+		start_year = 1942
+		folder = {
+			name = trm_armour_ger_folder
+			position = { x = 51 y = 6 }
+		}
+		categories = { armor_tech armor_chassis cat_heavy_armor }
+		ai_will_do = { factor = 1.8 }
+	}
+	tech_bicekr_chs_ger_imp_panther_g = {
+		custom_modifier_tooltip = tech_bicekr_chs_ger_imp_panther_g_tooltip
+		force_use_small_tech_layout = yes
+		allow_branch = {
+			original_tag = GER
+		}
+		enable_equipments = {
+			bicekr_chassis_ger_imp_panther_g
+		}
+		on_research_complete = {
+			bicekr_create_htd_ger_imp_panther_g = yes
+		}
 		path = {
 			leads_to_tech = tech_bicekr_chs_ger_imp_jagdpanther
 			research_cost_coeff = 1
 		}
 		research_cost = 193
-		start_year = 1942
+		start_year = 1943
 		folder = {
 			name = trm_armour_ger_folder
 			position = { x = 51 y = 8 }
 		}
-		categories = { armor_tech armor_chassis cat_heavy_armor }
+		categories = { armor_tech armor_chassis cat_medium_armor }
 		ai_will_do = { factor = 1.8 }
 	}
 	tech_bicekr_chs_ger_imp_jagdpanther = {
@@ -247,6 +263,9 @@ technologies = {
 		}
 		enable_equipments = {
 			bicekr_chassis_ger_imp_jagdpanther
+		}
+		on_research_complete = {
+			bicekr_create_htd_ger_imp_jagdpanther = yes
 		}
 		research_cost = 215
 		start_year = 1944

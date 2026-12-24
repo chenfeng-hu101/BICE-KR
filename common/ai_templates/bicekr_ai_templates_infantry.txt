@@ -1,0 +1,923 @@
+# BICE-KR Stateless 10-Nation Infantry AI Templates (Native HOI4 Triggers Only)
+# Modern Kaiserreich 1.5+ tags; 100% verified BICE 12.10.1 native battalions & support companies.
+# Tier 1 keeps conservative field-upgrade; Tier 2/3 allow safe stockpile-gated field modernization.
+
+bicekr_eng_infantry_role = {
+	available_for = { ENG GBP }
+	role = infantry
+
+	bicekr_eng_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1
+			}
+		}
+	}
+
+	bicekr_eng_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4 anti_tank_brigade = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 signal_company = 1 anti_air_heavy = 1
+			}
+		}
+	}
+
+	bicekr_eng_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4 anti_tank_brigade_med = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company_mot = 1 field_hospital = 1 signal_company = 1 anti_air_heavy = 1
+			}
+		}
+	}
+}
+
+bicekr_fra_infantry_role = {
+	available_for = { FRA }
+	role = infantry
+
+	bicekr_fra_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade = 1 artillery_brigade = 3 trm_light_armor = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_fra_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade = 1 artillery_brigade = 4 trm_light_armor = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_fra_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade_med = 1 artillery_brigade = 4 trm_light_armor = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+}
+
+bicekr_ger_infantry_role = {
+	available_for = { GER }
+	role = infantry
+
+	bicekr_ger_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade = 1 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_ger_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade = 1 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_ger_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade_med = 1 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+}
+
+bicekr_aus_infantry_role = {
+	available_for = { AUS }
+	role = infantry
+
+	bicekr_aus_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade = 1 artillery_brigade = 2 artillery_brigade_med = 2
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_aus_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade = 1 artillery_brigade = 2 artillery_brigade_med = 2
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_aus_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade_med = 1 artillery_brigade = 2 artillery_brigade_med = 2
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+}
+
+bicekr_rus_infantry_role = {
+	available_for = { RUS }
+	role = infantry
+
+	bicekr_rus_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4 anti_tank_brigade = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 recon_cav = 1 anti_air = 1 logistics_company = 1
+			}
+		}
+	}
+
+	bicekr_rus_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4 anti_tank_brigade = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 recon_cav = 1 signal_company = 1 anti_air = 1 logistics_company = 1
+			}
+		}
+	}
+
+	bicekr_rus_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade_med = 1 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 recon_cav = 1 signal_company = 1 anti_air = 1 logistics_company = 1
+			}
+		}
+	}
+}
+
+bicekr_ita_infantry_role = {
+	available_for = { ITA SRI SIC VNC PAP SRD }
+	role = infantry
+
+	bicekr_ita_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 2 artillery_brigade_med = 2
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1
+			}
+		}
+	}
+
+	bicekr_ita_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 2 artillery_brigade_med = 2
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1
+			}
+		}
+	}
+
+	bicekr_ita_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade_med = 1 artillery_brigade = 2 artillery_brigade_med = 2
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+}
+
+bicekr_usa_infantry_role = {
+	available_for = { USA WCA APG ACC NEE }
+	role = infantry
+
+	bicekr_usa_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ_car = 1 engineer = 1 logistics_company_car = 1 field_hospital = 1 recon = 1 anti_tank = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_usa_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ_car = 1 engineer = 1 logistics_company_car = 1 field_hospital = 1 recon = 1 signal_company = 1 anti_tank = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_usa_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade_med = 1 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ_car = 1 engineer = 1 combat_engineer = 1 logistics_company_car = 1 field_hospital = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+}
+
+bicekr_can_infantry_role = {
+	available_for = { IMP CAN }
+	role = infantry
+
+	bicekr_can_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ_car = 1 engineer = 1 logistics_company_car = 1 field_hospital = 1 recon = 1
+			}
+		}
+	}
+
+	bicekr_can_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade = 1 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ_car = 1 engineer = 1 logistics_company_car = 1 field_hospital = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+
+	bicekr_can_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade_med = 1 artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ_car = 1 engineer = 1 combat_engineer = 1 logistics_company_mot = 1 field_hospital = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+}
+
+bicekr_jap_infantry_role = {
+	available_for = { JAP }
+	role = infantry
+
+	bicekr_jap_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 8 mountain_artillery_brigade = 3
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1
+			}
+		}
+	}
+
+	bicekr_jap_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 8 mountain_artillery_brigade = 3
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1
+			}
+		}
+	}
+
+	bicekr_jap_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 anti_tank_brigade = 1 mountain_artillery_brigade = 4
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1
+			}
+		}
+	}
+}
+
+bicekr_nfa_infantry_role = {
+	available_for = { NFA }
+	role = infantry
+
+	bicekr_nfa_infantry_t1 = {
+		upgrade_prio = {
+			base = 2
+			modifier = {
+				add = 180
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 3 anti_tank_brigade = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 recon = 1
+			}
+		}
+	}
+
+	bicekr_nfa_infantry_t2 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 200
+				date > 1938.12.31
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				check_variable = { num_equipment@infantry_equipment > 1500 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			bicekr_ready_basic_infantry = yes
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4 anti_tank_brigade = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 logistics_company = 1 field_hospital_cav = 1 recon = 1 signal_company = 1
+			}
+		}
+	}
+
+	bicekr_nfa_infantry_t3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 215
+				date > 1940.12.31
+				has_tech = antitank2
+				bicekr_ready_basic_infantry = yes
+				bicekr_ready_tier2_support = yes
+				bicekr_ready_tier3_signals = yes
+				has_design_based_on = medanti_tank_equipment
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		reinforce_prio = 1
+		can_upgrade_in_field = {
+			has_tech = antitank2
+			bicekr_ready_tier3_signals = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@infantry_equipment > 2200 }
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9 artillery_brigade = 4 anti_tank_brigade_med = 1
+			}
+			support = {
+				DIV_HQ = 1 engineer = 1 combat_engineer = 1 logistics_company_mot = 1 field_hospital = 1 recon = 1 signal_company = 1 anti_air = 1
+			}
+		}
+	}
+}

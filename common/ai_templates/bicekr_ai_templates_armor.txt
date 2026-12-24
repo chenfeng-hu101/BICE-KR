@@ -1,0 +1,1162 @@
+# BICE-KR Stateless 10-Nation Armor AI Templates (Native HOI4 Triggers Only)
+# Multi-line, zero nested-modifier syntax, surplus-gated field modernization (>36 chassis or peace).
+
+bicekr_eng_medium_armor_role = {
+	available_for = { ENG GBP }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_eng_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_cavalry_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_cavalry_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_eng_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_cavalry_tank_chassis
+				has_design_based_on = trm_infantry_tank_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_cavalry_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_cavalry_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_cavalry_armor = 4
+				trm_infantry_armor = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_eng_heavy_armor_role = {
+	available_for = { ENG GBP }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_eng_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_cavalry_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_fra_medium_armor_role = {
+	available_for = { FRA }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_fra_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_fra_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+				has_design_based_on = trm_medium_tank_artillery_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_sp_artillery = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_fra_heavy_armor_role = {
+	available_for = { FRA }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_fra_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_ger_medium_armor_role = {
+	available_for = { GER }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_ger_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_ger_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+				has_design_based_on = trm_medium_tank_destroyer_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_tank_destroyer = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_ger_heavy_armor_role = {
+	available_for = { GER }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_ger_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_aus_medium_armor_role = {
+	available_for = { AUS }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_aus_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_cavalry_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_cavalry_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_aus_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_cavalry_tank_chassis
+				has_design_based_on = trm_medium_tank_destroyer_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_cavalry_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_cavalry_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_cavalry_armor = 4
+				trm_medium_tank_destroyer = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_aus_heavy_armor_role = {
+	available_for = { AUS }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_aus_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_cavalry_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_rus_medium_armor_role = {
+	available_for = { RUS }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_rus_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_rus_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+				has_design_based_on = trm_heavy_tank_assault_gun_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_heavy_sp_artillery = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_rus_heavy_armor_role = {
+	available_for = { RUS }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_rus_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_ita_medium_armor_role = {
+	available_for = { ITA SRI SIC VNC PAP SRD }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_ita_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_ita_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+				has_design_based_on = trm_medium_tank_assault_gun_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_sp_artillery = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_ita_heavy_armor_role = {
+	available_for = { ITA SRI SIC VNC PAP SRD }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_ita_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_usa_medium_armor_role = {
+	available_for = { USA WCA APG ACC NEE }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_usa_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_usa_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+				has_design_based_on = trm_cavalry_tank_destroyer_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_tank_destroyer = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_usa_heavy_armor_role = {
+	available_for = { USA WCA APG ACC NEE }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_usa_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_can_medium_armor_role = {
+	available_for = { IMP CAN }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_can_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_can_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+				has_design_based_on = trm_medium_tank_artillery_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_medium_sp_artillery = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_can_heavy_armor_role = {
+	available_for = { IMP CAN }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_can_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_jap_medium_armor_role = {
+	available_for = { JAP }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_jap_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_jap_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+				has_design_based_on = trm_light_tank_artillery_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_light_sp_artillery = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_jap_heavy_armor_role = {
+	available_for = { JAP }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_jap_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_nfa_medium_armor_role = {
+	available_for = { NFA }
+	role = medium_armor
+	front_role_override = offence
+
+	bicekr_nfa_medium_armor_basic = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 90
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+			}
+		}
+		reinforce_prio = 11
+		can_upgrade_in_field = {
+			always = no
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_car = 1
+				maintenance_company = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+
+	bicekr_nfa_medium_armor_supported = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 125
+				date > 1939.6.1
+				bicekr_ready_mot_support = yes
+				has_design_based_on = trm_medium_tank_chassis
+				has_design_based_on = trm_light_tank_destroyer_chassis
+				has_tech = tech_signal_company
+			}
+		}
+		reinforce_prio = 12
+		can_upgrade_in_field = {
+			bicekr_ready_mot_support = yes
+			has_design_based_on = trm_medium_tank_chassis
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_medium_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 5
+				trm_medium_armor = 4
+				trm_light_tank_destroyer = 1
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
+
+bicekr_nfa_heavy_armor_role = {
+	available_for = { NFA }
+	role = heavy_armor
+	front_role_override = offence
+
+	bicekr_nfa_heavy_armor_1 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 115
+				date > 1941.6.1
+				bicekr_ready_heavy_armor = yes
+				has_design_based_on = trm_heavy_tank_chassis
+			}
+		}
+		reinforce_prio = 13
+		can_upgrade_in_field = {
+			bicekr_ready_heavy_armor = yes
+			OR = {
+				has_war = no
+				check_variable = { num_equipment@trm_heavy_tank_chassis > 36 }
+			}
+		}
+		target_template = {
+			support = {
+				DIV_HQ_car = 1
+				engineer_mot = 1
+				recon_mot = 1
+				logistics_company_mot = 1
+				maintenance_company = 1
+				signal_company_mot = 1
+			}
+			regiments = {
+				motorized = 4
+				trm_heavy_armor = 3
+				trm_medium_armor = 2
+				artillery_brigade_mot_med = 2
+			}
+		}
+	}
+}
