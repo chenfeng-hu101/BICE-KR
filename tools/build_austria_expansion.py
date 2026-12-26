@@ -353,10 +353,9 @@ def load_verified_sprite_set() -> tuple[set[str], set[str]]:
     return goals, ideas
 
 
-# Focus duration balance calibration (BICE 12.10.1 day-scale: FOCUS_POINT_DAYS = 1)
-# Streamlines bloated 28d mid-tree transition nodes to 21d and quick administrative/tactical steps to 14d,
-# so Austria's 1936->1940 pre-2WK critical path lands squarely in ~1,400 days (3.85 years) while keeping
-# 28d for true capstones / research slots / heavy industrial leaps and 35d only for AUS_L30.
+# Focus duration balance calibration (Scheme B: NDefines.NFocus.FOCUS_POINT_DAYS = 7 -> 1 point = 7 days)
+# Target day-scale durations below are automatically converted by exact `/ 7` to KR week-scale (1/2/3/4/5),
+# preserving exact 7/14/21/28/35-day Austria durations while keeping all 100+ KR 1.5+ nations on native 7d/pt!
 AUS_COST_BALANCE_OVERRIDES: dict[str, int] = {
     # Black Monday & Politics quick administrative steps
     "AUS_BM_02": 14,
@@ -452,6 +451,18 @@ def rewrite_focus_file(src_txt: str, verified_goals: set[str], extra_focuses: st
         # Insert extra focuses just before the final closing brace of focus_tree = { ... }
         last_brace = res.rfind("}")
         res = res[:last_brace].rstrip() + "\n\n" + extra_focuses.strip() + "\n}\n"
+
+    # Scheme B: convert all day-scale costs (7/14/21/28/35) by exact `/ 7` to KR week-scale (1/2/3/4/5)
+    # matching NDefines.NFocus.FOCUS_POINT_DAYS = 7 so actual in-game days are 100% unchanged!
+    def _scale_cost_to_weeks(m: re.Match[str]) -> str:
+        val = float(m.group(2))
+        if val >= 7:
+            wk = round(val / 7.0, 2)
+            wk_str = str(int(wk)) if wk.is_integer() else f"{wk:.2f}".rstrip("0").rstrip(".")
+            return f"{m.group(1)}{wk_str}"
+        return m.group(0)
+
+    res = re.sub(r"(\bcost\s*=\s*)([0-9.]+)", _scale_cost_to_weeks, res)
     return res
 
 

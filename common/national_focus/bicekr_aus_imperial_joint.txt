@@ -1,5 +1,5 @@
 joint_focus = {
- id = AUS_IMP_J01 icon = GFX_bicekr_goal_aus_crownland_fund x = 21 y = 12 cost = 14
+ id = AUS_IMP_J01 icon = GFX_bicekr_goal_aus_crownland_fund x = 21 y = 12 cost = 2
  
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J01 = yes }
@@ -14,7 +14,7 @@ add_tech_bonus = { name = AUS_IMP_J01 bonus = 0.5 uses = 1 category = industry }
 }
 
 joint_focus = {
- id = AUS_IMP_J02 icon = GFX_focus_CZE_bohemia_crown x = 18 y = 13 cost = 14
+ id = AUS_IMP_J02 icon = GFX_focus_CZE_bohemia_crown x = 18 y = 13 cost = 2
  prerequisite = { focus = AUS_IMP_J01 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J02 = yes }
@@ -35,7 +35,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J03 icon = GFX_bicekr_maj_artillery_ordnance x = 18 y = 14 cost = 21
+ id = AUS_IMP_J03 icon = GFX_bicekr_maj_artillery_ordnance x = 18 y = 14 cost = 3
  prerequisite = { focus = AUS_IMP_J02 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J03 = yes }
@@ -62,7 +62,7 @@ add_tech_bonus = { name = AUS_IMP_J03 bonus = 0.5 uses = 1 category = artillery 
 }
 
 joint_focus = {
- id = AUS_IMP_J04 icon = GFX_bicekr_goal_aus_federal_crown x = 18 y = 15 cost = 21
+ id = AUS_IMP_J04 icon = GFX_bicekr_goal_aus_federal_crown x = 18 y = 15 cost = 3
  prerequisite = { focus = AUS_IMP_J03 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J04 = yes }
@@ -84,7 +84,7 @@ add_tech_bonus = { name = AUS_IMP_J04 bonus = 0.5 uses = 1 category = artillery 
 }
 
 joint_focus = {
- id = AUS_IMP_J05 icon = GFX_bicekr_maj_steel_foundry x = 18 y = 16 cost = 21
+ id = AUS_IMP_J05 icon = GFX_bicekr_maj_steel_foundry x = 18 y = 16 cost = 3
  prerequisite = { focus = AUS_IMP_J04 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J05 = yes }
@@ -126,7 +126,7 @@ add_tech_bonus = { name = AUS_IMP_J05 bonus = 0.5 uses = 1 category = industry }
 }
 
 joint_focus = {
- id = AUS_IMP_J06 icon = GFX_bicekr_maj_tank_assembly x = 18 y = 17 cost = 21
+ id = AUS_IMP_J06 icon = GFX_bicekr_maj_tank_assembly x = 18 y = 17 cost = 3
  prerequisite = { focus = AUS_IMP_J05 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J06 = yes }
@@ -164,7 +164,7 @@ mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
 }
 
 joint_focus = {
- id = AUS_IMP_J07 icon = GFX_bicekr_maj_science_bureau x = 18 y = 18 cost = 21
+ id = AUS_IMP_J07 icon = GFX_bicekr_maj_science_bureau x = 18 y = 18 cost = 3
  prerequisite = { focus = AUS_IMP_J06 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J07 = yes }
@@ -195,7 +195,7 @@ mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
 }
 
 joint_focus = {
- id = AUS_IMP_J08 icon = GFX_bicekr_goal_aus_air_arsenal x = 20 y = 13 cost = 14
+ id = AUS_IMP_J08 icon = GFX_bicekr_goal_aus_air_arsenal x = 20 y = 13 cost = 2
  prerequisite = { focus = AUS_IMP_J01 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J08 = yes }
@@ -223,7 +223,7 @@ mio:HUN_magyar_lloyd_organisation = { add_mio_funds = 500 }
 }
 
 joint_focus = {
- id = AUS_IMP_J09 icon = GFX_bicekr_maj_aluminium_smelter x = 20 y = 14 cost = 21
+ id = AUS_IMP_J09 icon = GFX_bicekr_maj_aluminium_smelter x = 20 y = 14 cost = 3
  prerequisite = { focus = AUS_IMP_J08 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J09 = yes }
@@ -247,7 +247,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J10 icon = GFX_focus_AUS_invest_in_alpen_elektrowerke x = 20 y = 15 cost = 21
+ id = AUS_IMP_J10 icon = GFX_focus_AUS_invest_in_alpen_elektrowerke x = 20 y = 15 cost = 3
  prerequisite = { focus = AUS_IMP_J09 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J10 = yes }
@@ -275,7 +275,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J11 icon = GFX_bicekr_maj_aircraft_engine x = 20 y = 16 cost = 21
+ id = AUS_IMP_J11 icon = GFX_bicekr_maj_aircraft_engine x = 20 y = 16 cost = 3
  prerequisite = { focus = AUS_IMP_J10 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J11 = yes }
@@ -312,7 +312,7 @@ mio:HUN_magyar_lloyd_organisation = { add_mio_funds = 1000 }
 }
 
 joint_focus = {
- id = AUS_IMP_J12 icon = GFX_focus_AUS_osterreichische_luftstreitkrafte x = 20 y = 17 cost = 21
+ id = AUS_IMP_J12 icon = GFX_focus_AUS_osterreichische_luftstreitkrafte x = 20 y = 17 cost = 3
  prerequisite = { focus = AUS_IMP_J11 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J12 = yes }
@@ -354,7 +354,7 @@ mio:HUN_magyar_lloyd_organisation = { add_mio_funds = 500 }
 }
 
 joint_focus = {
- id = AUS_IMP_J13 icon = GFX_bicekr_maj_war_mobilization x = 20 y = 18 cost = 21
+ id = AUS_IMP_J13 icon = GFX_bicekr_maj_war_mobilization x = 20 y = 18 cost = 3
  prerequisite = { focus = AUS_IMP_J12 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J13 = yes }
@@ -389,7 +389,7 @@ mio:HUN_magyar_lloyd_organisation = { add_mio_funds = 500 }
 }
 
 joint_focus = {
- id = AUS_IMP_J14 icon = GFX_focus_AUS_agriculture x = 22 y = 13 cost = 14
+ id = AUS_IMP_J14 icon = GFX_focus_AUS_agriculture x = 22 y = 13 cost = 2
  prerequisite = { focus = AUS_IMP_J01 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J14 = yes }
@@ -413,7 +413,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J15 icon = GFX_focus_AUS_naturfreunde x = 22 y = 14 cost = 21
+ id = AUS_IMP_J15 icon = GFX_focus_AUS_naturfreunde x = 22 y = 14 cost = 3
  prerequisite = { focus = AUS_IMP_J14 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J15 = yes }
@@ -437,7 +437,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J16 icon = GFX_focus_AUS_the_matzen_oil_fields x = 22 y = 15 cost = 21
+ id = AUS_IMP_J16 icon = GFX_focus_AUS_the_matzen_oil_fields x = 22 y = 15 cost = 3
  prerequisite = { focus = AUS_IMP_J15 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J16 = yes }
@@ -465,7 +465,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J17 icon = GFX_bicekr_maj_rail_logistics x = 22 y = 16 cost = 21
+ id = AUS_IMP_J17 icon = GFX_bicekr_maj_rail_logistics x = 22 y = 16 cost = 3
  prerequisite = { focus = AUS_IMP_J16 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J17 = yes }
@@ -491,7 +491,7 @@ add_tech_bonus = { name = AUS_IMP_J17 bonus = 0.5 uses = 1 category = medical_te
 }
 
 joint_focus = {
- id = AUS_IMP_J18 icon = GFX_focus_AUS_saurerwerke x = 22 y = 17 cost = 21
+ id = AUS_IMP_J18 icon = GFX_focus_AUS_saurerwerke x = 22 y = 17 cost = 3
  prerequisite = { focus = AUS_IMP_J17 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J18 = yes }
@@ -519,7 +519,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J19 icon = GFX_bicekr_goal_aus_danube_customs x = 22 y = 18 cost = 21
+ id = AUS_IMP_J19 icon = GFX_bicekr_goal_aus_danube_customs x = 22 y = 18 cost = 3
  prerequisite = { focus = AUS_IMP_J18 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J19 = yes }
@@ -541,7 +541,7 @@ add_ideas = kr377_specialization_GAL
 }
 
 joint_focus = {
- id = AUS_IMP_J20 icon = GFX_focus_AUS_revive_stt x = 24 y = 13 cost = 14
+ id = AUS_IMP_J20 icon = GFX_focus_AUS_revive_stt x = 24 y = 13 cost = 2
  prerequisite = { focus = AUS_IMP_J01 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J20 = yes }
@@ -565,7 +565,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J21 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 24 y = 14 cost = 21
+ id = AUS_IMP_J21 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 24 y = 14 cost = 3
  prerequisite = { focus = AUS_IMP_J20 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J21 = yes }
@@ -589,7 +589,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J22 icon = GFX_focus_AUS_reestablish_austrian_navy x = 24 y = 15 cost = 21
+ id = AUS_IMP_J22 icon = GFX_focus_AUS_reestablish_austrian_navy x = 24 y = 15 cost = 3
  prerequisite = { focus = AUS_IMP_J21 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J22 = yes }
@@ -615,7 +615,7 @@ add_ideas = kr377_cro_ship_repairs
 }
 
 joint_focus = {
- id = AUS_IMP_J23 icon = GFX_bicekr_maj_steel_foundry x = 24 y = 16 cost = 21
+ id = AUS_IMP_J23 icon = GFX_bicekr_maj_steel_foundry x = 24 y = 16 cost = 3
  prerequisite = { focus = AUS_IMP_J22 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J23 = yes }
@@ -647,7 +647,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J24 icon = GFX_bicekr_goal_aus_federal_rail x = 24 y = 17 cost = 21
+ id = AUS_IMP_J24 icon = GFX_bicekr_goal_aus_federal_rail x = 24 y = 17 cost = 3
  prerequisite = { focus = AUS_IMP_J23 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J24 = yes }
@@ -679,7 +679,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J25 icon = GFX_bicekr_goal_aus_ersatz_monarch x = 24 y = 18 cost = 21
+ id = AUS_IMP_J25 icon = GFX_bicekr_goal_aus_ersatz_monarch x = 24 y = 18 cost = 3
  prerequisite = { focus = AUS_IMP_J24 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J25 = yes }
@@ -703,7 +703,7 @@ joint_focus = {
 	icon = GFX_bicekr_goal_aus_federal_crown
 	x = 21
 	y = 19
-	cost = 28
+	cost = 4
 	prerequisite = { focus = AUS_IMP_J07 focus = AUS_IMP_J13 focus = AUS_IMP_J19 focus = AUS_IMP_J25 }
 	joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
 	cancel_if_invalid = yes

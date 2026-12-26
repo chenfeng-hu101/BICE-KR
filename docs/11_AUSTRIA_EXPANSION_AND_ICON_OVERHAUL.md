@@ -33,7 +33,8 @@
   - 将全部旧版 `kr355_aus_*` 悬空科技卡重构为 `BICE-KR` / `BICE 12.10.1` 真实装甲/空军科技加速卡；
   - 将 `on_daily` 中的全局 `every_country` 物料分发改为 O(1) 自作用域触发，`any_owned_state` 改为 O(1) `num_owned_states > 0`；
   - 巴尔干外交与中欧共同主席团直连 `KR 1.5+` 原生 `balkan_war_ended` / `GER_add_to_mitteleuropa` / `MIT_set_new_chairman`；
-  - 在 [build_integrated_mod.py](../tools/build_integrated_mod.py) 中自动为 `KR 1.5+` 的 `ausgleich_events.100` 注入防重触发守卫，杜绝双重 1937 大妥协冲突。
+  - 在 [build_integrated_mod.py](../tools/build_integrated_mod.py) 中自动为 `KR 1.5+` 的 `ausgleich_events.100` 注入防重触发守卫，杜绝双重 1937 大妥协冲突；
+  - **全图国策时长统一（方案 B）**：在 [zz_bicekr_production_stability.lua](../common/defines/zz_bicekr_production_stability.lua) 中将 `NDefines.NFocus.FOCUS_POINT_DAYS` 覆写回 **`7`**（还原全图 100+ `KR 1.5+` 国家原版 21/35/42/56 天节奏），同时将奥地利 168 项国策 `cost` 精确按 `/7` 转为周数制（`1/2/3/4/5` = `7/14/21/28/35` 天，实际游戏天数分毫不差），并配套奥地利及四大皇冠领并行 AI 国策计划（[bicekr_aus_federation_plan.txt](../common/ai_strategy_plans/bicekr_aus_federation_plan.txt)）。
 
 ## 二、主要国家通用国策图标与通用民族精神图标全量替换
 

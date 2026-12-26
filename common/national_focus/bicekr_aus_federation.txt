@@ -4,7 +4,7 @@ country = { factor = 0 modifier = { add = 1000 tag = AUS } }
 default = no reset_on_civilwar = no
 continuous_focus_position = { x = 55 y = 2860 }
 focus = {
- id = AUS_BM_01 icon = GFX_focus_AUS_devalue_the_schilling x = 2 y = 0 cost = 14
+ id = AUS_BM_01 icon = GFX_focus_AUS_devalue_the_schilling x = 2 y = 0 cost = 2
  
  
  available = { has_country_flag = kr377_black_monday_started }
@@ -20,7 +20,7 @@ kr377_deliver_materials = yes }
 }
 
 focus = {
- id = AUS_BM_02 icon = GFX_focus_AUS_bring_phonix_insurance_from_the_ashes x = 2 y = 1 cost = 14
+ id = AUS_BM_02 icon = GFX_focus_AUS_bring_phonix_insurance_from_the_ashes x = 2 y = 1 cost = 2
  prerequisite = { focus = AUS_BM_01 }
  
  
@@ -33,7 +33,7 @@ swap_ideas = { remove_idea = kr377_black_monday_1 add_idea = kr377_black_monday_
 }
 
 focus = {
- id = AUS_BM_03 icon = GFX_focus_AUS_economic_resuscitation x = 2 y = 2 cost = 21
+ id = AUS_BM_03 icon = GFX_focus_AUS_economic_resuscitation x = 2 y = 2 cost = 3
  prerequisite = { focus = AUS_BM_02 }
  
  
@@ -46,7 +46,7 @@ add_political_power = 25 }
 }
 
 focus = {
- id = AUS_BM_04 icon = GFX_focus_AUS_apprentice_programmes x = 1 y = 3 cost = 21
+ id = AUS_BM_04 icon = GFX_focus_AUS_apprentice_programmes x = 1 y = 3 cost = 3
  prerequisite = { focus = AUS_BM_03 }
  
  
@@ -63,7 +63,7 @@ kr377_deliver_materials = yes }
 }
 
 focus = {
- id = AUS_BM_05 icon = GFX_goal_bankruptcy x = 0 y = 4 cost = 21
+ id = AUS_BM_05 icon = GFX_goal_bankruptcy x = 0 y = 4 cost = 3
  prerequisite = { focus = AUS_BM_04 }
  
  
@@ -78,7 +78,7 @@ kr377_deliver_materials = yes }
 }
 
 focus = {
- id = AUS_BM_06 icon = GFX_focus_AUS_for_a_better_future x = 3 y = 3 cost = 21
+ id = AUS_BM_06 icon = GFX_focus_AUS_for_a_better_future x = 3 y = 3 cost = 3
  prerequisite = { focus = AUS_BM_03 }
  
  
@@ -93,7 +93,7 @@ kr377_deliver_materials = yes }
 }
 
 focus = {
- id = AUS_BM_07 icon = GFX_bicekr_maj_war_mobilization x = 4 y = 4 cost = 21
+ id = AUS_BM_07 icon = GFX_bicekr_maj_war_mobilization x = 4 y = 4 cost = 3
  prerequisite = { focus = AUS_BM_06 }
  
  
@@ -106,7 +106,7 @@ remove_ideas = kr374_fragmented_economic_administration add_ideas = kr377_admini
 }
 
 focus = {
- id = AUS_BM_08 icon = GFX_focus_AUS_bbo_focus x = 2 y = 4 cost = 21
+ id = AUS_BM_08 icon = GFX_focus_AUS_bbo_focus x = 2 y = 4 cost = 3
  prerequisite = { focus = AUS_BM_04 }
  
  
@@ -121,7 +121,7 @@ kr377_deliver_materials = yes }
 }
 
 focus = {
- id = AUS_BM_09 icon = GFX_bicekr_maj_science_bureau x = 1 y = 5 cost = 28
+ id = AUS_BM_09 icon = GFX_bicekr_maj_science_bureau x = 1 y = 5 cost = 4
  prerequisite = { focus = AUS_BM_05 }
 prerequisite = { focus = AUS_BM_07 }
  
@@ -135,7 +135,7 @@ custom_effect_tooltip = kr378_research_industry_tt add_research_slot = 1 set_tem
 }
 
 focus = {
- id = AUS_BM_10 icon = GFX_focus_AUS_courting_the_princess_of_industry x = 3 y = 5 cost = 21
+ id = AUS_BM_10 icon = GFX_focus_AUS_courting_the_princess_of_industry x = 3 y = 5 cost = 3
  prerequisite = { focus = AUS_BM_05 }
 prerequisite = { focus = AUS_BM_07 }
  
@@ -149,7 +149,7 @@ swap_ideas = { remove_idea = kr377_black_monday_2 add_idea = kr377_black_monday_
 }
 
 focus = {
- id = AUS_BM_11 icon = GFX_bicekr_goal_aus_danube_customs x = 2 y = 6 cost = 14
+ id = AUS_BM_11 icon = GFX_bicekr_goal_aus_danube_customs x = 2 y = 6 cost = 2
  prerequisite = { focus = AUS_BM_08 }
 prerequisite = { focus = AUS_BM_10 }
  
@@ -163,7 +163,7 @@ remove_ideas = kr377_black_monday_1 remove_ideas = kr377_black_monday_2 remove_i
 }
 
 focus = {
- id = AUS_POL_karl_speech icon = GFX_goal_AUS_Karl_monogramm x = 13 y = 0 cost = 14
+ id = AUS_POL_karl_speech icon = GFX_goal_AUS_Karl_monogramm x = 13 y = 0 cost = 2
  
  
  available = { has_country_flag = kr377_hungary_submitted }
@@ -174,7 +174,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_ferdinand_vision icon = GFX_goal_AUS_USGA x = 13 y = 1 cost = 21
+ id = AUS_POL_ferdinand_vision icon = GFX_goal_AUS_USGA x = 13 y = 1 cost = 3
  prerequisite = { focus = AUS_POL_karl_speech }
  
  
@@ -185,7 +185,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_german_cultural_pearl icon = GFX_goal_AUS_Wien x = 11 y = 2 cost = 21
+ id = AUS_POL_german_cultural_pearl icon = GFX_goal_AUS_Wien x = 11 y = 2 cost = 3
  prerequisite = { focus = AUS_POL_ferdinand_vision }
  
  
@@ -196,7 +196,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_no_more_defenestrations icon = GFX_goal_AUS_decentralization x = 15 y = 2 cost = 21
+ id = AUS_POL_no_more_defenestrations icon = GFX_goal_AUS_decentralization x = 15 y = 2 cost = 3
  prerequisite = { focus = AUS_POL_ferdinand_vision }
  
  
@@ -207,7 +207,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_illyrian_dream icon = GFX_goal_AUS_sarajevo_accords x = 13 y = 2 cost = 21
+ id = AUS_POL_illyrian_dream icon = GFX_goal_AUS_sarajevo_accords x = 13 y = 2 cost = 3
  prerequisite = { focus = AUS_POL_ferdinand_vision }
  
  
@@ -218,7 +218,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_magyar_companions icon = GFX_goal_AUS_ausgleich x = 13 y = 3 cost = 21
+ id = AUS_POL_magyar_companions icon = GFX_goal_AUS_ausgleich x = 13 y = 3 cost = 3
  prerequisite = { focus = AUS_POL_german_cultural_pearl }
 prerequisite = { focus = AUS_POL_no_more_defenestrations }
 prerequisite = { focus = AUS_POL_illyrian_dream }
@@ -231,7 +231,7 @@ prerequisite = { focus = AUS_POL_illyrian_dream }
 }
 
 focus = {
- id = AUS_POL_diverse_but_united icon = GFX_goal_AUS_federation x = 13 y = 4 cost = 21
+ id = AUS_POL_diverse_but_united icon = GFX_goal_AUS_federation x = 13 y = 4 cost = 3
  prerequisite = { focus = AUS_POL_magyar_companions }
  
  
@@ -242,7 +242,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_common_industrial_register icon = GFX_goal_state_economy x = 13 y = 5 cost = 14
+ id = AUS_POL_common_industrial_register icon = GFX_goal_state_economy x = 13 y = 5 cost = 2
  prerequisite = { focus = AUS_POL_diverse_but_united }
  
  
@@ -253,7 +253,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_common_procurement icon = GFX_bicekr_goal_aus_crownland_fund x = 13 y = 6 cost = 21
+ id = AUS_POL_common_procurement icon = GFX_bicekr_goal_aus_crownland_fund x = 13 y = 6 cost = 3
  prerequisite = { focus = AUS_POL_common_industrial_register }
  
  
@@ -264,7 +264,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_federal_working_languages icon = GFX_focus_AUS_lawmaking_leniency x = 15 y = 5 cost = 21
+ id = AUS_POL_federal_working_languages icon = GFX_focus_AUS_lawmaking_leniency x = 15 y = 5 cost = 3
  prerequisite = { focus = AUS_POL_diverse_but_united }
  
  
@@ -275,7 +275,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_regional_language_rights icon = GFX_focus_AUS_the_right_to_self_determination x = 15 y = 6 cost = 21
+ id = AUS_POL_regional_language_rights icon = GFX_focus_AUS_the_right_to_self_determination x = 15 y = 6 cost = 3
  prerequisite = { focus = AUS_POL_federal_working_languages }
  
  
@@ -286,7 +286,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_common_education icon = GFX_focus_AUS_womens_education_initiative x = 11 y = 5 cost = 21
+ id = AUS_POL_common_education icon = GFX_focus_AUS_womens_education_initiative x = 11 y = 5 cost = 3
  prerequisite = { focus = AUS_POL_diverse_but_united }
  
  
@@ -297,7 +297,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_university_network icon = GFX_bicekr_goal_aus_polytechnic x = 11 y = 6 cost = 21
+ id = AUS_POL_university_network icon = GFX_bicekr_goal_aus_polytechnic x = 11 y = 6 cost = 3
  prerequisite = { focus = AUS_POL_common_education }
  
  
@@ -308,7 +308,7 @@ focus = {
 }
 
 focus = {
- id = AUS_POL_crown_of_all_peoples icon = GFX_bicekr_goal_aus_federal_crown x = 13 y = 7 cost = 28
+ id = AUS_POL_crown_of_all_peoples icon = GFX_bicekr_goal_aus_federal_crown x = 13 y = 7 cost = 4
  prerequisite = { focus = AUS_POL_common_procurement }
 prerequisite = { focus = AUS_POL_regional_language_rights }
 prerequisite = { focus = AUS_POL_university_network }
@@ -321,7 +321,7 @@ prerequisite = { focus = AUS_POL_university_network }
 }
 
 focus = {
- id = AUS_L01 icon = GFX_goal_AUS_armeeoberkommando x = 26 y = 0 cost = 14
+ id = AUS_L01 icon = GFX_goal_AUS_armeeoberkommando x = 26 y = 0 cost = 2
  
  
  
@@ -337,7 +337,7 @@ add_tech_bonus = { name = AUS_L01 bonus = 0.5 uses = 1 category = land_doctrine 
 }
 
 focus = {
- id = AUS_L02 icon = GFX_focus_AUS_osterreichische_bundesheer x = 22 y = 1 cost = 21
+ id = AUS_L02 icon = GFX_focus_AUS_osterreichische_bundesheer x = 22 y = 1 cost = 3
  prerequisite = { focus = AUS_L01 }
  
  
@@ -351,7 +351,7 @@ if = { limit = { NOT = { has_country_flag = kr377_army_negative_cleared_by_confe
 }
 
 focus = {
- id = AUS_L03 icon = GFX_focus_AUS_bring_generals_out_of_retirement x = 22 y = 2 cost = 21
+ id = AUS_L03 icon = GFX_focus_AUS_bring_generals_out_of_retirement x = 22 y = 2 cost = 3
  prerequisite = { focus = AUS_L02 }
  
  
@@ -369,7 +369,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L05 icon = GFX_focus_AUS_properly_trained_militias x = 23 y = 3 cost = 21
+ id = AUS_L05 icon = GFX_focus_AUS_properly_trained_militias x = 23 y = 3 cost = 3
  prerequisite = { focus = AUS_L03 }
  
  
@@ -386,7 +386,7 @@ add_tech_bonus = { name = AUS_L05 bonus = 0.75 uses = 1 category = cat_command }
 }
 
 focus = {
- id = AUS_L06 icon = GFX_focus_AUS_heeding_the_call_of_duty x = 20 y = 2 cost = 14
+ id = AUS_L06 icon = GFX_focus_AUS_heeding_the_call_of_duty x = 20 y = 2 cost = 2
  prerequisite = { focus = AUS_L02 }
  
  
@@ -402,7 +402,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L07 icon = GFX_bicekr_goal_aus_federal_crown x = 24 y = 1 cost = 21
+ id = AUS_L07 icon = GFX_bicekr_goal_aus_federal_crown x = 24 y = 1 cost = 3
  prerequisite = { focus = AUS_L01 }
  
  
@@ -420,7 +420,7 @@ add_tech_bonus = { name = AUS_L07 bonus = 0.5 uses = 2 category = cat_anti_tank 
 }
 
 focus = {
- id = AUS_L08 icon = GFX_goal_national_artillery x = 26 y = 2 cost = 14
+ id = AUS_L08 icon = GFX_goal_national_artillery x = 26 y = 2 cost = 2
  prerequisite = { focus = AUS_L07 }
  
  
@@ -436,7 +436,7 @@ add_tech_bonus = { name = AUS_L08 bonus = 0.5 uses = 2 category = artillery }
 }
 
 focus = {
- id = AUS_L09 icon = GFX_bicekr_maj_rail_logistics x = 25 y = 3 cost = 21
+ id = AUS_L09 icon = GFX_bicekr_maj_rail_logistics x = 25 y = 3 cost = 3
  prerequisite = { focus = AUS_L08 }
  
  
@@ -451,7 +451,7 @@ add_tech_bonus = { name = AUS_L09 bonus = 0.5 uses = 1 category = logistics_tech
 }
 
 focus = {
- id = AUS_L11 icon = GFX_focus_AUS_invest_in_kapsch x = 24 y = 4 cost = 14
+ id = AUS_L11 icon = GFX_focus_AUS_invest_in_kapsch x = 24 y = 4 cost = 2
  prerequisite = { focus = AUS_L09 }
 prerequisite = { focus = AUS_L07 }
  
@@ -469,7 +469,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L12 icon = GFX_bicekr_maj_combined_arms x = 24 y = 5 cost = 28
+ id = AUS_L12 icon = GFX_bicekr_maj_combined_arms x = 24 y = 5 cost = 4
  prerequisite = { focus = AUS_L11 }
  
  
@@ -485,7 +485,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L13 icon = GFX_bicekr_goal_aus_alpine_jager x = 27 y = 1 cost = 7
+ id = AUS_L13 icon = GFX_bicekr_goal_aus_alpine_jager x = 27 y = 1 cost = 1
  prerequisite = { focus = AUS_L01 }
  
  
@@ -502,7 +502,7 @@ add_tech_bonus = { name = AUS_L13 bonus = 0.5 uses = 1 category = mountaineers_t
 }
 
 focus = {
- id = AUS_L14 icon = GFX_focus_AUS_osterreichische_gebirgsjager x = 28 y = 2 cost = 21
+ id = AUS_L14 icon = GFX_focus_AUS_osterreichische_gebirgsjager x = 28 y = 2 cost = 3
  prerequisite = { focus = AUS_L13 }
  
  
@@ -519,7 +519,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L16 icon = GFX_bicekr_maj_winter_warfare x = 29 y = 3 cost = 21
+ id = AUS_L16 icon = GFX_bicekr_maj_winter_warfare x = 29 y = 3 cost = 3
  prerequisite = { focus = AUS_L14 }
  
  
@@ -537,7 +537,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L18 icon = GFX_focus_AUS_fortify_the_traun_line x = 26 y = 4 cost = 21
+ id = AUS_L18 icon = GFX_focus_AUS_fortify_the_traun_line x = 26 y = 4 cost = 3
  prerequisite = { focus = AUS_L16 }
  
  
@@ -552,7 +552,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L19 icon = GFX_focus_AUS_graf_und_stift_focus x = 29 y = 1 cost = 14
+ id = AUS_L19 icon = GFX_focus_AUS_graf_und_stift_focus x = 29 y = 1 cost = 2
  prerequisite = { focus = AUS_L01 }
  
  
@@ -570,7 +570,7 @@ add_tech_bonus = { name = AUS_L19 bonus = 0.5 uses = 2 category = motorized_equi
 }
 
 focus = {
- id = AUS_L20 icon = GFX_bicekr_goal_aus_skoda_tank x = 30 y = 2 cost = 21
+ id = AUS_L20 icon = GFX_bicekr_goal_aus_skoda_tank x = 30 y = 2 cost = 3
  prerequisite = { focus = AUS_L19 }
  
  
@@ -619,7 +619,7 @@ army_experience = 20
 }
 
 focus = {
- id = AUS_L21 icon = GFX_bicekr_maj_armor_doctrine x = 31 y = 3 cost = 21
+ id = AUS_L21 icon = GFX_bicekr_maj_armor_doctrine x = 31 y = 3 cost = 3
  prerequisite = { focus = AUS_L20 }
  
  
@@ -661,7 +661,7 @@ add_tech_bonus = { name = AUS_L21 bonus = 0.5 uses = 1 category = land_doctrine 
 }
 
 focus = {
- id = AUS_L23 icon = GFX_focus_AUS_saurerwerke x = 30 y = 4 cost = 21
+ id = AUS_L23 icon = GFX_focus_AUS_saurerwerke x = 30 y = 4 cost = 3
  prerequisite = { focus = AUS_L21 }
  
  
@@ -677,7 +677,7 @@ add_tech_bonus = { name = AUS_L23 bonus = 0.5 uses = 1 category = support_tech }
 }
 
 focus = {
- id = AUS_L24 icon = GFX_bicekr_goal_aus_danube_blitz x = 29 y = 5 cost = 21
+ id = AUS_L24 icon = GFX_bicekr_goal_aus_danube_blitz x = 29 y = 5 cost = 3
  prerequisite = { focus = AUS_L21 }
 prerequisite = { focus = AUS_L23 }
  
@@ -699,7 +699,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L25 icon = GFX_bicekr_goal_aus_federal_crown x = 32 y = 2 cost = 21
+ id = AUS_L25 icon = GFX_bicekr_goal_aus_federal_crown x = 32 y = 2 cost = 3
  prerequisite = { focus = AUS_L01 }
  
  
@@ -718,7 +718,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L26 icon = GFX_bicekr_goal_aus_federal_rail x = 28 y = 4 cost = 21
+ id = AUS_L26 icon = GFX_bicekr_goal_aus_federal_rail x = 28 y = 4 cost = 3
  prerequisite = { focus = AUS_L25 }
 prerequisite = { focus = AUS_L09 }
  
@@ -738,7 +738,7 @@ add_tech_bonus = { name = AUS_L26 bonus = 0.5 uses = 1 category = signal_company
 }
 
 focus = {
- id = AUS_L30 icon = GFX_focus_AUS_defence_of_the_homeland x = 22 y = 4 cost = 35
+ id = AUS_L30 icon = GFX_focus_AUS_defence_of_the_homeland x = 22 y = 4 cost = 5
  prerequisite = { focus = AUS_L05 }
  
  available = { has_country_flag = kr377_federation_formed OR = { has_war = yes kr377_valid_preparation = yes } }
@@ -754,7 +754,7 @@ add_tech_bonus = { name = AUS_L30 bonus = 1 uses = 1 category = land_doctrine }
 }
 
 focus = {
- id = AUS_L31 icon = GFX_focus_AUS_frontmiliz_focus x = 27 y = 5 cost = 21
+ id = AUS_L31 icon = GFX_focus_AUS_frontmiliz_focus x = 27 y = 5 cost = 3
  prerequisite = { focus = AUS_L30 }
 prerequisite = { focus = AUS_L25 }
  
@@ -771,7 +771,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_L32 icon = GFX_bicekr_goal_aus_general_staff x = 26 y = 6 cost = 21
+ id = AUS_L32 icon = GFX_bicekr_goal_aus_general_staff x = 26 y = 6 cost = 3
  prerequisite = { focus = AUS_L30 }
 prerequisite = { focus = AUS_L12 }
  
@@ -789,7 +789,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A01 icon = GFX_focus_AUS_osterreichische_luftstreitkrafte x = 42 y = 0 cost = 21
+ id = AUS_A01 icon = GFX_focus_AUS_osterreichische_luftstreitkrafte x = 42 y = 0 cost = 3
  
  
  
@@ -807,7 +807,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A03 icon = GFX_bicekr_maj_science_bureau x = 39 y = 1 cost = 14
+ id = AUS_A03 icon = GFX_bicekr_maj_science_bureau x = 39 y = 1 cost = 2
  prerequisite = { focus = AUS_A01 }
  
  
@@ -842,7 +842,7 @@ add_tech_bonus = { name = AUS_A03 bonus = 0.5 uses = 2 category = air_engine }
 }
 
 focus = {
- id = AUS_A04 icon = GFX_bicekr_goal_aus_alpine_radar x = 41 y = 1 cost = 14
+ id = AUS_A04 icon = GFX_bicekr_goal_aus_alpine_radar x = 41 y = 1 cost = 2
  prerequisite = { focus = AUS_A01 }
  
  
@@ -859,7 +859,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A05 icon = GFX_goal_AUS_airforce x = 41 y = 2 cost = 21
+ id = AUS_A05 icon = GFX_goal_AUS_airforce x = 41 y = 2 cost = 3
  prerequisite = { focus = AUS_A03 }
 prerequisite = { focus = AUS_A04 }
  
@@ -896,7 +896,7 @@ air_experience = 15
 }
 
 focus = {
- id = AUS_A07 icon = GFX_goal_air_armada x = 42 y = 3 cost = 21
+ id = AUS_A07 icon = GFX_goal_air_armada x = 42 y = 3 cost = 3
  prerequisite = { focus = AUS_A05 }
  
  
@@ -925,7 +925,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A08 icon = GFX_bicekr_goal_aus_air_arsenal x = 42 y = 4 cost = 21
+ id = AUS_A08 icon = GFX_bicekr_goal_aus_air_arsenal x = 42 y = 4 cost = 3
  prerequisite = { focus = AUS_A07 }
  
  
@@ -948,7 +948,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A09 icon = GFX_bicekr_maj_signals_intel x = 44 y = 1 cost = 21
+ id = AUS_A09 icon = GFX_bicekr_maj_signals_intel x = 44 y = 1 cost = 3
  prerequisite = { focus = AUS_A01 }
  
  
@@ -971,7 +971,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A11 icon = GFX_bicekr_goal_aus_federal_crown x = 45 y = 2 cost = 21
+ id = AUS_A11 icon = GFX_bicekr_goal_aus_federal_crown x = 45 y = 2 cost = 3
  prerequisite = { focus = AUS_A09 }
  
  
@@ -995,7 +995,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A13 icon = GFX_goal_bombs_away x = 38 y = 3 cost = 14
+ id = AUS_A13 icon = GFX_goal_bombs_away x = 38 y = 3 cost = 2
  prerequisite = { focus = AUS_A03 }
  
  
@@ -1020,7 +1020,7 @@ else = { air_experience = 10 }
 }
 
 focus = {
- id = AUS_A14 icon = GFX_bicekr_maj_naval_aviation x = 37 y = 4 cost = 14
+ id = AUS_A14 icon = GFX_bicekr_maj_naval_aviation x = 37 y = 4 cost = 2
  prerequisite = { focus = AUS_A13 }
  
  
@@ -1044,7 +1044,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A15 icon = GFX_bicekr_maj_aircraft_engine x = 43 y = 2 cost = 14
+ id = AUS_A15 icon = GFX_bicekr_maj_aircraft_engine x = 43 y = 2 cost = 2
  prerequisite = { focus = AUS_A01 }
 prerequisite = { focus = AUS_A03 }
  
@@ -1067,7 +1067,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A16 icon = GFX_bicekr_maj_war_mobilization x = 37 y = 2 cost = 21
+ id = AUS_A16 icon = GFX_bicekr_maj_war_mobilization x = 37 y = 2 cost = 3
  prerequisite = { focus = AUS_A03 }
  
  available = { has_country_flag = kr377_federation_formed OR = { has_war = yes kr377_valid_preparation = yes } }
@@ -1092,7 +1092,7 @@ air_experience = 25
 }
 
 focus = {
- id = AUS_A17 icon = GFX_bicekr_goal_aus_federal_crown x = 41 y = 5 cost = 21
+ id = AUS_A17 icon = GFX_bicekr_goal_aus_federal_crown x = 41 y = 5 cost = 3
  prerequisite = { focus = AUS_A08 }
 prerequisite = { focus = AUS_A11 }
 prerequisite = { focus = AUS_A15 }
@@ -1110,7 +1110,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_A18 icon = GFX_goal_new_airforce x = 40 y = 6 cost = 21
+ id = AUS_A18 icon = GFX_goal_new_airforce x = 40 y = 6 cost = 3
  prerequisite = { focus = AUS_A13 }
 prerequisite = { focus = AUS_A17 }
  
@@ -1135,7 +1135,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_N01 icon = GFX_focus_AUS_promote_admirals x = 54 y = 0 cost = 21
+ id = AUS_N01 icon = GFX_focus_AUS_promote_admirals x = 54 y = 0 cost = 3
  
  
  
@@ -1151,7 +1151,7 @@ add_tech_bonus = { name = AUS_N01 bonus = 0.5 uses = 3 category = naval_doctrine
 }
 
 focus = {
- id = AUS_N04 icon = GFX_focus_AUS_reestablish_austrian_navy x = 52 y = 1 cost = 21
+ id = AUS_N04 icon = GFX_focus_AUS_reestablish_austrian_navy x = 52 y = 1 cost = 3
  prerequisite = { focus = AUS_N01 }
  
  
@@ -1171,7 +1171,7 @@ kr377_deliver_materials = yes }
 }
 
 focus = {
- id = AUS_N05 icon = GFX_bicekr_goal_aus_federal_crown x = 54 y = 1 cost = 14
+ id = AUS_N05 icon = GFX_bicekr_goal_aus_federal_crown x = 54 y = 1 cost = 2
  prerequisite = { focus = AUS_N01 }
  
  
@@ -1189,7 +1189,7 @@ add_tech_bonus = { name = AUS_N05 bonus = 0.75 uses = 1 category = dd_tech }
 }
 
 focus = {
- id = AUS_N06 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 53 y = 2 cost = 21
+ id = AUS_N06 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 53 y = 2 cost = 3
  prerequisite = { focus = AUS_N05 }
  
  
@@ -1207,7 +1207,7 @@ add_tech_bonus = { name = AUS_N06 bonus = 0.5 uses = 1 category = naval_shell_de
 }
 
 focus = {
- id = AUS_N08 icon = GFX_bicekr_goal_aus_ersatz_monarch x = 52 y = 3 cost = 21
+ id = AUS_N08 icon = GFX_bicekr_goal_aus_ersatz_monarch x = 52 y = 3 cost = 3
  prerequisite = { focus = AUS_N06 }
 prerequisite = { focus = AUS_N04 }
  
@@ -1225,7 +1225,7 @@ add_tech_bonus = { name = AUS_N08 bonus = 0.5 uses = 1 category = naval_battery_
 }
 
 focus = {
- id = AUS_N09 icon = GFX_goal_navy_hat_ships x = 56 y = 1 cost = 14
+ id = AUS_N09 icon = GFX_goal_navy_hat_ships x = 56 y = 1 cost = 2
  prerequisite = { focus = AUS_N01 }
  
  
@@ -1240,7 +1240,7 @@ add_tech_bonus = { name = AUS_N09 bonus = 0.5 uses = 2 category = naval_sub_equi
 }
 
 focus = {
- id = AUS_N10 icon = GFX_bicekr_goal_aus_federal_crown x = 55 y = 2 cost = 21
+ id = AUS_N10 icon = GFX_bicekr_goal_aus_federal_crown x = 55 y = 2 cost = 3
  prerequisite = { focus = AUS_N05 }
  
  
@@ -1257,7 +1257,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_N12 icon = GFX_bicekr_maj_naval_aviation x = 54 y = 3 cost = 14
+ id = AUS_N12 icon = GFX_bicekr_maj_naval_aviation x = 54 y = 3 cost = 2
  prerequisite = { focus = AUS_N06 }
  
  
@@ -1273,7 +1273,7 @@ add_tech_bonus = { name = AUS_N12 bonus = 0.5 uses = 1 category = naval_bomber }
 }
 
 focus = {
- id = AUS_N13 icon = GFX_goal_bluewater_navy x = 53 y = 4 cost = 21
+ id = AUS_N13 icon = GFX_goal_bluewater_navy x = 53 y = 4 cost = 3
  prerequisite = { focus = AUS_N12 }
  
  
@@ -1290,7 +1290,7 @@ add_tech_bonus = { name = AUS_N13 bonus = 0.75 uses = 1 category = cv_tech }
 }
 
 focus = {
- id = AUS_N14 icon = GFX_focus_AUS_alliance x = 54 y = 5 cost = 21
+ id = AUS_N14 icon = GFX_focus_AUS_alliance x = 54 y = 5 cost = 3
  prerequisite = { focus = AUS_N13 }
 prerequisite = { focus = AUS_N08 }
  
@@ -1313,7 +1313,7 @@ add_tech_bonus = { name = AUS_N14 bonus = 0.5 uses = 1 category = naval_air }
 }
 
 focus = {
- id = AUS_N15 icon = GFX_focus_AUS_revive_stt x = 56 y = 3 cost = 21
+ id = AUS_N15 icon = GFX_focus_AUS_revive_stt x = 56 y = 3 cost = 3
  prerequisite = { focus = AUS_N04 }
 prerequisite = { focus = AUS_N10 }
  
@@ -1330,7 +1330,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_N16 icon = GFX_bicekr_goal_aus_federal_crown x = 55 y = 4 cost = 21
+ id = AUS_N16 icon = GFX_bicekr_goal_aus_federal_crown x = 55 y = 4 cost = 3
  prerequisite = { focus = AUS_N08 }
 prerequisite = { focus = AUS_N10 }
 prerequisite = { focus = AUS_N15 }
@@ -1347,7 +1347,7 @@ if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_refor
 }
 
 focus = {
- id = AUS_E2_01 icon = GFX_bicekr_maj_war_mobilization x = 13 y = 8 cost = 21
+ id = AUS_E2_01 icon = GFX_bicekr_maj_war_mobilization x = 13 y = 8 cost = 3
  prerequisite = { focus = AUS_POL_crown_of_all_peoples }
  
  available = { has_country_flag = kr377_federation_formed }
@@ -1360,7 +1360,7 @@ add_political_power = 125 add_war_support = 0.05 add_timed_idea = { idea = kr377
 }
 
 focus = {
- id = AUS_E2_03 icon = GFX_focus_AUS_elin x = 13 y = 9 cost = 21
+ id = AUS_E2_03 icon = GFX_focus_AUS_elin x = 13 y = 9 cost = 3
  prerequisite = { focus = AUS_E2_01 }
  
  available = { has_country_flag = kr377_federation_formed }
@@ -1376,7 +1376,7 @@ add_ideas = kr377_AUS_E2_CONTRACT_01
 }
 
 focus = {
- id = AUS_E2_04 icon = GFX_bicekr_goal_aus_alpine_hydro x = 12 y = 10 cost = 21
+ id = AUS_E2_04 icon = GFX_bicekr_goal_aus_alpine_hydro x = 12 y = 10 cost = 3
  prerequisite = { focus = AUS_E2_03 }
  
  available = { has_country_flag = kr377_federation_formed }
@@ -1403,7 +1403,7 @@ kr377_deliver_materials = yes }
 }
 
 focus = {
- id = AUS_E2_06 icon = GFX_bicekr_maj_artillery_ordnance x = 11 y = 11 cost = 21
+ id = AUS_E2_06 icon = GFX_bicekr_maj_artillery_ordnance x = 11 y = 11 cost = 3
  prerequisite = { focus = AUS_E2_04 }
  
  available = { has_country_flag = kr377_federation_formed }
@@ -1421,7 +1421,7 @@ add_ideas = kr377_AUS_E2_CONTRACT_02
 }
 
 focus = {
- id = AUS_E2_07 icon = GFX_bicekr_maj_aircraft_engine x = 13 y = 11 cost = 21
+ id = AUS_E2_07 icon = GFX_bicekr_maj_aircraft_engine x = 13 y = 11 cost = 3
  prerequisite = { focus = AUS_E2_04 }
  
  available = { has_country_flag = kr377_federation_formed }
@@ -1440,7 +1440,7 @@ add_ideas = kr377_AUS_E2_CONTRACT_04
 }
 
 focus = {
- id = AUS_E2_08 icon = GFX_bicekr_maj_tank_assembly x = 12 y = 12 cost = 21
+ id = AUS_E2_08 icon = GFX_bicekr_maj_tank_assembly x = 12 y = 12 cost = 3
  prerequisite = { focus = AUS_E2_04 }
 prerequisite = { focus = AUS_E2_07 }
  
@@ -1460,7 +1460,7 @@ add_ideas = kr377_AUS_E2_CONTRACT_06
 }
 
 focus = {
- id = AUS_E2_09 icon = GFX_bicekr_goal_aus_air_arsenal x = 16 y = 12 cost = 21
+ id = AUS_E2_09 icon = GFX_bicekr_goal_aus_air_arsenal x = 16 y = 12 cost = 3
  prerequisite = { focus = AUS_E2_04 }
 prerequisite = { focus = AUS_E2_07 }
  
@@ -1480,7 +1480,7 @@ add_ideas = kr377_AUS_E2_CONTRACT_08
 }
 
 focus = {
- id = AUS_E2_10 icon = GFX_focus_AUS_revive_stt x = 15 y = 11 cost = 21
+ id = AUS_E2_10 icon = GFX_focus_AUS_revive_stt x = 15 y = 11 cost = 3
  prerequisite = { focus = AUS_E2_04 }
  
  available = { has_country_flag = kr377_federation_formed }
@@ -1498,7 +1498,7 @@ add_ideas = kr377_AUS_E2_CONTRACT_09
 }
 
 focus = {
- id = AUS_E2_11 icon = GFX_bicekr_maj_fuel_refinery x = 14 y = 10 cost = 21
+ id = AUS_E2_11 icon = GFX_bicekr_maj_fuel_refinery x = 14 y = 10 cost = 3
  prerequisite = { focus = AUS_E2_03 }
  
  available = { has_country_flag = kr377_federation_formed }
@@ -1518,7 +1518,7 @@ add_ideas = kr377_AUS_E2_CONTRACT_10
 }
 
 focus = {
- id = AUS_E2_12 icon = GFX_focus_AUS_the_danubian_federation x = 14 y = 13 cost = 21
+ id = AUS_E2_12 icon = GFX_focus_AUS_the_danubian_federation x = 14 y = 13 cost = 3
  prerequisite = { focus = AUS_E2_06 }
 prerequisite = { focus = AUS_E2_08 }
 prerequisite = { focus = AUS_E2_09 }
@@ -1535,7 +1535,7 @@ add_ideas = kr377_industrial_standards }
 }
 
 focus = {
- id = AUS_D01 icon = GFX_focus_AUS_diplomatic_effort x = 41 y = 9 cost = 14
+ id = AUS_D01 icon = GFX_focus_AUS_diplomatic_effort x = 41 y = 9 cost = 2
  
  
  available = { is_subject = no }
@@ -1548,7 +1548,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D02 icon = GFX_focus_AUS_protector_of_the_danube x = 41 y = 10 cost = 21
+ id = AUS_D02 icon = GFX_focus_AUS_protector_of_the_danube x = 41 y = 10 cost = 3
  prerequisite = { focus = AUS_D01 }
  
  available = { is_subject = no has_country_flag = kr377_hungary_submitted }
@@ -1562,7 +1562,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D03 icon = GFX_focus_AUS_proclaim_austrian_empire x = 41 y = 11 cost = 21
+ id = AUS_D03 icon = GFX_focus_AUS_proclaim_austrian_empire x = 41 y = 11 cost = 3
  prerequisite = { focus = AUS_D02 }
  
  available = { is_subject = no has_country_flag = kr377_federation_formed }
@@ -1573,7 +1573,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D04 icon = GFX_focus_AUS_alliance x = 35 y = 10 cost = 21
+ id = AUS_D04 icon = GFX_focus_AUS_alliance x = 35 y = 10 cost = 3
  prerequisite = { focus = AUS_D01 }
  
  available = { is_subject = no }
@@ -1589,7 +1589,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D05 icon = GFX_focus_AUS_an_improved_german_state x = 39 y = 11 cost = 21
+ id = AUS_D05 icon = GFX_focus_AUS_an_improved_german_state x = 39 y = 11 cost = 3
  prerequisite = { focus = AUS_D04 }
  
  available = { is_subject = no }
@@ -1602,7 +1602,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D06 icon = GFX_bicekr_goal_aus_skoda_tank x = 40 y = 12 cost = 21
+ id = AUS_D06 icon = GFX_bicekr_goal_aus_skoda_tank x = 40 y = 12 cost = 3
  prerequisite = { focus = AUS_D03 }
 prerequisite = { focus = AUS_D04 }
  
@@ -1619,7 +1619,7 @@ prerequisite = { focus = AUS_D04 }
 }
 
 focus = {
- id = AUS_D07 icon = GFX_bicekr_goal_aus_danube_customs x = 40 y = 13 cost = 21
+ id = AUS_D07 icon = GFX_bicekr_goal_aus_danube_customs x = 40 y = 13 cost = 3
  prerequisite = { focus = AUS_D06 }
  
  available = { is_subject = no has_country_flag = kr377_federation_formed }
@@ -1635,7 +1635,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D28 icon = GFX_focus_AUS_fortify_the_traun_line x = 33 y = 10 cost = 21
+ id = AUS_D28 icon = GFX_focus_AUS_fortify_the_traun_line x = 33 y = 10 cost = 3
  prerequisite = { focus = AUS_D01 }
  
  available = { is_subject = no }
@@ -1651,7 +1651,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D29 icon = GFX_bicekr_goal_aus_alpine_jager x = 32 y = 11 cost = 21
+ id = AUS_D29 icon = GFX_bicekr_goal_aus_alpine_jager x = 32 y = 11 cost = 3
  prerequisite = { focus = AUS_D28 }
  
  available = { is_subject = no }
@@ -1663,7 +1663,7 @@ if = { limit = { check_variable = { kr377_SWI_treaty_state = 4 } NOT = { has_cou
 }
 
 focus = {
- id = AUS_D30 icon = GFX_focus_AUS_invest_in_kapsch x = 34 y = 11 cost = 21
+ id = AUS_D30 icon = GFX_focus_AUS_invest_in_kapsch x = 34 y = 11 cost = 3
  prerequisite = { focus = AUS_D28 }
  
  available = { is_subject = no SWI = { exists = yes NOT = { has_war_with = AUS } } }
@@ -1679,7 +1679,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D09 icon = GFX_focus_AUS_beyond_our_old_lands x = 46 y = 10 cost = 14
+ id = AUS_D09 icon = GFX_focus_AUS_beyond_our_old_lands x = 46 y = 10 cost = 2
  prerequisite = { focus = AUS_D01 }
  
  available = { is_subject = no }
@@ -1693,7 +1693,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D10 icon = GFX_focus_AUS_inviting_the_observers x = 45 y = 11 cost = 21
+ id = AUS_D10 icon = GFX_focus_AUS_inviting_the_observers x = 45 y = 11 cost = 3
  prerequisite = { focus = AUS_D09 }
  
  available = { is_subject = no BUL = { exists = yes NOT = { has_war_with = AUS } } }
@@ -1709,7 +1709,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D11 icon = GFX_focus_AUS_seek_support_from_guarantors x = 47 y = 11 cost = 14
+ id = AUS_D11 icon = GFX_focus_AUS_seek_support_from_guarantors x = 47 y = 11 cost = 2
  prerequisite = { focus = AUS_D09 }
  
  available = { is_subject = no ALB = { exists = yes NOT = { has_war_with = AUS } } }
@@ -1725,7 +1725,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D12 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 51 y = 11 cost = 21
+ id = AUS_D12 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 51 y = 11 cost = 3
  prerequisite = { focus = AUS_D09 }
  
  available = { is_subject = no GRE = { exists = yes NOT = { has_war_with = AUS } } }
@@ -1741,7 +1741,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D13 icon = GFX_bicekr_maj_diplomatic_summit x = 42 y = 12 cost = 21
+ id = AUS_D13 icon = GFX_bicekr_maj_diplomatic_summit x = 42 y = 12 cost = 3
  prerequisite = { focus = AUS_D09 }
  
  available = { is_subject = no has_country_flag = kr377_hungary_submitted ROM = { exists = yes NOT = { has_war_with = AUS } } OR = { has_country_flag = kr377_federation_formed AND = { has_completed_focus = AUS_POL_diverse_but_united has_country_flag = kr377_bulgarian_victory } } }
@@ -1757,7 +1757,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D14 icon = GFX_focus_AUS_disregard_the_treaties x = 44 y = 12 cost = 21
+ id = AUS_D14 icon = GFX_focus_AUS_disregard_the_treaties x = 44 y = 12 cost = 3
  prerequisite = { focus = AUS_D09 }
  
  available = { is_subject = no has_country_flag = kr377_hungary_submitted SER = { exists = yes NOT = { has_war_with = AUS } } OR = { has_country_flag = kr377_federation_formed AND = { has_completed_focus = AUS_POL_diverse_but_united has_country_flag = kr377_bulgarian_victory } } }
@@ -1773,7 +1773,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D15 icon = GFX_focus_AUS_heritage_of_an_empire x = 46 y = 12 cost = 21
+ id = AUS_D15 icon = GFX_focus_AUS_heritage_of_an_empire x = 46 y = 12 cost = 3
  prerequisite = { focus = AUS_D09 }
  
  available = { is_subject = no kr377_balkan_threat_exists = yes }
@@ -1787,7 +1787,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D16 icon = GFX_focus_AUS_pardon_political_exiles x = 43 y = 11 cost = 21
+ id = AUS_D16 icon = GFX_focus_AUS_pardon_political_exiles x = 43 y = 11 cost = 3
  prerequisite = { focus = AUS_D02 }
 prerequisite = { focus = AUS_D09 }
  
@@ -1800,7 +1800,7 @@ prerequisite = { focus = AUS_D09 }
 }
 
 focus = {
- id = AUS_D32 icon = GFX_bicekr_goal_aus_danube_customs x = 48 y = 12 cost = 21
+ id = AUS_D32 icon = GFX_bicekr_goal_aus_danube_customs x = 48 y = 12 cost = 3
  prerequisite = { focus = AUS_D09 }
  
  available = { is_subject = no }
@@ -1816,7 +1816,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D17 icon = GFX_focus_AUS_reestablish_austrian_navy x = 37 y = 10 cost = 21
+ id = AUS_D17 icon = GFX_focus_AUS_reestablish_austrian_navy x = 37 y = 10 cost = 3
  prerequisite = { focus = AUS_D01 }
  
  available = { is_subject = no }
@@ -1830,7 +1830,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D18 icon = GFX_focus_AUS_unexpected_alliances x = 36 y = 11 cost = 21
+ id = AUS_D18 icon = GFX_focus_AUS_unexpected_alliances x = 36 y = 11 cost = 3
  prerequisite = { focus = AUS_D17 }
  
  available = { is_subject = no OR = { kr377_partner_ITA_valid = yes kr377_partner_SIC_valid = yes } }
@@ -1843,7 +1843,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D19 icon = GFX_focus_AUS_defence_of_the_homeland x = 35 y = 12 cost = 21
+ id = AUS_D19 icon = GFX_focus_AUS_defence_of_the_homeland x = 35 y = 12 cost = 3
  prerequisite = { focus = AUS_D18 }
  
  available = { is_subject = no }
@@ -1861,7 +1861,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D20 icon = GFX_focus_AUS_ban_dnsap x = 38 y = 13 cost = 21
+ id = AUS_D20 icon = GFX_focus_AUS_ban_dnsap x = 38 y = 13 cost = 3
  prerequisite = { focus = AUS_D03 }
 prerequisite = { focus = AUS_D19 }
  
@@ -1876,7 +1876,7 @@ prerequisite = { focus = AUS_D19 }
 }
 
 focus = {
- id = AUS_D21 icon = GFX_bicekr_goal_aus_federal_crown x = 37 y = 12 cost = 21
+ id = AUS_D21 icon = GFX_bicekr_goal_aus_federal_crown x = 37 y = 12 cost = 3
  prerequisite = { focus = AUS_D17 }
 prerequisite = { focus = AUS_D18 }
  
@@ -1895,7 +1895,7 @@ prerequisite = { focus = AUS_D18 }
 }
 
 focus = {
- id = AUS_D34 icon = GFX_bicekr_goal_aus_civil_service x = 34 y = 13 cost = 21
+ id = AUS_D34 icon = GFX_bicekr_goal_aus_civil_service x = 34 y = 13 cost = 3
  prerequisite = { focus = AUS_D19 }
  
  available = { is_subject = no has_country_flag = kr377_federation_formed OR = { check_variable = { kr377_ITA_treaty_state = 4 } check_variable = { kr377_SIC_treaty_state = 4 } } }
@@ -1913,7 +1913,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D35 icon = GFX_focus_AUS_the_danubian_federation x = 36 y = 13 cost = 21
+ id = AUS_D35 icon = GFX_focus_AUS_the_danubian_federation x = 36 y = 13 cost = 3
  prerequisite = { focus = AUS_D21 }
  
  available = { is_subject = no }
@@ -1927,7 +1927,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D36 icon = GFX_bicekr_maj_diplomatic_summit x = 49 y = 10 cost = 14
+ id = AUS_D36 icon = GFX_bicekr_maj_diplomatic_summit x = 49 y = 10 cost = 2
  prerequisite = { focus = AUS_D01 }
  
  available = { is_subject = no TUR = { exists = yes NOT = { has_war_with = AUS } } TUR = { has_war = yes } }
@@ -1943,7 +1943,7 @@ focus = {
 }
 
 focus = {
- id = AUS_D37 icon = GFX_bicekr_maj_artillery_ordnance x = 49 y = 11 cost = 21
+ id = AUS_D37 icon = GFX_bicekr_maj_artillery_ordnance x = 49 y = 11 cost = 3
  prerequisite = { focus = AUS_D36 }
  
  available = { is_subject = no TUR = { exists = yes NOT = { has_war_with = AUS } } TUR = { has_war = yes } }
@@ -1988,7 +1988,7 @@ shared_focus = AUS_IMP_J26
 focus = {
  id = AUS664_power
  icon = GFX_focus_AUS_invest_in_alpen_elektrowerke
- x = 6 y = 4 cost = 21
+ x = 6 y = 4 cost = 3
  prerequisite = { focus = AUS_BM_06 }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2002,7 +2002,7 @@ focus = {
 focus = {
  id = AUS664_ore
  icon = GFX_bicekr_maj_steel_foundry
- x = 6 y = 5 cost = 21
+ x = 6 y = 5 cost = 3
  prerequisite = { focus = AUS664_power }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2017,7 +2017,7 @@ add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = A
 focus = {
  id = AUS664_steyr
  icon = GFX_focus_AUS_steyr_arms_investment
- x = 8 y = 5 cost = 21
+ x = 8 y = 5 cost = 3
  prerequisite = { focus = AUS664_power }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2031,7 +2031,7 @@ focus = {
 focus = {
  id = AUS664_linz
  icon = GFX_bicekr_maj_rail_logistics
- x = 6 y = 6 cost = 28
+ x = 6 y = 6 cost = 4
  prerequisite = { focus = AUS664_ore }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2045,7 +2045,7 @@ focus = {
 focus = {
  id = AUS664_arsenal
  icon = GFX_bicekr_maj_artillery_ordnance
- x = 8 y = 6 cost = 28
+ x = 8 y = 6 cost = 4
  prerequisite = { focus = AUS664_steyr }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2059,7 +2059,7 @@ focus = {
 focus = {
  id = AUS664_orderbook
  icon = GFX_focus_AUS_elin
- x = 7 y = 7 cost = 21
+ x = 7 y = 7 cost = 3
  prerequisite = { focus = AUS664_linz }
  prerequisite = { focus = AUS664_arsenal }
  available_if_capitulated = no
@@ -2075,7 +2075,7 @@ add_tech_bonus = { name = AUS664_orderbook bonus = 0.75 uses = 2 category = indu
 focus = {
  id = AUS664_pontoons
  icon = GFX_bicekr_maj_rail_logistics
- x = 20 y = 1 cost = 14
+ x = 20 y = 1 cost = 2
  prerequisite = { focus = AUS_L01 }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_ARMY }
@@ -2090,7 +2090,7 @@ add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 120 produce
 focus = {
  id = AUS664_pack
  icon = GFX_focus_AUS_osterreichische_gebirgsjager
- x = 18 y = 2 cost = 21
+ x = 18 y = 2 cost = 3
  prerequisite = { focus = AUS664_pontoons }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_ARMY }
@@ -2105,7 +2105,7 @@ add_tech_bonus = { name = AUS664_pack bonus = 0.75 uses = 1 category = artillery
 focus = {
  id = AUS664_airfield
  icon = GFX_focus_AUS_osterreichische_luftstreitkrafte
- x = 35 y = 4 cost = 21
+ x = 35 y = 4 cost = 3
  prerequisite = { focus = AUS_A13 }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_AIRFORCE }
@@ -2120,7 +2120,7 @@ air_experience = 25
 focus = {
  id = AUS664_fitters
  icon = GFX_bicekr_maj_aircraft_engine
- x = 35 y = 5 cost = 21
+ x = 35 y = 5 cost = 3
  prerequisite = { focus = AUS664_airfield }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_AIRFORCE }
@@ -2135,7 +2135,7 @@ add_tech_bonus = { name = AUS664_fitters bonus = 0.75 uses = 1 category = light_
 focus = {
  id = AUS664_boats
  icon = GFX_focus_AUS_revive_stt
- x = 51 y = 2 cost = 21
+ x = 51 y = 2 cost = 3
  prerequisite = { focus = AUS_N05 }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_NAVY }
@@ -2150,7 +2150,7 @@ navy_experience = 20
 focus = {
  id = AUS664_pilots
  icon = GFX_focus_AUS_reestablish_austrian_navy
- x = 50 y = 3 cost = 14
+ x = 50 y = 3 cost = 2
  prerequisite = { focus = AUS664_boats }
  available_if_capitulated = no
  search_filters = { FOCUS_FILTER_NAVY }
@@ -2171,7 +2171,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_danube_customs
 	x = 2
 	y = 7
-	cost = 14
+	cost = 2
 	prerequisite = { focus = AUS_BM_11 }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2199,7 +2199,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_alpine_hydro
 	x = 4
 	y = 7
-	cost = 21
+	cost = 3
 	prerequisite = { focus = AUS_BM_11 }
 	prerequisite = { focus = AUS664_power }
 	cancel_if_invalid = yes
@@ -2225,7 +2225,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_federal_rail
 	x = 5
 	y = 8
-	cost = 21
+	cost = 3
 	prerequisite = { focus = AUS_EXP_danube_customs_union focus = AUS664_orderbook }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2253,7 +2253,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_polytechnic
 	x = 9
 	y = 7
-	cost = 28
+	cost = 4
 	prerequisite = { focus = AUS_POL_common_education focus = AUS_POL_university_network }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2277,7 +2277,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_civil_service
 	x = 9
 	y = 8
-	cost = 21
+	cost = 3
 	prerequisite = { focus = AUS_POL_crown_of_all_peoples }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2297,7 +2297,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_crownland_fund
 	x = 17
 	y = 7
-	cost = 14
+	cost = 2
 	prerequisite = { focus = AUS_POL_crown_of_all_peoples }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2318,7 +2318,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_general_staff
 	x = 24
 	y = 6
-	cost = 21
+	cost = 3
 	prerequisite = { focus = AUS_L12 }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2346,7 +2346,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_alpine_jager
 	x = 28
 	y = 6
-	cost = 21
+	cost = 3
 	prerequisite = { focus = AUS_L18 }
 	prerequisite = { focus = AUS_L31 }
 	cancel_if_invalid = yes
@@ -2367,7 +2367,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_skoda_tank
 	x = 30
 	y = 6
-	cost = 28
+	cost = 4
 	prerequisite = { focus = AUS_L23 }
 	prerequisite = { focus = AUS_L24 }
 	cancel_if_invalid = yes
@@ -2397,7 +2397,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_bohler_at
 	x = 32
 	y = 6
-	cost = 14
+	cost = 2
 	prerequisite = { focus = AUS_L24 }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2421,7 +2421,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_danube_blitz
 	x = 28
 	y = 7
-	cost = 28
+	cost = 4
 	prerequisite = { focus = AUS_L32 }
 	prerequisite = { focus = AUS_EXP_skoda_t21_t25_program focus = AUS_EXP_kuk_general_staff }
 	cancel_if_invalid = yes
@@ -2441,7 +2441,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_air_arsenal
 	x = 40
 	y = 7
-	cost = 21
+	cost = 3
 	prerequisite = { focus = AUS_A18 }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -2467,7 +2467,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_alpine_radar
 	x = 43
 	y = 7
-	cost = 14
+	cost = 2
 	prerequisite = { focus = AUS_A08 }
 	prerequisite = { focus = AUS_A17 }
 	cancel_if_invalid = yes
@@ -2492,7 +2492,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_ersatz_monarch
 	x = 52
 	y = 6
-	cost = 28
+	cost = 4
 	prerequisite = { focus = AUS_N08 }
 	prerequisite = { focus = AUS_N13 }
 	cancel_if_invalid = yes
@@ -2522,7 +2522,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_adriatic_fleet
 	x = 55
 	y = 6
-	cost = 21
+	cost = 3
 	prerequisite = { focus = AUS_N14 }
 	prerequisite = { focus = AUS_N16 }
 	cancel_if_invalid = yes
@@ -2550,7 +2550,7 @@ focus = {
 	icon = GFX_bicekr_maj_tank_assembly
 	x = 13
 	y = 14
-	cost = 28
+	cost = 4
 	prerequisite = { focus = AUS_E2_08 }
 	prerequisite = { focus = AUS_E2_12 }
 	cancel_if_invalid = yes
@@ -2576,7 +2576,7 @@ focus = {
 	icon = GFX_bicekr_maj_fuel_refinery
 	x = 15
 	y = 14
-	cost = 14
+	cost = 2
 	prerequisite = { focus = AUS_E2_11 }
 	prerequisite = { focus = AUS_E2_12 }
 	cancel_if_invalid = yes

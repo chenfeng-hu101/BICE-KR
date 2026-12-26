@@ -850,6 +850,15 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
     for xy, fids in aus_focus_coords.items():
         if len(fids) > 1:
             errors.append(f"FOCUS_COORD_OVERLAP: {xy} -> {fids}")
+    # Scheme B focus scale gate: verify FOCUS_POINT_DAYS = 7 and AUS focus costs are in week-scale (<= 7)
+    def_lua = root / "common/defines/zz_bicekr_production_stability.lua"
+    if def_lua.is_file() and not re.search(r"NDefines\.NFocus\.FOCUS_POINT_DAYS\s*=\s*7\b", read_text_safe(def_lua)):
+        errors.append("FOCUS_SCALE_MISMATCH: zz_bicekr_production_stability.lua must set NDefines.NFocus.FOCUS_POINT_DAYS = 7")
+    for p in sorted((root / "common/national_focus").glob("bicekr_aus_*.txt")) if (root / "common/national_focus").is_dir() else []:
+        txt = strip_comments(read_text_safe(p))
+        for cm in re.finditer(r"\bcost\s*=\s*([0-9.]+)", txt):
+            if float(cm.group(1)) > 7.0:
+                errors.append(f"AUS_FOCUS_COST_NOT_WEEK_SCALE: {p.name} has cost = {cm.group(1)} (expected <= 7 under FOCUS_POINT_DAYS = 7)")
     # Verify AI strategy plan references 100% valid focus IDs with zero duplicates and 100% AUS coverage
     aus_defined_focuses = {fid for fids in aus_focus_coords.values() for fid in fids}
     plan_dir = root / "common/ai_strategy_plans"

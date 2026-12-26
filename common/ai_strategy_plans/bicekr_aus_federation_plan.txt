@@ -1,5 +1,5 @@
 # BICE-KR Austria & Crownlands AI Focus Strategy Plans
-# Calibrated to BICE 12.10.1 FOCUS_POINT_DAYS = 1 (1936->1940 pre-2WK critical path ~1,400 days)
+# Calibrated to Scheme B: NDefines.NFocus.FOCUS_POINT_DAYS = 7 (AUS costs 1/2/3/4/5 = 7/14/21/28/35 days; 1936->1940 critical path ~1,400 days)
 # Interleaves all 18 expanded BICE-KR focuses in strategic historical cadence, while Crownlands
 # develop their own Imperial Joint pillars in parallel prior to Federation.
 
