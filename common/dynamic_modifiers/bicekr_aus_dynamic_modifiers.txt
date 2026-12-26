@@ -1,0 +1,50 @@
+# BICE-KR Austria Dynamic Modifiers (100% Non-Generic Icons)
+
+kr377_foreign_industry = { icon = GFX_idea_bicekr_idea_aus_foreign_office enable = { always = yes } production_factory_efficiency_gain_factor = kr377_active_industry_gain?0 }
+kr377_bilateral_industry = { icon = GFX_idea_bicekr_idea_aus_danube_charter enable = { always = yes } production_factory_efficiency_gain_factor = kr377_bilateral_industry_gain?0 }
+
+kr377_CZE_industrial_center = { icon = GFX_idea_bicekr_idea_aus_bohemia_industry enable = { always = yes } state_production_speed_buildings_factor = 0.10 }
+kr377_illyrian_identity_state = { icon = GFX_idea_bicekr_idea_aus_federal_unity enable = { OR = { is_owned_by = CRO is_owned_by = AUS } } army_core_attack_factor = 0.05 army_core_defence_factor = 0.05 }
+
+kr377_service_reforms = { icon = GFX_idea_bicekr_idea_aus_service_reform enable = { always = yes }
+acclimatization_cold_climate_gain_factor = kr377_service_acclimatization_cold_climate_gain_factor?0
+air_accidents_factor = kr377_service_air_accidents_factor?0
+air_cas_efficiency = kr377_service_air_cas_efficiency?0
+air_cas_present_factor = kr377_service_air_cas_present_factor?0
+air_interception_detect_factor = kr377_service_air_interception_detect_factor?0
+air_mission_efficiency = kr377_service_air_mission_efficiency?0
+air_range_factor = kr377_service_air_range_factor?0
+air_superiority_efficiency = kr377_service_air_superiority_efficiency?0
+air_weather_penalty = kr377_service_air_weather_penalty?0
+army_artillery_attack_factor = kr377_service_army_artillery_attack_factor?0
+army_attack_factor = kr377_service_army_attack_factor?0
+army_defence_factor = kr377_service_army_defence_factor?0
+army_infantry_defence_factor = kr377_service_army_infantry_defence_factor?0
+army_reinforce_rate = kr377_service_army_reinforce_rate?0
+convoy_escort_efficiency = kr377_service_convoy_escort_efficiency?0
+experience_gain_air_factor = kr377_service_experience_gain_air_factor?0
+experience_loss_factor = kr377_service_experience_loss_factor?0
+industrial_capacity_dockyard = kr377_service_industrial_capacity_dockyard?0
+law_mobilization_switch_speed_factor = kr377_service_law_mobilization_switch_speed_factor?0
+naval_strike_targetting_factor = kr377_service_naval_strike_targetting_factor?0
+navy_org_factor = kr377_service_navy_org_factor?0
+repair_speed_factor = kr377_service_repair_speed_factor?0
+special_forces_cap = kr377_service_special_forces_cap?0
+training_time_factor = kr377_service_training_time_factor?0
+winter_attrition_factor = kr377_service_winter_attrition_factor?0
+}
+
+kr045_crownland_capacity = {
+ country_resource_cost_air_production = kr045_delta@air_production
+ country_resource_cost_tank_production = kr045_delta@tank_production
+ country_resource_cost_artillery_production = kr045_delta@artillery_production
+ country_resource_cost_engine_production = kr045_delta@engine_production
+ country_resource_cost_shipyard_capital = kr045_delta@shipyard_capital
+}
+
+kr567_hungarian_war_fatigue = {
+	icon = GFX_idea_bicekr_idea_aus_separatism
+	enable = { tag = HUN has_country_flag = kr377_hungarian_rebellion has_war_with = AUS }
+	remove_trigger = { NOT = { has_war_with = AUS } }
+	surrender_limit = -0.15
+}

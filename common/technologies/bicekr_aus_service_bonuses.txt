@@ -1,0 +1,25 @@
+technologies = {
+kr377_mountain_school = { research_cost = 1 start_year = 1936 allow = { always = no } ai_will_do = { factor = 0 } gurkha = { mountain = { attack = 0.05 defence = 0.05 } }
+mountaineers = { mountain = { attack = 0.05 defence = 0.05 } } }
+kr377_mountain_supply = { research_cost = 1 start_year = 1936 allow = { always = no } ai_will_do = { factor = 0 } gurkha = { supply_consumption = -0.10 }
+mountaineers = { supply_consumption = -0.10 } }
+kr377_mountain_divisions = { research_cost = 1 start_year = 1936 allow = { always = no } ai_will_do = { factor = 0 } gurkha = { max_organisation = 2 mountain = { attack = 0.05 defence = 0.05 } }
+mountaineers = { max_organisation = 2 mountain = { attack = 0.05 defence = 0.05 } } }
+kr377_mobile_breakthrough = { research_cost = 1 start_year = 1936 allow = { always = no } ai_will_do = { factor = 0 } motorized = { breakthrough = 0.05 } mechanized = { breakthrough = 0.05 } }
+kr377_mobile_supply = { research_cost = 1 start_year = 1936 allow = { always = no } ai_will_do = { factor = 0 } motorized = { supply_consumption = -0.05 } mechanized = { supply_consumption = -0.05 } }
+
+	kr377_alpine_fortress_bonus = {
+		research_cost = 1
+		start_year = 1936
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		mountaineers = { mountain = { attack = 0.08 defence = 0.10 } max_organisation = 4 }
+	}
+	kr377_bohler_at_bonus = {
+		research_cost = 1
+		start_year = 1936
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		category_all_armor = { ap_attack = 0.08 hard_attack = 0.06 }
+	}
+}

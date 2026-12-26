@@ -1,0 +1,8 @@
+leader_traits = { AUS_vienna_german_staff_dependence = { type = all trait_type = status_trait non_shared_modifier = { experience_gain_factor = -0.50 } } 
+	bicekr_aus_alpine_master = {
+		type = corps_commander
+		gain_xp = { always = no }
+		modifier = { terrain_penalty_reduction = 0.10 winter_attrition_factor = -0.15 }
+		ai_will_do = { factor = 1 }
+	}
+}

@@ -1,5 +1,5 @@
 name="BICE-KR: BlackICE 12.10.1 Adaptation & 10-Nation Equipment Overhaul"
-version="0.3.1"
+version="0.4.0"
 picture="thumbnail.png"
 supported_version="1.20.*"
 tags={

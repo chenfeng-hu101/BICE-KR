@@ -1,0 +1,729 @@
+joint_focus = {
+ id = AUS_IMP_J01 icon = GFX_bicekr_goal_aus_crownland_fund x = 21 y = 12 cost = 14
+ 
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J01 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J01" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J01 } } set_global_flag = kr377_done_AUS_IMP_J01 effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+AUS = {  }
+add_tech_bonus = { name = AUS_IMP_J01 bonus = 0.5 uses = 1 category = industry }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J02 icon = GFX_focus_CZE_bohemia_crown x = 18 y = 13 cost = 14
+ prerequisite = { focus = AUS_IMP_J01 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J02 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J02" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J02 } } set_global_flag = kr377_done_AUS_IMP_J02 if = { limit = { CZE = { exists = yes } } CZE = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_mil = 2 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_mil = 2 }
+kr377_deliver_materials = yes }
+ } }AUS = { mio:AUS_skoda_organisation = { add_mio_funds = 1000 }
+ }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J03 icon = GFX_bicekr_maj_artillery_ordnance x = 18 y = 14 cost = 28
+ prerequisite = { focus = AUS_IMP_J02 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J03 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J03" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J03 } } set_global_flag = kr377_done_AUS_IMP_J03 if = { limit = { CZE = { exists = yes } } CZE = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_mil = 2 }
+add_to_variable = { kr377_pending_CZE_power = 1 }
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J03 bonus = 0.5 uses = 1 category = artillery }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_mil = 2 }
+add_to_variable = { kr377_pending_CZE_power = 1 }
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J03 bonus = 0.5 uses = 1 category = artillery }
+ } }AUS = { mio:AUS_skoda_organisation = { add_mio_funds = 1000 }
+ }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J04 icon = GFX_bicekr_goal_aus_federal_crown x = 18 y = 15 cost = 21
+ prerequisite = { focus = AUS_IMP_J03 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J04 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J04" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J04 } } set_global_flag = kr377_done_AUS_IMP_J04 if = { limit = { CZE = { exists = yes } } CZE = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_mil = 2 }
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J04 bonus = 0.5 uses = 1 category = artillery }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_mil = 2 }
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J04 bonus = 0.5 uses = 1 category = artillery }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J05 icon = GFX_bicekr_maj_steel_foundry x = 18 y = 16 cost = 21
+ prerequisite = { focus = AUS_IMP_J04 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J05 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J05" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J05 } } set_global_flag = kr377_done_AUS_IMP_J05 if = { limit = { CZE = { exists = yes } } CZE = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = steel_refinery level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_resource = { type = iron amount = 16 } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_resource = { type = coal amount = 20 } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_civ = 2 }
+add_to_variable = { kr377_pending_CZE_steel_refinery = 2 }
+add_to_variable = { kr377_pending_CZE_power = 1 }
+add_to_variable = { kr377_pending_CZE_infra = 1 }
+add_to_variable = { kr377_pending_CZE_iron = 16 }
+add_to_variable = { kr377_pending_CZE_coal = 20 }
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J05 bonus = 0.5 uses = 1 category = industry }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = steel_refinery level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_resource = { type = iron amount = 16 } }
+random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_resource = { type = coal amount = 20 } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_civ = 2 }
+add_to_variable = { kr377_pending_CZE_steel_refinery = 2 }
+add_to_variable = { kr377_pending_CZE_power = 1 }
+add_to_variable = { kr377_pending_CZE_infra = 1 }
+add_to_variable = { kr377_pending_CZE_iron = 16 }
+add_to_variable = { kr377_pending_CZE_coal = 20 }
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J05 bonus = 0.5 uses = 1 category = industry }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J06 icon = GFX_bicekr_maj_tank_assembly x = 18 y = 17 cost = 21
+ prerequisite = { focus = AUS_IMP_J05 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J06 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J06" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J06 } } set_global_flag = kr377_done_AUS_IMP_J06 if = { limit = { CZE = { exists = yes } } CZE = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_mil = 2 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CZE has_state_flag = kr377_region_CZE  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CZE_mil = 2 }
+kr377_deliver_materials = yes }
+ } }AUS = { 
+
+
+
+
+
+else = { army_experience = 10 }
+
+
+
+
+
+
+else = { army_experience = 10 }
+mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
+ }
+ } 
+		add_tech_bonus = { name = AUS_IMP_J06 bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_IMP_J06_at bonus = 0.75 uses = 1 category = cat_anti_tank }
+	}
+}
+
+joint_focus = {
+ id = AUS_IMP_J07 icon = GFX_bicekr_maj_science_bureau x = 18 y = 18 cost = 21
+ prerequisite = { focus = AUS_IMP_J06 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J07 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J07" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J07 } } set_global_flag = kr377_done_AUS_IMP_J07 if = { limit = { CZE = { exists = yes } } CZE = { effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J07 bonus = 0.5 uses = 1 category = artillery }
+add_ideas = kr377_specialization_CZE
+ } } else = { AUS = { effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J07 bonus = 0.5 uses = 1 category = artillery }
+add_ideas = kr377_specialization_CZE
+ } }AUS = { 
+
+
+else = { army_experience = 10 }
+
+
+else = { army_experience = 10 }
+mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
+ }
+ } 
+		add_tech_bonus = { name = AUS_IMP_J07 bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_IMP_J07_at bonus = 0.75 uses = 1 category = cat_anti_tank }
+	}
+}
+
+joint_focus = {
+ id = AUS_IMP_J08 icon = GFX_bicekr_goal_aus_air_arsenal x = 20 y = 13 cost = 14
+ prerequisite = { focus = AUS_IMP_J01 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J08 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J08" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J08 } } set_global_flag = kr377_done_AUS_IMP_J08 if = { limit = { HUN = { exists = yes } } HUN = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = air_base level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_mil = 1 }
+add_to_variable = { kr377_pending_HUN_airbase = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = air_base level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_mil = 1 }
+add_to_variable = { kr377_pending_HUN_airbase = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = { mio:HUN_ungarische_flugzeugfabrik_organisation = { add_mio_funds = 500 }
+mio:HUN_feigl_rotter_organisation = { add_mio_funds = 500 }
+mio:HUN_danubian_aircraft_company_organisation = { add_mio_funds = 500 }
+mio:HUN_magyar_lloyd_organisation = { add_mio_funds = 500 }
+ }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J09 icon = GFX_bicekr_maj_aluminium_smelter x = 20 y = 14 cost = 21
+ prerequisite = { focus = AUS_IMP_J08 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J09 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J09" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J09 } } set_global_flag = kr377_done_AUS_IMP_J09 if = { limit = { HUN = { exists = yes } } HUN = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_resource = { type = bauxite amount = 80 } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_bauxite = 80 }
+add_to_variable = { kr377_pending_HUN_infra = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_resource = { type = bauxite amount = 80 } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_bauxite = 80 }
+add_to_variable = { kr377_pending_HUN_infra = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J10 icon = GFX_focus_AUS_invest_in_alpen_elektrowerke x = 20 y = 15 cost = 28
+ prerequisite = { focus = AUS_IMP_J09 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J10 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J10" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J10 } } set_global_flag = kr377_done_AUS_IMP_J10 if = { limit = { HUN = { exists = yes } } HUN = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = aluminium_refinery level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = power_plant level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_civ = 2 }
+add_to_variable = { kr377_pending_HUN_aluminium_refinery = 2 }
+add_to_variable = { kr377_pending_HUN_power = 2 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = aluminium_refinery level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = power_plant level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_civ = 2 }
+add_to_variable = { kr377_pending_HUN_aluminium_refinery = 2 }
+add_to_variable = { kr377_pending_HUN_power = 2 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J11 icon = GFX_bicekr_maj_aircraft_engine x = 20 y = 16 cost = 21
+ prerequisite = { focus = AUS_IMP_J10 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J11 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J11" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J11 } } set_global_flag = kr377_done_AUS_IMP_J11 if = { limit = { HUN = { exists = yes } } HUN = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_mil = 2 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_mil = 2 }
+kr377_deliver_materials = yes }
+ } }AUS = { 
+
+
+
+else = { air_experience = 10 }
+
+
+
+
+
+else = { air_experience = 10 }
+mio:HUN_ungarische_flugzeugfabrik_organisation = { add_mio_funds = 1000 }
+mio:HUN_feigl_rotter_organisation = { add_mio_funds = 1000 }
+mio:HUN_danubian_aircraft_company_organisation = { add_mio_funds = 1000 }
+mio:HUN_magyar_lloyd_organisation = { add_mio_funds = 1000 }
+ }
+ } 
+		add_tech_bonus = { name = AUS_IMP_J11 bonus = 0.75 uses = 2 category = light_air }
+	}
+}
+
+joint_focus = {
+ id = AUS_IMP_J12 icon = GFX_focus_AUS_osterreichische_luftstreitkrafte x = 20 y = 17 cost = 21
+ prerequisite = { focus = AUS_IMP_J11 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J12 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J12" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J12 } } set_global_flag = kr377_done_AUS_IMP_J12 if = { limit = { HUN = { exists = yes } } HUN = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = air_base level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_mil = 1 }
+add_to_variable = { kr377_pending_HUN_airbase = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = HUN has_state_flag = kr377_region_HUN  } add_building_construction = { type = air_base level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_HUN_mil = 1 }
+add_to_variable = { kr377_pending_HUN_airbase = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = { 
+
+
+
+
+
+else = { air_experience = 10 }
+
+
+
+
+else = { air_experience = 10 }
+mio:HUN_ungarische_flugzeugfabrik_organisation = { add_mio_funds = 500 }
+mio:HUN_feigl_rotter_organisation = { add_mio_funds = 500 }
+mio:HUN_danubian_aircraft_company_organisation = { add_mio_funds = 500 }
+mio:HUN_magyar_lloyd_organisation = { add_mio_funds = 500 }
+ }
+ } 
+		add_tech_bonus = { name = AUS_IMP_J12 bonus = 0.75 uses = 2 category = light_air }
+	}
+}
+
+joint_focus = {
+ id = AUS_IMP_J13 icon = GFX_bicekr_maj_war_mobilization x = 20 y = 18 cost = 21
+ prerequisite = { focus = AUS_IMP_J12 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J13 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J13" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J13 } } set_global_flag = kr377_done_AUS_IMP_J13 if = { limit = { HUN = { exists = yes } } HUN = { effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+add_ideas = kr377_specialization_HUN
+ } } else = { AUS = { effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+add_ideas = kr377_specialization_HUN
+ } }AUS = { 
+
+
+else = { air_experience = 10 }
+
+
+
+
+
+
+else = { air_experience = 10 }
+mio:HUN_ungarische_flugzeugfabrik_organisation = { add_mio_funds = 500 }
+mio:HUN_feigl_rotter_organisation = { add_mio_funds = 500 }
+mio:HUN_danubian_aircraft_company_organisation = { add_mio_funds = 500 }
+mio:HUN_magyar_lloyd_organisation = { add_mio_funds = 500 }
+ }
+ } 
+		add_tech_bonus = { name = AUS_IMP_J13 bonus = 0.75 uses = 2 category = light_air }
+	}
+}
+
+joint_focus = {
+ id = AUS_IMP_J14 icon = GFX_focus_AUS_agriculture x = 22 y = 13 cost = 14
+ prerequisite = { focus = AUS_IMP_J01 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J14 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J14" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J14 } } set_global_flag = kr377_done_AUS_IMP_J14 if = { limit = { GAL = { exists = yes } } GAL = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_civ = 1 }
+add_to_variable = { kr377_pending_GAL_infra = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_civ = 1 }
+add_to_variable = { kr377_pending_GAL_infra = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J15 icon = GFX_focus_AUS_naturfreunde x = 22 y = 14 cost = 21
+ prerequisite = { focus = AUS_IMP_J14 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J15 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J15" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J15 } } set_global_flag = kr377_done_AUS_IMP_J15 if = { limit = { GAL = { exists = yes } } GAL = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_resource = { type = food amount = 24 } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_civ = 1 }
+add_to_variable = { kr377_pending_GAL_food = 24 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_resource = { type = food amount = 24 } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_civ = 1 }
+add_to_variable = { kr377_pending_GAL_food = 24 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J16 icon = GFX_focus_AUS_the_matzen_oil_fields x = 22 y = 15 cost = 28
+ prerequisite = { focus = AUS_IMP_J15 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J16 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J16" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J16 } } set_global_flag = kr377_done_AUS_IMP_J16 if = { limit = { GAL = { exists = yes } } GAL = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_resource = { type = iron amount = 16 } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_civ = 1 }
+add_to_variable = { kr377_pending_GAL_iron = 16 }
+add_to_variable = { kr377_pending_GAL_infra = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_resource = { type = iron amount = 16 } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_civ = 1 }
+add_to_variable = { kr377_pending_GAL_iron = 16 }
+add_to_variable = { kr377_pending_GAL_infra = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J17 icon = GFX_bicekr_maj_rail_logistics x = 22 y = 16 cost = 21
+ prerequisite = { focus = AUS_IMP_J16 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J17 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J17" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J17 } } set_global_flag = kr377_done_AUS_IMP_J17 if = { limit = { GAL = { exists = yes } } GAL = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_resource = { type = food amount = 16 } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_food = 16 }
+add_to_variable = { kr377_pending_GAL_mil = 1 }
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J17 bonus = 0.5 uses = 1 category = medical_tech }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_resource = { type = food amount = 16 } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_food = 16 }
+add_to_variable = { kr377_pending_GAL_mil = 1 }
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J17 bonus = 0.5 uses = 1 category = medical_tech }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J18 icon = GFX_focus_AUS_saurerwerke x = 22 y = 17 cost = 21
+ prerequisite = { focus = AUS_IMP_J17 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J18 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J18" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J18 } } set_global_flag = kr377_done_AUS_IMP_J18 if = { limit = { GAL = { exists = yes } } GAL = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_civ = 1 }
+add_to_variable = { kr377_pending_GAL_mil = 1 }
+add_to_variable = { kr377_pending_GAL_power = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = GAL has_state_flag = kr377_region_GAL  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_GAL_civ = 1 }
+add_to_variable = { kr377_pending_GAL_mil = 1 }
+add_to_variable = { kr377_pending_GAL_power = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J19 icon = GFX_bicekr_goal_aus_danube_customs x = 22 y = 18 cost = 21
+ prerequisite = { focus = AUS_IMP_J18 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J19 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J19" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J19 } } set_global_flag = kr377_done_AUS_IMP_J19 if = { limit = { GAL = { exists = yes } } GAL = { effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J19 bonus = 0.5 uses = 1 category = farming_tech }
+add_tech_bonus = { name = AUS_IMP_J19 bonus = 0.5 uses = 1 category = excavation_tech }
+add_ideas = kr377_specialization_GAL
+ } } else = { AUS = { effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J19 bonus = 0.5 uses = 1 category = farming_tech }
+add_tech_bonus = { name = AUS_IMP_J19 bonus = 0.5 uses = 1 category = excavation_tech }
+add_ideas = kr377_specialization_GAL
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J20 icon = GFX_focus_AUS_revive_stt x = 24 y = 13 cost = 14
+ prerequisite = { focus = AUS_IMP_J01 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J20 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J20" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J20 } } set_global_flag = kr377_done_AUS_IMP_J20 if = { limit = { CRO = { exists = yes } } CRO = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO is_coastal = yes } add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+103 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 11564 } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_dock = 2 }
+add_to_variable = { kr377_pending_CRO_navalbase = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO is_coastal = yes } add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+103 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 11564 } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_dock = 2 }
+add_to_variable = { kr377_pending_CRO_navalbase = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J21 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 24 y = 14 cost = 28
+ prerequisite = { focus = AUS_IMP_J20 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J21 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J21" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J21 } } set_global_flag = kr377_done_AUS_IMP_J21 if = { limit = { CRO = { exists = yes } } CRO = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO is_coastal = yes } add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_dock = 2 }
+add_to_variable = { kr377_pending_CRO_power = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO is_coastal = yes } add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_dock = 2 }
+add_to_variable = { kr377_pending_CRO_power = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J22 icon = GFX_focus_AUS_reestablish_austrian_navy x = 24 y = 15 cost = 28
+ prerequisite = { focus = AUS_IMP_J21 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J22 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J22" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J22 } } set_global_flag = kr377_done_AUS_IMP_J22 if = { limit = { CRO = { exists = yes } } CRO = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO is_coastal = yes } add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+103 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 11564 } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_dock = 2 }
+add_to_variable = { kr377_pending_CRO_navalbase = 1 }
+kr377_deliver_materials = yes }
+add_ideas = kr377_cro_ship_repairs
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO is_coastal = yes } add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+103 = { add_building_construction = { type = naval_base level = 1 instant_build = yes province = 11564 } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_dock = 2 }
+add_to_variable = { kr377_pending_CRO_navalbase = 1 }
+kr377_deliver_materials = yes }
+add_ideas = kr377_cro_ship_repairs
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J23 icon = GFX_bicekr_maj_steel_foundry x = 24 y = 16 cost = 21
+ prerequisite = { focus = AUS_IMP_J22 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J23 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J23" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J23 } } set_global_flag = kr377_done_AUS_IMP_J23 if = { limit = { CRO = { exists = yes } } CRO = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_resource = { type = iron amount = 20 } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_resource = { type = coal amount = 40 } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_resource = { type = bauxite amount = 40 } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_iron = 20 }
+add_to_variable = { kr377_pending_CRO_coal = 40 }
+add_to_variable = { kr377_pending_CRO_bauxite = 40 }
+add_to_variable = { kr377_pending_CRO_infra = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_resource = { type = iron amount = 20 } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_resource = { type = coal amount = 40 } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_resource = { type = bauxite amount = 40 } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_iron = 20 }
+add_to_variable = { kr377_pending_CRO_coal = 40 }
+add_to_variable = { kr377_pending_CRO_bauxite = 40 }
+add_to_variable = { kr377_pending_CRO_infra = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J24 icon = GFX_bicekr_goal_aus_federal_rail x = 24 y = 17 cost = 21
+ prerequisite = { focus = AUS_IMP_J23 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J24 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J24" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J24 } } set_global_flag = kr377_done_AUS_IMP_J24 if = { limit = { CRO = { exists = yes } } CRO = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_civ = 2 }
+add_to_variable = { kr377_pending_CRO_mil = 2 }
+add_to_variable = { kr377_pending_CRO_power = 1 }
+add_to_variable = { kr377_pending_CRO_infra = 1 }
+kr377_deliver_materials = yes }
+ } } else = { AUS = { effect_tooltip = { random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = power_plant level = 1 instant_build = yes } }
+random_owned_state = { limit = { is_core_of = CRO has_state_flag = kr377_region_CRO  } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ } hidden_effect = { set_country_flag = kr377_delivery_pending
+add_to_variable = { kr377_pending_CRO_civ = 2 }
+add_to_variable = { kr377_pending_CRO_mil = 2 }
+add_to_variable = { kr377_pending_CRO_power = 1 }
+add_to_variable = { kr377_pending_CRO_infra = 1 }
+kr377_deliver_materials = yes }
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+ id = AUS_IMP_J25 icon = GFX_bicekr_goal_aus_ersatz_monarch x = 24 y = 18 cost = 21
+ prerequisite = { focus = AUS_IMP_J24 }
+ joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+ available = { kr377_can_start_AUS_IMP_J25 = yes }
+ cancel_if_invalid = yes continue_if_invalid = no available_if_capitulated = no
+ search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+ ai_will_do = { factor = 50 modifier = { factor = 0.001 NOT = { has_tech = basic_machine_tools } NOT = { tag = AUS } } }
+ completion_reward = { log = "[GetLogRoot]: Focus Completed AUS_IMP_J25" if = { limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J25 } } set_global_flag = kr377_done_AUS_IMP_J25 if = { limit = { CRO = { exists = yes } } CRO = { effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J25 bonus = 0.5 uses = 1 category = naval_engine }
+add_ideas = kr377_specialization_CRO
+ } } else = { AUS = { effect_tooltip = {  } hidden_effect = { set_country_flag = kr377_delivery_pending
+kr377_deliver_materials = yes }
+add_tech_bonus = { name = AUS_IMP_J25 bonus = 0.5 uses = 1 category = naval_engine }
+add_ideas = kr377_specialization_CRO
+ } }AUS = {  }
+ } }
+}
+
+joint_focus = {
+	id = AUS_IMP_J26
+	icon = GFX_bicekr_goal_aus_federal_crown
+	x = 21
+	y = 19
+	cost = 28
+	prerequisite = { focus = AUS_IMP_J07 focus = AUS_IMP_J13 focus = AUS_IMP_J19 focus = AUS_IMP_J25 }
+	joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 50 }
+	completion_reward = {
+		log = "[GetLogRoot]: Focus Completed AUS_IMP_J26"
+		if = {
+			limit = { NOT = { has_global_flag = kr377_done_AUS_IMP_J26 } }
+			set_global_flag = kr377_done_AUS_IMP_J26
+			AUS = {
+				add_ideas = bicekr_aus_danubian_prosperity_charter
+				add_political_power = 100
+			}
+			every_country = {
+				limit = { is_subject_of = AUS }
+				add_ideas = bicekr_aus_danubian_prosperity_charter
+			}
+		}
+	}
+}

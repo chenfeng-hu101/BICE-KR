@@ -1,0 +1,4 @@
+kr377_foreign_office = { icon = generic_political_actions allowed = { tag = AUS } visible = { OR = { has_completed_focus = AUS_D01 has_completed_focus = AUS_N13 } } }
+kr377_mit_category = { icon = generic_political_actions allowed = { OR = { tag = AUS tag = GER } } visible = { kr377_mit_joint_active = yes } }
+kr377_vienna_category = { icon = generic_political_actions allowed = { tag = AUS } visible = { has_country_flag = kr377_vienna_started } }
+bicekr_aus_federal_development = { icon = generic_industry allowed = { tag = AUS } visible = { has_country_flag = bicekr_aus_dev_council_unlocked } priority = 75 }

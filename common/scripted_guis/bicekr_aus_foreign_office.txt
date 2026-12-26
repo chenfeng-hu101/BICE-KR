@@ -1,0 +1,221 @@
+scripted_gui = { kr377_foreign_office = { context_type = player_context parent_window_token = top_bar window_name = "kr377_foreign_office_window" visible = { tag = AUS has_country_flag = kr377_foreign_office_open }
+triggers = {
+close_office_click_enabled = { always = yes }
+region_1_click_enabled = { always = yes }
+region_2_click_enabled = { always = yes }
+region_3_click_enabled = { always = yes }
+region_4_click_enabled = { always = yes }
+partner_GER_click_enabled = { always = yes }
+partner_GER_visible = { check_variable = { kr377_ui_region = 1 } }
+flag_GER_visible = { check_variable = { kr377_ui_region = 1 } }
+country_GER_visible = { check_variable = { kr377_ui_region = 1 } }
+selected_GER_visible = { check_variable = { kr377_ui_region = 1 } check_variable = { kr377_ui_partner = 1 } }
+partner_SWI_click_enabled = { always = yes }
+partner_SWI_visible = { check_variable = { kr377_ui_region = 1 } }
+flag_SWI_visible = { check_variable = { kr377_ui_region = 1 } }
+country_SWI_visible = { check_variable = { kr377_ui_region = 1 } }
+selected_SWI_visible = { check_variable = { kr377_ui_region = 1 } check_variable = { kr377_ui_partner = 2 } }
+partner_BUL_click_enabled = { always = yes }
+partner_BUL_visible = { check_variable = { kr377_ui_region = 2 } }
+flag_BUL_visible = { check_variable = { kr377_ui_region = 2 } }
+country_BUL_visible = { check_variable = { kr377_ui_region = 2 } }
+selected_BUL_visible = { check_variable = { kr377_ui_region = 2 } check_variable = { kr377_ui_partner = 3 } }
+partner_ALB_click_enabled = { always = yes }
+partner_ALB_visible = { check_variable = { kr377_ui_region = 2 } }
+flag_ALB_visible = { check_variable = { kr377_ui_region = 2 } }
+country_ALB_visible = { check_variable = { kr377_ui_region = 2 } }
+selected_ALB_visible = { check_variable = { kr377_ui_region = 2 } check_variable = { kr377_ui_partner = 4 } }
+partner_GRE_click_enabled = { always = yes }
+partner_GRE_visible = { check_variable = { kr377_ui_region = 2 } }
+flag_GRE_visible = { check_variable = { kr377_ui_region = 2 } }
+country_GRE_visible = { check_variable = { kr377_ui_region = 2 } }
+selected_GRE_visible = { check_variable = { kr377_ui_region = 2 } check_variable = { kr377_ui_partner = 5 } }
+partner_ROM_click_enabled = { always = yes }
+partner_ROM_visible = { check_variable = { kr377_ui_region = 2 } }
+flag_ROM_visible = { check_variable = { kr377_ui_region = 2 } }
+country_ROM_visible = { check_variable = { kr377_ui_region = 2 } }
+selected_ROM_visible = { check_variable = { kr377_ui_region = 2 } check_variable = { kr377_ui_partner = 6 } }
+partner_SER_click_enabled = { always = yes }
+partner_SER_visible = { check_variable = { kr377_ui_region = 2 } }
+flag_SER_visible = { check_variable = { kr377_ui_region = 2 } }
+country_SER_visible = { check_variable = { kr377_ui_region = 2 } }
+selected_SER_visible = { check_variable = { kr377_ui_region = 2 } check_variable = { kr377_ui_partner = 7 } }
+partner_ITA_click_enabled = { always = yes }
+partner_ITA_visible = { check_variable = { kr377_ui_region = 3 } }
+flag_ITA_visible = { check_variable = { kr377_ui_region = 3 } }
+country_ITA_visible = { check_variable = { kr377_ui_region = 3 } }
+selected_ITA_visible = { check_variable = { kr377_ui_region = 3 } check_variable = { kr377_ui_partner = 8 } }
+partner_SIC_click_enabled = { always = yes }
+partner_SIC_visible = { check_variable = { kr377_ui_region = 3 } }
+flag_SIC_visible = { check_variable = { kr377_ui_region = 3 } }
+country_SIC_visible = { check_variable = { kr377_ui_region = 3 } }
+selected_SIC_visible = { check_variable = { kr377_ui_region = 3 } check_variable = { kr377_ui_partner = 9 } }
+partner_TUR_click_enabled = { always = yes }
+partner_TUR_visible = { check_variable = { kr377_ui_region = 4 } }
+flag_TUR_visible = { check_variable = { kr377_ui_region = 4 } }
+country_TUR_visible = { check_variable = { kr377_ui_region = 4 } }
+selected_TUR_visible = { check_variable = { kr377_ui_region = 4 } check_variable = { kr377_ui_partner = 10 } }
+project_1_click_enabled = { OR = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_partner = 10 } } }
+project_2_click_enabled = { OR = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_partner = 10 } } }
+project_3_click_enabled = { OR = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_partner = 10 } } }
+project_4_click_enabled = { OR = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_partner = 10 } } }
+project_5_click_enabled = { OR = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_partner = 10 } } }
+project_6_click_enabled = { OR = { check_variable = { kr377_ui_partner = 1 } } }
+propose_click_enabled = { OR = { AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 1 } kr377_GER_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } kr377_GER_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } kr377_GER_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } kr377_GER_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 5 } kr377_GER_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 6 } kr377_GER_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 1 } kr377_SWI_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } kr377_SWI_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } kr377_SWI_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } kr377_SWI_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 5 } kr377_SWI_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 6 } kr377_SWI_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 1 } kr377_BUL_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } kr377_BUL_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } kr377_BUL_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } kr377_BUL_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 5 } kr377_BUL_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 6 } kr377_BUL_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 1 } kr377_ALB_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } kr377_ALB_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } kr377_ALB_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } kr377_ALB_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 5 } kr377_ALB_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 6 } kr377_ALB_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 1 } kr377_GRE_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } kr377_GRE_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } kr377_GRE_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } kr377_GRE_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 5 } kr377_GRE_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 6 } kr377_GRE_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 1 } kr377_ROM_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } kr377_ROM_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } kr377_ROM_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } kr377_ROM_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 5 } kr377_ROM_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 6 } kr377_ROM_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 1 } kr377_SER_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } kr377_SER_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } kr377_SER_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } kr377_SER_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 5 } kr377_SER_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 6 } kr377_SER_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 1 } kr377_ITA_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } kr377_ITA_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } kr377_ITA_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } kr377_ITA_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 5 } kr377_ITA_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 6 } kr377_ITA_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 1 } kr377_SIC_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } kr377_SIC_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } kr377_SIC_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } kr377_SIC_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 5 } kr377_SIC_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 6 } kr377_SIC_naval_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 1 } kr377_TUR_treaty_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } kr377_TUR_mission_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } kr377_TUR_arms_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } kr377_TUR_trade_proposal_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 5 } kr377_TUR_longterm_proposal_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 6 } kr377_TUR_naval_proposal_allowed = yes has_political_power > 24 } } }
+execute_click_enabled = { OR = { AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } kr377_GER_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } kr377_GER_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } kr377_GER_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } kr377_SWI_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } kr377_SWI_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } kr377_SWI_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } kr377_BUL_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } kr377_BUL_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } kr377_BUL_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } kr377_ALB_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } kr377_ALB_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } kr377_ALB_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } kr377_GRE_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } kr377_GRE_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } kr377_GRE_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } kr377_ROM_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } kr377_ROM_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } kr377_ROM_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } kr377_SER_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } kr377_SER_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } kr377_SER_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } kr377_ITA_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } kr377_ITA_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } kr377_ITA_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } kr377_SIC_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } kr377_SIC_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } kr377_SIC_trade_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } kr377_TUR_mission_start_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } kr377_TUR_arms_deliver_allowed = yes } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } kr377_TUR_trade_deliver_allowed = yes } } }
+withdraw_click_enabled = { OR = { AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_GER_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_SWI_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_BUL_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ALB_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_GRE_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ROM_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_SER_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ITA_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_SIC_treaty_state = 4 } } AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_TUR_treaty_state = 4 } } } }
+joint_exercise_click_enabled = { OR = { AND = { check_variable = { kr377_ui_partner = 2 } kr377_joint_exercise_SWI_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 4 } kr377_joint_exercise_ALB_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 5 } kr377_joint_exercise_GRE_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 8 } kr377_joint_exercise_ITA_allowed = yes has_political_power > 24 } AND = { check_variable = { kr377_ui_partner = 9 } kr377_joint_exercise_SIC_allowed = yes has_political_power > 24 } } }
+choose_primary_click_enabled = { OR = { AND = { check_variable = { kr377_ui_partner = 8 } kr377_select_primary_ITA_allowed = yes } AND = { check_variable = { kr377_ui_partner = 9 } kr377_select_primary_SIC_allowed = yes } } }
+pressure_click_enabled = { OR = { AND = { check_variable = { kr377_ui_partner = 6 } kr377_balkan_pressure_ROM_allowed = yes has_political_power > 49 } AND = { check_variable = { kr377_ui_partner = 7 } kr377_balkan_pressure_SER_allowed = yes has_political_power > 49 } } }
+open_mit_click_enabled = { GER_is_in_mitteleuropa = yes }
+}
+effects = {
+close_office_click = { clr_country_flag = kr377_foreign_office_open }
+region_1_click = { set_variable = { kr377_ui_region = 1 } set_variable = { kr377_ui_partner = 1 } set_variable = { kr377_ui_project = 1 } }
+region_2_click = { set_variable = { kr377_ui_region = 2 } set_variable = { kr377_ui_partner = 3 } set_variable = { kr377_ui_project = 1 } }
+region_3_click = { set_variable = { kr377_ui_region = 3 } set_variable = { kr377_ui_partner = 8 } set_variable = { kr377_ui_project = 1 } }
+region_4_click = { set_variable = { kr377_ui_region = 4 } set_variable = { kr377_ui_partner = 10 } set_variable = { kr377_ui_project = 1 } }
+partner_GER_click = { set_variable = { kr377_ui_partner = 1 } set_variable = { kr377_ui_project = 1 } }
+partner_SWI_click = { set_variable = { kr377_ui_partner = 2 } set_variable = { kr377_ui_project = 1 } }
+partner_BUL_click = { set_variable = { kr377_ui_partner = 3 } set_variable = { kr377_ui_project = 1 } }
+partner_ALB_click = { set_variable = { kr377_ui_partner = 4 } set_variable = { kr377_ui_project = 1 } }
+partner_GRE_click = { set_variable = { kr377_ui_partner = 5 } set_variable = { kr377_ui_project = 1 } }
+partner_ROM_click = { set_variable = { kr377_ui_partner = 6 } set_variable = { kr377_ui_project = 1 } }
+partner_SER_click = { set_variable = { kr377_ui_partner = 7 } set_variable = { kr377_ui_project = 1 } }
+partner_ITA_click = { set_variable = { kr377_ui_partner = 8 } set_variable = { kr377_ui_project = 1 } }
+partner_SIC_click = { set_variable = { kr377_ui_partner = 9 } set_variable = { kr377_ui_project = 1 } }
+partner_TUR_click = { set_variable = { kr377_ui_partner = 10 } set_variable = { kr377_ui_project = 1 } }
+project_1_click = { set_variable = { kr377_ui_project = 1 } }
+project_2_click = { set_variable = { kr377_ui_project = 2 } }
+project_3_click = { set_variable = { kr377_ui_project = 3 } }
+project_4_click = { set_variable = { kr377_ui_project = 4 } }
+project_5_click = { set_variable = { kr377_ui_project = 5 } }
+project_6_click = { set_variable = { kr377_ui_project = 6 } }
+propose_click = { if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 1 } } kr377_GER_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } } kr377_GER_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } kr377_GER_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } } kr377_GER_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 5 } } kr377_GER_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 6 } } kr377_GER_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 1 } } kr377_SWI_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } } kr377_SWI_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } kr377_SWI_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } } kr377_SWI_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 5 } } kr377_SWI_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 6 } } kr377_SWI_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 1 } } kr377_BUL_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } } kr377_BUL_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } kr377_BUL_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } } kr377_BUL_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 5 } } kr377_BUL_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 6 } } kr377_BUL_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 1 } } kr377_ALB_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } } kr377_ALB_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } kr377_ALB_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } } kr377_ALB_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 5 } } kr377_ALB_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 6 } } kr377_ALB_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 1 } } kr377_GRE_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } } kr377_GRE_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } kr377_GRE_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } } kr377_GRE_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 5 } } kr377_GRE_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 6 } } kr377_GRE_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 1 } } kr377_ROM_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } } kr377_ROM_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } kr377_ROM_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } } kr377_ROM_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 5 } } kr377_ROM_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 6 } } kr377_ROM_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 1 } } kr377_SER_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } } kr377_SER_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } kr377_SER_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } } kr377_SER_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 5 } } kr377_SER_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 6 } } kr377_SER_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 1 } } kr377_ITA_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } } kr377_ITA_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } kr377_ITA_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } } kr377_ITA_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 5 } } kr377_ITA_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 6 } } kr377_ITA_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 1 } } kr377_SIC_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } } kr377_SIC_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } kr377_SIC_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } } kr377_SIC_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 5 } } kr377_SIC_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 6 } } kr377_SIC_naval_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 1 } } kr377_TUR_treaty_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } } kr377_TUR_mission_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } kr377_TUR_arms_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } } kr377_TUR_trade_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 5 } } kr377_TUR_longterm_gui_propose = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 6 } } kr377_TUR_naval_gui_propose = yes }
+ }
+execute_click = { if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } } kr377_GER_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } kr377_GER_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } } kr377_GER_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } } kr377_SWI_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } kr377_SWI_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } } kr377_SWI_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } } kr377_BUL_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } kr377_BUL_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } } kr377_BUL_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } } kr377_ALB_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } kr377_ALB_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } } kr377_ALB_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } } kr377_GRE_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } kr377_GRE_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } } kr377_GRE_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } } kr377_ROM_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } kr377_ROM_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } } kr377_ROM_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } } kr377_SER_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } kr377_SER_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } } kr377_SER_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } } kr377_ITA_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } kr377_ITA_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } } kr377_ITA_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } } kr377_SIC_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } kr377_SIC_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } } kr377_SIC_trade_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } } kr377_TUR_mission_start_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } kr377_TUR_arms_deliver_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } } kr377_TUR_trade_deliver_gui = yes }
+ }
+withdraw_click = { if = { limit = { check_variable = { kr377_ui_partner = 1 } } kr377_GER_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 2 } } kr377_SWI_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 3 } } kr377_BUL_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } } kr377_ALB_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } } kr377_GRE_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 6 } } kr377_ROM_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } } kr377_SER_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } } kr377_ITA_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } } kr377_SIC_withdraw_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 10 } } kr377_TUR_withdraw_core = yes }
+ }
+joint_exercise_click = { if = { limit = { check_variable = { kr377_ui_partner = 2 } } kr377_joint_exercise_SWI_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 4 } } kr377_joint_exercise_ALB_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 5 } } kr377_joint_exercise_GRE_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 8 } } kr377_joint_exercise_ITA_gui = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } } kr377_joint_exercise_SIC_gui = yes }
+ }
+choose_primary_click = { if = { limit = { check_variable = { kr377_ui_partner = 8 } } kr377_select_primary_ITA_core = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 9 } } kr377_select_primary_SIC_core = yes }
+ }
+pressure_click = { if = { limit = { check_variable = { kr377_ui_partner = 6 } } add_political_power = -50 kr377_balkan_pressure_ROM_send = yes }
+else_if = { limit = { check_variable = { kr377_ui_partner = 7 } } add_political_power = -50 kr377_balkan_pressure_SER_send = yes }
+ }
+open_mit_click = { clr_country_flag = kr377_foreign_office_open MIT_open_mitteleuropa_panel = yes }
+}
+properties = { flag_GER = { image = "[GER.GetFlag]" }
+flag_SWI = { image = "[SWI.GetFlag]" }
+flag_BUL = { image = "[BUL.GetFlag]" }
+flag_ALB = { image = "[ALB.GetFlag]" }
+flag_GRE = { image = "[GRE.GetFlag]" }
+flag_ROM = { image = "[ROM.GetFlag]" }
+flag_SER = { image = "[SER.GetFlag]" }
+flag_ITA = { image = "[ITA.GetFlag]" }
+flag_SIC = { image = "[SIC.GetFlag]" }
+flag_TUR = { image = "[TUR.GetFlag]" } }
+} }

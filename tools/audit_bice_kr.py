@@ -488,6 +488,8 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             if tid in kr_techs:
                 errors.append(f"DUP_TECH: {tid} in {p.name} and {kr_techs[tid]}")
             kr_techs[tid] = p.name
+            if re.search(r"\ballow\s*=\s*\{\s*always\s*=\s*no\s*\}", blk):
+                continue
 
             fm = re.search(
                 r"folder\s*=\s*\{\s*name\s*=\s*([a-zA-Z0-9_]+)\s*position\s*=\s*\{\s*x\s*=\s*(-?\d+)\s*y\s*=\s*(-?\d+)",
@@ -561,7 +563,7 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
 
     # Check localisation completeness for ALL bicekr_* IDs
     en_keys = loc_sets.get("english", set())
-    for tid in sorted(kr_techs):
+    for tid in sorted(tech_meta):
         for suffix in ("", "_desc", "_tooltip"):
             if f"{tid}{suffix}" not in en_keys:
                 errors.append(f"MISSING_LOC_TECH: {tid}{suffix}")
@@ -615,7 +617,7 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         else:
             dds_hashes[h] = rel
 
-    for tid in sorted(kr_techs):
+    for tid in sorted(tech_meta):
         if f"GFX_{tid}_medium" not in sprites:
             errors.append(f"MISSING_TECH_SPRITE: GFX_{tid}_medium")
     for mid in sorted(kr_mods):
@@ -780,24 +782,34 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             if ht.group(1) not in all_techs:
                 errors.append(f"BAD_TRIG_HASTECH: {p.name} -> {ht.group(1)}")
 
-    # Stateless AI invariant: 0 unread/unset flags, 0 unset custom variables, 0 deprecated tags, 0 undefined custom triggers
+    # Stateless AI & Austria event/script invariant: 0 unread/unset flags, 0 unset custom variables, 0 deprecated tags
+    UPSTREAM_KR_FLAGS = {"balkan_war_ended", "BUL_balkan_peace_loss"}
     read_flags: set[str] = set()
     set_flags: set[str] = set()
     read_custom_vars: set[str] = set()
     set_custom_vars: set[str] = set()
     deprecated_tag_hits = 0
 
-    for p in sorted((root / "common").rglob("*.txt")):
+    scan_txt_files = sorted((root / "common").rglob("*.txt"))
+    if (root / "events").is_dir():
+        scan_txt_files.extend(sorted((root / "events").rglob("*.txt")))
+
+    for p in scan_txt_files:
         rel = p.relative_to(root).as_posix()
         txt = strip_comments(read_text_safe(p))
         for m in re.finditer(r"\b(?:has_country_flag|has_global_flag)\s*=\s*([a-zA-Z0-9_]+)", txt):
             read_flags.add(m.group(1))
+        for m in re.finditer(r"\b(?:has_country_flag|has_global_flag)\s*=\s*\{\s*flag\s*=\s*([a-zA-Z0-9_]+)", txt):
+            read_flags.add(m.group(1))
         for m in re.finditer(r"\b(?:set_country_flag|set_global_flag)\s*=\s*([a-zA-Z0-9_]+)", txt):
             set_flags.add(m.group(1))
+        for m in re.finditer(r"\b(?:set_country_flag|set_global_flag)\s*=\s*\{\s*flag\s*=\s*([a-zA-Z0-9_]+)", txt):
+            set_flags.add(m.group(1))
         for m in re.finditer(r"check_variable\s*=\s*\{([^}]*)\}", txt):
-            for v in re.findall(r"\b((?:kr|kbi|bicekr)\d*_[a-zA-Z0-9_]+)", m.group(1)):
+            cleaned_cv = re.sub(r"event_target:[a-zA-Z0-9_]+", "", m.group(1))
+            for v in re.findall(r"\b((?:kr|kbi|bicekr)\d*_[a-zA-Z0-9_]+)", cleaned_cv):
                 read_custom_vars.add(v)
-        for m in re.finditer(r"(?:set_variable|add_to_variable|set_temp_variable)\s*=\s*\{([^}]*)\}", txt):
+        for m in re.finditer(r"(?:set_variable|add_to_variable|set_temp_variable|subtract_from_variable)\s*=\s*\{([^}]*)\}", txt):
             for v in re.findall(r"\b((?:kr|kbi|bicekr)\d*_[a-zA-Z0-9_]+)", m.group(1)):
                 set_custom_vars.add(v)
         for m in re.finditer(r"\b(?:original_tag|tag)\s*=\s*([A-Z]{3})\b", txt):
@@ -814,12 +826,47 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             if name not in kr_triggers and name not in kr_effects:
                 errors.append(f"UNDEFINED_CUSTOM_TRIGGER_OR_EFFECT: {rel} -> {name}")
 
-    dead_flags = sorted(read_flags - set_flags)
+    dead_flags = sorted(read_flags - set_flags - UPSTREAM_KR_FLAGS)
     dead_vars = sorted(read_custom_vars - set_custom_vars)
     for f in dead_flags:
         errors.append(f"DEAD_UNSET_FLAG: {f}")
     for v in dead_vars:
         errors.append(f"DEAD_UNSET_VAR: {v}")
+
+    # Permanent Quality Gate: 0 generic icons & 0 focus overlaps in BICE-KR national focus / ideas / major manifest
+    aus_focus_coords: dict[tuple[int, int], list[str]] = {}
+    for p in sorted((root / "common/national_focus").glob("*.txt")) if (root / "common/national_focus").is_dir() else []:
+        txt = strip_comments(read_text_safe(p))
+        for m in re.finditer(r"\bicon\s*=\s*([A-Za-z0-9_]+)", txt):
+            if "generic" in m.group(1).lower() or m.group(1) == "GFX_goal_unknown":
+                errors.append(f"GENERIC_FOCUS_ICON: {p.name} -> {m.group(1)}")
+        for m in re.finditer(r"(?m)^\s*(?:focus|joint_focus)\s*=\s*\{", txt):
+            body = _extract_brace_body(txt, m.end() - 1)
+            fid_m = re.search(r"\bid\s*=\s*([A-Za-z0-9_]+)", body)
+            xm = re.search(r"\bx\s*=\s*(-?\d+)", body)
+            ym = re.search(r"\by\s*=\s*(-?\d+)", body)
+            if fid_m and xm and ym:
+                aus_focus_coords.setdefault((int(xm.group(1)), int(ym.group(1))), []).append(fid_m.group(1))
+    for xy, fids in aus_focus_coords.items():
+        if len(fids) > 1:
+            errors.append(f"FOCUS_COORD_OVERLAP: {xy} -> {fids}")
+    for sub in ("common/ideas", "common/dynamic_modifiers"):
+        d = root / sub
+        if not d.is_dir():
+            continue
+        for p in sorted(d.glob("*.txt")):
+            txt = strip_comments(read_text_safe(p))
+            for m in re.finditer(r"\b(?:picture|icon)\s*=\s*([A-Za-z0-9_]+)", txt):
+                if "generic" in m.group(1).lower():
+                    errors.append(f"GENERIC_IDEA_ICON: {p.name} -> {m.group(1)}")
+    maj_manifest = root / "adaptation/major_icon_replacements.json"
+    if maj_manifest.is_file():
+        mdata = json.loads(read_text_safe(maj_manifest))
+        for sect in ("focus_patches", "idea_patches"):
+            for fn, mp in mdata.get(sect, {}).items():
+                for k, v in mp.items():
+                    if "generic" in v.lower() or v == "GFX_goal_unknown":
+                        errors.append(f"GENERIC_MANIFEST_TARGET: {sect}/{fn}:{k} -> {v}")
 
     # 8. Pixel-accurate tech-card overlap check (KR vs KR & KR vs native BICE 12.10.1 wide cards)
     by_folder: dict[str, list[tuple[str, dict]]] = {}

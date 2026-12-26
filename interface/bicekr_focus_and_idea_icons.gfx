@@ -1,0 +1,1218 @@
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_federal_crown"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_federal_crown.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_federal_crown_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_federal_crown.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_federal_crown.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_federal_crown.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_danube_customs"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_danube_customs.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_danube_customs_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_danube_customs.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_danube_customs.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_danube_customs.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_alpine_hydro"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_alpine_hydro.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_alpine_hydro_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_alpine_hydro.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_alpine_hydro.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_alpine_hydro.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_federal_rail"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_federal_rail.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_federal_rail_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_federal_rail.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_federal_rail.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_federal_rail.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_polytechnic"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_polytechnic.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_polytechnic_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_polytechnic.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_polytechnic.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_polytechnic.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_civil_service"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_civil_service.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_civil_service_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_civil_service.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_civil_service.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_civil_service.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_crownland_fund"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_crownland_fund.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_crownland_fund_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_crownland_fund.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_crownland_fund.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_crownland_fund.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_skoda_tank"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_skoda_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_skoda_tank_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_skoda_tank.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_skoda_tank.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_skoda_tank.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_bohler_at"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_bohler_at.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_bohler_at_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_bohler_at.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_bohler_at.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_bohler_at.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_general_staff"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_general_staff.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_general_staff_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_general_staff.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_general_staff.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_general_staff.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_alpine_jager"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_alpine_jager.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_alpine_jager_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_alpine_jager.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_alpine_jager.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_alpine_jager.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_danube_blitz"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_danube_blitz.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_danube_blitz_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_danube_blitz.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_danube_blitz.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_danube_blitz.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_air_arsenal"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_air_arsenal.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_air_arsenal_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_air_arsenal.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_air_arsenal.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_air_arsenal.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_alpine_radar"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_alpine_radar.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_alpine_radar_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_alpine_radar.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_alpine_radar.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_alpine_radar.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_ersatz_monarch"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_ersatz_monarch.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_ersatz_monarch_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_ersatz_monarch.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_ersatz_monarch.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_ersatz_monarch.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_adriatic_fleet"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_adriatic_fleet.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_goal_aus_adriatic_fleet_shine"
+		texturefile = "gfx/interface/goals/bicekr_goal_aus_adriatic_fleet.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_adriatic_fleet.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_goal_aus_adriatic_fleet.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_black_monday"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_black_monday.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_danube_charter"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_danube_charter.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_separatism"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_separatism.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_federal_unity"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_federal_unity.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_academic_circle"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_academic_circle.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_industrial_std"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_industrial_std.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_skoda_ordnance"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_skoda_ordnance.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_alpine_corps"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_alpine_corps.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_service_reform"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_service_reform.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_foreign_office"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_foreign_office.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_mit_presidency"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_mit_presidency.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_adriatic_navy"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_adriatic_navy.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_air_wing"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_air_wing.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_bohemia_industry"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_bohemia_industry.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_hungary_aviation"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_hungary_aviation.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_idea_aus_galicia_granary"
+		texturefile = "gfx/interface/ideas/bicekr_idea_aus_galicia_granary.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_tank_assembly"
+		texturefile = "gfx/interface/goals/bicekr_maj_tank_assembly.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_tank_assembly_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_tank_assembly.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_tank_assembly.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_tank_assembly.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_tank_assembly"
+		texturefile = "gfx/interface/goals/bicekr_maj_tank_assembly.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_steel_foundry"
+		texturefile = "gfx/interface/goals/bicekr_maj_steel_foundry.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_steel_foundry_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_steel_foundry.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_steel_foundry.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_steel_foundry.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_steel_foundry"
+		texturefile = "gfx/interface/goals/bicekr_maj_steel_foundry.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_aluminium_smelter"
+		texturefile = "gfx/interface/goals/bicekr_maj_aluminium_smelter.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_aluminium_smelter_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_aluminium_smelter.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_aluminium_smelter.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_aluminium_smelter.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_aluminium_smelter"
+		texturefile = "gfx/interface/goals/bicekr_maj_aluminium_smelter.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_artillery_ordnance"
+		texturefile = "gfx/interface/goals/bicekr_maj_artillery_ordnance.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_artillery_ordnance_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_artillery_ordnance.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_artillery_ordnance.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_artillery_ordnance.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_artillery_ordnance"
+		texturefile = "gfx/interface/goals/bicekr_maj_artillery_ordnance.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_aircraft_engine"
+		texturefile = "gfx/interface/goals/bicekr_maj_aircraft_engine.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_aircraft_engine_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_aircraft_engine.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_aircraft_engine.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_aircraft_engine.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_aircraft_engine"
+		texturefile = "gfx/interface/goals/bicekr_maj_aircraft_engine.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_fuel_refinery"
+		texturefile = "gfx/interface/goals/bicekr_maj_fuel_refinery.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_fuel_refinery_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_fuel_refinery.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_fuel_refinery.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_fuel_refinery.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_fuel_refinery"
+		texturefile = "gfx/interface/goals/bicekr_maj_fuel_refinery.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_armor_doctrine"
+		texturefile = "gfx/interface/goals/bicekr_maj_armor_doctrine.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_armor_doctrine_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_armor_doctrine.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_armor_doctrine.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_armor_doctrine.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_armor_doctrine"
+		texturefile = "gfx/interface/goals/bicekr_maj_armor_doctrine.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_combined_arms"
+		texturefile = "gfx/interface/goals/bicekr_maj_combined_arms.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_combined_arms_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_combined_arms.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_combined_arms.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_combined_arms.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_combined_arms"
+		texturefile = "gfx/interface/goals/bicekr_maj_combined_arms.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_war_mobilization"
+		texturefile = "gfx/interface/goals/bicekr_maj_war_mobilization.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_war_mobilization_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_war_mobilization.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_war_mobilization.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_war_mobilization.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_war_mobilization"
+		texturefile = "gfx/interface/goals/bicekr_maj_war_mobilization.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_science_bureau"
+		texturefile = "gfx/interface/goals/bicekr_maj_science_bureau.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_science_bureau_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_science_bureau.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_science_bureau.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_science_bureau.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_science_bureau"
+		texturefile = "gfx/interface/goals/bicekr_maj_science_bureau.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_signals_intel"
+		texturefile = "gfx/interface/goals/bicekr_maj_signals_intel.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_signals_intel_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_signals_intel.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_signals_intel.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_signals_intel.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_signals_intel"
+		texturefile = "gfx/interface/goals/bicekr_maj_signals_intel.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_naval_aviation"
+		texturefile = "gfx/interface/goals/bicekr_maj_naval_aviation.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_naval_aviation_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_naval_aviation.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_naval_aviation.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_naval_aviation.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_naval_aviation"
+		texturefile = "gfx/interface/goals/bicekr_maj_naval_aviation.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_winter_warfare"
+		texturefile = "gfx/interface/goals/bicekr_maj_winter_warfare.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_winter_warfare_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_winter_warfare.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_winter_warfare.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_winter_warfare.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_winter_warfare"
+		texturefile = "gfx/interface/goals/bicekr_maj_winter_warfare.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_amphibious_assault"
+		texturefile = "gfx/interface/goals/bicekr_maj_amphibious_assault.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_amphibious_assault_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_amphibious_assault.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_amphibious_assault.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_amphibious_assault.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_amphibious_assault"
+		texturefile = "gfx/interface/goals/bicekr_maj_amphibious_assault.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_diplomatic_summit"
+		texturefile = "gfx/interface/goals/bicekr_maj_diplomatic_summit.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_diplomatic_summit_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_diplomatic_summit.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_diplomatic_summit.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_diplomatic_summit.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_diplomatic_summit"
+		texturefile = "gfx/interface/goals/bicekr_maj_diplomatic_summit.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_rail_logistics"
+		texturefile = "gfx/interface/goals/bicekr_maj_rail_logistics.dds"
+	}
+	SpriteType = {
+		name = "GFX_bicekr_maj_rail_logistics_shine"
+		texturefile = "gfx/interface/goals/bicekr_maj_rail_logistics.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_rail_logistics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/bicekr_maj_rail_logistics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_idea_bicekr_maj_rail_logistics"
+		texturefile = "gfx/interface/goals/bicekr_maj_rail_logistics.dds"
+	}
+}

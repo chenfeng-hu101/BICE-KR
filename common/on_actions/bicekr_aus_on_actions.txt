@@ -1,0 +1,97 @@
+# BICE-KR Austria On-Actions (Performance-Optimized: 0 every_country in on_daily, native KR 1.5+ flags)
+on_actions = {
+	on_startup = {
+		effect = {
+			kr393_migrate_aus_hun_ties = yes
+			AUS = {
+				if = {
+					limit = { exists = yes }
+					kr377_initialize = yes
+					kr377_diplomacy_initialize = yes
+					kr689_recheck_hungarian_settlement = yes
+					kr397_queue_hungarian_settlement = yes
+					if = {
+						limit = { has_idea = AUS_financial_ties_broken }
+						kr373_sync_hungarian_factories = yes
+					}
+				}
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			# O(1) self-scoped material delivery (eliminates every_country daily scan!)
+			if = {
+				limit = { has_country_flag = kr377_delivery_pending }
+				kr377_deliver_materials = yes
+			}
+			if = {
+				limit = { tag = AUS exists = yes }
+				kr377_initialize = yes
+				kr377_diplomacy_initialize = yes
+				kr377_refresh_foreign_projects = yes
+				kr377_mit_process_queue = yes
+				kr393_migrate_aus_hun_ties = yes
+				kr689_recheck_hungarian_settlement = yes
+				kr397_queue_hungarian_settlement = yes
+				if = {
+					limit = { date > 1936.2.2 NOT = { has_country_flag = kr377_black_monday_started } }
+					set_country_flag = kr377_black_monday_started
+					add_ideas = kr377_black_monday_1
+				}
+				if = {
+					limit = { date > 1937.2.28 HUN = { exists = yes is_subject_of = AUS } NOT = { has_country_flag = kr377_ausgleich_started } }
+					set_country_flag = kr377_ausgleich_started
+					country_event = { id = kr377_politics.1 days = 1 }
+				}
+				if = {
+					limit = { has_country_flag = kr377_hungarian_war_started NOT = { has_country_flag = kr377_hungary_submitted } HUN = { exists = yes has_capitulated = yes has_war_with = AUS } }
+					kr377_hungary_submits = yes
+				}
+				if = {
+					limit = { has_completed_focus = AUS_D09 has_global_flag = balkan_war_ended NOT = { has_country_flag = kr377_balkan_result_recorded } }
+					set_country_flag = kr377_balkan_result_recorded
+					if = {
+						limit = { BUL = { NOT = { has_country_flag = BUL_balkan_peace_loss } } }
+						set_country_flag = kr377_bulgarian_victory
+					}
+					country_event = { id = kr377_diplomacy.550 days = 1 }
+				}
+			}
+			if = { limit = { tag = AUS } AUS = { kr399_repair_austrian_deadlines = yes  if = { limit = { exists = yes }
+ if = { limit = { NOT = { has_country_flag = kr377_vienna_started } RUS = { has_war_with = GER } GER = { exists = yes has_capitulated = no } NOT = { has_war_with = GER } is_subject = no }
+  set_country_flag = kr377_vienna_started set_variable = { threat_country = RUS }
+  set_variable = { kr377_conference_deadline = global.num_days } add_to_variable = { kr377_conference_deadline = 21 }
+  country_event = { id = kr377_vienna.1 days = 1 }
+ }
+ if = { limit = { has_country_flag = kr377_vienna_started NOT = { has_country_flag = kr377_entry_agreed } check_variable = { var = global.num_days value = kr377_conference_deadline compare = greater_than_or_equals } }
+  set_country_flag = kr377_minimum_pact kr377_offer_entry = yes
+  country_event = { id = kr377_vienna.13 days = 1 }
+ }
+ if = { limit = { has_country_flag = kr377_entry_agreed NOT = { has_country_flag = kr377_entry_mode_chosen } check_variable = { var = global.num_days value = kr377_entry_choice_deadline compare = greater_than_or_equals } } kr377_start_preparation = yes }
+ if = { limit = { check_variable = { kr377_readiness_phase = 1 } check_variable = { var = global.num_days value = kr377_readiness_deadline compare = greater_than_or_equals } }
+  set_variable = { kr377_readiness_phase = 3 } kr377_enter_common_war = yes country_event = { id = kr377_vienna.20 days = 1 }
+ }
+ if = { limit = { OR = { check_variable = { kr377_readiness_phase = 2 } check_variable = { kr377_readiness_phase = 4 } } check_variable = { var = global.num_days value = kr377_readiness_deadline compare = greater_than_or_equals } }
+  set_variable = { kr377_readiness_phase = 3 } remove_ideas = kr377_rushed_entry remove_ideas = kr377_surprise_attack country_event = { id = kr377_vienna.23 days = 1 }
+ }
+ if = { limit = { has_country_flag = kr377_war_entry_done } kr377_sync_command_leaders = yes
+  if = { limit = { GER = { OR = { exists = no has_capitulated = yes } } has_country_flag = kr377_german_command_active } kr377_end_german_command = yes }
+  if = { limit = { NOT = { has_war_with = RUS } NOT = { has_war_with = ENG } NOT = { has_war_with = FRA } GER = { NOT = { has_war_with = RUS } NOT = { has_war_with = ENG } NOT = { has_war_with = FRA } } }
+   kr377_restore_danubian_alliance = yes
+  }
+ }
+ if = { limit = { has_country_flag = kr377_postwar_started }
+  if = { limit = { NOT = { has_country_flag = kr377_POL_settlement_offered } } kr377_settle_POL = yes }
+  if = { limit = { NOT = { has_country_flag = kr377_UKR_settlement_offered } } kr377_settle_UKR = yes }
+ }
+} }
+every_country = { limit = { exists = yes kr377_is_socialist_italian_unifier = yes AUS = { has_country_flag = kr377_entry_agreed } NOT = { has_country_flag = kr377_italian_wargoal_received } NOT = { has_war_with = AUS } NOT = { is_in_faction_with = AUS } }
+ set_country_flag = kr377_italian_wargoal_received create_wargoal = { type = annex_everything target = AUS expire = 90 }
+ country_event = { id = kr377_vienna.22 days = 1 }
+}
+ }
+		}
+	}
+	on_capitulation_immediate = { effect = { if = { limit = { tag = HUN has_country_flag = kr377_hungarian_rebellion FROM = { OR = { tag = AUS is_subject_of = AUS } } } AUS = { kr377_hungary_submits = yes } } } }
+}

@@ -22,7 +22,9 @@
 | 新增科技（`technologies`，天数制，0 年代倒挂） | 178（24 弹药 + 60 装甲子系统 + 44 底盘 + 50 海军） |
 | HTD / HSD 史实预设（`on_research_complete` 按科技触发） | 84（44 坦克 + 40 舰艇） |
 | 无状态原生触发器 AI（0 死旗标 / 0 死变量 / 0 州循环 / 0 全局泄露） | 60 师级模板 + 40 舰船蓝图（39 角色组）+ 2 科研策略（178 项科技走原生懒加载 `ai_will_do`）+ 109 产线/配额策略 |
-| 唯一 32-bit `A8R8G8B8` `.dds` 贴图 / 注册 `GFX_*` 精灵 | 188（SHA-256 去重，5.19 MiB，0 重复）/ 818（含 338 条 `GFX_EMI_*`） |
+| 唯一 32-bit `A8R8G8B8` `.dds` 贴图 / 注册 `GFX_*` 精灵 | 236（SHA-256 去重，6.40 MiB，0 重复，含 48 枚原创奥地利与列强国策/精神图标）/ 923（含 338 条 `GFX_EMI_*`） |
+| 奥地利（AUS）深度扩展国策树与机制 | 168 项国策（125 移植 + 17 新增 + 25 帝国联合 + 1 共同繁荣宪章，0 重叠 / 0 通用图标）+ 70+ 精神 + 联邦建设委员会决议 + 5 剧情事件 |
+| 主要国家通用图标全量替换（`GER`/`ENG`/`FRA`/`RUS`/`ITA`/`SRI`/`SIC`/`USA`/`WCA`/`APG`/`ACC`/`CAN`/`JAP`/`NFA` + `AUS`） | 1,191+ 通用国策图标 + 608+ 通用民族精神图标替换为发光校验非通用图标（打包阶段自动 ID 映射应用） |
 | 静态、语义、数值平衡与运行时性能审核错误 / 像素级宽卡重叠 | **0 / 0** |
 
 覆盖现代 **Kaiserreich 1.5+** 国家与多政权路由：`ENG`/`GBP`、`FRA`、`GER`、`AUS`、`RUS`、`ITA`（`ITA/SRI/SIC/VNC/PAP/SRD`）、`USA`（`USA/WCA/APG/ACC/NEE`）、`IMP`/`CAN`、`JAP`、`NFA`。
@@ -39,6 +41,7 @@
 - [08_GLOBAL_SYSTEM_IMPACT_AUDIT.md](docs/08_GLOBAL_SYSTEM_IMPACT_AUDIT.md) — 无状态原生触发器 AI 架构报告
 - [09_INDUSTRIAL_BASELINE_CALIBRATION.md](docs/09_INDUSTRIAL_BASELINE_CALIBRATION.md) — 工业基线与经济机制统一校准规范（锚定我方 `kr_blackice` 工业设定）
 - [10_EQUIPMENT_BALANCE_AUDIT.md](docs/10_EQUIPMENT_BALANCE_AUDIT.md) — 新装备数值平衡性实测审计报告（vs Live BICE `12.10.1`）
+- [11_AUSTRIA_EXPANSION_AND_ICON_OVERHAUL.md](docs/11_AUSTRIA_EXPANSION_AND_ICON_OVERHAUL.md) — 奥地利国策机制精细扩展与主要国家图标全量翻新说明
 
 早期考据蓝图归档于 `docs/reference/`。
 

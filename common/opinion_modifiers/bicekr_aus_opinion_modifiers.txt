@@ -1,0 +1,4 @@
+opinion_modifiers = {
+kr377_diplomatic_accord = { value = 50 decay = 0 } kr377_regional_reconciliation = { value = 50 decay = 0 } kr377_diplomatic_withdrawal = { value = -25 decay = 0 }
+kr377_vienna_frictions = { value = -25 decay = 0 }
+}

@@ -1,0 +1,950 @@
+add_namespace = kr377_politics
+country_event = { id = kr377_politics.1 title = kr377_politics.1.t desc = kr377_politics.1.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.1.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.2 days = 3 } } }
+ }
+country_event = { id = kr377_politics.2 title = kr377_politics.2.t desc = kr377_politics.2.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.2.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.3 days = 3 } } }
+option = { name = kr377_politics.2.1 ai_chance = { factor = 0 } AUS = { country_event = { id = kr377_politics.3 days = 3 } } }
+ }
+country_event = { id = kr377_politics.3 title = kr377_politics.3.t desc = kr377_politics.3.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.3.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.4 days = 3 } } }
+ }
+country_event = { id = kr377_politics.4 title = kr377_politics.4.t desc = kr377_politics.4.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.4.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.5 days = 3 } } }
+ }
+country_event = { id = kr377_politics.5 title = kr377_politics.5.t desc = kr377_politics.5.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.5.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.6 days = 3 } } }
+option = { name = kr377_politics.5.1 ai_chance = { factor = 0 } AUS = { country_event = { id = kr377_politics.6 days = 3 } } }
+ }
+country_event = { id = kr377_politics.6 title = kr377_politics.6.t desc = kr377_politics.6.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.6.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.7 days = 3 } } }
+ }
+country_event = { id = kr377_politics.7 title = kr377_politics.7.t desc = kr377_politics.7.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.7.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.8 days = 3 } } }
+ }
+country_event = { id = kr377_politics.8 title = kr377_politics.8.t desc = kr377_politics.8.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.8.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.9 days = 3 } } }
+ }
+country_event = { id = kr377_politics.9 title = kr377_politics.9.t desc = kr377_politics.9.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.9.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.10 days = 3 } } }
+ }
+country_event = { id = kr377_politics.10 title = kr377_politics.10.t desc = kr377_politics.10.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.10.0 ai_chance = { factor = 100 } HUN = { country_event = { id = kr377_politics.101 days = 3 } } }
+ }
+country_event = { id = kr377_politics.101 title = kr377_politics.101.t desc = kr377_politics.101.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.101.0 ai_chance = { factor = 100 } HUN = { country_event = { id = kr377_politics.11 days = 3 } } }
+ }
+country_event = { id = kr377_politics.11 title = kr377_politics.11.t desc = kr377_politics.11.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.11.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.12 days = 3 } } }
+ }
+country_event = { id = kr377_politics.12 title = kr377_politics.12.t desc = kr377_politics.12.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.12.0 ai_chance = { factor = 100 } HUN = { country_event = { id = kr377_politics.13 days = 3 } } }
+ }
+country_event = { id = kr377_politics.13 title = kr377_politics.13.t desc = kr377_politics.13.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.13.0 ai_chance = { factor = 100 } AUS = { country_event = { id = kr377_politics.14 days = 3 } } }
+ }
+country_event = { id = kr377_politics.14 title = kr377_politics.14.t desc = kr377_politics.14.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = {
+ name = kr377_politics.14.0 ai_chance = { factor = 100 }
+ if = { limit = { tag = AUS HUN = { exists = yes } NOT = { has_war_with = HUN } NOT = { has_country_flag = kr377_hungarian_war_started } NOT = { has_country_flag = kr379_hungary_detachment_pending } }
+  set_country_flag = kr379_hungary_detachment_pending
+  log = "KR379 Ausgleich: detachment begins"
+  if = { limit = { HUN = { is_subject_of = AUS } } set_autonomy = { target = HUN autonomy_state = autonomy_free } }
+  log = "KR379 Ausgleich: subject release returned"
+  if = { limit = { is_in_faction_with = HUN } HUN = { leave_faction = yes } }
+  log = "KR379 Ausgleich: faction exit returned; war deferred one day"
+  country_event = { id = kr377_politics.145 days = 1 }
+ }
+}
+ }
+country_event = { id = kr377_politics.17 title = kr377_politics.17.t desc = kr377_politics.17.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.17.0 ai_chance = { factor = 100 }  }
+ }
+news_event = { id = kr377_politics.18 title = kr377_politics.18.t desc = kr377_politics.18.d picture = GFX_news_event_AUS_pluralism is_triggered_only = yes option = { name = kr377_politics.18.0 ai_chance = { factor = 100 }  }
+ }
+country_event = { id = kr377_politics.20 title = kr377_politics.20.t desc = kr377_politics.20.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_politics.20.0 ai_chance = { factor = 100 } white_peace = HUN set_country_flag = kr377_hungary_unfavourable_peace }
+option = { name = kr377_politics.20.1 ai_chance = { factor = 0 } set_country_flag = kr377_continue_hungarian_war }
+ }
+
+country_event = {
+ id = kr377_politics.145 hidden = yes is_triggered_only = yes
+ immediate = {
+  log = "KR379 Ausgleich: deferred war boundary reached"
+  if = { limit = { tag = AUS has_country_flag = kr379_hungary_detachment_pending NOT = { has_country_flag = kr377_hungarian_war_started } HUN = { exists = yes is_subject = no } NOT = { has_war_with = HUN } NOT = { is_in_faction_with = HUN } }
+   set_country_flag = kr377_hungarian_war_started
+   HUN = { set_country_flag = kr377_hungarian_rebellion }
+   clr_country_flag = kr379_hungary_detachment_pending
+   log = "KR379 Ausgleich: legal independent enemy confirmed; declaring civil war"
+   declare_war_on = { target = HUN type = civil_war }
+   HUN = { add_dynamic_modifier = { modifier = kr567_hungarian_war_fatigue } }
+   add_civil_war_target = HUN
+   kr387_call_crownlands_against_hungary = yes
+   log = "KR379 Ausgleich: war declaration returned"
+  } else = { log = "KR379 Ausgleich: war blocked; Hungary absent, still a subject, allied, or already at war" }
+ }
+}
+
+add_namespace = kr377_diplomacy
+country_event = { id = kr377_diplomacy.100 title = kr377_diplomacy.100.t desc = kr377_diplomacy.100.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.100.a trigger = { AUS = { check_variable = { kr377_GER_treaty_state = 1 } kr377_partner_GER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GER_treaty_state = 1 } } } AUS = { set_variable = { kr377_GER_treaty_state = 4 } set_country_flag = kr377_GER_milestone_treaty add_opinion_modifier = { target = GER modifier = kr377_diplomatic_accord } GER = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } }  set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 1 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  country_event = { id = kr377_diplomacy.700 days = 1 } } } }
+ option = { name = kr377_diplomacy.100.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GER_treaty_state = 1 } } } AUS = { set_variable = { kr377_GER_treaty_state = 5 } set_variable = { kr377_GER_treaty_retry_after = global.num_days } add_to_variable = { kr377_GER_treaty_retry_after = 90 } set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 4 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  country_event = { id = kr377_diplomacy.701 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.101 title = kr377_diplomacy.101.t desc = kr377_diplomacy.101.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.101.a trigger = { AUS = { check_variable = { kr377_GER_mission_state = 1 } kr377_partner_GER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GER_mission_state = 1 } } } AUS = { set_variable = { kr377_GER_mission_state = 2 } kr377_refresh_cooperation_GER = yes  country_event = { id = kr377_diplomacy.700 days = 1 } } } }
+ option = { name = kr377_diplomacy.101.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GER_mission_state = 1 } } } AUS = { set_variable = { kr377_GER_mission_state = 5 } set_variable = { kr377_GER_mission_retry_after = global.num_days } add_to_variable = { kr377_GER_mission_retry_after = 90 } set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 4 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  country_event = { id = kr377_diplomacy.701 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.102 title = kr377_diplomacy.102.t desc = kr377_diplomacy.102.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.102.a trigger = { AUS = { check_variable = { kr377_GER_arms_state = 1 } kr377_partner_GER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GER_arms_state = 1 } } } AUS = { set_variable = { kr377_GER_arms_state = 2 } kr377_refresh_cooperation_GER = yes  country_event = { id = kr377_diplomacy.700 days = 1 } } } }
+ option = { name = kr377_diplomacy.102.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GER_arms_state = 1 } } } AUS = { set_variable = { kr377_GER_arms_state = 5 } set_variable = { kr377_GER_arms_retry_after = global.num_days } add_to_variable = { kr377_GER_arms_retry_after = 90 } set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 4 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  country_event = { id = kr377_diplomacy.701 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.103 title = kr377_diplomacy.103.t desc = kr377_diplomacy.103.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.103.a trigger = { AUS = { check_variable = { kr377_GER_trade_state = 1 } kr377_partner_GER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GER_trade_state = 1 } } } AUS = { set_variable = { kr377_GER_trade_state = 2 } kr377_refresh_cooperation_GER = yes  country_event = { id = kr377_diplomacy.700 days = 1 } } } }
+ option = { name = kr377_diplomacy.103.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GER_trade_state = 1 } } } AUS = { set_variable = { kr377_GER_trade_state = 5 } set_variable = { kr377_GER_trade_retry_after = global.num_days } add_to_variable = { kr377_GER_trade_retry_after = 90 } set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 4 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  country_event = { id = kr377_diplomacy.701 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.104 title = kr377_diplomacy.104.t desc = kr377_diplomacy.104.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.104.a trigger = { AUS = { check_variable = { kr377_GER_longterm_state = 1 } kr377_partner_GER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GER_longterm_state = 1 } } } AUS = { set_variable = { kr377_GER_longterm_state = 4 } set_country_flag = kr377_GER_milestone_longterm set_variable = { kr377_GER_breach_penalty = 0 } set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 3 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  if = { limit = { NOT = { has_country_flag = kr377_GER_longterm_rewarded } } set_country_flag = kr377_GER_longterm_rewarded add_tech_bonus = { name = kr377_GER_longterm bonus = 0.5 uses = 1 category = industry }
+ GER = { add_tech_bonus = { name = kr377_GER_longterm bonus = 0.5 uses = 1 category = industry }
+ } }  country_event = { id = kr377_diplomacy.700 days = 1 } } } }
+ option = { name = kr377_diplomacy.104.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GER_longterm_state = 1 } } } AUS = { set_variable = { kr377_GER_longterm_state = 5 } set_variable = { kr377_GER_longterm_retry_after = global.num_days } add_to_variable = { kr377_GER_longterm_retry_after = 90 } set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 4 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  country_event = { id = kr377_diplomacy.701 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.105 title = kr377_diplomacy.105.t desc = kr377_diplomacy.105.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.105.a trigger = { AUS = { check_variable = { kr377_GER_naval_state = 1 } kr377_partner_GER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GER_naval_state = 1 } } } AUS = { set_variable = { kr377_GER_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 7 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  country_event = { id = kr377_diplomacy.700 days = 1 } } } }
+ option = { name = kr377_diplomacy.105.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GER_naval_state = 1 } } } AUS = { set_variable = { kr377_GER_naval_state = 5 } set_variable = { kr377_GER_naval_retry_after = global.num_days } add_to_variable = { kr377_GER_naval_retry_after = 90 } set_variable = { kr377_GER_log3 = kr377_GER_log2?0 }
+set_variable = { kr377_GER_log2 = kr377_GER_log1?0 } set_variable = { kr377_GER_log1 = 4 }
+set_variable = { kr377_GER_log3_before = kr377_GER_log2_before?0 } set_variable = { kr377_GER_log3_after = kr377_GER_log2_after?0 }
+set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable = { kr377_GER_log2_after = kr377_GER_log1_after?0 }
+set_variable = { kr377_GER_log1_before = kr377_coop_GER?0 }
+kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 }  country_event = { id = kr377_diplomacy.701 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.700 title = kr377_diplomacy.700.t desc = kr377_diplomacy.700.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.700.a } }
+country_event = { id = kr377_diplomacy.701 title = kr377_diplomacy.701.t desc = kr377_diplomacy.701.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.701.a } }
+country_event = { id = kr377_diplomacy.110 title = kr377_diplomacy.110.t desc = kr377_diplomacy.110.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.110.a trigger = { AUS = { check_variable = { kr377_SWI_treaty_state = 1 } kr377_partner_SWI_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SWI = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SWI = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SWI = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SWI_treaty_state = 1 } } } AUS = { set_variable = { kr377_SWI_treaty_state = 4 } set_country_flag = kr377_SWI_milestone_treaty add_opinion_modifier = { target = SWI modifier = kr377_diplomatic_accord } SWI = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } } diplomatic_relation = { country = SWI relation = non_aggression_pact active = yes } diplomatic_relation = { country = SWI relation = military_access active = yes } SWI = { diplomatic_relation = { country = AUS relation = military_access active = yes }  } if = { limit = { has_completed_focus = AUS_D29 NOT = { has_country_flag = kr377_SWI_defence_rewarded } } set_country_flag = kr377_SWI_defence_rewarded SWI = { add_timed_idea = { idea = kr377_alpine_defences days = 365 } } } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 1 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.702 days = 1 } } } }
+ option = { name = kr377_diplomacy.110.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SWI_treaty_state = 1 } } } AUS = { set_variable = { kr377_SWI_treaty_state = 5 } set_variable = { kr377_SWI_treaty_retry_after = global.num_days } add_to_variable = { kr377_SWI_treaty_retry_after = 90 } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 4 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.703 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.111 title = kr377_diplomacy.111.t desc = kr377_diplomacy.111.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.111.a trigger = { AUS = { check_variable = { kr377_SWI_mission_state = 1 } kr377_partner_SWI_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SWI = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SWI = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SWI = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SWI_mission_state = 1 } } } AUS = { set_variable = { kr377_SWI_mission_state = 2 } kr377_refresh_cooperation_SWI = yes  country_event = { id = kr377_diplomacy.702 days = 1 } } } }
+ option = { name = kr377_diplomacy.111.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SWI_mission_state = 1 } } } AUS = { set_variable = { kr377_SWI_mission_state = 5 } set_variable = { kr377_SWI_mission_retry_after = global.num_days } add_to_variable = { kr377_SWI_mission_retry_after = 90 } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 4 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.703 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.112 title = kr377_diplomacy.112.t desc = kr377_diplomacy.112.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.112.a trigger = { AUS = { check_variable = { kr377_SWI_arms_state = 1 } kr377_partner_SWI_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SWI = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SWI = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SWI = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SWI_arms_state = 1 } } } AUS = { set_variable = { kr377_SWI_arms_state = 2 } kr377_refresh_cooperation_SWI = yes  country_event = { id = kr377_diplomacy.702 days = 1 } } } }
+ option = { name = kr377_diplomacy.112.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SWI_arms_state = 1 } } } AUS = { set_variable = { kr377_SWI_arms_state = 5 } set_variable = { kr377_SWI_arms_retry_after = global.num_days } add_to_variable = { kr377_SWI_arms_retry_after = 90 } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 4 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.703 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.113 title = kr377_diplomacy.113.t desc = kr377_diplomacy.113.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.113.a trigger = { AUS = { check_variable = { kr377_SWI_trade_state = 1 } kr377_partner_SWI_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SWI = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SWI = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SWI = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SWI_trade_state = 1 } } } AUS = { set_variable = { kr377_SWI_trade_state = 2 } kr377_refresh_cooperation_SWI = yes  country_event = { id = kr377_diplomacy.702 days = 1 } } } }
+ option = { name = kr377_diplomacy.113.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SWI_trade_state = 1 } } } AUS = { set_variable = { kr377_SWI_trade_state = 5 } set_variable = { kr377_SWI_trade_retry_after = global.num_days } add_to_variable = { kr377_SWI_trade_retry_after = 90 } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 4 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.703 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.114 title = kr377_diplomacy.114.t desc = kr377_diplomacy.114.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.114.a trigger = { AUS = { check_variable = { kr377_SWI_longterm_state = 1 } kr377_partner_SWI_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SWI = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SWI = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SWI = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SWI_longterm_state = 1 } } } AUS = { set_variable = { kr377_SWI_longterm_state = 4 } set_country_flag = kr377_SWI_milestone_longterm set_variable = { kr377_SWI_breach_penalty = 0 } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 3 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.702 days = 1 } } } }
+ option = { name = kr377_diplomacy.114.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SWI_longterm_state = 1 } } } AUS = { set_variable = { kr377_SWI_longterm_state = 5 } set_variable = { kr377_SWI_longterm_retry_after = global.num_days } add_to_variable = { kr377_SWI_longterm_retry_after = 90 } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 4 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.703 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.115 title = kr377_diplomacy.115.t desc = kr377_diplomacy.115.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.115.a trigger = { AUS = { check_variable = { kr377_SWI_naval_state = 1 } kr377_partner_SWI_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SWI = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SWI = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SWI = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SWI_naval_state = 1 } } } AUS = { set_variable = { kr377_SWI_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 7 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.702 days = 1 } } } }
+ option = { name = kr377_diplomacy.115.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SWI_naval_state = 1 } } } AUS = { set_variable = { kr377_SWI_naval_state = 5 } set_variable = { kr377_SWI_naval_retry_after = global.num_days } add_to_variable = { kr377_SWI_naval_retry_after = 90 } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 4 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 }  country_event = { id = kr377_diplomacy.703 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.702 title = kr377_diplomacy.702.t desc = kr377_diplomacy.702.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.702.a } }
+country_event = { id = kr377_diplomacy.703 title = kr377_diplomacy.703.t desc = kr377_diplomacy.703.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.703.a } }
+country_event = { id = kr377_diplomacy.120 title = kr377_diplomacy.120.t desc = kr377_diplomacy.120.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.120.a trigger = { AUS = { check_variable = { kr377_BUL_treaty_state = 1 } kr377_partner_BUL_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_BUL = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_BUL = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_BUL = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_BUL_treaty_state = 1 } } } AUS = { set_variable = { kr377_BUL_treaty_state = 4 } set_country_flag = kr377_BUL_milestone_treaty add_opinion_modifier = { target = BUL modifier = kr377_diplomatic_accord } BUL = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } }  set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 1 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.704 days = 1 } } } }
+ option = { name = kr377_diplomacy.120.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_BUL_treaty_state = 1 } } } AUS = { set_variable = { kr377_BUL_treaty_state = 5 } set_variable = { kr377_BUL_treaty_retry_after = global.num_days } add_to_variable = { kr377_BUL_treaty_retry_after = 90 } set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 4 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.705 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.121 title = kr377_diplomacy.121.t desc = kr377_diplomacy.121.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.121.a trigger = { AUS = { check_variable = { kr377_BUL_mission_state = 1 } kr377_partner_BUL_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_BUL = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_BUL = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_BUL = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_BUL_mission_state = 1 } } } AUS = { set_variable = { kr377_BUL_mission_state = 2 } kr377_refresh_cooperation_BUL = yes  country_event = { id = kr377_diplomacy.704 days = 1 } } } }
+ option = { name = kr377_diplomacy.121.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_BUL_mission_state = 1 } } } AUS = { set_variable = { kr377_BUL_mission_state = 5 } set_variable = { kr377_BUL_mission_retry_after = global.num_days } add_to_variable = { kr377_BUL_mission_retry_after = 90 } set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 4 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.705 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.122 title = kr377_diplomacy.122.t desc = kr377_diplomacy.122.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.122.a trigger = { AUS = { check_variable = { kr377_BUL_arms_state = 1 } kr377_partner_BUL_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_BUL = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_BUL = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_BUL = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_BUL_arms_state = 1 } } } AUS = { set_variable = { kr377_BUL_arms_state = 2 } kr377_refresh_cooperation_BUL = yes  country_event = { id = kr377_diplomacy.704 days = 1 } } } }
+ option = { name = kr377_diplomacy.122.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_BUL_arms_state = 1 } } } AUS = { set_variable = { kr377_BUL_arms_state = 5 } set_variable = { kr377_BUL_arms_retry_after = global.num_days } add_to_variable = { kr377_BUL_arms_retry_after = 90 } set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 4 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.705 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.123 title = kr377_diplomacy.123.t desc = kr377_diplomacy.123.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.123.a trigger = { AUS = { check_variable = { kr377_BUL_trade_state = 1 } kr377_partner_BUL_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_BUL = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_BUL = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_BUL = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_BUL_trade_state = 1 } } } AUS = { set_variable = { kr377_BUL_trade_state = 2 } kr377_refresh_cooperation_BUL = yes  country_event = { id = kr377_diplomacy.704 days = 1 } } } }
+ option = { name = kr377_diplomacy.123.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_BUL_trade_state = 1 } } } AUS = { set_variable = { kr377_BUL_trade_state = 5 } set_variable = { kr377_BUL_trade_retry_after = global.num_days } add_to_variable = { kr377_BUL_trade_retry_after = 90 } set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 4 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.705 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.124 title = kr377_diplomacy.124.t desc = kr377_diplomacy.124.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.124.a trigger = { AUS = { check_variable = { kr377_BUL_longterm_state = 1 } kr377_partner_BUL_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_BUL = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_BUL = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_BUL = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_BUL_longterm_state = 1 } } } AUS = { set_variable = { kr377_BUL_longterm_state = 4 } set_country_flag = kr377_BUL_milestone_longterm set_variable = { kr377_BUL_breach_penalty = 0 } set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 3 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.704 days = 1 } } } }
+ option = { name = kr377_diplomacy.124.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_BUL_longterm_state = 1 } } } AUS = { set_variable = { kr377_BUL_longterm_state = 5 } set_variable = { kr377_BUL_longterm_retry_after = global.num_days } add_to_variable = { kr377_BUL_longterm_retry_after = 90 } set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 4 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.705 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.125 title = kr377_diplomacy.125.t desc = kr377_diplomacy.125.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.125.a trigger = { AUS = { check_variable = { kr377_BUL_naval_state = 1 } kr377_partner_BUL_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_BUL = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_BUL = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_BUL = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_BUL_naval_state = 1 } } } AUS = { set_variable = { kr377_BUL_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 7 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.704 days = 1 } } } }
+ option = { name = kr377_diplomacy.125.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_BUL_naval_state = 1 } } } AUS = { set_variable = { kr377_BUL_naval_state = 5 } set_variable = { kr377_BUL_naval_retry_after = global.num_days } add_to_variable = { kr377_BUL_naval_retry_after = 90 } set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
+set_variable = { kr377_BUL_log2 = kr377_BUL_log1?0 } set_variable = { kr377_BUL_log1 = 4 }
+set_variable = { kr377_BUL_log3_before = kr377_BUL_log2_before?0 } set_variable = { kr377_BUL_log3_after = kr377_BUL_log2_after?0 }
+set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable = { kr377_BUL_log2_after = kr377_BUL_log1_after?0 }
+set_variable = { kr377_BUL_log1_before = kr377_coop_BUL?0 }
+kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 }  country_event = { id = kr377_diplomacy.705 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.704 title = kr377_diplomacy.704.t desc = kr377_diplomacy.704.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.704.a } }
+country_event = { id = kr377_diplomacy.705 title = kr377_diplomacy.705.t desc = kr377_diplomacy.705.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.705.a } }
+country_event = { id = kr377_diplomacy.130 title = kr377_diplomacy.130.t desc = kr377_diplomacy.130.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.130.a trigger = { AUS = { check_variable = { kr377_ALB_treaty_state = 1 } kr377_partner_ALB_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ALB = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ALB = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ALB = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ALB_treaty_state = 1 } } } AUS = { set_variable = { kr377_ALB_treaty_state = 4 } set_country_flag = kr377_ALB_milestone_treaty add_opinion_modifier = { target = ALB modifier = kr377_diplomatic_accord } ALB = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } } diplomatic_relation = { country = ALB relation = military_access active = yes } ALB = { diplomatic_relation = { country = AUS relation = military_access active = yes }  } diplomatic_relation = { country = ALB relation = docking_rights active = yes } ALB = { diplomatic_relation = { country = AUS relation = docking_rights active = yes }  } diplomatic_relation = { country = ALB relation = guarantee active = yes }  set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 1 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.706 days = 1 } } } }
+ option = { name = kr377_diplomacy.130.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ALB_treaty_state = 1 } } } AUS = { set_variable = { kr377_ALB_treaty_state = 5 } set_variable = { kr377_ALB_treaty_retry_after = global.num_days } add_to_variable = { kr377_ALB_treaty_retry_after = 90 } set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 4 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.707 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.131 title = kr377_diplomacy.131.t desc = kr377_diplomacy.131.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.131.a trigger = { AUS = { check_variable = { kr377_ALB_mission_state = 1 } kr377_partner_ALB_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ALB = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ALB = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ALB = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ALB_mission_state = 1 } } } AUS = { set_variable = { kr377_ALB_mission_state = 2 } kr377_refresh_cooperation_ALB = yes  country_event = { id = kr377_diplomacy.706 days = 1 } } } }
+ option = { name = kr377_diplomacy.131.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ALB_mission_state = 1 } } } AUS = { set_variable = { kr377_ALB_mission_state = 5 } set_variable = { kr377_ALB_mission_retry_after = global.num_days } add_to_variable = { kr377_ALB_mission_retry_after = 90 } set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 4 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.707 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.132 title = kr377_diplomacy.132.t desc = kr377_diplomacy.132.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.132.a trigger = { AUS = { check_variable = { kr377_ALB_arms_state = 1 } kr377_partner_ALB_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ALB = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ALB = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ALB = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ALB_arms_state = 1 } } } AUS = { set_variable = { kr377_ALB_arms_state = 2 } kr377_refresh_cooperation_ALB = yes  country_event = { id = kr377_diplomacy.706 days = 1 } } } }
+ option = { name = kr377_diplomacy.132.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ALB_arms_state = 1 } } } AUS = { set_variable = { kr377_ALB_arms_state = 5 } set_variable = { kr377_ALB_arms_retry_after = global.num_days } add_to_variable = { kr377_ALB_arms_retry_after = 90 } set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 4 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.707 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.133 title = kr377_diplomacy.133.t desc = kr377_diplomacy.133.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.133.a trigger = { AUS = { check_variable = { kr377_ALB_trade_state = 1 } kr377_partner_ALB_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ALB = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ALB = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ALB = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ALB_trade_state = 1 } } } AUS = { set_variable = { kr377_ALB_trade_state = 2 } kr377_refresh_cooperation_ALB = yes  country_event = { id = kr377_diplomacy.706 days = 1 } } } }
+ option = { name = kr377_diplomacy.133.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ALB_trade_state = 1 } } } AUS = { set_variable = { kr377_ALB_trade_state = 5 } set_variable = { kr377_ALB_trade_retry_after = global.num_days } add_to_variable = { kr377_ALB_trade_retry_after = 90 } set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 4 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.707 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.134 title = kr377_diplomacy.134.t desc = kr377_diplomacy.134.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.134.a trigger = { AUS = { check_variable = { kr377_ALB_longterm_state = 1 } kr377_partner_ALB_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ALB = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ALB = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ALB = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ALB_longterm_state = 1 } } } AUS = { set_variable = { kr377_ALB_longterm_state = 4 } set_country_flag = kr377_ALB_milestone_longterm set_variable = { kr377_ALB_breach_penalty = 0 } set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 3 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.706 days = 1 } } } }
+ option = { name = kr377_diplomacy.134.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ALB_longterm_state = 1 } } } AUS = { set_variable = { kr377_ALB_longterm_state = 5 } set_variable = { kr377_ALB_longterm_retry_after = global.num_days } add_to_variable = { kr377_ALB_longterm_retry_after = 90 } set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 4 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.707 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.135 title = kr377_diplomacy.135.t desc = kr377_diplomacy.135.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.135.a trigger = { AUS = { check_variable = { kr377_ALB_naval_state = 1 } kr377_partner_ALB_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ALB = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ALB = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ALB = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ALB_naval_state = 1 } } } AUS = { set_variable = { kr377_ALB_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 7 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.706 days = 1 } } } }
+ option = { name = kr377_diplomacy.135.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ALB_naval_state = 1 } } } AUS = { set_variable = { kr377_ALB_naval_state = 5 } set_variable = { kr377_ALB_naval_retry_after = global.num_days } add_to_variable = { kr377_ALB_naval_retry_after = 90 } set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 4 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 }  country_event = { id = kr377_diplomacy.707 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.706 title = kr377_diplomacy.706.t desc = kr377_diplomacy.706.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.706.a } }
+country_event = { id = kr377_diplomacy.707 title = kr377_diplomacy.707.t desc = kr377_diplomacy.707.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.707.a } }
+country_event = { id = kr377_diplomacy.140 title = kr377_diplomacy.140.t desc = kr377_diplomacy.140.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.140.a trigger = { AUS = { check_variable = { kr377_GRE_treaty_state = 1 } kr377_partner_GRE_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GRE = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GRE = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GRE = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GRE_treaty_state = 1 } } } AUS = { set_variable = { kr377_GRE_treaty_state = 4 } set_country_flag = kr377_GRE_milestone_treaty add_opinion_modifier = { target = GRE modifier = kr377_diplomatic_accord } GRE = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } } diplomatic_relation = { country = GRE relation = military_access active = yes } GRE = { diplomatic_relation = { country = AUS relation = military_access active = yes }  } diplomatic_relation = { country = GRE relation = docking_rights active = yes } GRE = { diplomatic_relation = { country = AUS relation = docking_rights active = yes }  } if = { limit = { NOT = { has_country_flag = kr377_GRE_shipping_rewarded } } set_country_flag = kr377_GRE_shipping_rewarded
+ if = { limit = { check_variable = { var = kr377_coop_GRE value = 2 compare = greater_than_or_equals } } add_tech_bonus = { name = kr377_GRE_treaty bonus = 0.5 uses = 2 category = naval_doctrine_convoy }
+ } else = { add_tech_bonus = { name = kr377_GRE_treaty bonus = 0.5 uses = 1 category = naval_doctrine_convoy }
+ }
+} set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 1 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.708 days = 1 } } } }
+ option = { name = kr377_diplomacy.140.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GRE_treaty_state = 1 } } } AUS = { set_variable = { kr377_GRE_treaty_state = 5 } set_variable = { kr377_GRE_treaty_retry_after = global.num_days } add_to_variable = { kr377_GRE_treaty_retry_after = 90 } set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 4 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.709 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.141 title = kr377_diplomacy.141.t desc = kr377_diplomacy.141.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.141.a trigger = { AUS = { check_variable = { kr377_GRE_mission_state = 1 } kr377_partner_GRE_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GRE = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GRE = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GRE = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GRE_mission_state = 1 } } } AUS = { set_variable = { kr377_GRE_mission_state = 2 } kr377_refresh_cooperation_GRE = yes  country_event = { id = kr377_diplomacy.708 days = 1 } } } }
+ option = { name = kr377_diplomacy.141.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GRE_mission_state = 1 } } } AUS = { set_variable = { kr377_GRE_mission_state = 5 } set_variable = { kr377_GRE_mission_retry_after = global.num_days } add_to_variable = { kr377_GRE_mission_retry_after = 90 } set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 4 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.709 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.142 title = kr377_diplomacy.142.t desc = kr377_diplomacy.142.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.142.a trigger = { AUS = { check_variable = { kr377_GRE_arms_state = 1 } kr377_partner_GRE_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GRE = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GRE = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GRE = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GRE_arms_state = 1 } } } AUS = { set_variable = { kr377_GRE_arms_state = 2 } kr377_refresh_cooperation_GRE = yes  country_event = { id = kr377_diplomacy.708 days = 1 } } } }
+ option = { name = kr377_diplomacy.142.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GRE_arms_state = 1 } } } AUS = { set_variable = { kr377_GRE_arms_state = 5 } set_variable = { kr377_GRE_arms_retry_after = global.num_days } add_to_variable = { kr377_GRE_arms_retry_after = 90 } set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 4 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.709 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.143 title = kr377_diplomacy.143.t desc = kr377_diplomacy.143.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.143.a trigger = { AUS = { check_variable = { kr377_GRE_trade_state = 1 } kr377_partner_GRE_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GRE = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GRE = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GRE = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GRE_trade_state = 1 } } } AUS = { set_variable = { kr377_GRE_trade_state = 2 } kr377_refresh_cooperation_GRE = yes  country_event = { id = kr377_diplomacy.708 days = 1 } } } }
+ option = { name = kr377_diplomacy.143.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GRE_trade_state = 1 } } } AUS = { set_variable = { kr377_GRE_trade_state = 5 } set_variable = { kr377_GRE_trade_retry_after = global.num_days } add_to_variable = { kr377_GRE_trade_retry_after = 90 } set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 4 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.709 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.144 title = kr377_diplomacy.144.t desc = kr377_diplomacy.144.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.144.a trigger = { AUS = { check_variable = { kr377_GRE_longterm_state = 1 } kr377_partner_GRE_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GRE = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GRE = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GRE = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GRE_longterm_state = 1 } } } AUS = { set_variable = { kr377_GRE_longterm_state = 4 } set_country_flag = kr377_GRE_milestone_longterm set_variable = { kr377_GRE_breach_penalty = 0 } set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 3 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.708 days = 1 } } } }
+ option = { name = kr377_diplomacy.144.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GRE_longterm_state = 1 } } } AUS = { set_variable = { kr377_GRE_longterm_state = 5 } set_variable = { kr377_GRE_longterm_retry_after = global.num_days } add_to_variable = { kr377_GRE_longterm_retry_after = 90 } set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 4 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.709 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.145 title = kr377_diplomacy.145.t desc = kr377_diplomacy.145.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.145.a trigger = { AUS = { check_variable = { kr377_GRE_naval_state = 1 } kr377_partner_GRE_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_GRE = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_GRE = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_GRE = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_GRE_naval_state = 1 } } } AUS = { set_variable = { kr377_GRE_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 7 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.708 days = 1 } } } }
+ option = { name = kr377_diplomacy.145.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_GRE_naval_state = 1 } } } AUS = { set_variable = { kr377_GRE_naval_state = 5 } set_variable = { kr377_GRE_naval_retry_after = global.num_days } add_to_variable = { kr377_GRE_naval_retry_after = 90 } set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 4 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 }  country_event = { id = kr377_diplomacy.709 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.708 title = kr377_diplomacy.708.t desc = kr377_diplomacy.708.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.708.a } }
+country_event = { id = kr377_diplomacy.709 title = kr377_diplomacy.709.t desc = kr377_diplomacy.709.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.709.a } }
+country_event = { id = kr377_diplomacy.150 title = kr377_diplomacy.150.t desc = kr377_diplomacy.150.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.150.a trigger = { AUS = { check_variable = { kr377_ROM_treaty_state = 1 } kr377_partner_ROM_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ROM = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ROM = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ROM = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ROM_treaty_state = 1 } } } AUS = { set_variable = { kr377_ROM_treaty_state = 4 } set_country_flag = kr377_ROM_milestone_treaty add_opinion_modifier = { target = ROM modifier = kr377_diplomatic_accord } ROM = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } } diplomatic_relation = { country = ROM relation = non_aggression_pact active = yes }  set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 1 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.710 days = 1 } } } }
+ option = { name = kr377_diplomacy.150.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ROM_treaty_state = 1 } } } AUS = { set_variable = { kr377_ROM_treaty_state = 5 } set_variable = { kr377_ROM_treaty_retry_after = global.num_days } add_to_variable = { kr377_ROM_treaty_retry_after = 90 } set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 4 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.711 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.151 title = kr377_diplomacy.151.t desc = kr377_diplomacy.151.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.151.a trigger = { AUS = { check_variable = { kr377_ROM_mission_state = 1 } kr377_partner_ROM_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ROM = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ROM = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ROM = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ROM_mission_state = 1 } } } AUS = { set_variable = { kr377_ROM_mission_state = 2 } kr377_refresh_cooperation_ROM = yes  country_event = { id = kr377_diplomacy.710 days = 1 } } } }
+ option = { name = kr377_diplomacy.151.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ROM_mission_state = 1 } } } AUS = { set_variable = { kr377_ROM_mission_state = 5 } set_variable = { kr377_ROM_mission_retry_after = global.num_days } add_to_variable = { kr377_ROM_mission_retry_after = 90 } set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 4 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.711 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.152 title = kr377_diplomacy.152.t desc = kr377_diplomacy.152.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.152.a trigger = { AUS = { check_variable = { kr377_ROM_arms_state = 1 } kr377_partner_ROM_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ROM = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ROM = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ROM = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ROM_arms_state = 1 } } } AUS = { set_variable = { kr377_ROM_arms_state = 2 } kr377_refresh_cooperation_ROM = yes  country_event = { id = kr377_diplomacy.710 days = 1 } } } }
+ option = { name = kr377_diplomacy.152.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ROM_arms_state = 1 } } } AUS = { set_variable = { kr377_ROM_arms_state = 5 } set_variable = { kr377_ROM_arms_retry_after = global.num_days } add_to_variable = { kr377_ROM_arms_retry_after = 90 } set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 4 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.711 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.153 title = kr377_diplomacy.153.t desc = kr377_diplomacy.153.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.153.a trigger = { AUS = { check_variable = { kr377_ROM_trade_state = 1 } kr377_partner_ROM_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ROM = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ROM = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ROM = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ROM_trade_state = 1 } } } AUS = { set_variable = { kr377_ROM_trade_state = 2 } kr377_refresh_cooperation_ROM = yes  country_event = { id = kr377_diplomacy.710 days = 1 } } } }
+ option = { name = kr377_diplomacy.153.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ROM_trade_state = 1 } } } AUS = { set_variable = { kr377_ROM_trade_state = 5 } set_variable = { kr377_ROM_trade_retry_after = global.num_days } add_to_variable = { kr377_ROM_trade_retry_after = 90 } set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 4 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.711 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.154 title = kr377_diplomacy.154.t desc = kr377_diplomacy.154.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.154.a trigger = { AUS = { check_variable = { kr377_ROM_longterm_state = 1 } kr377_partner_ROM_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ROM = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ROM = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ROM = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ROM_longterm_state = 1 } } } AUS = { set_variable = { kr377_ROM_longterm_state = 4 } set_country_flag = kr377_ROM_milestone_longterm set_variable = { kr377_ROM_breach_penalty = 0 } set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 3 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.710 days = 1 } } } }
+ option = { name = kr377_diplomacy.154.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ROM_longterm_state = 1 } } } AUS = { set_variable = { kr377_ROM_longterm_state = 5 } set_variable = { kr377_ROM_longterm_retry_after = global.num_days } add_to_variable = { kr377_ROM_longterm_retry_after = 90 } set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 4 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.711 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.155 title = kr377_diplomacy.155.t desc = kr377_diplomacy.155.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.155.a trigger = { AUS = { check_variable = { kr377_ROM_naval_state = 1 } kr377_partner_ROM_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ROM = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ROM = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ROM = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ROM_naval_state = 1 } } } AUS = { set_variable = { kr377_ROM_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 7 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.710 days = 1 } } } }
+ option = { name = kr377_diplomacy.155.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ROM_naval_state = 1 } } } AUS = { set_variable = { kr377_ROM_naval_state = 5 } set_variable = { kr377_ROM_naval_retry_after = global.num_days } add_to_variable = { kr377_ROM_naval_retry_after = 90 } set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
+set_variable = { kr377_ROM_log2 = kr377_ROM_log1?0 } set_variable = { kr377_ROM_log1 = 4 }
+set_variable = { kr377_ROM_log3_before = kr377_ROM_log2_before?0 } set_variable = { kr377_ROM_log3_after = kr377_ROM_log2_after?0 }
+set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable = { kr377_ROM_log2_after = kr377_ROM_log1_after?0 }
+set_variable = { kr377_ROM_log1_before = kr377_coop_ROM?0 }
+kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 }  country_event = { id = kr377_diplomacy.711 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.710 title = kr377_diplomacy.710.t desc = kr377_diplomacy.710.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.710.a } }
+country_event = { id = kr377_diplomacy.711 title = kr377_diplomacy.711.t desc = kr377_diplomacy.711.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.711.a } }
+country_event = { id = kr377_diplomacy.160 title = kr377_diplomacy.160.t desc = kr377_diplomacy.160.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.160.a trigger = { AUS = { check_variable = { kr377_SER_treaty_state = 1 } kr377_partner_SER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SER_treaty_state = 1 } } } AUS = { set_variable = { kr377_SER_treaty_state = 4 } set_country_flag = kr377_SER_milestone_treaty add_opinion_modifier = { target = SER modifier = kr377_diplomatic_accord } SER = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } } diplomatic_relation = { country = SER relation = non_aggression_pact active = yes }  set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 1 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.712 days = 1 } } } }
+ option = { name = kr377_diplomacy.160.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SER_treaty_state = 1 } } } AUS = { set_variable = { kr377_SER_treaty_state = 5 } set_variable = { kr377_SER_treaty_retry_after = global.num_days } add_to_variable = { kr377_SER_treaty_retry_after = 90 } set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 4 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.713 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.161 title = kr377_diplomacy.161.t desc = kr377_diplomacy.161.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.161.a trigger = { AUS = { check_variable = { kr377_SER_mission_state = 1 } kr377_partner_SER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SER_mission_state = 1 } } } AUS = { set_variable = { kr377_SER_mission_state = 2 } kr377_refresh_cooperation_SER = yes  country_event = { id = kr377_diplomacy.712 days = 1 } } } }
+ option = { name = kr377_diplomacy.161.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SER_mission_state = 1 } } } AUS = { set_variable = { kr377_SER_mission_state = 5 } set_variable = { kr377_SER_mission_retry_after = global.num_days } add_to_variable = { kr377_SER_mission_retry_after = 90 } set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 4 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.713 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.162 title = kr377_diplomacy.162.t desc = kr377_diplomacy.162.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.162.a trigger = { AUS = { check_variable = { kr377_SER_arms_state = 1 } kr377_partner_SER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SER_arms_state = 1 } } } AUS = { set_variable = { kr377_SER_arms_state = 2 } kr377_refresh_cooperation_SER = yes  country_event = { id = kr377_diplomacy.712 days = 1 } } } }
+ option = { name = kr377_diplomacy.162.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SER_arms_state = 1 } } } AUS = { set_variable = { kr377_SER_arms_state = 5 } set_variable = { kr377_SER_arms_retry_after = global.num_days } add_to_variable = { kr377_SER_arms_retry_after = 90 } set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 4 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.713 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.163 title = kr377_diplomacy.163.t desc = kr377_diplomacy.163.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.163.a trigger = { AUS = { check_variable = { kr377_SER_trade_state = 1 } kr377_partner_SER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SER_trade_state = 1 } } } AUS = { set_variable = { kr377_SER_trade_state = 2 } kr377_refresh_cooperation_SER = yes  country_event = { id = kr377_diplomacy.712 days = 1 } } } }
+ option = { name = kr377_diplomacy.163.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SER_trade_state = 1 } } } AUS = { set_variable = { kr377_SER_trade_state = 5 } set_variable = { kr377_SER_trade_retry_after = global.num_days } add_to_variable = { kr377_SER_trade_retry_after = 90 } set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 4 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.713 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.164 title = kr377_diplomacy.164.t desc = kr377_diplomacy.164.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.164.a trigger = { AUS = { check_variable = { kr377_SER_longterm_state = 1 } kr377_partner_SER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SER_longterm_state = 1 } } } AUS = { set_variable = { kr377_SER_longterm_state = 4 } set_country_flag = kr377_SER_milestone_longterm set_variable = { kr377_SER_breach_penalty = 0 } set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 3 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.712 days = 1 } } } }
+ option = { name = kr377_diplomacy.164.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SER_longterm_state = 1 } } } AUS = { set_variable = { kr377_SER_longterm_state = 5 } set_variable = { kr377_SER_longterm_retry_after = global.num_days } add_to_variable = { kr377_SER_longterm_retry_after = 90 } set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 4 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.713 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.165 title = kr377_diplomacy.165.t desc = kr377_diplomacy.165.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.165.a trigger = { AUS = { check_variable = { kr377_SER_naval_state = 1 } kr377_partner_SER_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SER = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SER = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SER = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SER_naval_state = 1 } } } AUS = { set_variable = { kr377_SER_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 7 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.712 days = 1 } } } }
+ option = { name = kr377_diplomacy.165.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SER_naval_state = 1 } } } AUS = { set_variable = { kr377_SER_naval_state = 5 } set_variable = { kr377_SER_naval_retry_after = global.num_days } add_to_variable = { kr377_SER_naval_retry_after = 90 } set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
+set_variable = { kr377_SER_log2 = kr377_SER_log1?0 } set_variable = { kr377_SER_log1 = 4 }
+set_variable = { kr377_SER_log3_before = kr377_SER_log2_before?0 } set_variable = { kr377_SER_log3_after = kr377_SER_log2_after?0 }
+set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable = { kr377_SER_log2_after = kr377_SER_log1_after?0 }
+set_variable = { kr377_SER_log1_before = kr377_coop_SER?0 }
+kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 }  country_event = { id = kr377_diplomacy.713 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.712 title = kr377_diplomacy.712.t desc = kr377_diplomacy.712.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.712.a } }
+country_event = { id = kr377_diplomacy.713 title = kr377_diplomacy.713.t desc = kr377_diplomacy.713.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.713.a } }
+country_event = { id = kr377_diplomacy.170 title = kr377_diplomacy.170.t desc = kr377_diplomacy.170.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.170.a trigger = { AUS = { check_variable = { kr377_ITA_treaty_state = 1 } kr377_partner_ITA_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ITA = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ITA = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ITA = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ITA_treaty_state = 1 } } } AUS = { set_variable = { kr377_ITA_treaty_state = 4 } set_country_flag = kr377_ITA_milestone_treaty add_opinion_modifier = { target = ITA modifier = kr377_diplomatic_accord } ITA = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } } diplomatic_relation = { country = ITA relation = military_access active = yes } ITA = { diplomatic_relation = { country = AUS relation = military_access active = yes }  } diplomatic_relation = { country = ITA relation = docking_rights active = yes } ITA = { diplomatic_relation = { country = AUS relation = docking_rights active = yes }  } diplomatic_relation = { country = ITA relation = guarantee active = yes }  set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 1 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.714 days = 1 } } } }
+ option = { name = kr377_diplomacy.170.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ITA_treaty_state = 1 } } } AUS = { set_variable = { kr377_ITA_treaty_state = 5 } set_variable = { kr377_ITA_treaty_retry_after = global.num_days } add_to_variable = { kr377_ITA_treaty_retry_after = 90 } set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 4 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.715 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.171 title = kr377_diplomacy.171.t desc = kr377_diplomacy.171.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.171.a trigger = { AUS = { check_variable = { kr377_ITA_mission_state = 1 } kr377_partner_ITA_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ITA = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ITA = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ITA = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ITA_mission_state = 1 } } } AUS = { set_variable = { kr377_ITA_mission_state = 2 } kr377_refresh_cooperation_ITA = yes  country_event = { id = kr377_diplomacy.714 days = 1 } } } }
+ option = { name = kr377_diplomacy.171.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ITA_mission_state = 1 } } } AUS = { set_variable = { kr377_ITA_mission_state = 5 } set_variable = { kr377_ITA_mission_retry_after = global.num_days } add_to_variable = { kr377_ITA_mission_retry_after = 90 } set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 4 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.715 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.172 title = kr377_diplomacy.172.t desc = kr377_diplomacy.172.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.172.a trigger = { AUS = { check_variable = { kr377_ITA_arms_state = 1 } kr377_partner_ITA_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ITA = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ITA = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ITA = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ITA_arms_state = 1 } } } AUS = { set_variable = { kr377_ITA_arms_state = 2 } kr377_refresh_cooperation_ITA = yes  country_event = { id = kr377_diplomacy.714 days = 1 } } } }
+ option = { name = kr377_diplomacy.172.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ITA_arms_state = 1 } } } AUS = { set_variable = { kr377_ITA_arms_state = 5 } set_variable = { kr377_ITA_arms_retry_after = global.num_days } add_to_variable = { kr377_ITA_arms_retry_after = 90 } set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 4 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.715 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.173 title = kr377_diplomacy.173.t desc = kr377_diplomacy.173.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.173.a trigger = { AUS = { check_variable = { kr377_ITA_trade_state = 1 } kr377_partner_ITA_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ITA = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ITA = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ITA = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ITA_trade_state = 1 } } } AUS = { set_variable = { kr377_ITA_trade_state = 2 } kr377_refresh_cooperation_ITA = yes  country_event = { id = kr377_diplomacy.714 days = 1 } } } }
+ option = { name = kr377_diplomacy.173.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ITA_trade_state = 1 } } } AUS = { set_variable = { kr377_ITA_trade_state = 5 } set_variable = { kr377_ITA_trade_retry_after = global.num_days } add_to_variable = { kr377_ITA_trade_retry_after = 90 } set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 4 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.715 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.174 title = kr377_diplomacy.174.t desc = kr377_diplomacy.174.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.174.a trigger = { AUS = { check_variable = { kr377_ITA_longterm_state = 1 } kr377_partner_ITA_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ITA = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ITA = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ITA = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ITA_longterm_state = 1 } } } AUS = { set_variable = { kr377_ITA_longterm_state = 4 } set_country_flag = kr377_ITA_milestone_longterm set_variable = { kr377_ITA_breach_penalty = 0 } set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 3 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.714 days = 1 } } } }
+ option = { name = kr377_diplomacy.174.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ITA_longterm_state = 1 } } } AUS = { set_variable = { kr377_ITA_longterm_state = 5 } set_variable = { kr377_ITA_longterm_retry_after = global.num_days } add_to_variable = { kr377_ITA_longterm_retry_after = 90 } set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 4 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.715 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.175 title = kr377_diplomacy.175.t desc = kr377_diplomacy.175.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.175.a trigger = { AUS = { check_variable = { kr377_ITA_naval_state = 1 } kr377_partner_ITA_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_ITA = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_ITA = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_ITA = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_ITA_naval_state = 1 } } } AUS = { set_variable = { kr377_ITA_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 7 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.714 days = 1 } } } }
+ option = { name = kr377_diplomacy.175.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_ITA_naval_state = 1 } } } AUS = { set_variable = { kr377_ITA_naval_state = 5 } set_variable = { kr377_ITA_naval_retry_after = global.num_days } add_to_variable = { kr377_ITA_naval_retry_after = 90 } set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 4 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 }  country_event = { id = kr377_diplomacy.715 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.714 title = kr377_diplomacy.714.t desc = kr377_diplomacy.714.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.714.a } }
+country_event = { id = kr377_diplomacy.715 title = kr377_diplomacy.715.t desc = kr377_diplomacy.715.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.715.a } }
+country_event = { id = kr377_diplomacy.180 title = kr377_diplomacy.180.t desc = kr377_diplomacy.180.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.180.a trigger = { AUS = { check_variable = { kr377_SIC_treaty_state = 1 } kr377_partner_SIC_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SIC = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SIC = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SIC = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SIC_treaty_state = 1 } } } AUS = { set_variable = { kr377_SIC_treaty_state = 4 } set_country_flag = kr377_SIC_milestone_treaty add_opinion_modifier = { target = SIC modifier = kr377_diplomatic_accord } SIC = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } } diplomatic_relation = { country = SIC relation = military_access active = yes } SIC = { diplomatic_relation = { country = AUS relation = military_access active = yes }  } diplomatic_relation = { country = SIC relation = docking_rights active = yes } SIC = { diplomatic_relation = { country = AUS relation = docking_rights active = yes }  } diplomatic_relation = { country = SIC relation = guarantee active = yes }  set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 1 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.716 days = 1 } } } }
+ option = { name = kr377_diplomacy.180.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SIC_treaty_state = 1 } } } AUS = { set_variable = { kr377_SIC_treaty_state = 5 } set_variable = { kr377_SIC_treaty_retry_after = global.num_days } add_to_variable = { kr377_SIC_treaty_retry_after = 90 } set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 4 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.717 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.181 title = kr377_diplomacy.181.t desc = kr377_diplomacy.181.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.181.a trigger = { AUS = { check_variable = { kr377_SIC_mission_state = 1 } kr377_partner_SIC_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SIC = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SIC = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SIC = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SIC_mission_state = 1 } } } AUS = { set_variable = { kr377_SIC_mission_state = 2 } kr377_refresh_cooperation_SIC = yes  country_event = { id = kr377_diplomacy.716 days = 1 } } } }
+ option = { name = kr377_diplomacy.181.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SIC_mission_state = 1 } } } AUS = { set_variable = { kr377_SIC_mission_state = 5 } set_variable = { kr377_SIC_mission_retry_after = global.num_days } add_to_variable = { kr377_SIC_mission_retry_after = 90 } set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 4 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.717 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.182 title = kr377_diplomacy.182.t desc = kr377_diplomacy.182.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.182.a trigger = { AUS = { check_variable = { kr377_SIC_arms_state = 1 } kr377_partner_SIC_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SIC = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SIC = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SIC = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SIC_arms_state = 1 } } } AUS = { set_variable = { kr377_SIC_arms_state = 2 } kr377_refresh_cooperation_SIC = yes  country_event = { id = kr377_diplomacy.716 days = 1 } } } }
+ option = { name = kr377_diplomacy.182.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SIC_arms_state = 1 } } } AUS = { set_variable = { kr377_SIC_arms_state = 5 } set_variable = { kr377_SIC_arms_retry_after = global.num_days } add_to_variable = { kr377_SIC_arms_retry_after = 90 } set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 4 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.717 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.183 title = kr377_diplomacy.183.t desc = kr377_diplomacy.183.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.183.a trigger = { AUS = { check_variable = { kr377_SIC_trade_state = 1 } kr377_partner_SIC_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SIC = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SIC = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SIC = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SIC_trade_state = 1 } } } AUS = { set_variable = { kr377_SIC_trade_state = 2 } kr377_refresh_cooperation_SIC = yes  country_event = { id = kr377_diplomacy.716 days = 1 } } } }
+ option = { name = kr377_diplomacy.183.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SIC_trade_state = 1 } } } AUS = { set_variable = { kr377_SIC_trade_state = 5 } set_variable = { kr377_SIC_trade_retry_after = global.num_days } add_to_variable = { kr377_SIC_trade_retry_after = 90 } set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 4 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.717 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.184 title = kr377_diplomacy.184.t desc = kr377_diplomacy.184.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.184.a trigger = { AUS = { check_variable = { kr377_SIC_longterm_state = 1 } kr377_partner_SIC_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SIC = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SIC = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SIC = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SIC_longterm_state = 1 } } } AUS = { set_variable = { kr377_SIC_longterm_state = 4 } set_country_flag = kr377_SIC_milestone_longterm set_variable = { kr377_SIC_breach_penalty = 0 } set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 3 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.716 days = 1 } } } }
+ option = { name = kr377_diplomacy.184.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SIC_longterm_state = 1 } } } AUS = { set_variable = { kr377_SIC_longterm_state = 5 } set_variable = { kr377_SIC_longterm_retry_after = global.num_days } add_to_variable = { kr377_SIC_longterm_retry_after = 90 } set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 4 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.717 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.185 title = kr377_diplomacy.185.t desc = kr377_diplomacy.185.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.185.a trigger = { AUS = { check_variable = { kr377_SIC_naval_state = 1 } kr377_partner_SIC_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_SIC = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_SIC = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_SIC = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_SIC_naval_state = 1 } } } AUS = { set_variable = { kr377_SIC_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 7 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.716 days = 1 } } } }
+ option = { name = kr377_diplomacy.185.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_SIC_naval_state = 1 } } } AUS = { set_variable = { kr377_SIC_naval_state = 5 } set_variable = { kr377_SIC_naval_retry_after = global.num_days } add_to_variable = { kr377_SIC_naval_retry_after = 90 } set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 4 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 }  country_event = { id = kr377_diplomacy.717 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.716 title = kr377_diplomacy.716.t desc = kr377_diplomacy.716.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.716.a } }
+country_event = { id = kr377_diplomacy.717 title = kr377_diplomacy.717.t desc = kr377_diplomacy.717.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.717.a } }
+country_event = { id = kr377_diplomacy.190 title = kr377_diplomacy.190.t desc = kr377_diplomacy.190.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.190.a trigger = { AUS = { check_variable = { kr377_TUR_treaty_state = 1 } kr377_partner_TUR_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_TUR = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_TUR = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_TUR = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_TUR_treaty_state = 1 } } } AUS = { set_variable = { kr377_TUR_treaty_state = 4 } set_country_flag = kr377_TUR_milestone_treaty add_opinion_modifier = { target = TUR modifier = kr377_diplomatic_accord } TUR = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_accord } }  set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 1 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.718 days = 1 } } } }
+ option = { name = kr377_diplomacy.190.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_TUR_treaty_state = 1 } } } AUS = { set_variable = { kr377_TUR_treaty_state = 5 } set_variable = { kr377_TUR_treaty_retry_after = global.num_days } add_to_variable = { kr377_TUR_treaty_retry_after = 90 } set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 4 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.719 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.191 title = kr377_diplomacy.191.t desc = kr377_diplomacy.191.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.191.a trigger = { AUS = { check_variable = { kr377_TUR_mission_state = 1 } kr377_partner_TUR_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_TUR = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_TUR = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_TUR = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_TUR_mission_state = 1 } } } AUS = { set_variable = { kr377_TUR_mission_state = 2 } kr377_refresh_cooperation_TUR = yes  country_event = { id = kr377_diplomacy.718 days = 1 } } } }
+ option = { name = kr377_diplomacy.191.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_TUR_mission_state = 1 } } } AUS = { set_variable = { kr377_TUR_mission_state = 5 } set_variable = { kr377_TUR_mission_retry_after = global.num_days } add_to_variable = { kr377_TUR_mission_retry_after = 90 } set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 4 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.719 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.192 title = kr377_diplomacy.192.t desc = kr377_diplomacy.192.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.192.a trigger = { AUS = { check_variable = { kr377_TUR_arms_state = 1 } kr377_partner_TUR_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_TUR = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_TUR = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_TUR = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_TUR_arms_state = 1 } } } AUS = { set_variable = { kr377_TUR_arms_state = 2 } kr377_refresh_cooperation_TUR = yes  country_event = { id = kr377_diplomacy.718 days = 1 } } } }
+ option = { name = kr377_diplomacy.192.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_TUR_arms_state = 1 } } } AUS = { set_variable = { kr377_TUR_arms_state = 5 } set_variable = { kr377_TUR_arms_retry_after = global.num_days } add_to_variable = { kr377_TUR_arms_retry_after = 90 } set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 4 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.719 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.193 title = kr377_diplomacy.193.t desc = kr377_diplomacy.193.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.193.a trigger = { AUS = { check_variable = { kr377_TUR_trade_state = 1 } kr377_partner_TUR_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_TUR = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_TUR = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_TUR = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_TUR_trade_state = 1 } } } AUS = { set_variable = { kr377_TUR_trade_state = 2 } kr377_refresh_cooperation_TUR = yes  country_event = { id = kr377_diplomacy.718 days = 1 } } } }
+ option = { name = kr377_diplomacy.193.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_TUR_trade_state = 1 } } } AUS = { set_variable = { kr377_TUR_trade_state = 5 } set_variable = { kr377_TUR_trade_retry_after = global.num_days } add_to_variable = { kr377_TUR_trade_retry_after = 90 } set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 4 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.719 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.194 title = kr377_diplomacy.194.t desc = kr377_diplomacy.194.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.194.a trigger = { AUS = { check_variable = { kr377_TUR_longterm_state = 1 } kr377_partner_TUR_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_TUR = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_TUR = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_TUR = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_TUR_longterm_state = 1 } } } AUS = { set_variable = { kr377_TUR_longterm_state = 4 } set_country_flag = kr377_TUR_milestone_longterm set_variable = { kr377_TUR_breach_penalty = 0 } set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 3 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.718 days = 1 } } } }
+ option = { name = kr377_diplomacy.194.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_TUR_longterm_state = 1 } } } AUS = { set_variable = { kr377_TUR_longterm_state = 5 } set_variable = { kr377_TUR_longterm_retry_after = global.num_days } add_to_variable = { kr377_TUR_longterm_retry_after = 90 } set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 4 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.719 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.195 title = kr377_diplomacy.195.t desc = kr377_diplomacy.195.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_diplomacy.195.a trigger = { AUS = { check_variable = { kr377_TUR_naval_state = 1 } kr377_partner_TUR_valid = yes } } ai_chance = { base = 60 modifier = { factor = 1.25 AUS = { check_variable = { kr377_coop_TUR = 1 } } } modifier = { factor = 1.5 AUS = { check_variable = { kr377_coop_TUR = 2 } } } modifier = { factor = 1.75 AUS = { check_variable = { kr377_coop_TUR = 3 } } } modifier = { factor = 0.25 has_opinion = { target = AUS value < -25 } } } if = { limit = { AUS = { check_variable = { kr377_TUR_naval_state = 1 } } } AUS = { set_variable = { kr377_TUR_naval_state = 4 } set_country_flag = kr377_GER_naval_cooperation_signed set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 7 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.718 days = 1 } } } }
+ option = { name = kr377_diplomacy.195.b ai_chance = { base = 40 } if = { limit = { AUS = { check_variable = { kr377_TUR_naval_state = 1 } } } AUS = { set_variable = { kr377_TUR_naval_state = 5 } set_variable = { kr377_TUR_naval_retry_after = global.num_days } add_to_variable = { kr377_TUR_naval_retry_after = 90 } set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
+set_variable = { kr377_TUR_log2 = kr377_TUR_log1?0 } set_variable = { kr377_TUR_log1 = 4 }
+set_variable = { kr377_TUR_log3_before = kr377_TUR_log2_before?0 } set_variable = { kr377_TUR_log3_after = kr377_TUR_log2_after?0 }
+set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable = { kr377_TUR_log2_after = kr377_TUR_log1_after?0 }
+set_variable = { kr377_TUR_log1_before = kr377_coop_TUR?0 }
+kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 }  country_event = { id = kr377_diplomacy.719 days = 1 } } } } }
+country_event = { id = kr377_diplomacy.718 title = kr377_diplomacy.718.t desc = kr377_diplomacy.718.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.718.a } }
+country_event = { id = kr377_diplomacy.719 title = kr377_diplomacy.719.t desc = kr377_diplomacy.719.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.719.a } }
+country_event = { id = kr377_diplomacy.500 title = kr377_diplomacy.500.t desc = kr377_diplomacy.500.d picture = GFX_kr_aus_vienna_italian_palace is_triggered_only = yes option = { name = kr377_diplomacy.500.a trigger = { kr377_select_primary_ITA_allowed = yes } ai_chance = { base = 60 } kr377_select_primary_ITA_core = yes } option = { name = kr377_diplomacy.500.b trigger = { kr377_select_primary_SIC_allowed = yes } ai_chance = { base = 40 } kr377_select_primary_SIC_core = yes } }
+country_event = { id = kr377_diplomacy.520 title = kr377_diplomacy.520.t desc = kr377_diplomacy.520.d picture = GFX_kr_aus_vienna_german_army is_triggered_only = yes option = { name = kr377_diplomacy.520.a ai_chance = { base = 50 } white_peace = BUL } option = { name = kr377_diplomacy.520.b ai_chance = { base = 50 } AUS = { create_wargoal = { type = puppet_wargoal_focus target = SER expire = 90 } } } }
+country_event = { id = kr377_diplomacy.521 title = kr377_diplomacy.521.t desc = kr377_diplomacy.521.d picture = GFX_kr_aus_vienna_german_army is_triggered_only = yes option = { name = kr377_diplomacy.521.a ai_chance = { base = 50 } white_peace = BUL } option = { name = kr377_diplomacy.521.b ai_chance = { base = 50 } AUS = { create_wargoal = { type = puppet_wargoal_focus target = ROM expire = 90 } } } }
+country_event = { id = kr377_diplomacy.550 title = kr377_diplomacy.550.t desc = kr377_diplomacy.550.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_diplomacy.550.a } }
+
+add_namespace = kr377_vienna
+country_event = { id = kr377_vienna.1 title = kr377_vienna.1.t desc = kr377_vienna.1.d picture = GFX_kr_aus_vienna_hofburg is_triggered_only = yes option = { name = kr377_vienna_option_01_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } GER = { country_event = { id = kr377_vienna.2 days = 1 } } } }
+option = { name = kr377_vienna_option_01_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_minimum_pact AUS = { country_event = { id = kr377_vienna.13 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.2 title = kr377_vienna.2.t desc = kr377_vienna.2.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_02_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { country_event = { id = kr377_vienna.3 days = 1 } } } }
+option = { name = kr377_vienna_option_02_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_minimum_pact } AUS = { country_event = { id = kr377_vienna.13 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.3 title = kr377_vienna.3.t desc = kr377_vienna.3.d picture = GFX_kr_aus_vienna_imperial_army is_triggered_only = yes option = { name = kr377_vienna_option_03_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_vie_ask_command AUS = { country_event = { id = kr377_vienna.4 days = 1 } } } }
+option = { name = kr377_vienna_option_03_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } clr_country_flag = kr377_vie_ask_command AUS = { country_event = { id = kr377_vienna.4 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.4 title = kr377_vienna.4.t desc = kr377_vienna.4.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_04_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_vie_ask_POL AUS = { country_event = { id = kr377_vienna.5 days = 1 } } } }
+option = { name = kr377_vienna_option_04_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } clr_country_flag = kr377_vie_ask_POL AUS = { country_event = { id = kr377_vienna.5 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.5 title = kr377_vienna.5.t desc = kr377_vienna.5.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_05_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_vie_ask_UKR AUS = { country_event = { id = kr377_vienna.6 days = 1 } } } }
+option = { name = kr377_vienna_option_05_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } clr_country_flag = kr377_vie_ask_UKR AUS = { country_event = { id = kr377_vienna.6 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.6 title = kr377_vienna.6.t desc = kr377_vienna.6.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_06_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_vie_ask_mit GER = { country_event = { id = kr377_vienna.7 days = 1 } } } }
+option = { name = kr377_vienna_option_06_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } clr_country_flag = kr377_vie_ask_mit GER = { country_event = { id = kr377_vienna.7 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.7 title = kr377_vienna.7.t desc = kr377_vienna.7.d picture = GFX_kr_aus_vienna_german_army is_triggered_only = yes option = { name = kr377_vienna_option_07_a  ai_chance = { base = 100 modifier = { factor = 0.25 AUS = { has_country_flag = kr377_vie_ask_UKR } } modifier = { factor = 2 surrender_progress > 0.1 } } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } if = { limit = { AUS = { has_country_flag = kr377_vie_ask_command } } AUS = { set_country_flag = kr377_vie_accept_command } } if = { limit = { AUS = { has_country_flag = kr377_vie_ask_POL } } AUS = { set_country_flag = kr377_vie_accept_POL } } if = { limit = { AUS = { has_country_flag = kr377_vie_ask_UKR } } AUS = { set_country_flag = kr377_vie_accept_UKR } } if = { limit = { AUS = { has_country_flag = kr377_vie_ask_mit } } AUS = { set_country_flag = kr377_vie_accept_mit } } AUS = { set_country_flag = kr377_military_liaison_agreed } AUS = { country_event = { id = kr377_vienna.8 days = 1 } } } }
+option = { name = kr377_vienna_option_07_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } AUS = { has_country_flag = kr377_vie_ask_POL } } ai_chance = { base = 60 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } if = { limit = { AUS = { has_country_flag = kr377_vie_ask_command } } AUS = { set_country_flag = kr377_vie_accept_command } } else = { AUS = { set_country_flag = kr377_german_command_counteroffer } } AUS = { set_country_flag = kr377_vie_accept_POL }AUS = { set_country_flag = kr377_military_liaison_agreed } AUS = { country_event = { id = kr377_vienna.8 days = 1 } } } }
+option = { name = kr377_vienna_option_07_c trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } AUS = { has_country_flag = kr377_vie_ask_mit } } ai_chance = { base = 60 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_vie_accept_mit }if = { limit = { AUS = { has_country_flag = kr377_vie_ask_command } } AUS = { set_country_flag = kr377_vie_accept_command } } AUS = { set_country_flag = kr377_military_liaison_agreed } AUS = { country_event = { id = kr377_vienna.8 days = 1 } } } }
+option = { name = kr377_vienna_option_07_d trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 25 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_minimum_pact } AUS = { country_event = { id = kr377_vienna.13 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.8 title = kr377_vienna.8.t desc = kr377_vienna.8.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_08_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } if = { limit = { has_country_flag = kr377_german_command_counteroffer } set_country_flag = kr377_vie_accept_command clr_country_flag = kr377_german_command_counteroffer } if = { limit = { has_country_flag = kr377_vie_accept_POL POL = { exists = yes } } POL = { country_event = { id = kr377_vienna.9 days = 1 } } }
+else_if = { limit = { has_country_flag = kr377_vie_accept_UKR UKR = { exists = yes } } UKR = { country_event = { id = kr377_vienna.10 days = 1 } } }
+else = { GER = { country_event = { id = kr377_vienna.11 days = 1 } } } } }
+option = { name = kr377_vienna_option_08_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } NOT = { has_country_flag = kr377_counteroffer_used } } ai_chance = { base = 20 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_counteroffer_used GER = { country_event = { id = kr377_vienna.7 days = 1 } } } }
+option = { name = kr377_vienna_option_08_c trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } clr_country_flag = kr377_german_command_counteroffer set_country_flag = kr377_minimum_pact AUS = { country_event = { id = kr377_vienna.13 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.9 title = kr377_vienna.9.t desc = kr377_vienna.9.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_09_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_POL_consents } AUS = { if = { limit = { has_country_flag = kr377_vie_accept_UKR UKR = { exists = yes } } UKR = { country_event = { id = kr377_vienna.10 days = 1 } } } else = { GER = { country_event = { id = kr377_vienna.11 days = 1 } } } } } }
+option = { name = kr377_vienna_option_09_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_POL_consent_pending } AUS = { if = { limit = { has_country_flag = kr377_vie_accept_UKR UKR = { exists = yes } } UKR = { country_event = { id = kr377_vienna.10 days = 1 } } } else = { GER = { country_event = { id = kr377_vienna.11 days = 1 } } } } } }
+option = { name = kr377_vienna_option_09_c trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_POL_refused } AUS = { if = { limit = { has_country_flag = kr377_vie_accept_UKR UKR = { exists = yes } } UKR = { country_event = { id = kr377_vienna.10 days = 1 } } } else = { GER = { country_event = { id = kr377_vienna.11 days = 1 } } } } } }
+ }
+country_event = { id = kr377_vienna.10 title = kr377_vienna.10.t desc = kr377_vienna.10.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_10_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_UKR_consents } GER = { country_event = { id = kr377_vienna.11 days = 1 } } } }
+option = { name = kr377_vienna_option_10_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_UKR_consent_pending } GER = { country_event = { id = kr377_vienna.11 days = 1 } } } }
+option = { name = kr377_vienna_option_10_c trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_UKR_refused } GER = { country_event = { id = kr377_vienna.11 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.11 title = kr377_vienna.11.t desc = kr377_vienna.11.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_11_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_germany_signed } AUS = { country_event = { id = kr377_vienna.12 days = 1 } } } }
+option = { name = kr377_vienna_option_11_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } AUS = { set_country_flag = kr377_germany_signed set_country_flag = kr377_minimum_pact } AUS = { country_event = { id = kr377_vienna.13 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.12 title = kr377_vienna.12.t desc = kr377_vienna.12.d picture = GFX_kr_aus_vienna_hofburg is_triggered_only = yes option = { name = kr377_vienna_option_12_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_austria_signed kr377_offer_entry = yes } }
+option = { name = kr377_vienna_option_12_b trigger = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } }  } ai_chance = { base = 30 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_minimum_pact AUS = { country_event = { id = kr377_vienna.13 days = 1 } } } }
+ }
+country_event = { id = kr377_vienna.13 title = kr377_vienna.13.t desc = kr377_vienna.13.d picture = GFX_kr_aus_vienna_hofburg is_triggered_only = yes option = { name = kr377_vienna_option_13_a  ai_chance = { base = 100 } if = { limit = { AUS = { NOT = { has_country_flag = kr377_entry_agreed } } } set_country_flag = kr377_austria_signed set_country_flag = kr377_germany_signed kr377_offer_entry = yes } }
+ }
+country_event = { id = kr377_vienna.14 title = kr377_vienna.14.t desc = kr377_vienna.14.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_14_a  ai_chance = { base = 100 }  }
+ }
+country_event = { id = kr377_vienna.15 title = kr377_vienna.15.t desc = kr377_vienna.15.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_15_a  ai_chance = { base = 100 } AUS = { kr377_transfer_POL = yes } }
+option = { name = kr377_vienna_option_15_b  ai_chance = { base = 30 } AUS = { set_country_flag = kr377_POL_settled set_country_flag = kr377_POL_third_party_refusal country_event = { id = kr377_vienna.18 days = 1 } } }
+ }
+country_event = { id = kr377_vienna.16 title = kr377_vienna.16.t desc = kr377_vienna.16.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_16_a  ai_chance = { base = 100 } AUS = { kr377_transfer_UKR = yes } }
+option = { name = kr377_vienna_option_16_b  ai_chance = { base = 30 } AUS = { set_country_flag = kr377_UKR_settled set_country_flag = kr377_UKR_third_party_refusal country_event = { id = kr377_vienna.18 days = 1 } } }
+ }
+country_event = { id = kr377_vienna.17 title = kr377_vienna.17.t desc = kr377_vienna.17.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_vienna_option_17_a  ai_chance = { base = 100 } AUS = { GER_add_to_mitteleuropa = yes set_country_flag = kr377_mit_joint_presidency clr_country_flag = kr377_german_breach_mit } set_country_flag = kr377_mit_joint_presidency kr377_mit_activate_joint_presidency = yes }
+option = { name = kr377_vienna_option_17_b  ai_chance = { base = 30 } AUS = { set_country_flag = kr377_german_breach_mit country_event = { id = kr377_vienna.18 days = 1 } } }
+ }
+country_event = { id = kr377_vienna.18 title = kr377_vienna.18.t desc = kr377_vienna.18.d picture = GFX_kr_aus_vienna_hofburg is_triggered_only = yes option = { name = kr377_vienna_option_18_a trigger = { has_country_flag = kr377_german_breach_mit } ai_chance = { base = 100 } set_country_flag = kr377_fulfilment_requested if = { limit = { has_country_flag = kr377_german_breach_mit } GER = { country_event = { id = kr377_vienna.17 days = 1 } } } }
+option = { name = kr377_vienna_option_18_b  ai_chance = { base = 30 } set_country_flag = kr377_treaty_renegotiation_requested if = { limit = { has_country_flag = kr377_german_breach_mit } clr_country_flag = kr377_vie_accept_mit clr_country_flag = kr377_german_breach_mit set_country_flag = kr377_mit_limited_cooperation_accepted } }
+option = { name = kr377_vienna_option_18_c  ai_chance = { base = 30 } if = { limit = { has_country_flag = kr377_german_breach_mit } clr_country_flag = kr377_vie_accept_mit clr_country_flag = kr377_mit_joint_presidency GER = { clr_country_flag = kr377_mit_joint_presidency } } }
+ }
+country_event = { id = kr377_vienna.19 title = kr377_vienna.19.t desc = kr377_vienna.19.d picture = GFX_kr_aus_vienna_rail is_triggered_only = yes option = { name = kr377_vienna_option_19_a trigger = { NOT = { has_country_flag = kr377_entry_mode_chosen } } ai_chance = { base = 35 } kr377_enter_immediately = yes }
+option = { name = kr377_vienna_option_19_b trigger = { NOT = { has_country_flag = kr377_entry_mode_chosen } } ai_chance = { base = 100 } kr377_start_preparation = yes }
+ }
+country_event = { id = kr377_vienna.20 title = kr377_vienna.20.t desc = kr377_vienna.20.d picture = GFX_kr_aus_vienna_imperial_army is_triggered_only = yes option = { name = kr377_vienna_option_20_a  ai_chance = { base = 100 }  }
+ }
+country_event = { id = kr377_vienna.21 title = kr377_vienna.21.t desc = kr377_vienna.21.d picture = GFX_kr_aus_vienna_italian_army is_triggered_only = yes option = { name = kr377_vienna_option_21_a  ai_chance = { base = 100 }  }
+ }
+country_event = { id = kr377_vienna.22 title = kr377_vienna.22.t desc = kr377_vienna.22.d picture = GFX_kr_aus_vienna_italian_palace is_triggered_only = yes option = { name = kr377_vienna_option_22_a  ai_chance = { base = 100 }  }
+option = { name = kr377_vienna_option_22_b  ai_chance = { base = 30 }  }
+ }
+country_event = { id = kr377_vienna.23 title = kr377_vienna.23.t desc = kr377_vienna.23.d picture = GFX_kr_aus_vienna_rail is_triggered_only = yes option = { name = kr377_vienna_option_23_a  ai_chance = { base = 100 }  }
+ }
+
+add_namespace = kr377_mit
+country_event = { id = kr377_mit.1 title = kr377_mit.1.t desc = kr377_mit.1.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes option = { name = kr377_mit_yes ai_chance = { base = 80 } if = { limit = { has_global_flag = kr377_mit_ballot_running }
+ if = { limit = { tag = GER } event_target:kr377_mit_subject = { set_country_flag = kr377_mit_GER_answered set_country_flag = kr377_mit_GER_signed } }
+ else = { event_target:kr377_mit_subject = { set_country_flag = kr377_mit_AUS_answered set_country_flag = kr377_mit_AUS_signed } }
+ kr377_mit_commit_ballot = yes
+} } option = { name = kr377_mit_no ai_chance = { base = 20 } if = { limit = { has_global_flag = kr377_mit_ballot_running }
+ if = { limit = { tag = GER } event_target:kr377_mit_subject = { set_country_flag = kr377_mit_GER_answered  } }
+ else = { event_target:kr377_mit_subject = { set_country_flag = kr377_mit_AUS_answered  } }
+ kr377_mit_commit_ballot = yes
+} } }
+country_event = { id = kr377_mit.10 title = kr377_mit.10.t desc = kr377_mit.10.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_mit_yes ai_chance = { base = 80 } if = { limit = { kr377_mit_joint_active = yes has_global_flag = kr377_mit_focus_waiting_GER_regulation_system } set_global_flag = kr377_mit_ratified_GER_regulation_system clr_global_flag = kr377_mit_focus_waiting_GER_regulation_system } }
+ option = { name = kr377_mit_no ai_chance = { base = 20 } clr_global_flag = kr377_mit_focus_waiting_GER_regulation_system } }
+country_event = { id = kr377_mit.11 title = kr377_mit.11.t desc = kr377_mit.11.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_mit_yes ai_chance = { base = 80 } if = { limit = { kr377_mit_joint_active = yes has_global_flag = kr377_mit_focus_waiting_GER_directive_system } set_global_flag = kr377_mit_ratified_GER_directive_system clr_global_flag = kr377_mit_focus_waiting_GER_directive_system } }
+ option = { name = kr377_mit_no ai_chance = { base = 20 } clr_global_flag = kr377_mit_focus_waiting_GER_directive_system } }
+country_event = { id = kr377_mit.12 title = kr377_mit.12.t desc = kr377_mit.12.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_mit_yes ai_chance = { base = 80 } if = { limit = { kr377_mit_joint_active = yes has_global_flag = kr377_mit_focus_waiting_GER_mitteleuropa_court } set_global_flag = kr377_mit_ratified_GER_mitteleuropa_court clr_global_flag = kr377_mit_focus_waiting_GER_mitteleuropa_court } }
+ option = { name = kr377_mit_no ai_chance = { base = 20 } clr_global_flag = kr377_mit_focus_waiting_GER_mitteleuropa_court } }
+country_event = { id = kr377_mit.13 title = kr377_mit.13.t desc = kr377_mit.13.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_mit_yes ai_chance = { base = 80 } if = { limit = { kr377_mit_joint_active = yes has_global_flag = kr377_mit_focus_waiting_GER_berlin_bureaucracy } set_global_flag = kr377_mit_ratified_GER_berlin_bureaucracy clr_global_flag = kr377_mit_focus_waiting_GER_berlin_bureaucracy } }
+ option = { name = kr377_mit_no ai_chance = { base = 20 } clr_global_flag = kr377_mit_focus_waiting_GER_berlin_bureaucracy } }
+country_event = { id = kr377_mit.14 title = kr377_mit.14.t desc = kr377_mit.14.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_mit_yes ai_chance = { base = 80 } if = { limit = { kr377_mit_joint_active = yes has_global_flag = kr377_mit_focus_waiting_GER_enforcement_commission } set_global_flag = kr377_mit_ratified_GER_enforcement_commission clr_global_flag = kr377_mit_focus_waiting_GER_enforcement_commission } }
+ option = { name = kr377_mit_no ai_chance = { base = 20 } clr_global_flag = kr377_mit_focus_waiting_GER_enforcement_commission } }
+country_event = { id = kr377_mit.15 title = kr377_mit.15.t desc = kr377_mit.15.d picture = GFX_kr_aus_vienna_agreement is_triggered_only = yes
+ option = { name = kr377_mit_yes ai_chance = { base = 80 } if = { limit = { kr377_mit_joint_active = yes has_global_flag = kr377_mit_focus_waiting_GER_conference_control } set_global_flag = kr377_mit_ratified_GER_conference_control clr_global_flag = kr377_mit_focus_waiting_GER_conference_control } }
+ option = { name = kr377_mit_no ai_chance = { base = 20 } clr_global_flag = kr377_mit_focus_waiting_GER_conference_control } }
+
+add_namespace = kr397_crownland_settlement
+country_event = {
+ id = kr397_crownland_settlement.1 hidden = yes is_triggered_only = yes
+ trigger = { tag = AUS exists = yes }
+ immediate = { kr397_settle_hungarian_crownlands = yes }
+}
+
+add_namespace = bicekr_aus_flavor
+
+country_event = {
+	id = bicekr_aus_flavor.1
+	title = bicekr_aus_flavor.1.t
+	desc = bicekr_aus_flavor.1.d
+	picture = GFX_kr_aus_vienna_imperial_army
+	is_triggered_only = yes
+
+	option = {
+		name = bicekr_aus_flavor.1.a
+		ai_chance = { factor = 65 }
+		army_experience = 20
+		add_tech_bonus = { name = bicekr_aus_flavor_1a bonus = 0.5 uses = 1 category = armor }
+	}
+	option = {
+		name = bicekr_aus_flavor.1.b
+		ai_chance = { factor = 35 }
+		mio:AUS_skoda_organisation = { add_mio_funds = 800 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = bicekr_aus_flavor.2
+	title = bicekr_aus_flavor.2.t
+	desc = bicekr_aus_flavor.2.d
+	picture = GFX_kr_aus_vienna_hofburg
+	is_triggered_only = yes
+
+	option = {
+		name = bicekr_aus_flavor.2.a
+		ai_chance = { factor = 60 }
+		add_tech_bonus = { name = bicekr_aus_flavor_2a bonus = 0.5 uses = 1 category = industry }
+		add_political_power = 25
+	}
+	option = {
+		name = bicekr_aus_flavor.2.b
+		ai_chance = { factor = 40 }
+		add_tech_bonus = { name = bicekr_aus_flavor_2b bonus = 0.5 uses = 1 category = electronics }
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = bicekr_aus_flavor.3
+	title = bicekr_aus_flavor.3.t
+	desc = bicekr_aus_flavor.3.d
+	picture = GFX_kr_aus_vienna_agreement
+	is_triggered_only = yes
+
+	option = {
+		name = bicekr_aus_flavor.3.a
+		ai_chance = { factor = 60 }
+		navy_experience = 25
+		add_war_support = 0.02
+	}
+	option = {
+		name = bicekr_aus_flavor.3.b
+		ai_chance = { factor = 40 }
+		add_tech_bonus = { name = bicekr_aus_flavor_3b bonus = 0.5 uses = 1 category = dd_tech }
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = bicekr_aus_flavor.4
+	title = bicekr_aus_flavor.4.t
+	desc = bicekr_aus_flavor.4.d
+	picture = GFX_kr_aus_vienna_imperial_army
+	is_triggered_only = yes
+
+	option = {
+		name = bicekr_aus_flavor.4.a
+		ai_chance = { factor = 70 }
+		army_experience = 20
+		add_command_power = 25
+	}
+	option = {
+		name = bicekr_aus_flavor.4.b
+		ai_chance = { factor = 30 }
+		add_tech_bonus = { name = bicekr_aus_flavor_4b bonus = 0.5 uses = 1 category = mountaineers_tech }
+	}
+}
+
+country_event = {
+	id = bicekr_aus_flavor.5
+	title = bicekr_aus_flavor.5.t
+	desc = bicekr_aus_flavor.5.d
+	picture = GFX_kr_aus_vienna_hofburg
+	is_triggered_only = yes
+
+	option = {
+		name = bicekr_aus_flavor.5.a
+		ai_chance = { factor = 60 }
+		add_political_power = 40
+		add_stability = 0.03
+	}
+	option = {
+		name = bicekr_aus_flavor.5.b
+		ai_chance = { factor = 40 }
+		random_owned_controlled_state = {
+			limit = { is_core_of = AUS }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+}

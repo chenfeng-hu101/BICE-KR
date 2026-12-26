@@ -1,0 +1,1188 @@
+defined_text = { name = AUS_ausgleich_demonstrations text = { localization_key = kr377_demonstrations } }
+defined_text = { name = AUS_ausgleich_demonstrations_cities text = { localization_key = kr377_demonstrations_cities } }
+
+defined_text = { name = kr377_GetPartnerTitle
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } } localization_key = kr377_ui_partner_GER }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } } localization_key = kr377_ui_partner_SWI }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } } localization_key = kr377_ui_partner_BUL }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } } localization_key = kr377_ui_partner_ALB }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } } localization_key = kr377_ui_partner_GRE }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } } localization_key = kr377_ui_partner_ROM }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } } localization_key = kr377_ui_partner_SER }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } } localization_key = kr377_ui_partner_ITA }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } } localization_key = kr377_ui_partner_SIC }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } } localization_key = kr377_ui_partner_TUR }
+}
+defined_text = { name = kr377_GetPartnerStats
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } } localization_key = kr377_ui_stats_GER }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } } localization_key = kr377_ui_stats_SWI }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } } localization_key = kr377_ui_stats_BUL }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } } localization_key = kr377_ui_stats_ALB }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } } localization_key = kr377_ui_stats_GRE }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } } localization_key = kr377_ui_stats_ROM }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } } localization_key = kr377_ui_stats_SER }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } } localization_key = kr377_ui_stats_ITA }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } } localization_key = kr377_ui_stats_SIC }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } } localization_key = kr377_ui_stats_TUR }
+}
+defined_text = { name = kr377_GetPartnerBarrier
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } } localization_key = kr377_ui_barrier_GER }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } } localization_key = kr377_ui_barrier_SWI }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } } localization_key = kr377_ui_barrier_BUL }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } } localization_key = kr377_ui_barrier_ALB }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } } localization_key = kr377_ui_barrier_GRE }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } } localization_key = kr377_ui_barrier_ROM }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } } localization_key = kr377_ui_barrier_SER }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } } localization_key = kr377_ui_barrier_ITA }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } } localization_key = kr377_ui_barrier_SIC }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } } localization_key = kr377_ui_barrier_TUR }
+}
+defined_text = { name = kr377_Barrier_GER
+text = { trigger = { GER = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = GER } localization_key = kr377_ui_at_war }
+text = { trigger = { GER = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { GER = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_SWI
+text = { trigger = { SWI = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = SWI } localization_key = kr377_ui_at_war }
+text = { trigger = { SWI = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { SWI = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_BUL
+text = { trigger = { BUL = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = BUL } localization_key = kr377_ui_at_war }
+text = { trigger = { BUL = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { BUL = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_ALB
+text = { trigger = { ALB = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = ALB } localization_key = kr377_ui_at_war }
+text = { trigger = { ALB = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { ALB = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_GRE
+text = { trigger = { GRE = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = GRE } localization_key = kr377_ui_at_war }
+text = { trigger = { GRE = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { GRE = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_ROM
+text = { trigger = { ROM = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = ROM } localization_key = kr377_ui_at_war }
+text = { trigger = { ROM = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { ROM = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_SER
+text = { trigger = { SER = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = SER } localization_key = kr377_ui_at_war }
+text = { trigger = { SER = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { SER = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_ITA
+text = { trigger = { ITA = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = ITA } localization_key = kr377_ui_at_war }
+text = { trigger = { ITA = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { ITA = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_SIC
+text = { trigger = { SIC = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = SIC } localization_key = kr377_ui_at_war }
+text = { trigger = { SIC = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { SIC = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Barrier_TUR
+text = { trigger = { TUR = { exists = no } } localization_key = kr377_ui_country_absent }
+text = { trigger = { has_war_with = TUR } localization_key = kr377_ui_at_war }
+text = { trigger = { TUR = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } localization_key = kr377_ui_political_barrier }
+text = { trigger = { TUR = { has_capitulated = yes } } localization_key = kr377_ui_capitulated }
+text = { localization_key = kr377_ui_ready_for_talks }
+}
+defined_text = { name = kr377_Status_GER_treaty
+text = { trigger = { check_variable = { kr377_GER_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GER_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GER_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GER_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GER_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_GER_mission
+text = { trigger = { check_variable = { kr377_GER_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GER_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GER_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GER_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GER_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_GER_arms
+text = { trigger = { check_variable = { kr377_GER_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GER_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GER_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GER_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GER_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_GER_arms_GetCargo
+text = { trigger = { check_variable = { kr377_GER_arms_state = 4 } } localization_key = kr377_GER_arms_ui_cargo_done }
+text = { localization_key = kr377_GER_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_GER_trade
+text = { trigger = { check_variable = { kr377_GER_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GER_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GER_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GER_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GER_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_GER_trade_GetCargo
+text = { trigger = { check_variable = { kr377_GER_trade_state = 4 } } localization_key = kr377_GER_trade_ui_cargo_done }
+text = { localization_key = kr377_GER_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_GER_longterm
+text = { trigger = { check_variable = { kr377_GER_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GER_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GER_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GER_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GER_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_GER_naval
+text = { trigger = { check_variable = { kr377_GER_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GER_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GER_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GER_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GER_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SWI_treaty
+text = { trigger = { check_variable = { kr377_SWI_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SWI_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SWI_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SWI_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SWI_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SWI_mission
+text = { trigger = { check_variable = { kr377_SWI_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SWI_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SWI_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SWI_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SWI_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SWI_arms
+text = { trigger = { check_variable = { kr377_SWI_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SWI_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SWI_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SWI_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SWI_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_SWI_arms_GetCargo
+text = { trigger = { check_variable = { kr377_SWI_arms_state = 4 } } localization_key = kr377_SWI_arms_ui_cargo_done }
+text = { localization_key = kr377_SWI_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_SWI_trade
+text = { trigger = { check_variable = { kr377_SWI_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SWI_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SWI_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SWI_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SWI_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_SWI_trade_GetCargo
+text = { trigger = { check_variable = { kr377_SWI_trade_state = 4 } } localization_key = kr377_SWI_trade_ui_cargo_done }
+text = { localization_key = kr377_SWI_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_SWI_longterm
+text = { trigger = { check_variable = { kr377_SWI_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SWI_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SWI_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SWI_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SWI_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SWI_naval
+text = { trigger = { check_variable = { kr377_SWI_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SWI_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SWI_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SWI_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SWI_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_BUL_treaty
+text = { trigger = { check_variable = { kr377_BUL_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_BUL_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_BUL_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_BUL_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_BUL_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_BUL_mission
+text = { trigger = { check_variable = { kr377_BUL_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_BUL_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_BUL_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_BUL_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_BUL_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_BUL_arms
+text = { trigger = { check_variable = { kr377_BUL_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_BUL_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_BUL_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_BUL_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_BUL_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_BUL_arms_GetCargo
+text = { trigger = { check_variable = { kr377_BUL_arms_state = 4 } } localization_key = kr377_BUL_arms_ui_cargo_done }
+text = { localization_key = kr377_BUL_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_BUL_trade
+text = { trigger = { check_variable = { kr377_BUL_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_BUL_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_BUL_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_BUL_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_BUL_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_BUL_trade_GetCargo
+text = { trigger = { check_variable = { kr377_BUL_trade_state = 4 } } localization_key = kr377_BUL_trade_ui_cargo_done }
+text = { localization_key = kr377_BUL_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_BUL_longterm
+text = { trigger = { check_variable = { kr377_BUL_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_BUL_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_BUL_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_BUL_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_BUL_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_BUL_naval
+text = { trigger = { check_variable = { kr377_BUL_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_BUL_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_BUL_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_BUL_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_BUL_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ALB_treaty
+text = { trigger = { check_variable = { kr377_ALB_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ALB_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ALB_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ALB_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ALB_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ALB_mission
+text = { trigger = { check_variable = { kr377_ALB_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ALB_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ALB_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ALB_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ALB_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ALB_arms
+text = { trigger = { check_variable = { kr377_ALB_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ALB_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ALB_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ALB_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ALB_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_ALB_arms_GetCargo
+text = { trigger = { check_variable = { kr377_ALB_arms_state = 4 } } localization_key = kr377_ALB_arms_ui_cargo_done }
+text = { localization_key = kr377_ALB_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_ALB_trade
+text = { trigger = { check_variable = { kr377_ALB_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ALB_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ALB_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ALB_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ALB_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_ALB_trade_GetCargo
+text = { trigger = { check_variable = { kr377_ALB_trade_state = 4 } } localization_key = kr377_ALB_trade_ui_cargo_done }
+text = { localization_key = kr377_ALB_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_ALB_longterm
+text = { trigger = { check_variable = { kr377_ALB_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ALB_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ALB_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ALB_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ALB_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ALB_naval
+text = { trigger = { check_variable = { kr377_ALB_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ALB_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ALB_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ALB_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ALB_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_GRE_treaty
+text = { trigger = { check_variable = { kr377_GRE_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GRE_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GRE_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GRE_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GRE_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_GRE_mission
+text = { trigger = { check_variable = { kr377_GRE_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GRE_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GRE_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GRE_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GRE_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_GRE_arms
+text = { trigger = { check_variable = { kr377_GRE_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GRE_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GRE_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GRE_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GRE_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_GRE_arms_GetCargo
+text = { trigger = { check_variable = { kr377_GRE_arms_state = 4 } } localization_key = kr377_GRE_arms_ui_cargo_done }
+text = { localization_key = kr377_GRE_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_GRE_trade
+text = { trigger = { check_variable = { kr377_GRE_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GRE_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GRE_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GRE_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GRE_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_GRE_trade_GetCargo
+text = { trigger = { check_variable = { kr377_GRE_trade_state = 4 } } localization_key = kr377_GRE_trade_ui_cargo_done }
+text = { localization_key = kr377_GRE_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_GRE_longterm
+text = { trigger = { check_variable = { kr377_GRE_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GRE_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GRE_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GRE_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GRE_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_GRE_naval
+text = { trigger = { check_variable = { kr377_GRE_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_GRE_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_GRE_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_GRE_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_GRE_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ROM_treaty
+text = { trigger = { check_variable = { kr377_ROM_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ROM_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ROM_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ROM_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ROM_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ROM_mission
+text = { trigger = { check_variable = { kr377_ROM_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ROM_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ROM_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ROM_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ROM_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ROM_arms
+text = { trigger = { check_variable = { kr377_ROM_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ROM_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ROM_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ROM_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ROM_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_ROM_arms_GetCargo
+text = { trigger = { check_variable = { kr377_ROM_arms_state = 4 } } localization_key = kr377_ROM_arms_ui_cargo_done }
+text = { localization_key = kr377_ROM_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_ROM_trade
+text = { trigger = { check_variable = { kr377_ROM_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ROM_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ROM_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ROM_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ROM_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_ROM_trade_GetCargo
+text = { trigger = { check_variable = { kr377_ROM_trade_state = 4 } } localization_key = kr377_ROM_trade_ui_cargo_done }
+text = { localization_key = kr377_ROM_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_ROM_longterm
+text = { trigger = { check_variable = { kr377_ROM_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ROM_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ROM_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ROM_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ROM_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ROM_naval
+text = { trigger = { check_variable = { kr377_ROM_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ROM_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ROM_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ROM_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ROM_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SER_treaty
+text = { trigger = { check_variable = { kr377_SER_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SER_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SER_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SER_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SER_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SER_mission
+text = { trigger = { check_variable = { kr377_SER_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SER_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SER_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SER_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SER_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SER_arms
+text = { trigger = { check_variable = { kr377_SER_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SER_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SER_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SER_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SER_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_SER_arms_GetCargo
+text = { trigger = { check_variable = { kr377_SER_arms_state = 4 } } localization_key = kr377_SER_arms_ui_cargo_done }
+text = { localization_key = kr377_SER_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_SER_trade
+text = { trigger = { check_variable = { kr377_SER_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SER_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SER_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SER_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SER_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_SER_trade_GetCargo
+text = { trigger = { check_variable = { kr377_SER_trade_state = 4 } } localization_key = kr377_SER_trade_ui_cargo_done }
+text = { localization_key = kr377_SER_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_SER_longterm
+text = { trigger = { check_variable = { kr377_SER_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SER_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SER_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SER_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SER_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SER_naval
+text = { trigger = { check_variable = { kr377_SER_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SER_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SER_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SER_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SER_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ITA_treaty
+text = { trigger = { check_variable = { kr377_ITA_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ITA_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ITA_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ITA_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ITA_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ITA_mission
+text = { trigger = { check_variable = { kr377_ITA_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ITA_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ITA_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ITA_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ITA_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ITA_arms
+text = { trigger = { check_variable = { kr377_ITA_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ITA_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ITA_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ITA_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ITA_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_ITA_arms_GetCargo
+text = { trigger = { check_variable = { kr377_ITA_arms_state = 4 } } localization_key = kr377_ITA_arms_ui_cargo_done }
+text = { localization_key = kr377_ITA_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_ITA_trade
+text = { trigger = { check_variable = { kr377_ITA_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ITA_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ITA_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ITA_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ITA_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_ITA_trade_GetCargo
+text = { trigger = { check_variable = { kr377_ITA_trade_state = 4 } } localization_key = kr377_ITA_trade_ui_cargo_done }
+text = { localization_key = kr377_ITA_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_ITA_longterm
+text = { trigger = { check_variable = { kr377_ITA_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ITA_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ITA_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ITA_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ITA_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_ITA_naval
+text = { trigger = { check_variable = { kr377_ITA_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_ITA_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_ITA_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_ITA_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_ITA_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SIC_treaty
+text = { trigger = { check_variable = { kr377_SIC_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SIC_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SIC_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SIC_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SIC_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SIC_mission
+text = { trigger = { check_variable = { kr377_SIC_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SIC_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SIC_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SIC_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SIC_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SIC_arms
+text = { trigger = { check_variable = { kr377_SIC_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SIC_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SIC_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SIC_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SIC_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_SIC_arms_GetCargo
+text = { trigger = { check_variable = { kr377_SIC_arms_state = 4 } } localization_key = kr377_SIC_arms_ui_cargo_done }
+text = { localization_key = kr377_SIC_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_SIC_trade
+text = { trigger = { check_variable = { kr377_SIC_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SIC_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SIC_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SIC_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SIC_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_SIC_trade_GetCargo
+text = { trigger = { check_variable = { kr377_SIC_trade_state = 4 } } localization_key = kr377_SIC_trade_ui_cargo_done }
+text = { localization_key = kr377_SIC_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_SIC_longterm
+text = { trigger = { check_variable = { kr377_SIC_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SIC_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SIC_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SIC_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SIC_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_SIC_naval
+text = { trigger = { check_variable = { kr377_SIC_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_SIC_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_SIC_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_SIC_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_SIC_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_TUR_treaty
+text = { trigger = { check_variable = { kr377_TUR_treaty_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_TUR_treaty_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_TUR_treaty_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_TUR_treaty_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_TUR_treaty_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_TUR_mission
+text = { trigger = { check_variable = { kr377_TUR_mission_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_TUR_mission_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_TUR_mission_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_TUR_mission_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_TUR_mission_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_TUR_arms
+text = { trigger = { check_variable = { kr377_TUR_arms_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_TUR_arms_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_TUR_arms_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_TUR_arms_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_TUR_arms_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_TUR_arms_GetCargo
+text = { trigger = { check_variable = { kr377_TUR_arms_state = 4 } } localization_key = kr377_TUR_arms_ui_cargo_done }
+text = { localization_key = kr377_TUR_arms_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_TUR_trade
+text = { trigger = { check_variable = { kr377_TUR_trade_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_TUR_trade_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_TUR_trade_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_TUR_trade_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_TUR_trade_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_TUR_trade_GetCargo
+text = { trigger = { check_variable = { kr377_TUR_trade_state = 4 } } localization_key = kr377_TUR_trade_ui_cargo_done }
+text = { localization_key = kr377_TUR_trade_ui_cargo_wait }
+}
+defined_text = { name = kr377_Status_TUR_longterm
+text = { trigger = { check_variable = { kr377_TUR_longterm_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_TUR_longterm_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_TUR_longterm_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_TUR_longterm_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_TUR_longterm_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_Status_TUR_naval
+text = { trigger = { check_variable = { kr377_TUR_naval_state = 1 } } localization_key = kr377_ui_state_1 }
+text = { trigger = { check_variable = { kr377_TUR_naval_state = 2 } } localization_key = kr377_ui_state_2 }
+text = { trigger = { check_variable = { kr377_TUR_naval_state = 3 } } localization_key = kr377_ui_state_3 }
+text = { trigger = { check_variable = { kr377_TUR_naval_state = 4 } } localization_key = kr377_ui_state_4 }
+text = { trigger = { check_variable = { kr377_TUR_naval_state = 5 } } localization_key = kr377_ui_state_5 }
+text = { localization_key = kr377_ui_state_0 }
+}
+defined_text = { name = kr377_GetProjectStatus
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_GER_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_GER_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_GER_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_GER_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_GER_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_GER_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_SWI_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_SWI_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_SWI_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_SWI_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_SWI_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_SWI_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_BUL_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_BUL_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_BUL_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_BUL_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_BUL_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_BUL_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ALB_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ALB_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ALB_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ALB_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ALB_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ALB_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_GRE_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_GRE_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_GRE_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_GRE_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_GRE_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_GRE_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ROM_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ROM_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ROM_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ROM_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ROM_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ROM_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_SER_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_SER_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_SER_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_SER_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_SER_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_SER_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ITA_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ITA_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ITA_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ITA_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ITA_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ITA_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_SIC_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_SIC_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_SIC_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_SIC_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_SIC_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_SIC_naval_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_TUR_treaty_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_TUR_mission_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_TUR_arms_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_TUR_trade_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_TUR_longterm_ui_status }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_TUR_naval_ui_status }
+text = { localization_key = kr377_ui_empty }
+}
+defined_text = { name = kr377_GetProjectProgress
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_GER_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_SWI_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_BUL_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ALB_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_GRE_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ROM_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_SER_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ITA_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_SIC_mission_ui_progress }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_TUR_mission_ui_progress }
+text = { localization_key = kr377_ui_empty }
+}
+defined_text = { name = kr377_GetProjectCargo
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_GER_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_GER_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_SWI_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_SWI_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_BUL_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_BUL_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ALB_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ALB_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_GRE_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_GRE_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ROM_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ROM_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_SER_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_SER_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ITA_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ITA_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_SIC_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_SIC_trade_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_TUR_arms_ui_cargo }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_TUR_trade_ui_cargo }
+text = { localization_key = kr377_ui_empty }
+}
+defined_text = { name = kr377_GetProposalLabel
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_propose_25 }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_propose_50 }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_propose_25 }
+text = { localization_key = kr377_ui_empty }
+}
+defined_text = { name = kr377_GetExecuteLabel
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_start_mission }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_deliver_arms }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_deliver_trade }
+text = { localization_key = kr377_ui_execute_unavailable }
+}
+defined_text = { name = kr377_GetProjectName
+text = { trigger = { check_variable = { kr377_ui_project = 1 } } localization_key = kr377_ui_project_1 }
+text = { trigger = { check_variable = { kr377_ui_project = 2 } } localization_key = kr377_ui_project_2 }
+text = { trigger = { check_variable = { kr377_ui_project = 3 } } localization_key = kr377_ui_project_3 }
+text = { trigger = { check_variable = { kr377_ui_project = 4 } } localization_key = kr377_ui_project_4 }
+text = { trigger = { check_variable = { kr377_ui_project = 5 } } localization_key = kr377_ui_project_5 }
+text = { trigger = { check_variable = { kr377_ui_project = 6 } } localization_key = kr377_ui_project_6 }
+}
+defined_text = { name = kr377_GER_GetLog1
+text = { trigger = { check_variable = { kr377_GER_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_GER_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_GER_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_GER_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_GER_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_GER_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_GER_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_GER_GetLog2
+text = { trigger = { check_variable = { kr377_GER_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_GER_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_GER_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_GER_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_GER_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_GER_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_GER_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_GER_GetLog3
+text = { trigger = { check_variable = { kr377_GER_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_GER_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_GER_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_GER_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_GER_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_GER_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_GER_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SWI_GetLog1
+text = { trigger = { check_variable = { kr377_SWI_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SWI_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SWI_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SWI_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SWI_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SWI_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SWI_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SWI_GetLog2
+text = { trigger = { check_variable = { kr377_SWI_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SWI_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SWI_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SWI_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SWI_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SWI_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SWI_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SWI_GetLog3
+text = { trigger = { check_variable = { kr377_SWI_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SWI_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SWI_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SWI_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SWI_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SWI_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SWI_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_BUL_GetLog1
+text = { trigger = { check_variable = { kr377_BUL_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_BUL_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_BUL_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_BUL_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_BUL_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_BUL_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_BUL_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_BUL_GetLog2
+text = { trigger = { check_variable = { kr377_BUL_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_BUL_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_BUL_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_BUL_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_BUL_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_BUL_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_BUL_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_BUL_GetLog3
+text = { trigger = { check_variable = { kr377_BUL_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_BUL_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_BUL_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_BUL_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_BUL_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_BUL_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_BUL_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ALB_GetLog1
+text = { trigger = { check_variable = { kr377_ALB_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ALB_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ALB_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ALB_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ALB_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ALB_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ALB_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ALB_GetLog2
+text = { trigger = { check_variable = { kr377_ALB_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ALB_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ALB_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ALB_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ALB_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ALB_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ALB_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ALB_GetLog3
+text = { trigger = { check_variable = { kr377_ALB_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ALB_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ALB_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ALB_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ALB_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ALB_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ALB_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_GRE_GetLog1
+text = { trigger = { check_variable = { kr377_GRE_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_GRE_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_GRE_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_GRE_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_GRE_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_GRE_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_GRE_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_GRE_GetLog2
+text = { trigger = { check_variable = { kr377_GRE_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_GRE_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_GRE_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_GRE_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_GRE_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_GRE_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_GRE_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_GRE_GetLog3
+text = { trigger = { check_variable = { kr377_GRE_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_GRE_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_GRE_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_GRE_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_GRE_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_GRE_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_GRE_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ROM_GetLog1
+text = { trigger = { check_variable = { kr377_ROM_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ROM_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ROM_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ROM_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ROM_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ROM_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ROM_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ROM_GetLog2
+text = { trigger = { check_variable = { kr377_ROM_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ROM_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ROM_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ROM_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ROM_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ROM_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ROM_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ROM_GetLog3
+text = { trigger = { check_variable = { kr377_ROM_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ROM_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ROM_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ROM_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ROM_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ROM_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ROM_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SER_GetLog1
+text = { trigger = { check_variable = { kr377_SER_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SER_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SER_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SER_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SER_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SER_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SER_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SER_GetLog2
+text = { trigger = { check_variable = { kr377_SER_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SER_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SER_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SER_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SER_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SER_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SER_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SER_GetLog3
+text = { trigger = { check_variable = { kr377_SER_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SER_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SER_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SER_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SER_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SER_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SER_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ITA_GetLog1
+text = { trigger = { check_variable = { kr377_ITA_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ITA_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ITA_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ITA_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ITA_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ITA_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ITA_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ITA_GetLog2
+text = { trigger = { check_variable = { kr377_ITA_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ITA_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ITA_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ITA_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ITA_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ITA_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ITA_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_ITA_GetLog3
+text = { trigger = { check_variable = { kr377_ITA_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_ITA_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_ITA_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_ITA_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_ITA_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_ITA_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_ITA_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SIC_GetLog1
+text = { trigger = { check_variable = { kr377_SIC_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SIC_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SIC_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SIC_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SIC_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SIC_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SIC_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SIC_GetLog2
+text = { trigger = { check_variable = { kr377_SIC_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SIC_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SIC_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SIC_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SIC_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SIC_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SIC_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_SIC_GetLog3
+text = { trigger = { check_variable = { kr377_SIC_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_SIC_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_SIC_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_SIC_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_SIC_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_SIC_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_SIC_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_TUR_GetLog1
+text = { trigger = { check_variable = { kr377_TUR_log1 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_TUR_log1 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_TUR_log1 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_TUR_log1 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_TUR_log1 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_TUR_log1 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_TUR_log1 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_TUR_GetLog2
+text = { trigger = { check_variable = { kr377_TUR_log2 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_TUR_log2 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_TUR_log2 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_TUR_log2 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_TUR_log2 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_TUR_log2 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_TUR_log2 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_TUR_GetLog3
+text = { trigger = { check_variable = { kr377_TUR_log3 = 1 } } localization_key = kr377_ui_reason_1 }
+text = { trigger = { check_variable = { kr377_TUR_log3 = 2 } } localization_key = kr377_ui_reason_2 }
+text = { trigger = { check_variable = { kr377_TUR_log3 = 3 } } localization_key = kr377_ui_reason_3 }
+text = { trigger = { check_variable = { kr377_TUR_log3 = 4 } } localization_key = kr377_ui_reason_4 }
+text = { trigger = { check_variable = { kr377_TUR_log3 = 5 } } localization_key = kr377_ui_reason_5 }
+text = { trigger = { check_variable = { kr377_TUR_log3 = 6 } } localization_key = kr377_ui_reason_6 }
+text = { trigger = { check_variable = { kr377_TUR_log3 = 7 } } localization_key = kr377_ui_reason_7 }
+text = { localization_key = kr377_ui_reason_0 }
+}
+defined_text = { name = kr377_GetHistory
+text = { trigger = { check_variable = { kr377_ui_partner = 1 } } localization_key = kr377_ui_history_GER }
+text = { trigger = { check_variable = { kr377_ui_partner = 2 } } localization_key = kr377_ui_history_SWI }
+text = { trigger = { check_variable = { kr377_ui_partner = 3 } } localization_key = kr377_ui_history_BUL }
+text = { trigger = { check_variable = { kr377_ui_partner = 4 } } localization_key = kr377_ui_history_ALB }
+text = { trigger = { check_variable = { kr377_ui_partner = 5 } } localization_key = kr377_ui_history_GRE }
+text = { trigger = { check_variable = { kr377_ui_partner = 6 } } localization_key = kr377_ui_history_ROM }
+text = { trigger = { check_variable = { kr377_ui_partner = 7 } } localization_key = kr377_ui_history_SER }
+text = { trigger = { check_variable = { kr377_ui_partner = 8 } } localization_key = kr377_ui_history_ITA }
+text = { trigger = { check_variable = { kr377_ui_partner = 9 } } localization_key = kr377_ui_history_SIC }
+text = { trigger = { check_variable = { kr377_ui_partner = 10 } } localization_key = kr377_ui_history_TUR }
+}
+defined_text = { name = kr377_GetPresidency
+text = { trigger = { kr377_mit_joint_active = yes } localization_key = kr377_ui_joint_chairs }
+text = { localization_key = kr377_ui_no_joint_chairs }
+}

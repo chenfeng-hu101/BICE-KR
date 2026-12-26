@@ -1,0 +1,19 @@
+spriteTypes = {
+	spriteType = { name = "GFX_kr_aus_vienna_hofburg" texturefile = "gfx/event_pictures/kr377/hofburg.png" }
+	spriteType = { name = "GFX_kr_aus_vienna_agreement" texturefile = "gfx/event_pictures/kr377/agreement.png" }
+	spriteType = { name = "GFX_kr_aus_vienna_imperial_army" texturefile = "gfx/event_pictures/kr377/imperial_army.png" }
+	spriteType = { name = "GFX_kr_aus_vienna_german_army" texturefile = "gfx/event_pictures/kr377/german_army.png" }
+	spriteType = { name = "GFX_kr_aus_vienna_rail" texturefile = "gfx/event_pictures/kr377/rail.png" }
+	spriteType = { name = "GFX_kr_aus_vienna_italian_army" texturefile = "gfx/event_pictures/kr377/italian_army.png" }
+	spriteType = { name = "GFX_kr_aus_vienna_italian_palace" texturefile = "gfx/event_pictures/kr377/italian_palace.png" }
+	spriteType = { name = "GFX_AUS_POL_federal_crown" texturefile = "gfx/interface/goals/bicekr_goal_aus_federal_crown.dds" }
+	spriteType = { name = "GFX_AUS_POL_university_network" texturefile = "gfx/interface/goals/bicekr_goal_aus_polytechnic.dds" }
+	corneredTileSpriteType = {
+		name = "GFX_tiled_window_2"
+		size = { x = 192 y = 192 }
+		textureFile = "gfx/interface/tiles/tiled_window.dds"
+		borderSize = { x = 64 y = 64 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+}

@@ -1,0 +1,89 @@
+guiTypes = { containerWindowType = { name = "kr377_foreign_office_window" position = { x = 160 y = 75 } size = { width = 1040 height = 680 } moveable = yes clipping = no
+background = { name = "background" spriteType = "GFX_tiled_window_2" alwaystransparent = yes }
+instantTextboxType = { name = "title" position = { x = 28 y = 20 } font = "kr429_aus_title24" maxWidth = 850 maxHeight = 45 format = left text = "kr377_ui_title" alwaystransparent = yes }
+buttonType = { name = "close_office" position = { x = 990 y = 20 } spriteType = "GFX_closebutton" oversound = ui_menu_over }
+buttonType = { name = "region_1" position = { x = 24 y = 82 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "region_1_label" position = { x = 34 y = 90 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_region_1" alwaystransparent = yes }
+buttonType = { name = "region_2" position = { x = 270 y = 82 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "region_2_label" position = { x = 280 y = 90 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_region_2" alwaystransparent = yes }
+buttonType = { name = "region_3" position = { x = 516 y = 82 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "region_3_label" position = { x = 526 y = 90 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_region_3" alwaystransparent = yes }
+buttonType = { name = "region_4" position = { x = 762 y = 82 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "region_4_label" position = { x = 772 y = 90 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_region_4" alwaystransparent = yes }
+buttonType = { name = "partner_GER" position = { x = 24 y = 140 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_GER" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 142 } alwaystransparent = yes }
+instantTextboxType = { name = "country_GER" position = { x = 94 y = 149 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[GER.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_GER" position = { x = 8 y = 148 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_SWI" position = { x = 24 y = 182 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_SWI" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 184 } alwaystransparent = yes }
+instantTextboxType = { name = "country_SWI" position = { x = 94 y = 191 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[SWI.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_SWI" position = { x = 8 y = 190 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_BUL" position = { x = 24 y = 140 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_BUL" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 142 } alwaystransparent = yes }
+instantTextboxType = { name = "country_BUL" position = { x = 94 y = 149 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[BUL.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_BUL" position = { x = 8 y = 148 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_ALB" position = { x = 24 y = 182 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_ALB" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 184 } alwaystransparent = yes }
+instantTextboxType = { name = "country_ALB" position = { x = 94 y = 191 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[ALB.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_ALB" position = { x = 8 y = 190 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_GRE" position = { x = 24 y = 224 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_GRE" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 226 } alwaystransparent = yes }
+instantTextboxType = { name = "country_GRE" position = { x = 94 y = 233 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[GRE.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_GRE" position = { x = 8 y = 232 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_ROM" position = { x = 24 y = 266 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_ROM" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 268 } alwaystransparent = yes }
+instantTextboxType = { name = "country_ROM" position = { x = 94 y = 275 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[ROM.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_ROM" position = { x = 8 y = 274 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_SER" position = { x = 24 y = 308 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_SER" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 310 } alwaystransparent = yes }
+instantTextboxType = { name = "country_SER" position = { x = 94 y = 317 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[SER.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_SER" position = { x = 8 y = 316 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_ITA" position = { x = 24 y = 140 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_ITA" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 142 } alwaystransparent = yes }
+instantTextboxType = { name = "country_ITA" position = { x = 94 y = 149 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[ITA.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_ITA" position = { x = 8 y = 148 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_SIC" position = { x = 24 y = 182 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_SIC" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 184 } alwaystransparent = yes }
+instantTextboxType = { name = "country_SIC" position = { x = 94 y = 191 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[SIC.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_SIC" position = { x = 8 y = 190 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+buttonType = { name = "partner_TUR" position = { x = 24 y = 140 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+iconType = { name = "flag_TUR" quadTextureSprite = "GFX_flag_small2" position = { x = 33 y = 142 } alwaystransparent = yes }
+instantTextboxType = { name = "country_TUR" position = { x = 94 y = 149 } font = "kr429_aus_body14" maxWidth = 142 maxHeight = 22 format = left text = "[TUR.GetName]" alwaystransparent = yes }
+instantTextboxType = { name = "selected_TUR" position = { x = 8 y = 148 } font = "kr429_aus_body14" maxWidth = 20 maxHeight = 22 format = left text = "kr377_ui_selected" alwaystransparent = yes }
+instantTextboxType = { name = "partner_title" position = { x = 280 y = 140 } font = "kr429_aus_title24" maxWidth = 700 maxHeight = 35 format = left text = "[kr377_GetPartnerTitle]" alwaystransparent = yes }
+instantTextboxType = { name = "partner_stats" position = { x = 280 y = 179 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 24 format = left text = "[kr377_GetPartnerStats]" alwaystransparent = yes }
+instantTextboxType = { name = "partner_barrier" position = { x = 280 y = 211 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 40 format = left text = "[kr377_GetPartnerBarrier]" alwaystransparent = yes }
+buttonType = { name = "project_1" position = { x = 280 y = 262 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "project_1_label" position = { x = 290 y = 270 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_project_1" alwaystransparent = yes }
+buttonType = { name = "project_2" position = { x = 520 y = 262 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "project_2_label" position = { x = 530 y = 270 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_project_2" alwaystransparent = yes }
+buttonType = { name = "project_3" position = { x = 760 y = 262 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "project_3_label" position = { x = 770 y = 270 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_project_3" alwaystransparent = yes }
+buttonType = { name = "project_4" position = { x = 280 y = 301 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "project_4_label" position = { x = 290 y = 309 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_project_4" alwaystransparent = yes }
+buttonType = { name = "project_5" position = { x = 520 y = 301 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "project_5_label" position = { x = 530 y = 309 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_project_5" alwaystransparent = yes }
+buttonType = { name = "project_6" position = { x = 760 y = 301 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "project_6_label" position = { x = 770 y = 309 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_project_6" alwaystransparent = yes }
+instantTextboxType = { name = "project_name" position = { x = 280 y = 341 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 22 format = left text = "kr377_ui_current_project" alwaystransparent = yes }
+instantTextboxType = { name = "project_status" position = { x = 280 y = 368 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 24 format = left text = "[kr377_GetProjectStatus]" alwaystransparent = yes }
+instantTextboxType = { name = "project_progress" position = { x = 280 y = 395 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 24 format = left text = "[kr377_GetProjectProgress]" alwaystransparent = yes }
+instantTextboxType = { name = "project_cargo" position = { x = 280 y = 422 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 24 format = left text = "[kr377_GetProjectCargo]" alwaystransparent = yes }
+buttonType = { name = "propose" position = { x = 280 y = 450 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "propose_label" position = { x = 290 y = 458 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "[kr377_GetProposalLabel]" alwaystransparent = yes }
+buttonType = { name = "execute" position = { x = 520 y = 450 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "execute_label" position = { x = 530 y = 458 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "[kr377_GetExecuteLabel]" alwaystransparent = yes }
+buttonType = { name = "withdraw" position = { x = 760 y = 450 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "withdraw_label" position = { x = 770 y = 458 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_withdraw" alwaystransparent = yes }
+buttonType = { name = "joint_exercise" position = { x = 280 y = 493 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "joint_exercise_label" position = { x = 290 y = 501 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_exercise" alwaystransparent = yes }
+buttonType = { name = "choose_primary" position = { x = 520 y = 493 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "choose_primary_label" position = { x = 530 y = 501 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_primary" alwaystransparent = yes }
+buttonType = { name = "pressure" position = { x = 760 y = 493 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "pressure_label" position = { x = 770 y = 501 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_pressure" alwaystransparent = yes }
+instantTextboxType = { name = "history_title" position = { x = 280 y = 540 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 22 format = left text = "kr377_ui_history_title" alwaystransparent = yes }
+instantTextboxType = { name = "history" position = { x = 280 y = 566 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 62 format = left text = "[kr377_GetHistory]" alwaystransparent = yes }
+instantTextboxType = { name = "presidency" position = { x = 28 y = 630 } font = "kr429_aus_body14" maxWidth = 700 maxHeight = 24 format = left text = "[kr377_GetPresidency]" alwaystransparent = yes }
+buttonType = { name = "open_mit" position = { x = 760 y = 624 } quadTextureSprite = "GFX_kr429_aus_button" oversound = ui_menu_over size = { x = 221 y = 34 } buttontext = "" clicksound = click_default }
+instantTextboxType = { name = "open_mit_label" position = { x = 770 y = 632 } font = "kr429_aus_body14" maxWidth = 201 maxHeight = 22 format = left text = "kr377_ui_mit" alwaystransparent = yes }
+} }

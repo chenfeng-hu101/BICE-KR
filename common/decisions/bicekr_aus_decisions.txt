@@ -1,0 +1,448 @@
+kr377_foreign_office = {
+kr377_GER_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D04  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_GER_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GER_treaty_propose = yes } }
+kr377_GER_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D05  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_GER_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GER_mission_propose = yes } }
+kr377_GER_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D05  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_GER_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GER_arms_propose = yes } }
+kr377_GER_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D06  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_GER_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GER_trade_propose = yes } }
+kr377_GER_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D07 check_variable = { kr377_GER_trade_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_GER_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GER_longterm_propose = yes } }
+kr377_GER_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { tag = AUS has_completed_focus = AUS_N13  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_GER_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GER_naval_propose = yes } }
+kr377_GER_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D05  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_GER_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_GER_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_GER_mission_state = 3 }
+ set_variable = { kr377_GER_mission_start_day = global.num_days }
+ set_variable = { kr377_GER_mission_xp = { value = kr377_coop_GER multiply = 20 add = 20 } }
+ GER = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_GER = yes }
+ cancel_effect = { set_variable = { kr377_GER_mission_state = 5 } GER = { remove_ideas = kr377_military_training_mission } } }
+kr377_GER_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D05  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_GER_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_GER_arms_deliver_core = yes } }
+kr377_GER_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D06  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_GER_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_GER_trade_deliver_core = yes } }
+kr377_GER_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_GER_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } } } } available = { GER = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_GER_withdraw_core = yes } }
+kr377_SWI_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D28  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_SWI_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SWI_treaty_propose = yes } }
+kr377_SWI_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_SWI_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SWI_mission_propose = yes } }
+kr377_SWI_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SWI_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SWI_arms_propose = yes } }
+kr377_SWI_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D30  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_SWI_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SWI_trade_propose = yes } }
+kr377_SWI_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D28  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_SWI_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SWI_longterm_propose = yes } }
+kr377_SWI_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_SWI_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SWI_naval_propose = yes } }
+kr377_SWI_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_SWI_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_SWI_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_SWI_mission_state = 3 }
+ set_variable = { kr377_SWI_mission_start_day = global.num_days }
+ set_variable = { kr377_SWI_mission_xp = { value = kr377_coop_SWI multiply = 20 add = 20 } }
+ SWI = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_SWI = yes }
+ cancel_effect = { set_variable = { kr377_SWI_mission_state = 5 } SWI = { remove_ideas = kr377_military_training_mission } } }
+kr377_SWI_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SWI_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SWI_arms_deliver_core = yes } }
+kr377_SWI_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D30  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_SWI_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SWI_trade_deliver_core = yes } }
+kr377_SWI_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_SWI_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } } } } available = { SWI = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_SWI_withdraw_core = yes } }
+kr377_BUL_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D09  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_BUL_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_BUL_treaty_propose = yes } }
+kr377_BUL_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D10  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_BUL_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_BUL_mission_propose = yes } }
+kr377_BUL_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D10  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_BUL_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_BUL_arms_propose = yes } }
+kr377_BUL_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D32  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_BUL_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_BUL_trade_propose = yes } }
+kr377_BUL_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D32 check_variable = { kr377_BUL_trade_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_BUL_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_BUL_longterm_propose = yes } }
+kr377_BUL_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_BUL_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_BUL_naval_propose = yes } }
+kr377_BUL_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D10  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_BUL_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_BUL_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_BUL_mission_state = 3 }
+ set_variable = { kr377_BUL_mission_start_day = global.num_days }
+ set_variable = { kr377_BUL_mission_xp = { value = kr377_coop_BUL multiply = 20 add = 20 } }
+ BUL = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_BUL = yes }
+ cancel_effect = { set_variable = { kr377_BUL_mission_state = 5 } BUL = { remove_ideas = kr377_military_training_mission } } }
+kr377_BUL_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D10  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_BUL_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_BUL_arms_deliver_core = yes } }
+kr377_BUL_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D32  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_BUL_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_BUL_trade_deliver_core = yes } }
+kr377_BUL_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_BUL_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } } } } available = { BUL = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_BUL_withdraw_core = yes } }
+kr377_ALB_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D11  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_ALB_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ALB_treaty_propose = yes } }
+kr377_ALB_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_ALB_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ALB_mission_propose = yes } }
+kr377_ALB_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ALB_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ALB_arms_propose = yes } }
+kr377_ALB_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_ALB_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ALB_trade_propose = yes } }
+kr377_ALB_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D11  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_ALB_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ALB_longterm_propose = yes } }
+kr377_ALB_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_ALB_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ALB_naval_propose = yes } }
+kr377_ALB_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_ALB_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_ALB_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_ALB_mission_state = 3 }
+ set_variable = { kr377_ALB_mission_start_day = global.num_days }
+ set_variable = { kr377_ALB_mission_xp = { value = kr377_coop_ALB multiply = 20 add = 20 } }
+ ALB = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_ALB = yes }
+ cancel_effect = { set_variable = { kr377_ALB_mission_state = 5 } ALB = { remove_ideas = kr377_military_training_mission } } }
+kr377_ALB_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ALB_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ALB_arms_deliver_core = yes } }
+kr377_ALB_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_ALB_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ALB_trade_deliver_core = yes } }
+kr377_ALB_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_ALB_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } } } } available = { ALB = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_ALB_withdraw_core = yes } }
+kr377_GRE_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D12  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_GRE_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GRE_treaty_propose = yes } }
+kr377_GRE_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_GRE_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GRE_mission_propose = yes } }
+kr377_GRE_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_GRE_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GRE_arms_propose = yes } }
+kr377_GRE_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D21  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_GRE_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GRE_trade_propose = yes } }
+kr377_GRE_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D21  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_GRE_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GRE_longterm_propose = yes } }
+kr377_GRE_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_GRE_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_GRE_naval_propose = yes } }
+kr377_GRE_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_GRE_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_GRE_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_GRE_mission_state = 3 }
+ set_variable = { kr377_GRE_mission_start_day = global.num_days }
+ set_variable = { kr377_GRE_mission_xp = { value = kr377_coop_GRE multiply = 20 add = 20 } }
+ GRE = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_GRE = yes }
+ cancel_effect = { set_variable = { kr377_GRE_mission_state = 5 } GRE = { remove_ideas = kr377_military_training_mission } } }
+kr377_GRE_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_GRE_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_GRE_arms_deliver_core = yes } }
+kr377_GRE_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D21  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_GRE_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_GRE_trade_deliver_core = yes } }
+kr377_GRE_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_GRE_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } } } } available = { GRE = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_GRE_withdraw_core = yes } }
+kr377_ROM_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D13  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_ROM_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ROM_treaty_propose = yes } }
+kr377_ROM_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_ROM_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ROM_mission_propose = yes } }
+kr377_ROM_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ROM_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ROM_arms_propose = yes } }
+kr377_ROM_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_ROM_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ROM_trade_propose = yes } }
+kr377_ROM_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D16  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_ROM_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ROM_longterm_propose = yes } }
+kr377_ROM_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_ROM_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ROM_naval_propose = yes } }
+kr377_ROM_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_ROM_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_ROM_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_ROM_mission_state = 3 }
+ set_variable = { kr377_ROM_mission_start_day = global.num_days }
+ set_variable = { kr377_ROM_mission_xp = { value = kr377_coop_ROM multiply = 20 add = 20 } }
+ ROM = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_ROM = yes }
+ cancel_effect = { set_variable = { kr377_ROM_mission_state = 5 } ROM = { remove_ideas = kr377_military_training_mission } } }
+kr377_ROM_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ROM_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ROM_arms_deliver_core = yes } }
+kr377_ROM_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_ROM_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ROM_trade_deliver_core = yes } }
+kr377_ROM_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_ROM_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } } } } available = { ROM = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_ROM_withdraw_core = yes } }
+kr377_SER_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D14  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_SER_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SER_treaty_propose = yes } }
+kr377_SER_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_SER_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SER_mission_propose = yes } }
+kr377_SER_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SER_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SER_arms_propose = yes } }
+kr377_SER_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_SER_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SER_trade_propose = yes } }
+kr377_SER_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D16  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_SER_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SER_longterm_propose = yes } }
+kr377_SER_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_SER_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SER_naval_propose = yes } }
+kr377_SER_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_SER_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_SER_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_SER_mission_state = 3 }
+ set_variable = { kr377_SER_mission_start_day = global.num_days }
+ set_variable = { kr377_SER_mission_xp = { value = kr377_coop_SER multiply = 20 add = 20 } }
+ SER = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_SER = yes }
+ cancel_effect = { set_variable = { kr377_SER_mission_state = 5 } SER = { remove_ideas = kr377_military_training_mission } } }
+kr377_SER_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SER_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SER_arms_deliver_core = yes } }
+kr377_SER_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_SER_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SER_trade_deliver_core = yes } }
+kr377_SER_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_SER_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } } } } available = { SER = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_SER_withdraw_core = yes } }
+kr377_ITA_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D19 has_country_flag = kr377_primary_ITA  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_ITA_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ITA_treaty_propose = yes } }
+kr377_ITA_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_ITA  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_ITA_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ITA_mission_propose = yes } }
+kr377_ITA_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_ITA  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ITA_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ITA_arms_propose = yes } }
+kr377_ITA_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D21  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_ITA_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ITA_trade_propose = yes } }
+kr377_ITA_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D34 has_country_flag = kr377_primary_ITA  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_ITA_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ITA_longterm_propose = yes } }
+kr377_ITA_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_ITA_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_ITA_naval_propose = yes } }
+kr377_ITA_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_ITA  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_ITA_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_ITA_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_ITA_mission_state = 3 }
+ set_variable = { kr377_ITA_mission_start_day = global.num_days }
+ set_variable = { kr377_ITA_mission_xp = { value = kr377_coop_ITA multiply = 20 add = 20 } }
+ ITA = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_ITA = yes }
+ cancel_effect = { set_variable = { kr377_ITA_mission_state = 5 } ITA = { remove_ideas = kr377_military_training_mission } } }
+kr377_ITA_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_ITA  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ITA_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ITA_arms_deliver_core = yes } }
+kr377_ITA_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D21  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_ITA_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ITA_trade_deliver_core = yes } }
+kr377_ITA_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_ITA_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } } } } available = { ITA = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_ITA_withdraw_core = yes } }
+kr377_SIC_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D19 has_country_flag = kr377_primary_SIC  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_SIC_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SIC_treaty_propose = yes } }
+kr377_SIC_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_SIC  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_SIC_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SIC_mission_propose = yes } }
+kr377_SIC_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_SIC  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SIC_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SIC_arms_propose = yes } }
+kr377_SIC_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D21  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_SIC_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SIC_trade_propose = yes } }
+kr377_SIC_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D34 has_country_flag = kr377_primary_SIC  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_SIC_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SIC_longterm_propose = yes } }
+kr377_SIC_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_SIC_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_SIC_naval_propose = yes } }
+kr377_SIC_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_SIC  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_SIC_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_SIC_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_SIC_mission_state = 3 }
+ set_variable = { kr377_SIC_mission_start_day = global.num_days }
+ set_variable = { kr377_SIC_mission_xp = { value = kr377_coop_SIC multiply = 20 add = 20 } }
+ SIC = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_SIC = yes }
+ cancel_effect = { set_variable = { kr377_SIC_mission_state = 5 } SIC = { remove_ideas = kr377_military_training_mission } } }
+kr377_SIC_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_SIC  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SIC_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SIC_arms_deliver_core = yes } }
+kr377_SIC_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D21  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_SIC_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SIC_trade_deliver_core = yes } }
+kr377_SIC_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_SIC_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } } } } available = { SIC = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_SIC_withdraw_core = yes } }
+kr377_TUR_treaty_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D36  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 1 } } } } available = { kr377_TUR_treaty_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_TUR_treaty_propose = yes } }
+kr377_TUR_mission_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D37  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_TUR_mission_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_TUR_mission_propose = yes } }
+kr377_TUR_arms_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D37  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_TUR_arms_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_TUR_arms_propose = yes } }
+kr377_TUR_trade_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D37  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_TUR_trade_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_TUR_trade_propose = yes } }
+kr377_TUR_longterm_proposal = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D37  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 5 } } } } available = { kr377_TUR_longterm_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_TUR_longterm_propose = yes } }
+kr377_TUR_naval_proposal = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 6 } } } } available = { kr377_TUR_naval_proposal_allowed = yes } ai_will_do = { base = 8 } complete_effect = { kr377_TUR_naval_propose = yes } }
+kr377_TUR_mission_start = { icon = GFX_decision_generic_army_support cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D37  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 2 } } } } available = { kr377_TUR_mission_start_allowed = yes } days_remove = 180
+ cancel_trigger = { NOT = { kr377_partner_TUR_valid = yes } } ai_will_do = { base = 20 }
+ complete_effect = { set_variable = { kr377_TUR_mission_state = 3 }
+ set_variable = { kr377_TUR_mission_start_day = global.num_days }
+ set_variable = { kr377_TUR_mission_xp = { value = kr377_coop_TUR multiply = 20 add = 20 } }
+ TUR = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_TUR = yes }
+ cancel_effect = { set_variable = { kr377_TUR_mission_state = 5 } TUR = { remove_ideas = kr377_military_training_mission } } }
+kr377_TUR_arms_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D37  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_TUR_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_TUR_arms_deliver_core = yes } }
+kr377_TUR_trade_deliver = { icon = GFX_decision_generic_send_equipment cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D37  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 4 } } } } available = { kr377_TUR_trade_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_TUR_trade_deliver_core = yes } }
+kr377_TUR_withdraw = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { check_variable = { kr377_TUR_treaty_state = 4 }  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } } } } available = { TUR = { exists = yes } } ai_will_do = { base = 0 } complete_effect = { kr377_TUR_withdraw_core = yes } }
+kr377_select_primary_ITA = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D18  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } } } } available = { kr377_select_primary_ITA_allowed = yes } ai_will_do = { base = 10 } complete_effect = { kr377_select_primary_ITA_core = yes } }
+kr377_select_primary_SIC = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D18  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } } } } available = { kr377_select_primary_SIC_allowed = yes } ai_will_do = { base = 10 } complete_effect = { kr377_select_primary_SIC_core = yes } }
+kr377_joint_exercise_SWI = { icon = GFX_decision_generic_army_support cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D35  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } } } } available = { kr377_joint_exercise_SWI_allowed = yes } days_remove = 30 cancel_trigger = { NOT = { kr377_partner_SWI_valid = yes } } ai_will_do = { base = 10 } complete_effect = { set_country_flag = kr377_joint_exercise_active set_variable = { kr377_exercise_start_day = global.num_days } } remove_effect = { clr_country_flag = kr377_joint_exercise_active if = { limit = { NOT = { has_country_flag = kr377_joint_exercise_done } kr377_partner_SWI_valid = yes } set_country_flag = kr377_joint_exercise_done army_experience = 25 SWI = { army_experience = 25  } add_tech_bonus = { name = kr377_joint_exercise_SWI bonus = 0.5 uses = 1 category = engineers_tech category = logistics_tech } set_country_flag = kr377_SWI_milestone_project set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
+set_variable = { kr377_SWI_log2 = kr377_SWI_log1?0 } set_variable = { kr377_SWI_log1 = 2 }
+set_variable = { kr377_SWI_log3_before = kr377_SWI_log2_before?0 } set_variable = { kr377_SWI_log3_after = kr377_SWI_log2_after?0 }
+set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable = { kr377_SWI_log2_after = kr377_SWI_log1_after?0 }
+set_variable = { kr377_SWI_log1_before = kr377_coop_SWI?0 }
+kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 } } } cancel_effect = { clr_country_flag = kr377_joint_exercise_active } }
+kr377_joint_exercise_ITA = { icon = GFX_decision_generic_army_support cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D35  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } } } } available = { kr377_joint_exercise_ITA_allowed = yes } days_remove = 30 cancel_trigger = { NOT = { kr377_partner_ITA_valid = yes } } ai_will_do = { base = 10 } complete_effect = { set_country_flag = kr377_joint_exercise_active set_variable = { kr377_exercise_start_day = global.num_days } } remove_effect = { clr_country_flag = kr377_joint_exercise_active if = { limit = { NOT = { has_country_flag = kr377_joint_exercise_done } kr377_partner_ITA_valid = yes } set_country_flag = kr377_joint_exercise_done army_experience = 25 navy_experience = 25 ITA = { army_experience = 25 navy_experience = 25  } add_tech_bonus = { name = kr377_joint_exercise_ITA bonus = 0.5 uses = 1 category = engineers_tech category = logistics_tech } set_country_flag = kr377_ITA_milestone_project set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
+set_variable = { kr377_ITA_log2 = kr377_ITA_log1?0 } set_variable = { kr377_ITA_log1 = 2 }
+set_variable = { kr377_ITA_log3_before = kr377_ITA_log2_before?0 } set_variable = { kr377_ITA_log3_after = kr377_ITA_log2_after?0 }
+set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable = { kr377_ITA_log2_after = kr377_ITA_log1_after?0 }
+set_variable = { kr377_ITA_log1_before = kr377_coop_ITA?0 }
+kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 } } } cancel_effect = { clr_country_flag = kr377_joint_exercise_active } }
+kr377_joint_exercise_SIC = { icon = GFX_decision_generic_army_support cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D35  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } } } } available = { kr377_joint_exercise_SIC_allowed = yes } days_remove = 30 cancel_trigger = { NOT = { kr377_partner_SIC_valid = yes } } ai_will_do = { base = 10 } complete_effect = { set_country_flag = kr377_joint_exercise_active set_variable = { kr377_exercise_start_day = global.num_days } } remove_effect = { clr_country_flag = kr377_joint_exercise_active if = { limit = { NOT = { has_country_flag = kr377_joint_exercise_done } kr377_partner_SIC_valid = yes } set_country_flag = kr377_joint_exercise_done army_experience = 25 navy_experience = 25 SIC = { army_experience = 25 navy_experience = 25  } add_tech_bonus = { name = kr377_joint_exercise_SIC bonus = 0.5 uses = 1 category = engineers_tech category = logistics_tech } set_country_flag = kr377_SIC_milestone_project set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
+set_variable = { kr377_SIC_log2 = kr377_SIC_log1?0 } set_variable = { kr377_SIC_log1 = 2 }
+set_variable = { kr377_SIC_log3_before = kr377_SIC_log2_before?0 } set_variable = { kr377_SIC_log3_after = kr377_SIC_log2_after?0 }
+set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable = { kr377_SIC_log2_after = kr377_SIC_log1_after?0 }
+set_variable = { kr377_SIC_log1_before = kr377_coop_SIC?0 }
+kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 } } } cancel_effect = { clr_country_flag = kr377_joint_exercise_active } }
+kr377_joint_exercise_GRE = { icon = GFX_decision_generic_army_support cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D35  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } } } } available = { kr377_joint_exercise_GRE_allowed = yes } days_remove = 30 cancel_trigger = { NOT = { kr377_partner_GRE_valid = yes } } ai_will_do = { base = 10 } complete_effect = { set_country_flag = kr377_joint_exercise_active set_variable = { kr377_exercise_start_day = global.num_days } } remove_effect = { clr_country_flag = kr377_joint_exercise_active if = { limit = { NOT = { has_country_flag = kr377_joint_exercise_done } kr377_partner_GRE_valid = yes } set_country_flag = kr377_joint_exercise_done army_experience = 25 navy_experience = 25 GRE = { army_experience = 25 navy_experience = 25  } add_tech_bonus = { name = kr377_joint_exercise_GRE bonus = 0.5 uses = 1 category = engineers_tech category = logistics_tech } set_country_flag = kr377_GRE_milestone_project set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
+set_variable = { kr377_GRE_log2 = kr377_GRE_log1?0 } set_variable = { kr377_GRE_log1 = 2 }
+set_variable = { kr377_GRE_log3_before = kr377_GRE_log2_before?0 } set_variable = { kr377_GRE_log3_after = kr377_GRE_log2_after?0 }
+set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable = { kr377_GRE_log2_after = kr377_GRE_log1_after?0 }
+set_variable = { kr377_GRE_log1_before = kr377_coop_GRE?0 }
+kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 } } } cancel_effect = { clr_country_flag = kr377_joint_exercise_active } }
+kr377_joint_exercise_ALB = { icon = GFX_decision_generic_army_support cost = 25 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D35  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } } } } available = { kr377_joint_exercise_ALB_allowed = yes } days_remove = 30 cancel_trigger = { NOT = { kr377_partner_ALB_valid = yes } } ai_will_do = { base = 10 } complete_effect = { set_country_flag = kr377_joint_exercise_active set_variable = { kr377_exercise_start_day = global.num_days } } remove_effect = { clr_country_flag = kr377_joint_exercise_active if = { limit = { NOT = { has_country_flag = kr377_joint_exercise_done } kr377_partner_ALB_valid = yes } set_country_flag = kr377_joint_exercise_done army_experience = 25 navy_experience = 25 ALB = { army_experience = 25 navy_experience = 25  } add_tech_bonus = { name = kr377_joint_exercise_ALB bonus = 0.5 uses = 1 category = engineers_tech category = logistics_tech } set_country_flag = kr377_ALB_milestone_project set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
+set_variable = { kr377_ALB_log2 = kr377_ALB_log1?0 } set_variable = { kr377_ALB_log1 = 2 }
+set_variable = { kr377_ALB_log3_before = kr377_ALB_log2_before?0 } set_variable = { kr377_ALB_log3_after = kr377_ALB_log2_after?0 }
+set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable = { kr377_ALB_log2_after = kr377_ALB_log1_after?0 }
+set_variable = { kr377_ALB_log1_before = kr377_coop_ALB?0 }
+kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 } } } cancel_effect = { clr_country_flag = kr377_joint_exercise_active } }
+kr377_balkan_pressure_SER = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D15  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } } } } available = { kr377_balkan_pressure_SER_allowed = yes } ai_will_do = { base = 10 } complete_effect = { kr377_balkan_pressure_SER_send = yes } }
+kr377_balkan_pressure_ROM = { icon = GFX_decision_generic_political_reform cost = 50 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D15  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } } } } available = { kr377_balkan_pressure_ROM_allowed = yes } ai_will_do = { base = 10 } complete_effect = { kr377_balkan_pressure_ROM_send = yes } }
+}
+
+kr377_foreign_office = { kr377_ui_open = { icon = GFX_decision_generic_political_reform cost = 0 allowed = { tag = AUS } visible = { OR = { has_completed_focus = AUS_D01 has_completed_focus = AUS_N13 } } available = { always = yes } ai_will_do = { base = 0 } complete_effect = { kr377_open_foreign_office = yes } } }
+
+kr377_mit_category = {
+kr377_mit_GER_GER_regulation_system = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = GER }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_regulation_system } } NOT = { has_global_flag = kr377_mit_ratified_GER_regulation_system } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_regulation_system } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_regulation_system AUS = { country_event = { id = kr377_mit.10 days = 1 } } } }
+kr377_mit_AUS_GER_regulation_system = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_regulation_system } } NOT = { has_global_flag = kr377_mit_ratified_GER_regulation_system } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_regulation_system } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_regulation_system GER = { country_event = { id = kr377_mit.10 days = 1 } } } }
+kr377_mit_GER_GER_directive_system = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = GER }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_directive_system } } NOT = { has_global_flag = kr377_mit_ratified_GER_directive_system } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_directive_system } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_directive_system AUS = { country_event = { id = kr377_mit.11 days = 1 } } } }
+kr377_mit_AUS_GER_directive_system = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_directive_system } } NOT = { has_global_flag = kr377_mit_ratified_GER_directive_system } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_directive_system } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_directive_system GER = { country_event = { id = kr377_mit.11 days = 1 } } } }
+kr377_mit_GER_GER_mitteleuropa_court = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = GER }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_mitteleuropa_court } } NOT = { has_global_flag = kr377_mit_ratified_GER_mitteleuropa_court } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_mitteleuropa_court } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_mitteleuropa_court AUS = { country_event = { id = kr377_mit.12 days = 1 } } } }
+kr377_mit_AUS_GER_mitteleuropa_court = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_mitteleuropa_court } } NOT = { has_global_flag = kr377_mit_ratified_GER_mitteleuropa_court } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_mitteleuropa_court } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_mitteleuropa_court GER = { country_event = { id = kr377_mit.12 days = 1 } } } }
+kr377_mit_GER_GER_berlin_bureaucracy = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = GER }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_berlin_bureaucracy } } NOT = { has_global_flag = kr377_mit_ratified_GER_berlin_bureaucracy } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_berlin_bureaucracy } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_berlin_bureaucracy AUS = { country_event = { id = kr377_mit.13 days = 1 } } } }
+kr377_mit_AUS_GER_berlin_bureaucracy = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_berlin_bureaucracy } } NOT = { has_global_flag = kr377_mit_ratified_GER_berlin_bureaucracy } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_berlin_bureaucracy } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_berlin_bureaucracy GER = { country_event = { id = kr377_mit.13 days = 1 } } } }
+kr377_mit_GER_GER_enforcement_commission = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = GER }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_enforcement_commission } } NOT = { has_global_flag = kr377_mit_ratified_GER_enforcement_commission } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_enforcement_commission } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_enforcement_commission AUS = { country_event = { id = kr377_mit.14 days = 1 } } } }
+kr377_mit_AUS_GER_enforcement_commission = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_enforcement_commission } } NOT = { has_global_flag = kr377_mit_ratified_GER_enforcement_commission } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_enforcement_commission } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_enforcement_commission GER = { country_event = { id = kr377_mit.14 days = 1 } } } }
+kr377_mit_GER_GER_conference_control = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = GER }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_conference_control } } NOT = { has_global_flag = kr377_mit_ratified_GER_conference_control } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_conference_control } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_conference_control AUS = { country_event = { id = kr377_mit.15 days = 1 } } } }
+kr377_mit_AUS_GER_conference_control = { icon = GFX_decision_generic_political_reform cost = 25 allowed = { tag = AUS }
+ visible = { kr377_mit_joint_active = yes GER = { NOT = { has_completed_focus = GER_conference_control } } NOT = { has_global_flag = kr377_mit_ratified_GER_conference_control } }
+ available = { NOT = { has_global_flag = kr377_mit_focus_waiting_GER_conference_control } }
+ ai_will_do = { base = 8 } complete_effect = { set_global_flag = kr377_mit_focus_waiting_GER_conference_control GER = { country_event = { id = kr377_mit.15 days = 1 } } } }
+kr377_mit_end_agreement = { icon = GFX_decision_generic_political_reform cost = 75 allowed = { tag = GER } visible = { kr377_mit_joint_active = yes } ai_will_do = { base = 0 } complete_effect = {
+ clr_country_flag = kr377_mit_joint_presidency remove_ideas = kr377_joint_presidency
+ AUS = { clr_country_flag = kr377_mit_joint_presidency remove_ideas = kr377_joint_presidency set_country_flag = kr377_german_breach_mit country_event = { id = kr377_vienna.18 days = 1 } }
+} }
+}
+
+kr377_vienna_category = {
+ kr377_vienna_liaison = { icon = GFX_decision_generic_army_support cost = 35 visible = { has_idea = kr377_coordination_shortage } available = { has_war = yes } ai_will_do = { base = 100 } complete_effect = { remove_ideas = kr377_coordination_shortage set_country_flag = kr377_military_liaison_agreed } }
+ kr377_leave_german_command = { icon = GFX_decision_generic_army_support cost = 75 visible = { has_country_flag = kr377_german_command_active } available = { has_war = yes } ai_will_do = { base = 0 } complete_effect = { add_timed_idea = { idea = kr377_command_handover days = 180 } kr377_end_german_command = yes } }
+}
+
+bicekr_aus_federal_development = {
+	bicekr_aus_dev_bohemia_skoda = {
+		icon = GFX_decision_generic_industry
+		allowed = { tag = AUS }
+		visible = { has_country_flag = bicekr_aus_dev_council_unlocked }
+		available = {
+			has_political_power > 49
+			OR = { owns_state = 9 CZE = { is_subject_of = AUS owns_state = 9 } }
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 25 }
+		remove_effect = {
+			9 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+			}
+			mio:AUS_skoda_organisation = { add_mio_funds = 750 }
+		}
+	}
+	bicekr_aus_dev_hungary_bauxite = {
+		icon = GFX_decision_generic_industry
+		allowed = { tag = AUS }
+		visible = { has_country_flag = bicekr_aus_dev_council_unlocked }
+		available = {
+			has_political_power > 49
+			OR = { owns_state = 43 HUN = { is_subject_of = AUS owns_state = 43 } }
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 25 }
+		remove_effect = {
+			43 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = air_assembly level = 1 instant_build = yes }
+				add_resource = { type = bauxite amount = 12 }
+			}
+		}
+	}
+	bicekr_aus_dev_styria_steel = {
+		icon = GFX_decision_generic_industry
+		allowed = { tag = AUS }
+		visible = { has_country_flag = bicekr_aus_dev_council_unlocked }
+		available = {
+			has_political_power > 49
+			owns_state = 152
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 25 }
+		remove_effect = {
+			152 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = power_plant level = 1 instant_build = yes }
+				add_resource = { type = iron amount = 14 }
+			}
+		}
+	}
+	bicekr_aus_dev_galicia_granary = {
+		icon = GFX_decision_generic_industry
+		allowed = { tag = AUS }
+		visible = { has_country_flag = bicekr_aus_dev_council_unlocked }
+		available = {
+			has_political_power > 39
+			OR = { owns_state = 88 GAL = { is_subject_of = AUS owns_state = 88 } }
+		}
+		cost = 40
+		days_remove = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 20 }
+		remove_effect = {
+			88 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+	bicekr_aus_dev_illyria_drydocks = {
+		icon = GFX_decision_generic_naval
+		allowed = { tag = AUS }
+		visible = { has_country_flag = bicekr_aus_dev_council_unlocked }
+		available = {
+			has_political_power > 49
+			OR = { owns_state = 103 CRO = { is_subject_of = AUS owns_state = 103 } }
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 20 }
+		remove_effect = {
+			103 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			navy_experience = 20
+		}
+	}
+	bicekr_aus_dev_alpine_exercises = {
+		icon = GFX_decision_generic_army_support
+		allowed = { tag = AUS }
+		visible = { has_country_flag = bicekr_aus_dev_council_unlocked }
+		available = {
+			has_political_power > 34
+			command_power > 19
+		}
+		cost = 35
+		custom_cost_trigger = { command_power > 19 }
+		custom_cost_text = bicekr_aus_cp_20_tt
+		days_remove = 45
+		days_re_enable = 180
+		ai_will_do = { factor = 15 }
+		complete_effect = {
+			hidden_effect = { add_command_power = -20 }
+		}
+		remove_effect = {
+			army_experience = 25
+			add_war_support = 0.02
+		}
+	}
+	bicekr_aus_dev_federal_ordnance_drive = {
+		icon = GFX_decision_generic_industry
+		allowed = { tag = AUS }
+		visible = { has_country_flag = bicekr_aus_crownland_fund_ready }
+		available = {
+			has_political_power > 59
+			has_war = yes
+		}
+		cost = 60
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 35 }
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = AUS }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+
+kr377_mit_category = {
+	bicekr_aus_mit_invite_danube_partner = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { OR = { tag = AUS tag = GER } }
+		visible = { kr377_mit_joint_active = yes }
+		available = {
+			NOT = { has_global_flag = kr377_mit_ballot_running }
+			any_neighbor_country = {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = FRA }
+				NOT = { has_country_flag = kr377_mit_requested_1 }
+			}
+		}
+		cost = 25
+		days_re_enable = 120
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			random_neighbor_country = {
+				limit = {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					NOT = { is_in_faction_with = FRA }
+				}
+				if = {
+					limit = { is_in_faction_with = AUS }
+					set_country_flag = kr377_mit_requested_1
+				}
+				else_if = {
+					limit = { is_in_faction_with = GER }
+					set_country_flag = kr377_mit_requested_2
+				}
+				else = {
+					set_country_flag = kr377_mit_requested_3
+				}
+			}
+			AUS = { kr377_mit_process_queue = yes }
+		}
+	}
+}
