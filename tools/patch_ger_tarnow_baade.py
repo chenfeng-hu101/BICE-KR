@@ -139,31 +139,65 @@ def patch_nanjing_terrain(out: Path) -> bool:
 
 def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
     """
-    Eliminate Russia's 1939-1940 pre-war division & armor buildup bottlenecks:
-      1. Unblock `kr771_rus_hold_expansion` freeze (which zeroed `kr381_armor_credit` and set
-         `kr684_armour_quota_full` -> `build_army = -1000` on ALL armor whenever old cavalry tanks
-         existed or surplus < 200!).
-      2. Raise RUS division cap (270/300 -> 310/360) and accelerate sparse-reserve deadline (34 -> 29).
-      3. Raise RUS armor ratio (12% -> 18%) and armor cap (36 -> 56), enable RUS heavy-tank support
-         divisions, and allow RUS medium armor conversion from 1938.6.1 (instead of 1939.12.31).
-      4. Keep RUS infantry/artillery production active during tank refit (`KR_RUS_production_330.txt`)
-         and remove the `kr330_war_formed` training halt in `KR_recruitment_340.txt`.
+    Fix Russia's failure to finish spawning up to its EXISTING division/armor cap (300 / 36)
+    by war outbreak (1940.12) — WITHOUT modifying Russia's upper division or armor caps:
+      1. Exempt `RUS` from the premature Western-WW2 spawn freeze in `kr744_post_war_cutoff_reached`
+         (`KR_sparse_reserves_381.txt`) while `RUS` is NOT yet at war with `GER` (in live `game.log`,
+         FRA declaring war on GER on 1940.08.01 froze RUS spawning 4 months before RUS entered war!).
+      2. Accelerate RUS sparse-reserve schedule (`kr381_deadline_month`: 34 [1940.11] -> 27 [1940.04])
+         in `KR_sparse_reserves_380.txt` so RUS fills its existing 300 cap (264 inf + 36 armor) well
+         ahead of 1940.12 and has time to reinforce equipment & deploy to the front.
+      3. Unblock `kr771_rus_hold_expansion` freeze (`KR_partners_659.txt`), which zeroed
+         `kr381_armor_credit` on 1940.01.01 and froze RUS armor at 22/36, and allow RUS medium
+         armor conversion from 1938.6.1 (`KR_formations_658.txt`).
+      4. Keep RUS infantry/artillery production active during tank refit (`KR_RUS_production_330.txt`),
+         boost medium tank production priority (36 -> 85) so armor spawns don't fail, and remove the
+         `kr330_war_formed` training halt in `KR_recruitment_340.txt`.
       5. Fix broken negative `assembly_production@tank_production > N` triggers in
          `KR_major_air_armour_350.txt` and `KR_tracked_ai_356.txt` -> real positive `tank_assembly > M`.
     """
     stats = {
+        "kr744_cutoff_fixed": 0,
         "partners_fixed": 0,
-        "unit_limits_fixed": 0,
-        "reserves_fixed": 0,
-        "standards_fixed": 0,
-        "formations_fixed": 0,
-        "continuity_fixed": 0,
+        "reserves_deadline_fixed": 0,
+        "formations_date_fixed": 0,
         "rus_prod_fixed": 0,
         "neg_tasm_fixed": 0,
         "recruit_fixed": 0,
     }
 
-    # 1. KR_partners_659.txt: unblock kr771_rus_hold_expansion freeze
+    # 1. KR_sparse_reserves_381.txt: don't cut off RUS pre-war spawning when FRA attacks GER before RUS enters war
+    p_381 = out / "common/scripted_triggers/KR_sparse_reserves_381.txt"
+    if p_381.is_file():
+        txt = read_text_safe(p_381)
+        old_cut = (
+            "kr744_post_war_cutoff_reached = {\n"
+            " OR = {\n"
+            "  has_global_flag = kr744_ww2_started\n"
+            "  has_global_flag = second_weltkrieg_has_started\n"
+            "  FRA = { has_war_with = GER }\n"
+            "  GER = { has_war_with = ENG }\n"
+            "  GER = { has_war_with = RUS }"
+        )
+        new_cut = (
+            "kr744_post_war_cutoff_reached = {\n"
+            " OR = {\n"
+            "  AND = {\n"
+            "   NOT = { tag = RUS }\n"
+            "   OR = {\n"
+            "    has_global_flag = kr744_ww2_started\n"
+            "    has_global_flag = second_weltkrieg_has_started\n"
+            "    FRA = { has_war_with = GER }\n"
+            "    GER = { has_war_with = ENG }\n"
+            "   }\n"
+            "  }\n"
+            "  GER = { has_war_with = RUS }"
+        )
+        if old_cut in txt:
+            write_txt_lf(p_381, txt.replace(old_cut, new_cut, 1))
+            stats["kr744_cutoff_fixed"] = 1
+
+    # 2. KR_partners_659.txt: unblock kr771_rus_hold_expansion armor freeze
     p_part = out / "common/scripted_triggers/KR_partners_659.txt"
     if p_part.is_file():
         txt = read_text_safe(p_part)
@@ -180,77 +214,27 @@ def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
             write_txt_lf(p_part, new_txt)
             stats["partners_fixed"] = n
 
-    # 2. KR_unit_limits_410.txt: raise RUS cap 270/300 -> 310/360
-    p_ul = out / "common/scripted_effects/KR_unit_limits_410.txt"
-    if p_ul.is_file():
-        txt = read_text_safe(p_ul)
-        old_ul = "if = { limit = { tag = RUS } set_variable = { kr410_max_divisions = 300 } if = { limit = { is_ai = yes NOT = { has_war = yes } NOT = { has_country_flag = kr327_mob_plan_350 } date < 1939.6.1 } set_variable = { kr410_max_divisions = 270 } } }"
-        new_ul = "if = { limit = { tag = RUS } set_variable = { kr410_max_divisions = 360 } if = { limit = { is_ai = yes NOT = { has_war = yes } NOT = { has_country_flag = kr327_mob_plan_350 } date < 1939.6.1 } set_variable = { kr410_max_divisions = 310 } } }"
-        cnt = txt.count(old_ul)
-        if cnt:
-            write_txt_lf(p_ul, txt.replace(old_ul, new_ul))
-            stats["unit_limits_fixed"] = cnt
-
-    # 3a. KR_sparse_reserves_380.txt: deadline 34->29, ratio 0.12->0.18, max 36->56
+    # 3. KR_sparse_reserves_380.txt: deadline_month 34 (1940.11) -> 27 (1940.04); KEEP 300/36 caps untouched!
     p_sr = out / "common/scripted_effects/KR_sparse_reserves_380.txt"
     if p_sr.is_file():
         txt = read_text_safe(p_sr)
-        c = 0
-        for a, b in (
-            ("else_if = { limit = { tag = RUS } set_temp_variable = { kr381_deadline_month = 34 } }", "else_if = { limit = { tag = RUS } set_temp_variable = { kr381_deadline_month = 29 } }"),
-            ("else_if = { limit = { tag = RUS } set_temp_variable = { kr381_armor_ratio = 0.12 } }", "else_if = { limit = { tag = RUS } set_temp_variable = { kr381_armor_ratio = 0.18 } }"),
-            ("else_if = { limit = { tag = RUS } clamp_temp_variable = { var = kr381_goal max = 36 } }", "else_if = { limit = { tag = RUS } clamp_temp_variable = { var = kr381_goal max = 56 } }"),
-        ):
-            if a in txt:
-                txt = txt.replace(a, b)
-                c += 1
-        if c:
-            write_txt_lf(p_sr, txt)
-            stats["reserves_fixed"] = c
+        old_dl = "else_if = { limit = { tag = RUS } set_temp_variable = { kr381_deadline_month = 34 } }"
+        new_dl = "else_if = { limit = { tag = RUS } set_temp_variable = { kr381_deadline_month = 27 } }"
+        if old_dl in txt:
+            write_txt_lf(p_sr, txt.replace(old_dl, new_dl, 1))
+            stats["reserves_deadline_fixed"] = 1
 
-    # 3b. KR_standards_684.txt: ratio 0.12->0.18, max 36->56, allow RUS heavy tank support divisions
-    p_st = out / "common/scripted_effects/KR_standards_684.txt"
-    if p_st.is_file():
-        txt = read_text_safe(p_st)
-        c = 0
-        for a, b in (
-            ("else_if = { limit = { tag = RUS } set_temp_variable = { kr684_armour_ratio = 0.12 } }", "else_if = { limit = { tag = RUS } set_temp_variable = { kr684_armour_ratio = 0.18 } }"),
-            ("else_if = { limit = { tag = RUS } clamp_temp_variable = { var = kr684_armour_goal min = 0 max = 36 } }", "else_if = { limit = { tag = RUS } clamp_temp_variable = { var = kr684_armour_goal min = 0 max = 56 } }"),
-            ("NOT = { has_country_flag = ui_ai_army_production_lock }\n\t\t\t\tNOT = { tag = RUS }", "NOT = { has_country_flag = ui_ai_army_production_lock }"),
-        ):
-            if a in txt:
-                txt = txt.replace(a, b)
-                c += 1
-        if c:
-            write_txt_lf(p_st, txt)
-            stats["standards_fixed"] = c
-
-    # 3c. KR_formations_658.txt: allow RUS medium armor conversion from 1938.6.1, ratio 0.12->0.18, max 36->56
+    # 4. KR_formations_658.txt: allow RUS medium armor conversion from 1938.6.1; KEEP 0.12/36 cap untouched!
     p_fm = out / "common/scripted_effects/KR_formations_658.txt"
     if p_fm.is_file():
         txt = read_text_safe(p_fm)
-        c = 0
-        for a, b in (
-            ("OR = { NOT = { tag = RUS } date > 1939.12.31 }", "OR = { NOT = { tag = RUS } date > 1938.6.1 }"),
-            ("else_if = { limit = { tag = RUS } multiply_temp_variable = { kr658_armour_goal = 0.12 } clamp_temp_variable = { var = kr658_armour_goal min = 0 max = 36 } }", "else_if = { limit = { tag = RUS } multiply_temp_variable = { kr658_armour_goal = 0.18 } clamp_temp_variable = { var = kr658_armour_goal min = 0 max = 56 } }"),
-        ):
-            if a in txt:
-                txt = txt.replace(a, b)
-                c += 1
-        if c:
-            write_txt_lf(p_fm, txt)
-            stats["formations_fixed"] = c
+        old_dt = "OR = { NOT = { tag = RUS } date > 1939.12.31 }"
+        new_dt = "OR = { NOT = { tag = RUS } date > 1938.6.1 }"
+        if old_dt in txt:
+            write_txt_lf(p_fm, txt.replace(old_dt, new_dt, 1))
+            stats["formations_date_fixed"] = 1
 
-    # 3d. KR_tank_continuity_558.txt: raise hard stop 35 -> 55
-    p_tc = out / "common/ai_strategy/KR_tank_continuity_558.txt"
-    if p_tc.is_file():
-        txt = read_text_safe(p_tc)
-        if "tag = RUS check_variable = { kr381_live_armored > 35 }" in txt:
-            txt = txt.replace("tag = RUS check_variable = { kr381_live_armored > 35 }", "tag = RUS check_variable = { kr381_live_armored > 55 }")
-            write_txt_lf(p_tc, txt)
-            stats["continuity_fixed"] = 1
-
-    # 4a. KR_RUS_production_330.txt: don't halt rifle/arty prod during tank refit, boost medium tank weight
+    # 5a. KR_RUS_production_330.txt: don't halt rifle/arty prod during tank refit, boost medium tank weight
     p_rp = out / "common/ai_strategy/KR_RUS_production_330.txt"
     if p_rp.is_file():
         txt = read_text_safe(p_rp)
@@ -259,7 +243,7 @@ def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
         write_txt_lf(p_rp, txt)
         stats["rus_prod_fixed"] = 1
 
-    # 4b. KR_recruitment_340.txt: don't cut off RUS infantry demand after kr330_war_formed
+    # 5b. KR_recruitment_340.txt: don't cut off RUS infantry demand after kr330_war_formed
     p_rc = out / "common/scripted_effects/KR_recruitment_340.txt"
     if p_rc.is_file():
         txt = read_text_safe(p_rc)
@@ -268,7 +252,7 @@ def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
             write_txt_lf(p_rc, txt.replace(old_line, ""))
             stats["recruit_fixed"] = 1
 
-    # 5. Fix negative `assembly_production@tank_production > N` bugs in KR_major_air_armour_350 & KR_tracked_ai_356
+    # 6. Fix negative `assembly_production@tank_production > N` bugs in KR_major_air_armour_350 & KR_tracked_ai_356
     tasm_map = {
         "check_variable = { assembly_production@tank_production > 11 }": "tank_assembly > 1",
         "check_variable = { assembly_production@tank_production > 15 }": "tank_assembly > 2",
