@@ -57,6 +57,7 @@ def main() -> int:
             [
                 ("build_stateless_ai.py", [py, "tools/build_stateless_ai.py", *common_flags]),
                 ("generate_art.py", [py, "tools/generate_art.py"]),
+                ("generate_focus_idea_art.py", [py, "tools/generate_focus_idea_art.py"]),
             ],
         ))
     stage3: list[tuple[str, list[str]]] = [

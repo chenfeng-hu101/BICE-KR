@@ -19,7 +19,7 @@ from collections import deque
 from pathlib import Path
 
 from env_paths import get_repo_root, write_txt_lf
-from generate_art import HAS_PILLOW, build_dds_a8r8g8b8_bytes
+from generate_art import HAS_PILLOW, build_dds_bytes, detect_gpu_device
 
 if HAS_PILLOW:
     from PIL import Image, ImageFilter
@@ -161,7 +161,15 @@ def remove_dark_bg_floodfill(cell: "Image.Image", tol_hard: int = 24, tol_soft: 
     return rgba
 
 
-def slice_sheet(sheet_path: Path, names: list[str], out_dir: Path, target_size: int) -> list[tuple[str, str]]:
+def slice_sheet(
+    sheet_path: Path,
+    names: list[str],
+    out_dir: Path,
+    target_size: int,
+    *,
+    use_dxt5: bool = True,
+    gpu_device: str | None = None,
+) -> list[tuple[str, str]]:
     out_dir.mkdir(parents=True, exist_ok=True)
     img = Image.open(sheet_path).convert("RGBA")
     sw, sh = img.size
@@ -176,7 +184,7 @@ def slice_sheet(sheet_path: Path, names: list[str], out_dir: Path, target_size: 
         clean = remove_dark_bg_floodfill(cell)
         resized = clean.resize((target_size, target_size), Image.Resampling.LANCZOS)
         dds_path = out_dir / f"{name}.dds"
-        dds_path.write_bytes(build_dds_a8r8g8b8_bytes(resized))
+        dds_path.write_bytes(build_dds_bytes(resized, use_dxt5=use_dxt5, gpu_device=gpu_device))
         rel = dds_path.relative_to(get_repo_root()).as_posix()
         emitted.append((name, rel))
     return emitted
@@ -231,8 +239,9 @@ def emit_idea_sprite_block(gfx_name: str, tex: str) -> str:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Generate bespoke DDS focus & idea icons for BICE-KR.")
+    ap = argparse.ArgumentParser(description="Generate bespoke DXT5 DDS focus & idea icons for BICE-KR.")
     ap.add_argument("--gfx-only", action="store_true", help="Only regenerate interface/bicekr_focus_and_idea_icons.gfx.")
+    ap.add_argument("--no-dxt5", action="store_true", help="Emit uncompressed 32-bit A8R8G8B8 instead of GPU DXT5.")
     ap.add_argument("--preview", type=Path, default=None, help="Optional path to save a visual preview PNG.")
     args = ap.parse_args()
 
@@ -245,10 +254,13 @@ def main() -> None:
     aus_ideas: list[tuple[str, str]] = []
     maj_icons: list[tuple[str, str]] = []
 
+    use_dxt5 = not args.no_dxt5
+    gpu_device = detect_gpu_device() if use_dxt5 else None
+
     if not args.gfx_only and HAS_PILLOW:
-        aus_goals = slice_sheet(art_dir / "bicekr_aus_goals_sheet.jpg", AUS_GOAL_NAMES, goals_dir, 88)
-        aus_ideas = slice_sheet(art_dir / "bicekr_aus_ideas_sheet.jpg", AUS_IDEA_NAMES, ideas_dir, 64)
-        maj_icons = slice_sheet(art_dir / "bicekr_majors_icons_sheet.jpg", MAJ_ICON_NAMES, goals_dir, 88)
+        aus_goals = slice_sheet(art_dir / "bicekr_aus_goals_sheet.jpg", AUS_GOAL_NAMES, goals_dir, 88, use_dxt5=use_dxt5, gpu_device=gpu_device)
+        aus_ideas = slice_sheet(art_dir / "bicekr_aus_ideas_sheet.jpg", AUS_IDEA_NAMES, ideas_dir, 64, use_dxt5=use_dxt5, gpu_device=gpu_device)
+        maj_icons = slice_sheet(art_dir / "bicekr_majors_icons_sheet.jpg", MAJ_ICON_NAMES, goals_dir, 88, use_dxt5=use_dxt5, gpu_device=gpu_device)
     else:
         aus_goals = [(n, f"gfx/interface/goals/{n}.dds") for n in AUS_GOAL_NAMES]
         aus_ideas = [(n, f"gfx/interface/ideas/{n}.dds") for n in AUS_IDEA_NAMES]
