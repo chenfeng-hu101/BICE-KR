@@ -136,3 +136,488 @@ def patch_nanjing_terrain(out: Path) -> bool:
         return True
     return False
 
+
+def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
+    """
+    Eliminate Russia's 1939-1940 pre-war division & armor buildup bottlenecks:
+      1. Unblock `kr771_rus_hold_expansion` freeze (which zeroed `kr381_armor_credit` and set
+         `kr684_armour_quota_full` -> `build_army = -1000` on ALL armor whenever old cavalry tanks
+         existed or surplus < 200!).
+      2. Raise RUS division cap (270/300 -> 310/360) and accelerate sparse-reserve deadline (34 -> 29).
+      3. Raise RUS armor ratio (12% -> 18%) and armor cap (36 -> 56), enable RUS heavy-tank support
+         divisions, and allow RUS medium armor conversion from 1938.6.1 (instead of 1939.12.31).
+      4. Keep RUS infantry/artillery production active during tank refit (`KR_RUS_production_330.txt`)
+         and remove the `kr330_war_formed` training halt in `KR_recruitment_340.txt`.
+      5. Fix broken negative `assembly_production@tank_production > N` triggers in
+         `KR_major_air_armour_350.txt` and `KR_tracked_ai_356.txt` -> real positive `tank_assembly > M`.
+    """
+    stats = {
+        "partners_fixed": 0,
+        "unit_limits_fixed": 0,
+        "reserves_fixed": 0,
+        "standards_fixed": 0,
+        "formations_fixed": 0,
+        "continuity_fixed": 0,
+        "rus_prod_fixed": 0,
+        "neg_tasm_fixed": 0,
+        "recruit_fixed": 0,
+    }
+
+    # 1. KR_partners_659.txt: unblock kr771_rus_hold_expansion freeze
+    p_part = out / "common/scripted_triggers/KR_partners_659.txt"
+    if p_part.is_file():
+        txt = read_text_safe(p_part)
+        new_hold = (
+            "kr771_rus_hold_expansion = {\n"
+            " tag = RUS is_ai = yes has_capitulated = no\n"
+            " NOT = { has_country_flag = ui_ai_army_production_lock }\n"
+            " check_variable = { num_equipment@trm_medium_tank_chassis < 40 }\n"
+            " check_variable = { num_equipment@trm_cavalry_tank_chassis < 40 }\n"
+            "}"
+        )
+        new_txt, n = re.subn(r"kr771_rus_hold_expansion\s*=\s*\{.*?^\}", new_hold, txt, count=1, flags=re.S | re.M)
+        if n:
+            write_txt_lf(p_part, new_txt)
+            stats["partners_fixed"] = n
+
+    # 2. KR_unit_limits_410.txt: raise RUS cap 270/300 -> 310/360
+    p_ul = out / "common/scripted_effects/KR_unit_limits_410.txt"
+    if p_ul.is_file():
+        txt = read_text_safe(p_ul)
+        old_ul = "if = { limit = { tag = RUS } set_variable = { kr410_max_divisions = 300 } if = { limit = { is_ai = yes NOT = { has_war = yes } NOT = { has_country_flag = kr327_mob_plan_350 } date < 1939.6.1 } set_variable = { kr410_max_divisions = 270 } } }"
+        new_ul = "if = { limit = { tag = RUS } set_variable = { kr410_max_divisions = 360 } if = { limit = { is_ai = yes NOT = { has_war = yes } NOT = { has_country_flag = kr327_mob_plan_350 } date < 1939.6.1 } set_variable = { kr410_max_divisions = 310 } } }"
+        cnt = txt.count(old_ul)
+        if cnt:
+            write_txt_lf(p_ul, txt.replace(old_ul, new_ul))
+            stats["unit_limits_fixed"] = cnt
+
+    # 3a. KR_sparse_reserves_380.txt: deadline 34->29, ratio 0.12->0.18, max 36->56
+    p_sr = out / "common/scripted_effects/KR_sparse_reserves_380.txt"
+    if p_sr.is_file():
+        txt = read_text_safe(p_sr)
+        c = 0
+        for a, b in (
+            ("else_if = { limit = { tag = RUS } set_temp_variable = { kr381_deadline_month = 34 } }", "else_if = { limit = { tag = RUS } set_temp_variable = { kr381_deadline_month = 29 } }"),
+            ("else_if = { limit = { tag = RUS } set_temp_variable = { kr381_armor_ratio = 0.12 } }", "else_if = { limit = { tag = RUS } set_temp_variable = { kr381_armor_ratio = 0.18 } }"),
+            ("else_if = { limit = { tag = RUS } clamp_temp_variable = { var = kr381_goal max = 36 } }", "else_if = { limit = { tag = RUS } clamp_temp_variable = { var = kr381_goal max = 56 } }"),
+        ):
+            if a in txt:
+                txt = txt.replace(a, b)
+                c += 1
+        if c:
+            write_txt_lf(p_sr, txt)
+            stats["reserves_fixed"] = c
+
+    # 3b. KR_standards_684.txt: ratio 0.12->0.18, max 36->56, allow RUS heavy tank support divisions
+    p_st = out / "common/scripted_effects/KR_standards_684.txt"
+    if p_st.is_file():
+        txt = read_text_safe(p_st)
+        c = 0
+        for a, b in (
+            ("else_if = { limit = { tag = RUS } set_temp_variable = { kr684_armour_ratio = 0.12 } }", "else_if = { limit = { tag = RUS } set_temp_variable = { kr684_armour_ratio = 0.18 } }"),
+            ("else_if = { limit = { tag = RUS } clamp_temp_variable = { var = kr684_armour_goal min = 0 max = 36 } }", "else_if = { limit = { tag = RUS } clamp_temp_variable = { var = kr684_armour_goal min = 0 max = 56 } }"),
+            ("NOT = { has_country_flag = ui_ai_army_production_lock }\n\t\t\t\tNOT = { tag = RUS }", "NOT = { has_country_flag = ui_ai_army_production_lock }"),
+        ):
+            if a in txt:
+                txt = txt.replace(a, b)
+                c += 1
+        if c:
+            write_txt_lf(p_st, txt)
+            stats["standards_fixed"] = c
+
+    # 3c. KR_formations_658.txt: allow RUS medium armor conversion from 1938.6.1, ratio 0.12->0.18, max 36->56
+    p_fm = out / "common/scripted_effects/KR_formations_658.txt"
+    if p_fm.is_file():
+        txt = read_text_safe(p_fm)
+        c = 0
+        for a, b in (
+            ("OR = { NOT = { tag = RUS } date > 1939.12.31 }", "OR = { NOT = { tag = RUS } date > 1938.6.1 }"),
+            ("else_if = { limit = { tag = RUS } multiply_temp_variable = { kr658_armour_goal = 0.12 } clamp_temp_variable = { var = kr658_armour_goal min = 0 max = 36 } }", "else_if = { limit = { tag = RUS } multiply_temp_variable = { kr658_armour_goal = 0.18 } clamp_temp_variable = { var = kr658_armour_goal min = 0 max = 56 } }"),
+        ):
+            if a in txt:
+                txt = txt.replace(a, b)
+                c += 1
+        if c:
+            write_txt_lf(p_fm, txt)
+            stats["formations_fixed"] = c
+
+    # 3d. KR_tank_continuity_558.txt: raise hard stop 35 -> 55
+    p_tc = out / "common/ai_strategy/KR_tank_continuity_558.txt"
+    if p_tc.is_file():
+        txt = read_text_safe(p_tc)
+        if "tag = RUS check_variable = { kr381_live_armored > 35 }" in txt:
+            txt = txt.replace("tag = RUS check_variable = { kr381_live_armored > 35 }", "tag = RUS check_variable = { kr381_live_armored > 55 }")
+            write_txt_lf(p_tc, txt)
+            stats["continuity_fixed"] = 1
+
+    # 4a. KR_RUS_production_330.txt: don't halt rifle/arty prod during tank refit, boost medium tank weight
+    p_rp = out / "common/ai_strategy/KR_RUS_production_330.txt"
+    if p_rp.is_file():
+        txt = read_text_safe(p_rp)
+        txt = txt.replace("kr771_rus_refitting = no ", "")
+        txt = txt.replace("id = trm_medium_tank_chassis value = 36", "id = trm_medium_tank_chassis value = 85")
+        write_txt_lf(p_rp, txt)
+        stats["rus_prod_fixed"] = 1
+
+    # 4b. KR_recruitment_340.txt: don't cut off RUS infantry demand after kr330_war_formed
+    p_rc = out / "common/scripted_effects/KR_recruitment_340.txt"
+    if p_rc.is_file():
+        txt = read_text_safe(p_rc)
+        old_line = "NOT = { AND = { tag = RUS has_country_flag = kr330_war_formed } }"
+        if old_line in txt:
+            write_txt_lf(p_rc, txt.replace(old_line, ""))
+            stats["recruit_fixed"] = 1
+
+    # 5. Fix negative `assembly_production@tank_production > N` bugs in KR_major_air_armour_350 & KR_tracked_ai_356
+    tasm_map = {
+        "check_variable = { assembly_production@tank_production > 11 }": "tank_assembly > 1",
+        "check_variable = { assembly_production@tank_production > 15 }": "tank_assembly > 2",
+        "check_variable = { assembly_production@tank_production > 23 }": "tank_assembly > 3",
+        "check_variable = { assembly_production@tank_production > 31 }": "tank_assembly > 5",
+        "check_variable = { assembly_production@tank_production > 35 }": "tank_assembly > 5",
+        "check_variable = { assembly_production@tank_production > 47 }": "tank_assembly > 7",
+        "check_variable = { assembly_production@tank_production > 71 }": "tank_assembly > 10",
+    }
+    for rel in ("common/ai_strategy/KR_major_air_armour_350.txt", "common/ai_strategy/KR_tracked_ai_356.txt"):
+        fp = out / rel
+        if fp.is_file():
+            txt = read_text_safe(fp)
+            hits = 0
+            for old_s, new_s in tasm_map.items():
+                if old_s in txt:
+                    hits += txt.count(old_s)
+                    txt = txt.replace(old_s, new_s)
+            if hits:
+                write_txt_lf(fp, txt)
+                stats["neg_tasm_fixed"] += hits
+
+    return stats
+
+
+def patch_jap_ally_and_china_ai(out: Path) -> dict[str, int]:
+    """
+    Fix Japan's low willingness to fight on allied territory (FNG/MAN/SIA/etc.) and low willingness
+    to launch naval invasions against China:
+      1. In `KR_eastasia_703_JAP.txt`, remove Chinese tags, global `state_trigger = { always = yes }`
+         (-100), and `naval_invasion_focus = -25` from `JAP_no_naval_invasion`, and relax
+         `JAP_do_not_naval_invade_these_state` (-100 -> -10) so China landings are no longer hard-blocked.
+      2. Emit `common/ai_strategy/zz_bicekr_jap_eastasia_ai.txt`:
+         - Counter-overrides `_ai_DEFAULT_strategies.txt`'s global `dont_defend_ally_borders = 2000`
+           with `dont_defend_ally_borders = -2000` + `force_defend_ally_borders = 500` for all
+           Co-Prosperity / Asian allies whenever allied with JAP.
+         - Drives active Japanese amphibious landings against Chinese coastal enemies (`invade = 300`,
+           `invasion_unit_request = 45`, `naval_invasion_focus = 60`, coastal landing hubs).
+    """
+    stats = {"jap_blockers_cleaned": 0, "jap_strategy_written": 0}
+
+    jap_path = out / "common/ai_strategy/KR_eastasia_703_JAP.txt"
+    if jap_path.is_file():
+        txt = read_text_safe(jap_path)
+        m = re.search(r"(?m)^JAP_no_naval_invasion\s*=\s*\{", txt)
+        if m:
+            o = txt.index("{", m.start())
+            d = 0
+            end = len(txt)
+            for j in range(o, len(txt)):
+                if txt[j] == "{":
+                    d += 1
+                elif txt[j] == "}":
+                    d -= 1
+                    if d == 0:
+                        end = j + 1
+                        break
+            blk = txt[m.start() : end]
+            # Keep JAP_no_naval_invasion ONLY restricting premature overseas Pacific war (USA/AST/HAW/RAJ/DEI/PHI/GER/GEA),
+            # never blocking China landings or global invasion_unit_request / naval_invasion_focus!
+            cleaned_blk = """JAP_no_naval_invasion = {
+	allowed = { original_tag = JAP }
+	enable = {
+		NOT = { has_war_with = GEA }
+		NOT = { has_completed_focus = JAP_claim_colonies }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = invade id = USA value = -1000 }
+	ai_strategy = { type = invade id = AST value = -1000 }
+	ai_strategy = { type = invade id = HAW value = -1000 }
+	ai_strategy = { type = invade id = RAJ value = -1000 }
+}"""
+            txt = txt[: m.start()] + cleaned_blk + txt[end:]
+            stats["jap_blockers_cleaned"] += 1
+
+        # Relax JAP_do_not_naval_invade_these_state (-100 -> -10) so coastal landings remain viable
+        m2 = re.search(r"(?m)^JAP_do_not_naval_invade_these_state\s*=\s*\{", txt)
+        if m2:
+            o = txt.index("{", m2.start())
+            d = 0
+            end = len(txt)
+            for j in range(o, len(txt)):
+                if txt[j] == "{":
+                    d += 1
+                elif txt[j] == "}":
+                    d -= 1
+                    if d == 0:
+                        end = j + 1
+                        break
+            blk2 = txt[m2.start() : end].replace("value = -100", "value = -10")
+            txt = txt[: m2.start()] + blk2 + txt[end:]
+            stats["jap_blockers_cleaned"] += 1
+
+        write_txt_lf(jap_path, txt)
+
+    # Emit zz_bicekr_jap_eastasia_ai.txt (uses verified KR tags & states)
+    ally_tags = ["FNG", "MAN", "SIA", "KOR", "ANQ", "SHD", "LEP", "GXC", "YUN", "SZC", "SHX", "QIE", "CHI", "MON", "INC", "PHI", "INS"]
+    china_enemies = ["CHI", "QIE", "LEP", "ANQ", "GXC", "YUN", "SHD", "SHX", "SZC", "HNN", "FNG", "LEC"]
+
+    lines = [
+        "# BICE-KR Standalone: Japan Ally-Territory Combat & China Naval Invasion AI",
+    ]
+    # 1. Per-ally force_defend_ally_borders + counter-override for _ai_DEFAULT_strategies dont_defend_ally_borders
+    for atag in ally_tags:
+        lines.append(
+            f"bicekr_jap_defend_ally_{atag.lower()} = {{\n"
+            f"\tallowed = {{ original_tag = JAP }}\n"
+            f"\tenable = {{\n"
+            f"\t\tis_ai = yes\n"
+            f"\t\thas_capitulated = no\n"
+            f"\t\t{atag} = {{ exists = yes is_ally_with = JAP }}\n"
+            f"\t\tOR = {{ has_war = yes {atag} = {{ has_war = yes }} }}\n"
+            f"\t}}\n"
+            f"\tabort_when_not_enabled = yes\n"
+            f"\tai_strategy = {{ type = dont_defend_ally_borders id = \"{atag}\" value = -2000 }}\n"
+            f"\tai_strategy = {{ type = force_defend_ally_borders id = \"{atag}\" value = 500 }}\n"
+            f"\tai_strategy = {{ type = support id = \"{atag}\" value = 200 }}\n"
+            f"}}\n"
+        )
+
+    # 2. Global China amphibious focus + coastal landing hubs when at war with any Chinese tag
+    lines.append(
+        "bicekr_jap_china_amphibious_focus = {\n"
+        "\tallowed = { original_tag = JAP }\n"
+        "\tenable = {\n"
+        "\t\tis_ai = yes\n"
+        "\t\thas_capitulated = no\n"
+        "\t\tany_enemy_country = { OR = { is_chinese_tag = yes original_tag = LEC } }\n"
+        "\t}\n"
+        "\tabort_when_not_enabled = yes\n"
+        "\tai_strategy = { type = naval_invasion_focus value = 60 }\n"
+        "\tai_strategy = { type = area_priority id = asia value = 250 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 613 value = 40 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 743 value = 40 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 597 value = 35 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 596 value = 30 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 595 value = 30 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 592 value = 35 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 608 value = 35 }\n"
+        "}\n"
+    )
+
+    # 3. Per-Chinese-enemy invade + invasion_unit_request + front_unit_request
+    for ctag in china_enemies:
+        lines.append(
+            f"bicekr_jap_invade_{ctag.lower()} = {{\n"
+            f"\tallowed = {{ original_tag = JAP }}\n"
+            f"\tenable = {{\n"
+            f"\t\tis_ai = yes\n"
+            f"\t\thas_capitulated = no\n"
+            f"\t\thas_war_with = {ctag}\n"
+            f"\t\t{ctag} = {{ exists = yes has_capitulated = no }}\n"
+            f"\t}}\n"
+            f"\tabort_when_not_enabled = yes\n"
+            f"\tai_strategy = {{ type = invade id = \"{ctag}\" value = 300 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request tag = {ctag} value = 45 }}\n"
+            f"\tai_strategy = {{ type = front_unit_request tag = {ctag} value = 120 }}\n"
+            f"}}\n"
+        )
+
+    write_txt_lf(out / "common/ai_strategy/zz_bicekr_jap_eastasia_ai.txt", "\n".join(lines))
+    stats["jap_strategy_written"] = 1
+    return stats
+
+
+def patch_ai_offensive_discipline(out: Path) -> dict[str, int]:
+    """
+    Reins in suicidal AI `execution_type = rush` front_control orders (especially Entente
+    Southern France beachheads, Western/Eastern European stalemates) and adds a universal
+    two-tier equipment-preservation safety brake so AI stops grinding all equipment to 0%.
+    """
+    stats = {
+        "entente_south_france_fixed": 0,
+        "entente_strike_fixed": 0,
+        "rus_rush_fixed": 0,
+        "west_front_fixed": 0,
+        "campaigns_fixed": 0,
+        "ger_spearhead_fixed": 0,
+        "equipment_brake_written": 0,
+    }
+
+    # 1. Entente Southern France beachhead (KR_geographic_priorities_675.txt)
+    geo_path = out / "common/ai_strategy/KR_geographic_priorities_675.txt"
+    if geo_path.is_file():
+        txt = read_text_safe(geo_path)
+        old_small = "ratio = 0.0 priority = 345 ordertype = front execution_type = rush execute_order = yes"
+        new_small = "ratio = 0.70 priority = 345 ordertype = front execution_type = careful execute_order = yes"
+        if old_small in txt:
+            txt = txt.replace(old_small, new_small, 1)
+            stats["entente_south_france_fixed"] += 1
+        old_est = "ratio = 0.0 priority = 350 ordertype = front execution_type = rush execute_order = yes"
+        new_est = "ratio = 0.55 priority = 350 ordertype = front execution_type = balanced execute_order = yes"
+        if old_est in txt:
+            txt = txt.replace(old_est, new_est, 1)
+            stats["entente_south_france_fixed"] += 1
+        if stats["entente_south_france_fixed"]:
+            write_txt_lf(geo_path, txt)
+
+    # 2. Entente general European strike (KR_entente_strike_765.txt)
+    estrike_path = out / "common/ai_strategy/KR_entente_strike_765.txt"
+    if estrike_path.is_file():
+        txt = read_text_safe(estrike_path)
+        if "execution_type = rush" in txt:
+            txt = txt.replace("execution_type = rush", "execution_type = balanced", 1)
+            write_txt_lf(estrike_path, txt)
+            stats["entente_strike_fixed"] = 1
+
+    # 3. Russia blind rush orders & over-aggressive consider_weak on GER (KR_RUS_aggressive_440.txt)
+    rus_agg_path = out / "common/ai_strategy/KR_RUS_aggressive_440.txt"
+    if rus_agg_path.is_file():
+        txt = read_text_safe(rus_agg_path)
+        for old_s, new_s in [
+            (
+                "ratio = 0.0 priority = 250 ordertype = front execution_type = rush execute_order = yes",
+                "ratio = 0.45 priority = 250 ordertype = front execution_type = rush_weak execute_order = yes",
+            ),
+            (
+                "ratio = 0.0 priority = 270 ordertype = front execution_type = rush execute_order = yes",
+                "ratio = 0.45 priority = 270 ordertype = front execution_type = rush_weak execute_order = yes",
+            ),
+            (
+                "ai_strategy = { type = consider_weak id = GER value = 100 }",
+                "ai_strategy = { type = consider_weak id = GER value = 25 }",
+            ),
+        ]:
+            if old_s in txt:
+                txt = txt.replace(old_s, new_s, 1)
+                stats["rus_rush_fixed"] += 1
+        if stats["rus_rush_fixed"]:
+            write_txt_lf(rus_agg_path, txt)
+
+    # 4. Anglo-French opening Western offensive (KR_ai_fronts_406.txt)
+    fronts_path = out / "common/ai_strategy/KR_ai_fronts_406.txt"
+    if fronts_path.is_file():
+        txt = read_text_safe(fronts_path)
+        old_wf = "ratio = 0.0 priority = 100 ordertype = front execution_type = rush execute_order = yes"
+        new_wf = "ratio = 0.50 priority = 100 ordertype = front execution_type = balanced execute_order = yes"
+        if old_wf in txt:
+            txt = txt.replace(old_wf, new_wf, 1)
+            write_txt_lf(fronts_path, txt)
+            stats["west_front_fixed"] = 1
+
+    # 5. Wartime campaign scripts (KR_wartime_campaigns_608.txt): rush -> rush_weak
+    camp_path = out / "common/ai_strategy/KR_wartime_campaigns_608.txt"
+    if camp_path.is_file():
+        txt = read_text_safe(camp_path)
+        cnt = txt.count("execution_type = rush execute_order = yes")
+        if cnt:
+            txt = txt.replace(
+                "execution_type = rush execute_order = yes",
+                "execution_type = rush_weak execute_order = yes",
+            )
+            write_txt_lf(camp_path, txt)
+            stats["campaigns_fixed"] = cnt
+
+    # 6. German Western Spearhead (KR_german_fronts_682.txt): prevent blind grinding when France holds
+    ger_f_path = out / "common/ai_strategy/KR_german_fronts_682.txt"
+    if ger_f_path.is_file():
+        txt = read_text_safe(ger_f_path)
+        old_sp = (
+            "  ratio = 0.0\n"
+            "  priority = 355\n"
+            "  ordertype = front\n"
+            "  execution_type = rush\n"
+            "  execute_order = yes\n"
+            "  manual_attack = yes"
+        )
+        new_sp = (
+            "  ratio = 0.35\n"
+            "  priority = 355\n"
+            "  ordertype = front\n"
+            "  execution_type = rush_weak\n"
+            "  execute_order = yes"
+        )
+        if old_sp in txt:
+            txt = txt.replace(old_sp, new_sp, 1)
+            write_txt_lf(ger_f_path, txt)
+            stats["ger_spearhead_fixed"] = 1
+
+    # 7. Universal Two-Tier AI Equipment-Preservation Safety Brake
+    brake_txt = """# BICE-KR Standalone: Universal AI Equipment-Preservation Brake
+# Overrides aggressive front_control strategies (300..360) whenever an AI nation
+# is draining its army equipment without stockpile reserves, preventing suicide attacks.
+
+# Tier 1 (Priority 365): Moderate equipment strain (< 88% rifles in field + < 1500 stockpile)
+# -> Switch from rush/balanced to careful local exploitation only (ratio = 0.75).
+bicekr_ai_moderate_equipment_caution = {
+\tenable = {
+\t\tis_ai = yes
+\t\thas_war = yes
+\t\thas_capitulated = no
+\t\thas_equipment = { infantry_equipment < 1500 }
+\t\tcheck_variable = { num_target_equipment_in_armies@infantry_equipment > 500 }
+\t\tset_temp_variable = { bicekr_inf_fill = num_equipment_in_armies@infantry_equipment }
+\t\tdivide_temp_variable = { bicekr_inf_fill = num_target_equipment_in_armies@infantry_equipment }
+\t\tcheck_variable = { bicekr_inf_fill < 0.88 }
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = {
+\t\ttype = front_control
+\t\tcountry_trigger = { has_war_with = FROM }
+\t\tratio = 0.75
+\t\tpriority = 365
+\t\tordertype = front
+\t\texecution_type = careful
+\t\texecute_order = yes
+\t}
+}
+
+# Tier 2 (Priority 420): Severe equipment shortage (< 500 stockpile AND either < 80% rifles
+# in field, or < 88% rifles + < 65% artillery) -> Halt offensive battleplans & dig in to refit!
+bicekr_ai_low_equipment_hold = {
+\tenable = {
+\t\tis_ai = yes
+\t\thas_war = yes
+\t\thas_capitulated = no
+\t\thas_equipment = { infantry_equipment < 500 }
+\t\tcheck_variable = { num_target_equipment_in_armies@infantry_equipment > 500 }
+\t\tset_temp_variable = { bicekr_inf_fill = num_equipment_in_armies@infantry_equipment }
+\t\tdivide_temp_variable = { bicekr_inf_fill = num_target_equipment_in_armies@infantry_equipment }
+\t\tOR = {
+\t\t\tcheck_variable = { bicekr_inf_fill < 0.80 }
+\t\t\tAND = {
+\t\t\t\tcheck_variable = { bicekr_inf_fill < 0.88 }
+\t\t\t\tcheck_variable = { num_target_equipment_in_armies@artillery_equipment > 100 }
+\t\t\t\tset_temp_variable = { bicekr_art_fill = num_equipment_in_armies@artillery_equipment }
+\t\t\t\tdivide_temp_variable = { bicekr_art_fill = num_target_equipment_in_armies@artillery_equipment }
+\t\t\t\tcheck_variable = { bicekr_art_fill < 0.65 }
+\t\t\t}
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = {
+\t\ttype = front_control
+\t\tcountry_trigger = { has_war_with = FROM }
+\t\tratio = 0.0
+\t\tpriority = 420
+\t\tordertype = front
+\t\texecution_type = careful
+\t\texecute_order = no
+\t\tmanual_attack = no
+\t}
+}
+"""
+    write_txt_lf(out / "common/ai_strategy/zz_bicekr_ai_equipment_brake.txt", brake_txt)
+    stats["equipment_brake_written"] = 1
+    return stats
+
+
+
+

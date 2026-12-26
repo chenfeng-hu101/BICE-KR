@@ -130,7 +130,7 @@ INFANTRY_DOCTRINES = {
 #          core_mil_min, core_tasm_min, tasm_target_count, main_min_fac_t1, main_min_fac_t2)
 ARMOR_DOCTRINES = {
     "GER": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_tank_destroyer", "trm_medium_tank_destroyer_chassis", 140, 220, 14, 6, 0, 165, 39, 2, 6, 4, 8),
-    "RUS": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_heavy_assault_gun", "trm_heavy_tank_assault_gun_chassis", 180, 280, 16, 7, 4, 175, 39, 2, 6, 4, 8),
+    "RUS": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_heavy_assault_gun", "trm_heavy_tank_assault_gun_chassis", 290, 360, 22, 8, 6, 220, 39, 2, 12, 8, 16),
     "FRA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_sp_artillery", "trm_medium_tank_artillery_chassis", 110, 175, 13, 6, 0, 160, 39, 2, 6, 4, 8),
     "ENG": ("trm_cavalry_armor", "trm_cavalry_tank_chassis", "trm_infantry_armor", "trm_infantry_tank_chassis", 90, 145, 10, 5, 6, 150, 39, 2, 6, 4, 8),
     "USA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_cavalry_tank_destroyer", "trm_cavalry_tank_destroyer_chassis", 140, 240, 14, 4, 4, 165, 39, 1, 6, 4, 8),
