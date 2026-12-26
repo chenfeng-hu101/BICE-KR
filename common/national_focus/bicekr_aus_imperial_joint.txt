@@ -158,7 +158,7 @@ else = { army_experience = 10 }
 mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
  }
  } 
-		add_tech_bonus = { name = AUS_IMP_J06 bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_IMP_J06 bonus = 1.0 uses = 2 category = armor_tech }
 		add_tech_bonus = { name = AUS_IMP_J06_at bonus = 0.75 uses = 1 category = cat_anti_tank }
 	}
 }
@@ -189,7 +189,7 @@ else = { army_experience = 10 }
 mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
  }
  } 
-		add_tech_bonus = { name = AUS_IMP_J07 bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_IMP_J07 bonus = 1.0 uses = 2 category = armor_tech }
 		add_tech_bonus = { name = AUS_IMP_J07_at bonus = 0.75 uses = 1 category = cat_anti_tank }
 	}
 }

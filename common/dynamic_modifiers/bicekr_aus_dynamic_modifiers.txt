@@ -34,14 +34,6 @@ training_time_factor = kr377_service_training_time_factor?0
 winter_attrition_factor = kr377_service_winter_attrition_factor?0
 }
 
-kr045_crownland_capacity = {
- country_resource_cost_air_production = kr045_delta@air_production
- country_resource_cost_tank_production = kr045_delta@tank_production
- country_resource_cost_artillery_production = kr045_delta@artillery_production
- country_resource_cost_engine_production = kr045_delta@engine_production
- country_resource_cost_shipyard_capital = kr045_delta@shipyard_capital
-}
-
 kr567_hungarian_war_fatigue = {
 	icon = GFX_idea_bicekr_idea_aus_separatism
 	enable = { tag = HUN has_country_flag = kr377_hungarian_rebellion has_war_with = AUS }

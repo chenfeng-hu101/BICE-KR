@@ -613,7 +613,7 @@ else = { army_experience = 10 }
 else = { army_experience = 10 }
 army_experience = 20
  
-		add_tech_bonus = { name = AUS_L20 bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_L20 bonus = 1.0 uses = 2 category = armor_tech }
 		add_tech_bonus = { name = AUS_L20_at bonus = 0.75 uses = 1 category = cat_anti_tank }
 	}
 }
@@ -655,7 +655,7 @@ else = { army_experience = 10 }
 army_experience = 25
 add_tech_bonus = { name = AUS_L21 bonus = 0.5 uses = 1 category = land_doctrine }
  
-		add_tech_bonus = { name = AUS_L21 bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_L21 bonus = 1.0 uses = 2 category = armor_tech }
 		add_tech_bonus = { name = AUS_L21_at bonus = 0.75 uses = 1 category = cat_anti_tank }
 	}
 }
@@ -693,7 +693,7 @@ custom_effect_tooltip = kr378_research_armour_tt add_research_slot = 1 set_temp_
 else = { army_experience = 10 }
 add_to_variable = { kr377_service_army_reinforce_rate = 0.02 }
 if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_reforms } } } add_dynamic_modifier = { modifier = kr377_service_reforms } } 
-		add_tech_bonus = { name = AUS_L24 bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_L24 bonus = 1.0 uses = 2 category = armor_tech }
 		add_tech_bonus = { name = AUS_L24_at bonus = 0.75 uses = 1 category = cat_anti_tank }
 	}
 }
@@ -2381,7 +2381,7 @@ focus = {
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_skoda_t21_t25_program"
 		add_ideas = bicekr_aus_skoda_armor_program
-		add_tech_bonus = { name = AUS_EXP_skoda_t21_t25_program bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_EXP_skoda_t21_t25_program bonus = 1.0 uses = 2 category = armor_tech }
 		mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
 		random_owned_controlled_state = {
 			limit = { is_core_of = AUS }

@@ -908,10 +908,15 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                 errors.append(f"BAD_HAS_DESIGN_BASED_ON: {rel} -> `{target}` is NOT a designer chassis/hull archetype")
             elif target not in all_eqs:
                 errors.append(f"UNKNOWN_HAS_DESIGN_BASED_ON: {rel} -> `{target}`")
-        for m in re.finditer(r"\b((?:kr|kbi|bicekr)_[a-zA-Z0-9_]+)\s*=\s*(?:yes|no)\b", txt):
+        for m in re.finditer(r"\b((?:kr|kbi|bicekr)\d*_[a-zA-Z0-9_]+)\s*=\s*(?:yes|no)\b", txt):
             name = m.group(1)
-            if name not in kr_triggers and name not in kr_effects:
+            if name not in kr_triggers and name not in kr_effects and name not in all_techs:
                 errors.append(f"UNDEFINED_CUSTOM_TRIGGER_OR_EFFECT: {rel} -> {name}")
+        if rel.startswith(("common/national_focus/", "events/")):
+            for cm in re.finditer(r"\b(?:add_tech_bonus|add_doctrine_cost_reduction)\s*=\s*\{([^}]*)\}", txt):
+                for cat in re.findall(r"\bcategory\s*=\s*([a-z0-9_]+)", cm.group(1)):
+                    if cat not in b_tech_cats:
+                        errors.append(f"BAD_FOCUS_OR_EVENT_TECH_CATEGORY: {rel} -> {cat}")
 
     dead_flags = sorted(read_flags - set_flags - UPSTREAM_KR_FLAGS)
     dead_vars = sorted(read_custom_vars - set_custom_vars)

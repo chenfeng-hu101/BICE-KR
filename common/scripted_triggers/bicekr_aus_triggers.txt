@@ -41,18 +41,6 @@ kr689_unsettled_hungarian_crownlands = {
  }
 }
 
-kr045_uses_crownland_autonomy = {
- OR = { tag = HUN tag = CZE tag = CRO tag = GAL tag = SLO tag = TRS }
- overlord = { tag = AUS has_cosmetic_tag = AUS_empire }
-}
-kr045_is_active_crownland = {
- exists = yes
- num_owned_states > 0
- kr045_uses_crownland_autonomy = yes
- has_autonomy_state = crownland
- AUS = { exists = yes num_owned_states > 0 }
-}
-
 # === Ported from common/scripted_triggers/KR_AUS_federation_377.txt ===
 kr377_can_form_federation = {
 HUN = { OR = { exists = no is_subject_of = AUS } }

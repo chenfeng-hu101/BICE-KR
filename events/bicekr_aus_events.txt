@@ -853,7 +853,7 @@ country_event = {
 		name = bicekr_aus_flavor.1.a
 		ai_chance = { factor = 65 }
 		army_experience = 20
-		add_tech_bonus = { name = bicekr_aus_flavor_1a bonus = 0.5 uses = 1 category = armor }
+		add_tech_bonus = { name = bicekr_aus_flavor_1a bonus = 0.5 uses = 1 category = armor_tech }
 	}
 	option = {
 		name = bicekr_aus_flavor.1.b

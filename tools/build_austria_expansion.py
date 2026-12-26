@@ -304,7 +304,7 @@ def strip_kr355_chains(focus_block: str, focus_id: str) -> str:
     bonus_lines = []
     if had_armor:
         bonus_lines.append(
-            f'\t\tadd_tech_bonus = {{ name = {focus_id} bonus = 1.0 uses = 2 category = armor }}\n'
+            f'\t\tadd_tech_bonus = {{ name = {focus_id} bonus = 1.0 uses = 2 category = armor_tech }}\n'
             f'\t\tadd_tech_bonus = {{ name = {focus_id}_at bonus = 0.75 uses = 1 category = cat_anti_tank }}\n'
         )
     if had_air:
@@ -686,7 +686,7 @@ focus = {
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_skoda_t21_t25_program"
 		add_ideas = bicekr_aus_skoda_armor_program
-		add_tech_bonus = { name = AUS_EXP_skoda_t21_t25_program bonus = 1.0 uses = 2 category = armor }
+		add_tech_bonus = { name = AUS_EXP_skoda_t21_t25_program bonus = 1.0 uses = 2 category = armor_tech }
 		mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
 		random_owned_controlled_state = {
 			limit = { is_core_of = AUS }
@@ -1305,7 +1305,7 @@ country_event = {
 		name = bicekr_aus_flavor.1.a
 		ai_chance = { factor = 65 }
 		army_experience = 20
-		add_tech_bonus = { name = bicekr_aus_flavor_1a bonus = 0.5 uses = 1 category = armor }
+		add_tech_bonus = { name = bicekr_aus_flavor_1a bonus = 0.5 uses = 1 category = armor_tech }
 	}
 	option = {
 		name = bicekr_aus_flavor.1.b
@@ -1668,7 +1668,6 @@ def port_dynamic_modifiers() -> str:
         "common/dynamic_modifiers/KR_AUS_diplomacy_377.txt",
         "common/dynamic_modifiers/KR_AUS_federation_377.txt",
         "common/dynamic_modifiers/KR_AUS_service_377.txt",
-        "common/dynamic_modifiers/KR_crownland_industry_045.txt",
     ]
     icon_subs = {
         "kr377_foreign_industry": "GFX_idea_bicekr_idea_aus_foreign_office",
@@ -1676,7 +1675,6 @@ def port_dynamic_modifiers() -> str:
         "kr377_CZE_industrial_center": "GFX_idea_bicekr_idea_aus_bohemia_industry",
         "kr377_illyrian_identity_state": "GFX_idea_bicekr_idea_aus_federal_unity",
         "kr377_service_reforms": "GFX_idea_bicekr_idea_aus_service_reform",
-        "kr045_crownland_industry": "GFX_idea_bicekr_idea_aus_industrial_std",
     }
     for rel in dm_files:
         txt = read_text_safe(KR_BLACKICE_CM / rel)
@@ -1715,12 +1713,17 @@ def port_helper_effects() -> str:
             kr689_blks.append(kr689_eff_txt[m.start() : find_balanced_end(kr689_eff_txt, kr689_eff_txt.index("{", m.start()))])
 
     kr387_txt = read_text_safe(KR_BLACKICE_CM / "common/scripted_effects/KR_crownland_war_387.txt")
-    kr045_txt = read_text_safe(KR_BLACKICE_CM / "common/scripted_effects/KR_crownland_industry_045.txt")
 
     wrappers = r"""
-# --- BICE-KR Self-Contained Compatibility Wrappers for KR 1.5+ & BICE 12.10.1 ---
+# --- BICE-KR Self-Contained Compatibility Wrappers for KR 1.5+/1.7+ & BICE 12.10.1/12.11.0 ---
 kr038_country_bootstrap = {
-	# Clean no-op on standalone KR 1.5+ + BICE 12.10.1 (handled natively by KR/BICE)
+	# Clean no-op on standalone KR + BICE (handled natively by KR/BICE)
+}
+
+kr045_refresh_crownland_industry = {
+	# Delegate assembly capacity accounting cleanly to BICE's native `_resources_scripted_effects`
+	# without touching native `assembly_production@*` variables.
+	force_update_dynamic_modifier = yes
 }
 
 kr377_native_GER_add_to_mitteleuropa = {
@@ -1771,7 +1774,7 @@ kr395_grant_army_research_slot = {
 	}
 }
 """
-    return "\n\n".join([wrappers.strip(), kr387_txt.strip(), kr399_blk.strip(), kr045_txt.strip()] + [b.strip() for b in kr689_blks])
+    return "\n\n".join([wrappers.strip(), kr387_txt.strip(), kr399_blk.strip()] + [b.strip() for b in kr689_blks])
 
 
 def port_helper_triggers() -> str:
@@ -1782,10 +1785,7 @@ def port_helper_triggers() -> str:
         m = re.search(rf"(?m)^{fn}\s*=\s*\{{", kr689_trig_txt)
         if m:
             aus_689_blks.append(kr689_trig_txt[m.start() : find_balanced_end(kr689_trig_txt, kr689_trig_txt.index("{", m.start()))])
-    kr045_trig_txt = read_text_safe(KR_BLACKICE_CM / "common/scripted_triggers/KR_crownland_industry_045.txt")
-    # Replace O(N) `any_owned_state = { always = yes }` with O(1) `num_owned_states > 0`
-    kr045_trig_txt = kr045_trig_txt.replace("any_owned_state = { always = yes }", "num_owned_states > 0")
-    return "\n\n".join(aus_689_blks) + "\n\n" + kr045_trig_txt.strip()
+    return "\n\n".join(aus_689_blks)
 
 
 def merge_loc(lang: str, extra: dict[str, str]) -> str:
