@@ -460,7 +460,7 @@ NATIONS = [
         "tag": "ITA",
         "name_zh": "意大利诸邦",
         "name_en": "Italian States",
-        "tags": ["ITA", "SRI", "SIC", "VNC", "PAP", "SRD"],
+        "tags": ["ITA", "SRI", "SIC", "VNC", "PAP", "SRD", "LOM"],
         "folder": "trm_armour_ita_folder",
         "x_base": 27,
         "nav_x": 84,
@@ -541,8 +541,8 @@ NATIONS = [
         "tag": "CAN",
         "name_zh": "加拿大自治领 / 帝国流亡政府",
         "name_en": "Dominion of Canada / British Exiles",
-        # Modern KR uses IMP (Exile Empire / Dominion of Canada) + CAN (independent Canada)
-        "tags": ["IMP", "CAN"],
+        # Modern KR 1.5+ uses IMP exclusively (`CAN` does not exist in KR 1.5+ country_tags!)
+        "tags": ["IMP"],
         "folder": "trm_armour_eng_folder",
         "x_base": 58,
         "nav_x": 92,
@@ -560,7 +560,7 @@ NATIONS = [
         ],
         "chassis": [
             ("can_dom_ram2", "trm_medium_tank_chassis", "公羊 II 型铸造巡洋坦", "Ram Mk.II Cast Cruiser", 1941, "trm_armour_080", "trm_weapon_c_eng_57_6pdr_mk3", "trm_radio_2", "trm_engine_G1_0400", "trm_transmission_differential_front", "trm_suspension_vss_vertical"),
-            ("can_dom_sexton", "trm_medium_tank_artillery_chassis", "司事 25磅自行火炮", "Sexton 25-pdr SPG", 1942, "trm_armour_050", "trm_weapon_c_eng_95_how", "trm_radio_2", "trm_engine_G1_0400", "trm_transmission_differential_front", "trm_suspension_vss_vertical"),
+            ("can_dom_sexton", "trm_medium_tank_artillery_chassis", "司事 25磅自行火炮", "Sexton 25-pdr SPG", 1942, "trm_armour_050", "trm_weapon_art_eng_88_25pdr", "trm_radio_2", "trm_engine_G1_0400", "trm_transmission_differential_front", "trm_suspension_vss_vertical"),
             ("can_dom_grizzly_ff", "trm_medium_tank_chassis", "灰熊萤火虫 17磅改装型", "Grizzly Firefly 17-pdr", 1943, "trm_armour_080", "trm_weapon_c_eng_76_17pdr", "trm_radio_3", "trm_engine_G1_0400", "trm_transmission_differential_front", "trm_suspension_vss_vertical"),
             ("can_dom_skink", "trm_medium_tank_aa_chassis", "臭鼬 四联装自行高炮", "Skink Quad-20mm SPAA", 1944, "trm_armour_060", "trm_weapon_aa_ac_eng_20_polsten_x2", "trm_radio_2", "trm_engine_G1_0400", "trm_transmission_differential_front", "trm_suspension_vss_vertical"),
         ],
@@ -660,14 +660,14 @@ NATIONS = [
     },
 ]
 
-# Ammo tech ownership using modern KR 1.5+ tags
+# Ammo tech ownership using modern KR 1.5+ tags (verified 100% against live KR 1.5+ country_tags)
 AMMO_NAT_MAP = {
-    "eng": ("ENG", "trm_armour_eng_folder", 48, "OR = { original_tag = ENG original_tag = GBP original_tag = IMP original_tag = CAN }"),
+    "eng": ("ENG", "trm_armour_eng_folder", 48, "OR = { original_tag = ENG original_tag = GBP original_tag = IMP }"),
     "fra": ("FRA", "trm_armour_fra_folder", 39, "OR = { original_tag = FRA original_tag = NFA }"),
     "ger": ("GER", "trm_armour_ger_folder", 55, "original_tag = GER"),
     "cze": ("AUS", "trm_armour_minor_cze_folder", 21, "OR = { original_tag = AUS original_tag = CZE }"),
     "sov": ("RUS", "trm_armour_sov_folder", 47, "original_tag = RUS"),
-    "ita": ("ITA", "trm_armour_ita_folder", 35, "OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }"),
+    "ita": ("ITA", "trm_armour_ita_folder", 35, "OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }"),
     "usa": ("USA", "trm_armour_usa_folder", 55, "OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }"),
     "jap": ("JAP", "trm_armour_jap_folder", 35, "original_tag = JAP"),
     "gen": ("GEN", "tank_techs_folder", 32, "always = yes"),
@@ -1568,7 +1568,10 @@ bicekr_fra_has_zero_cr_armor = {{
 	has_tech = tech_bicekr_sub_fra_no_cr_ap_alloy
 }}
 
-# Stateless equipment & tech readiness triggers for AI templates / strategies
+# Stateless O(1) readiness triggers for AI templates / strategies.
+# IMPORTANT: In HOI4, `has_design_based_on` ONLY works on Equipment Designer archetypes
+# (`trm_*_chassis`, `nrm_ship_hull_*`, plane airframes) — NEVER on non-designer equipment
+# like `infantry_equipment` or `support_equipment`! Non-designer readiness uses O(1) `has_tech`.
 bicekr_ready_basic_infantry = {{
 	OR = {{
 		has_tech = infantry_weapons
@@ -1576,23 +1579,19 @@ bicekr_ready_basic_infantry = {{
 		has_tech = infantry_weapons2
 		has_tech = improved_infantry_weapons
 	}}
-	has_design_based_on = infantry_equipment
-	has_design_based_on = infantry_uniforms
-	has_design_based_on = artillery_equipment
+	has_tech = gw_artillery
 }}
 
 bicekr_ready_tier2_support = {{
+	has_tech = tech_support
 	has_tech = tech_engineers
 	has_tech = tech_logistics_company
 	has_tech = tech_recon
-	has_design_based_on = support_equipment
-	has_design_based_on = recon_equipment
 }}
 
 bicekr_ready_tier3_signals = {{
 	has_tech = tech_signal_company
 	has_tech = tech_combat_engineers
-	has_design_based_on = radio_equipment
 }}
 
 bicekr_ready_mot_support = {{
@@ -1600,8 +1599,6 @@ bicekr_ready_mot_support = {{
 	has_tech = tech_engineers
 	has_tech = tech_logistics_company
 	has_tech = tech_maintenance_company
-	has_design_based_on = motorized_equipment
-	has_design_based_on = support_equipment
 }}
 
 bicekr_ready_cavalry_armor = {{
@@ -1621,34 +1618,129 @@ bicekr_ready_heavy_armor = {{
 """)
     write_txt("common/scripted_triggers/bicekr_triggers.txt", "\n".join(trig_lines))
 
-    # Lean on_startup: O(1) direct tag scope (no global every_country scan);
-    # all 1937-1945 HTD/HSD variants are created cleanly via `on_research_complete`!
-    write_txt("common/on_actions/bicekr_on_actions.txt", """on_actions = {
-	on_startup = {
-		effect = {
-			# Direct O(1) tag scope (zero global country scan, no player double-init, no 1945 leaks).
-			# All 1937-1945 HTD & HSD presets are created cleanly on technology `on_research_complete`,
-			# automatically supporting human players, AI, and dynamically spawned 2ACW tags (WCA/APG/ACC/NEE).
-			GER = {
-				if = {
-					limit = { has_tech = tech_bicekr_chs_ger_imp_lk3 }
+    # Event-driven on_actions (0 daily/weekly tick overhead!):
+    # 1. Syncs BICE 12.10.1 national armor tech-folder visibility flags (`*_armor`) onto modern KR 1.5+ tags
+    #    at startup AND on war / release / civil war end so dynamically spawned tags (2ACW WCA/APG/ACC/NEE,
+    #    restored GBP, released VNC/LOM/CZE) immediately see their TRM armor tech tab!
+    # 2. Seeds 1936 GER LK-III HTD if tech already held; all 1937-1945 HTD/HSD fire on `on_research_complete`.
+    startup_sync_tags = [
+        "GER", "RUS", "ENG", "IMP", "FRA", "NFA", "AUS",
+        "ITA", "SRI", "SIC", "PAP", "SRD", "USA", "JAP",
+        "HUN", "POL", "SWE",
+    ]
+    startup_sync_blocks = "\n".join(
+        f"\t\t\t{t} = {{ if = {{ limit = {{ exists = yes }} bicekr_sync_armor_folder_flags = yes }} }}"
+        for t in startup_sync_tags
+    )
+    write_txt("common/on_actions/bicekr_on_actions.txt", f"""on_actions = {{
+	on_startup = {{
+		effect = {{
+			# Direct O(1) tag scopes (0 global every_country scan, 0 player double-init, 0 1945 leaks).
+			# Ensures BICE 12.10.1 `trm_armour_*_folder` visibility flags (`*_armor`) are present on all KR 1.5+ tags.
+{startup_sync_blocks}
+			GER = {{
+				if = {{
+					limit = {{ has_tech = tech_bicekr_chs_ger_imp_lk3 }}
 					bicekr_create_htd_ger_imp_lk3 = yes
-				}
-			}
-		}
-	}
-}
+				}}
+			}}
+		}}
+	}}
+	# Dynamically spawned KR tags (2ACW WCA/APG/ACC/NEE, restored GBP, released VNC/LOM/CZE) sync on event with 0 daily cost.
+	on_war = {{
+		effect = {{
+			ROOT = {{ bicekr_sync_armor_folder_flags = yes }}
+			FROM = {{ bicekr_sync_armor_folder_flags = yes }}
+		}}
+	}}
+	on_release_as_free = {{
+		effect = {{
+			ROOT = {{ bicekr_sync_armor_folder_flags = yes }}
+		}}
+	}}
+	on_release_as_puppet = {{
+		effect = {{
+			ROOT = {{ bicekr_sync_armor_folder_flags = yes }}
+		}}
+	}}
+	on_civil_war_end = {{
+		effect = {{
+			ROOT = {{ bicekr_sync_armor_folder_flags = yes }}
+		}}
+	}}
+}}
 """)
 
     router_lines = [
-        "# BICE-KR Optional Scenario / Debug Preset Router (tech-gated, stateless)\n",
+        "# BICE-KR Event-Driven Armor Tech Folder Sync & Optional Debug Preset Router",
         "# Normal gameplay creates each HTD & HSD automatically on `on_research_complete`.\n",
+        "# Grants BICE 12.10.1's native `*_armor` country flag required by `00_technology.txt` folder visibility",
+        "# onto modern Kaiserreich 1.5+ tags (RUS->SOV_armor, AUS->CZE_armor, NFA->FRA_armor, IMP/GBP->ENG_armor,",
+        "# WCA/APG/ACC/NEE->USA_armor, SRI/SIC/VNC/PAP/SRD/LOM->ITA_armor). Idempotent & O(1).",
+        "bicekr_sync_armor_folder_flags = {",
+        "\tif = { limit = { original_tag = GER NOT = { has_country_flag = GER_armor } } set_country_flag = GER_armor }",
+        "\tif = { limit = { original_tag = RUS NOT = { has_country_flag = SOV_armor } } set_country_flag = SOV_armor }",
+        "\tif = { limit = { OR = { original_tag = ENG original_tag = GBP original_tag = IMP } NOT = { has_country_flag = ENG_armor } } set_country_flag = ENG_armor }",
+        "\tif = { limit = { OR = { original_tag = FRA original_tag = NFA } NOT = { has_country_flag = FRA_armor } } set_country_flag = FRA_armor }",
+        "\tif = { limit = { OR = { original_tag = AUS original_tag = CZE } NOT = { has_country_flag = CZE_armor } } set_country_flag = CZE_armor }",
+        "\tif = { limit = { OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM } NOT = { has_country_flag = ITA_armor } } set_country_flag = ITA_armor }",
+        "\tif = { limit = { OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE } NOT = { has_country_flag = USA_armor } } set_country_flag = USA_armor }",
+        "\tif = { limit = { original_tag = JAP NOT = { has_country_flag = JAP_armor } } set_country_flag = JAP_armor }",
+        "\tif = { limit = { original_tag = HUN NOT = { has_country_flag = HUN_armor } } set_country_flag = HUN_armor }",
+        "\tif = { limit = { original_tag = POL NOT = { has_country_flag = POL_armor } } set_country_flag = POL_armor }",
+        "\tif = { limit = { original_tag = SWE NOT = { has_country_flag = SWE_armor } } set_country_flag = SWE_armor }",
+        "}\n",
         "bicekr_route_startup_designs = {",
     ]
     for n in NATIONS:
         router_lines.append(f"\tif = {{ limit = {{ {n['trigger']} = yes }} bicekr_init_htd_{n['tag'].lower()} = yes bicekr_init_hsd_{n['tag'].lower()} = yes }}")
     router_lines.append("}\n")
     write_txt("common/scripted_effects/bicekr_on_startup_router.txt", "\n".join(router_lines))
+
+    # ------------------------------------------------------------------
+    # A2. Verified Clausewitz CPU / Multi-Thread & Graphics Culling Defines
+    # ------------------------------------------------------------------
+    # Every single define below is verified verbatim against live BICE 12.10.1
+    # `00_defines.lua` & `00_graphics.lua` + Kaiserreich `KR_defines.lua`.
+    write_txt("common/defines/zz_bicekr_performance.lua", """-- BICE-KR Clausewitz CPU & Multi-Core Tick Pacing Defines (macOS & Windows)
+-- Verified verbatim against live BICE 12.10.1 `00_defines.lua` & Kaiserreich `KR_defines.lua`.
+-- Reduces per-tick synchronization-barrier stragglers and ~160-nation daily retry storms with 0 balance side effects.
+
+-- Stop daily retry storms when an AI lacks XP/prerequisites for template or designer updates (BICE default: 0 / 1 day!)
+NDefines.NAI.DIVISION_DESIGN_MAX_FAILED_DAYS = 14
+NDefines.NAI.EQUIPMENT_DESIGN_MAX_FAILED_DAYS = 14
+
+-- Gently widen non-critical periodic AI graph scans (market, air sorting, naval goals, convoy cache, force concentration, raids)
+NDefines.NAI.EQUIPMENT_MARKET_UPDATE_FREQUENCY_DAYS = 45
+NDefines.NAI.DAYS_BETWEEN_AIR_PRIORITIES_UPDATE = 6
+NDefines.NAI.AI_NAVAL_GOALS_UPDATE_FREQUENCY_DAYS = 10
+NDefines.NAI.AI_CONVOY_COUNT_CACHE_REBUILD_INTERVAL_HOURS = 120
+NDefines.NAI.AIFC_UPDATE_FREQUENCY_DAYS = 12
+NDefines.NAI.AIFC_UNIT_NUDGE_FREQUENCY_DAYS = 21
+NDefines.NAI.RAIDS_CREATE_FREQUENCY_DAYS = 60
+
+-- Trim log retention to cut RAM footprint & save/autosave serialization stalls (BICE default: 12 months)
+NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 6
+NDefines.NResistance.GARRISON_LOG_MAX_MONTHS = 6
+
+-- Align multiplayer/speed-5 lag tolerance with Kaiserreich `KR_defines.lua`
+NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 30
+NDefines.NGame.LAG_DAYS_FOR_PAUSE = 60
+""")
+
+    write_txt("common/defines/zz_bicekr_graphics_performance.lua", """-- BICE-KR Clausewitz CPU Draw-Call & GPU Culling Defines (macOS Metal/OpenGL & Windows DX11)
+-- Verified verbatim against live BICE 12.10.1 `00_graphics.lua`.
+-- Cuts main-thread mesh streaming hitches, frontline/border spline CPU tests, and zoomed-out shadow/refraction passes.
+
+NDefines_Graphics.NGraphics.MAX_MESHES_LOADED_PER_FRAME = 5
+NDefines_Graphics.NGraphics.DRAW_SHADOWS_CUTOFF = 320
+NDefines_Graphics.NGraphics.DRAW_REFRACTIONS_CUTOFF = 200
+NDefines_Graphics.NGraphics.ROOT_FRONT_MAX_INTERSECTION_TESTS_FRONT = 20
+NDefines_Graphics.NGraphics.ROOT_FRONT_MAX_INTERSECTION_TESTS_ORDER = 18
+NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_REFRESH = 18
+NDefines_Graphics.NGraphics.RAID_ARROW_NAVAL_SUBDIVISIONS = 12
+NDefines_Graphics.NGraphics.RAID_ARROW_LAND_SUBDIVISIONS = 12
+""")
 
     # ------------------------------------------------------------------
     # B. Basic Ammunition Modules (APCBC / APCBC-T & APHE / APHE-I, 0 W)
@@ -1979,12 +2071,15 @@ bicekr_ready_heavy_armor = {{
 
             base_ic, base_rel, res_str = chassis_krmod_economics(parent_arch, tag, flavor, idx)
             slots_block = build_chassis_module_slots(parent_arch, tag, v_tur_cat, v_eng, v_arm)
+            # Match native BICE 12.10.1 TRM chassis priority curve (2000..11500; 1938=6812, 1943=8113, 1945=11500)
+            # so HOI4 AI and Auto-Upgrade treat researched national chassis as true upgrades, never obsolete!
+            chassis_prio = 7200 + max(0, yr - 1936) * 350 + idx * 45
 
             chassis_lines.append(f"""\t{eq_id} = {{
 		abbreviation = "{tag}"
 		year = {yr}
 		archetype = {parent_arch}
-		priority = 120
+		priority = {chassis_prio}
 		visual_level = {min(4, idx + 1)}
 		is_convertable = yes
 		sprite = {valid_sprite}
@@ -2137,12 +2232,15 @@ bicekr_ready_heavy_armor = {{
 
             ship_ic, ship_res = ship_krmod_economics(sclass, tag)
             ship_arch_root = resolve_ship_archetype_root(hull_arch)
+            # Match native BICE 12.10.1 NRM ship hull priority curve (970..2600), placing researched national
+            # hulls cleanly above base hulls so AI and Auto-Upgrade prioritize them properly.
+            ship_prio = 2650 + max(0, syr - 1936) * 25
             nav_hull_lines.append(f"""\t{eq_id} = {{
 		abbreviation = "{sclass}"
 		year = {syr}
 		archetype = {ship_arch_root}
 		parent = {hull_arch}
-		priority = 120
+		priority = {ship_prio}
 		build_cost_ic = {ship_ic}
 		resources = {{ {ship_res} }}
 		module_slots = inherit
@@ -2283,7 +2381,7 @@ bicekr_ready_heavy_armor = {{
 1. **`research_cost` 天数制**：`12.10.1` 将 `RESEARCH_BASE_DAYS = 100`，所有科技成本改为真实基础天数（`78–215` 天）。
 2. **零侵入 Overlay 设计**：本仓库不复制 `00_tank_modules.txt`、`00_ship_modules.txt` 等巨型上游文件；全部新增内容通过独立 `bicekr_*.txt` 挂载。
 3. **坦克主炮弹药槽补丁合约**：纳入 **{len(refs['guns'])} 门坦克主炮**（排除 {len(refs['excluded_guns'])} 门榴弹炮/突击炮/防空炮/反坦克步枪）。`tools/build_integrated_mod.py` 读取 [gun_ammo_slot_patches.json](../adaptation/gun_ammo_slot_patches.json) 自动为缺失弹药槽的 **{len(refs['ammo_slot_patches'])} 门坦克主炮** 幂等注入弹药槽（支持已有 `allowed_module_categories` 块的无损合并）。
-4. **现代 KR TAG 全统一**：全面采用现代 Kaiserreich TAG（`ENG`/`GBP`、`FRA`、`GER`、`AUS`、`RUS`、`ITA`/`SRI`/`SIC`/`VNC`/`PAP`/`SRD`、`USA`/`WCA`/`APG`/`ACC`/`NEE`、`IMP`/`CAN`、`JAP`、`NFA`），彻底废弃旧版 `CSA`/`TEX`/`PSA`。
+4. **现代 KR 1.5+ TAG 全统一（0 未知标签）**：全面采用经实盘 Kaiserreich `1.5+` `common/country_tags/` 校验的 TAG（`ENG`/`GBP`、`FRA`、`GER`、`AUS`、`RUS`、`ITA`/`SRI`/`SIC`/`VNC`/`PAP`/`SRD`/`LOM`、`USA`/`WCA`/`APG`/`ACC`/`NEE`、`IMP`、`JAP`、`NFA`），彻底废弃旧版 `CSA`/`TEX`/`PSA`/`CAN`；并通过事件驱动 `bicekr_sync_armor_folder_flags` 自动补齐 BICE `12.10.1` 装甲科技页可见性旗标（`*_armor`），确保所有 KR 1.5+ 国家及美国内战动态裂变派系均可见完整装甲科技树。
 5. **科技驱动预设发放（零开局剧透、零重复创建）**：84 套 HTD/HSD 预设绑定于对应底盘/海军科技的 `on_research_complete`，人类玩家、AI 及美国内战新裂变派系（`WCA`/`APG`/`ACC`/`NEE`）均在解锁科技时精准获取。
 6. **无状态自包含高性能 AI（macOS & Windows 双端防卡顿）**：彻底移除旧 `kr_blackice` 外部旗标/变量依赖，全部 178 项新增科技采用 BICE 原生优先级的懒加载 `ai_will_do`（取代 178 条每日 `can_research` 策略，每日科研策略降至 2 条）、全仓 0 处 `any_owned_state` 州遍历、全部策略 100% 带 `allowed` 拦截（0 全球 160 国泄露）、旧底盘被新同型底盘替代后自动 `abort`、O(1) 短路触发器前置排序。
 7. **显存与设计器 UI 优化**：`tools/generate_art.py` 通过 SHA-256 内容寻址去重消除 114 个重复 `.dds`（302 → 188 个，显存占用 8.43 → 5.19 MiB，-38.4%）；坦克底盘引擎/装甲槽位带宽精简优化，加快启动加载与设计器下拉流畅度。

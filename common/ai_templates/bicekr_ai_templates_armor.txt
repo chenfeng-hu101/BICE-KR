@@ -528,7 +528,7 @@ bicekr_rus_medium_armor_role = {
 			regiments = {
 				motorized = 5
 				trm_medium_armor = 4
-				trm_heavy_sp_artillery = 1
+				trm_heavy_assault_gun = 1
 				artillery_brigade_mot_med = 2
 			}
 		}
@@ -577,7 +577,7 @@ bicekr_rus_heavy_armor_role = {
 }
 
 bicekr_ita_medium_armor_role = {
-	available_for = { ITA SRI SIC VNC PAP SRD }
+	available_for = { ITA SRI SIC VNC PAP SRD LOM }
 	role = medium_armor
 	front_role_override = offence
 
@@ -643,7 +643,7 @@ bicekr_ita_medium_armor_role = {
 			regiments = {
 				motorized = 5
 				trm_medium_armor = 4
-				trm_medium_sp_artillery = 1
+				trm_medium_assault_gun = 1
 				artillery_brigade_mot_med = 2
 			}
 		}
@@ -651,7 +651,7 @@ bicekr_ita_medium_armor_role = {
 }
 
 bicekr_ita_heavy_armor_role = {
-	available_for = { ITA SRI SIC VNC PAP SRD }
+	available_for = { ITA SRI SIC VNC PAP SRD LOM }
 	role = heavy_armor
 	front_role_override = offence
 
@@ -758,7 +758,7 @@ bicekr_usa_medium_armor_role = {
 			regiments = {
 				motorized = 5
 				trm_medium_armor = 4
-				trm_medium_tank_destroyer = 1
+				trm_cavalry_tank_destroyer = 1
 				artillery_brigade_mot_med = 2
 			}
 		}
@@ -807,7 +807,7 @@ bicekr_usa_heavy_armor_role = {
 }
 
 bicekr_can_medium_armor_role = {
-	available_for = { IMP CAN }
+	available_for = { IMP }
 	role = medium_armor
 	front_role_override = offence
 
@@ -881,7 +881,7 @@ bicekr_can_medium_armor_role = {
 }
 
 bicekr_can_heavy_armor_role = {
-	available_for = { IMP CAN }
+	available_for = { IMP }
 	role = heavy_armor
 	front_role_override = offence
 

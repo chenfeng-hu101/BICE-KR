@@ -7,9 +7,9 @@
 | `GER` | 德意志帝国 | `trm_armour_ger_folder` | `x=47/51` | 6 | 6 |
 | `AUS` | 奥地利帝国 | `trm_armour_minor_cze_folder` | `x=13/17` | 6 | 4 |
 | `RUS` | 俄罗斯 | `trm_armour_sov_folder` | `x=35/39/43` | 6 | 6 |
-| `ITA, SRI, SIC, VNC, PAP, SRD` | 意大利诸邦 | `trm_armour_ita_folder` | `x=27/31` | 6 | 4 |
+| `ITA, SRI, SIC, VNC, PAP, SRD, LOM` | 意大利诸邦 | `trm_armour_ita_folder` | `x=27/31` | 6 | 4 |
 | `USA, WCA, APG, ACC, NEE` | 美利坚诸政权 | `trm_armour_usa_folder` | `x=47/51` | 6 | 4 |
-| `IMP, CAN` | 加拿大自治领 / 帝国流亡政府 | `trm_armour_eng_folder` | `x=58/62` | 6 | 4 |
+| `IMP` | 加拿大自治领 / 帝国流亡政府 | `trm_armour_eng_folder` | `x=58/62` | 6 | 4 |
 | `JAP` | 大日本帝国 | `trm_armour_jap_folder` | `x=27/31` | 6 | 4 |
 | `NFA` | 国民法国 | `trm_armour_fra_folder` | `x=49/53` | 6 | 4 |
 

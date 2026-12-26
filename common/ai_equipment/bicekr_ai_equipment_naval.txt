@@ -652,7 +652,7 @@ bicekr_ai_eq_rus_naval_capital_bb = {
 
 bicekr_ai_eq_ita_naval_screen = {
 	category = naval
-	available_for = { ITA SRI SIC VNC PAP SRD }
+	available_for = { ITA SRI SIC VNC PAP SRD LOM }
 	roles = { naval_screen }
 	priority = {
 		base = 0
@@ -683,7 +683,7 @@ bicekr_ai_eq_ita_naval_screen = {
 
 bicekr_ai_eq_ita_naval_capital_bb = {
 	category = naval
-	available_for = { ITA SRI SIC VNC PAP SRD }
+	available_for = { ITA SRI SIC VNC PAP SRD LOM }
 	roles = { naval_capital_bb }
 	priority = {
 		base = 0
@@ -717,7 +717,7 @@ bicekr_ai_eq_ita_naval_capital_bb = {
 
 bicekr_ai_eq_ita_naval_cruiser_light = {
 	category = naval
-	available_for = { ITA SRI SIC VNC PAP SRD }
+	available_for = { ITA SRI SIC VNC PAP SRD LOM }
 	roles = { naval_cruiser_light }
 	priority = {
 		base = 0
@@ -750,7 +750,7 @@ bicekr_ai_eq_ita_naval_cruiser_light = {
 
 bicekr_ai_eq_ita_naval_carrier = {
 	category = naval
-	available_for = { ITA SRI SIC VNC PAP SRD }
+	available_for = { ITA SRI SIC VNC PAP SRD LOM }
 	roles = { naval_carrier }
 	priority = {
 		base = 0
@@ -916,7 +916,7 @@ bicekr_ai_eq_usa_naval_cruiser_light = {
 
 bicekr_ai_eq_can_naval_escort = {
 	category = naval
-	available_for = { IMP CAN }
+	available_for = { IMP }
 	roles = { naval_escort }
 	priority = {
 		base = 0
@@ -947,7 +947,7 @@ bicekr_ai_eq_can_naval_escort = {
 
 bicekr_ai_eq_can_naval_cruiser_light = {
 	category = naval
-	available_for = { IMP CAN }
+	available_for = { IMP }
 	roles = { naval_cruiser_light }
 	priority = {
 		base = 0
@@ -980,7 +980,7 @@ bicekr_ai_eq_can_naval_cruiser_light = {
 
 bicekr_ai_eq_can_naval_screen = {
 	category = naval
-	available_for = { IMP CAN }
+	available_for = { IMP }
 	roles = { naval_screen }
 	priority = {
 		base = 0
@@ -1011,7 +1011,7 @@ bicekr_ai_eq_can_naval_screen = {
 
 bicekr_ai_eq_can_naval_carrier_light = {
 	category = naval
-	available_for = { IMP CAN }
+	available_for = { IMP }
 	roles = { naval_carrier_light }
 	priority = {
 		base = 0

@@ -26,8 +26,10 @@ Outputs:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 import re
 import struct
 import sys
@@ -40,6 +42,7 @@ from env_paths import (
     path_exists_exact_case,
     read_text_safe,
     resolve_bice_dir,
+    resolve_kr_dir,
     write_txt_lf,
 )
 
@@ -47,7 +50,7 @@ VALID_3D_ARMOR_SPRITES = {
     "light_armor", "medium_armor", "heavy_armor", "super_heavy_armor",
     "modern_armor", "amphibious_armor", "mechanized", "motorized", "infantry", "artillery",
 }
-DEPRECATED_KR_TAGS = {"CSA", "TEX", "PSA"}
+DEPRECATED_KR_TAGS = {"CSA", "TEX", "PSA", "CAN"}
 
 
 _RE_BRACE = re.compile(r"[{}]")
@@ -117,8 +120,20 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
         b_mod_cats: dict[str, str] = {}
         turret_catalog: dict[str, dict] = {}
         tank_modules_txt = ""
-        for p in (bice_dir / "common/units/equipment/modules").glob("*.txt"):
-            txt = strip_comments(read_text_safe(p))
+        workers = max(1, min(4, os.cpu_count() or 1))
+        mod_paths = sorted((bice_dir / "common/units/equipment/modules").glob("*.txt"))
+        eq_paths = sorted((bice_dir / "common/units/equipment").glob("*.txt"))
+        tech_paths = sorted((bice_dir / "common/technologies").glob("*.txt"))
+        unit_paths = sorted((bice_dir / "common/units").glob("*.txt"))
+        tpl_paths = sorted((bice_dir / "common/ai_templates").glob("*.txt"))
+        all_bice_paths = mod_paths + eq_paths + tech_paths + unit_paths + tpl_paths + [bice_dir / "common/technology_tags/00_technology.txt"]
+
+        # Parallelize ONLY pure OS file reads (releases GIL); keep Python parsing lock-free on main thread!
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            raw_map = dict(zip(all_bice_paths, ex.map(read_text_safe, all_bice_paths)))
+
+        for p in mod_paths:
+            txt = strip_comments(raw_map[p])
             if p.name == "00_tank_modules.txt":
                 tank_modules_txt = txt
             for mid, blk in extract_top_blocks(txt).items():
@@ -138,8 +153,8 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
         b_eq_blks: dict[str, str] = {}
         archetype_roots: set[str] = set()
         dup_archetypes: dict[str, str] = {}
-        for p in sorted((bice_dir / "common/units/equipment").glob("*.txt")):
-            txt = strip_comments(read_text_safe(p))
+        for p in eq_paths:
+            txt = strip_comments(raw_map[p])
             b_eqs.update(re.findall(r"^\t+([a-zA-Z0-9_]+)\s*=\s*\{", txt, flags=re.M))
             if p.name == "trm_tank_variants.txt":
                 for vn, vb in extract_top_blocks(txt).items():
@@ -192,13 +207,22 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
         all_ship_slot_cats = {c for sl in ship_hull_slots.values() for cs in sl.values() for c in cs}
 
         b_techs = set()
-        for p in (bice_dir / "common/technologies").glob("*.txt"):
-            b_techs.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", read_text_safe(p), flags=re.M))
+        for p in tech_paths:
+            b_techs.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", raw_map[p], flags=re.M))
         b_units = set()
-        for p in (bice_dir / "common/units").glob("*.txt"):
-            b_units.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*=\s*\{", read_text_safe(p), flags=re.M))
+        b_unit_needs: dict[str, set[str]] = {}
+        for p in unit_paths:
+            utxt = strip_comments(raw_map[p])
+            for uid, ublk in extract_top_blocks(utxt).items():
+                b_units.add(uid)
+                nb = _extract_subblock(ublk, "need")
+                if nb:
+                    b_unit_needs[uid] = set(re.findall(r"([a-zA-Z0-9_]+)\s*=\s*\d+", nb))
+        b_tpl_roles = set()
+        for p in tpl_paths:
+            b_tpl_roles.update(re.findall(r"\brole\s*=\s*([a-zA-Z0-9_]+)", strip_comments(raw_map[p])))
         b_tech_cats = set()
-        tt = read_text_safe(bice_dir / "common/technology_tags/00_technology.txt")
+        tt = raw_map[bice_dir / "common/technology_tags/00_technology.txt"]
         b_tech_cats.update(re.findall(r"^\t([a-zA-Z0-9_]+)\s*$", tt, flags=re.M))
         mode = "live_bice_12_10_1"
     else:
@@ -221,6 +245,12 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
         all_ship_slot_cats = set(snap.get("all_ship_slot_cats", []))
         b_techs = set(snap["technologies"])
         b_units = set(snap["units"])
+        b_unit_needs = {}
+        b_tpl_roles = {
+            "infantry", "light_infantry", "heavy_infantry", "cavalry",
+            "light_armor", "light_armor_alt", "medium_armor", "medium_armor_alt", "heavy_armor",
+            "motorized", "mechanized", "mountaineers", "marines", "paratroopers", "garrison",
+        }
         b_tech_cats = set(snap["tech_categories"])
         mode = "offline_snapshot"
 
@@ -228,6 +258,13 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
     if (root / "common/units").is_dir():
         for p in (root / "common/units").glob("*.txt"):
             b_units.update(re.findall(r"^\s+([a-zA-Z0-9_]+)\s*=\s*\{", read_text_safe(p), flags=re.M))
+
+    # Load live Kaiserreich 1.5+ country_tags when installed (catches nonexistent KR tags like CAN!)
+    kr_dir = resolve_kr_dir()
+    kr_valid_tags: set[str] = set()
+    if kr_dir is not None and (kr_dir / "common/country_tags").is_dir():
+        for p in (kr_dir / "common/country_tags").glob("*.txt"):
+            kr_valid_tags.update(re.findall(r"^([A-Z]{3})\s*=", read_text_safe(p), re.M))
 
     extra = {
         "b_mod_cats": b_mod_cats,
@@ -237,6 +274,9 @@ def load_bice_ids(root: Path, bice_dir: Path | None):
         "ship_hull_slots": ship_hull_slots,
         "all_tank_slot_cats": all_tank_slot_cats,
         "all_ship_slot_cats": all_ship_slot_cats,
+        "b_unit_needs": b_unit_needs,
+        "b_tpl_roles": b_tpl_roles,
+        "kr_valid_tags": kr_valid_tags,
     }
     return b_mods, b_eqs, b_techs, b_units, b_tech_cats, mode, extra
 
@@ -277,7 +317,7 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                     s = ln.strip()
                     if not s or s.startswith("--"):
                         continue
-                    if not re.match(r"^NDefines\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+\s*=\s*-?[0-9.]+", s):
+                    if not re.match(r"^NDefines(?:_Graphics)?\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+\s*=\s*-?[0-9.]+", s):
                         errors.append(f"BAD_LUA_DEFINE: {rel}:{lno} -> {s}")
             else:
                 txt = strip_comments(raw.decode("utf-8"))
@@ -436,6 +476,13 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             sm = re.search(r"\bsprite\s*=\s*([a-zA-Z0-9_]+)", blk)
             if sm and sm.group(1) not in VALID_3D_ARMOR_SPRITES:
                 errors.append(f"INVALID_3D_SPRITE: {eid} -> {sm.group(1)}")
+            prio_m = re.search(r"\bpriority\s*=\s*(\d+)", blk)
+            if prio_m:
+                pv = int(prio_m.group(1))
+                if eid.startswith("bicekr_chassis_") and pv < 6000:
+                    errors.append(f"LOW_EQUIPMENT_PRIORITY: {eid} priority={pv} < 6000 (obsolete behind BICE base chassis)")
+                elif eid.startswith("bicekr_ship_") and pv < 2600:
+                    errors.append(f"LOW_EQUIPMENT_PRIORITY: {eid} priority={pv} < 2600 (obsolete behind BICE base hulls)")
 
             # Resolve full effective slots for this KR equipment (inheriting BICE base + chassis overrides)
             if eid.startswith("bicekr_ship_"):
@@ -596,26 +643,38 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                     errors.append(f"BAD_DDS_MAGIC: {tfile}")
                 else:
                     h, w = struct.unpack_from("<II", data, 12)
-                    expected = 128 + w * h * 4
-                    if len(data) != expected:
-                        errors.append(f"BAD_DDS_SIZE: {tfile} got={len(data)} expected={expected} ({w}x{h})")
+                    fourcc = data[84:88]
                     if w % 4 != 0 or h % 4 != 0:
                         errors.append(f"BAD_DDS_ALIGN_MOD4: {tfile} ({w}x{h})")
+                    if fourcc == b"DXT5":
+                        expected = 128 + (w // 4) * (h // 4) * 16
+                    else:
+                        expected = 128 + w * h * 4
+                    if len(data) != expected:
+                        errors.append(f"BAD_DDS_SIZE: {tfile} got={len(data)} expected={expected} ({w}x{h} {fourcc!r})")
 
-    # Verify zero duplicate .dds textures on disk (VRAM & startup texture handle hygiene)
+    # Verify zero duplicate .dds textures on disk (multi-CPU parallel SHA-256 + VRAM & DXT5 check)
+    dds_paths = sorted((root / "gfx").rglob("*.dds"))
+
+    def _hash_dds(dp: Path) -> tuple[str, int, str, bool]:
+        raw = dp.read_bytes()
+        return dp.relative_to(root).as_posix(), len(raw), hashlib.sha256(raw).hexdigest(), (len(raw) >= 88 and raw[84:88] == b"DXT5")
+
     dds_hashes: dict[str, str] = {}
     duplicate_dds_files = 0
+    dds_dxt5_count = 0
     gfx_total_bytes = 0
-    for dp in sorted((root / "gfx").rglob("*.dds")):
-        raw = dp.read_bytes()
-        gfx_total_bytes += len(raw)
-        h = hashlib.sha256(raw).hexdigest()
-        rel = dp.relative_to(root).as_posix()
-        if h in dds_hashes:
-            duplicate_dds_files += 1
-            errors.append(f"DUPLICATE_DDS_BLOAT: {rel} duplicates {dds_hashes[h]}")
-        else:
-            dds_hashes[h] = rel
+    workers = max(1, min(8, os.cpu_count() or 1))
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for rel, sz_b, h, is_dxt5 in ex.map(_hash_dds, dds_paths):
+            gfx_total_bytes += sz_b
+            if is_dxt5:
+                dds_dxt5_count += 1
+            if h in dds_hashes:
+                duplicate_dds_files += 1
+                errors.append(f"DUPLICATE_DDS_BLOAT: {rel} duplicates {dds_hashes[h]}")
+            else:
+                dds_hashes[h] = rel
 
     for tid in sorted(tech_meta):
         if f"GFX_{tid}_medium" not in sprites:
@@ -669,26 +728,36 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
     # 7. Stateless AI & Modern KR Tag Verification across ALL common/ files
     ai_tpl_units_checked = 0
     nested_modifier_bugs = 0
+    b_unit_needs = bice_extra["b_unit_needs"]
+    valid_tpl_roles = set(bice_extra["b_tpl_roles"])
+    kr_valid_tags = bice_extra["kr_valid_tags"]
+
     for p in sorted((root / "common/ai_templates").glob("*.txt")):
         txt = strip_comments(read_text_safe(p))
+        valid_tpl_roles.update(re.findall(r"\brole\s*=\s*([a-zA-Z0-9_]+)", txt))
         for m in re.finditer(r"\bmodifier\s*=\s*\{", txt):
-            i = m.end()
-            depth = 1
-            for j in range(i, len(txt)):
-                if txt[j] == "{":
-                    depth += 1
-                elif txt[j] == "}":
-                    depth -= 1
-                    if depth == 0:
-                        if re.search(r"\bmodifier\s*=\s*\{", txt[i:j]):
-                            nested_modifier_bugs += 1
-                            errors.append(f"NESTED_MODIFIER_BUG: {p.name} at offset {m.start()}")
-                        break
+            body = _extract_brace_body(txt, m.end() - 1)
+            if re.search(r"\bmodifier\s*=\s*\{", body):
+                nested_modifier_bugs += 1
+                errors.append(f"NESTED_MODIFIER_BUG: {p.name} at offset {m.start()}")
         for blk_m in re.finditer(r"(?:support|regiments|regimental_support)\s*=\s*\{([^}]*)\}", txt):
             for u_m in re.finditer(r"([a-zA-Z0-9_]+)\s*=\s*\d+", blk_m.group(1)):
                 ai_tpl_units_checked += 1
                 if u_m.group(1) not in b_units:
                     errors.append(f"BAD_AI_TEMPLATE_UNIT: {p.name} -> {u_m.group(1)}")
+        # Live battalion-to-chassis consistency check: every `has_design_based_on = trm_*` in a template
+        # MUST be genuinely needed by one of that template's battalions!
+        if b_unit_needs:
+            for rname, rblk in extract_top_blocks(txt, indent="").items():
+                for tname, tblk in extract_top_blocks(rblk, indent="\t").items():
+                    if "target_template" not in tblk:
+                        continue
+                    tt_blk = _extract_subblock(tblk, "target_template")
+                    tpl_units = re.findall(r"([a-zA-Z0-9_]+)\s*=\s*\d+", tt_blk)
+                    needed_eqs = {eq for u in tpl_units for eq in b_unit_needs.get(u, ())}
+                    for chs in re.findall(r"has_design_based_on\s*=\s*(trm_[a-zA-Z0-9_]+)", tblk):
+                        if chs not in needed_eqs:
+                            errors.append(f"TEMPLATE_CHASSIS_MISMATCH: {p.name}::{tname} checks `{chs}` not needed by {tpl_units}")
 
     ai_eq_designs_checked = 0
     for p in sorted((root / "common/ai_equipment").glob("*.txt")):
@@ -766,6 +835,10 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         # Catch negative-signed BICE assembly_production@* misuse (it feeds country_resource_cost and is ALWAYS <= 0!)
         if "assembly_production@" in txt:
             errors.append(f"NEGATIVE_VAR_MISUSE: {p.name} references `assembly_production@*` (always <= 0 in BICE); use native `tank_assembly` trigger")
+        # Catch nonexistent `role_ratio` / `build_army` role IDs (e.g. `cavalry_armor` which doesn't exist in BICE!)
+        for rrm in re.finditer(r"type\s*=\s*(?:role_ratio|build_army)\s+id\s*=\s*([a-zA-Z0-9_]+)", txt):
+            if rrm.group(1) not in valid_tpl_roles:
+                errors.append(f"BAD_AI_ROLE_RATIO: {p.name} -> `{rrm.group(1)}` not in valid BICE/KR template roles")
         # Catch `type = build_building` without required `target = <state_id>` (country-wide must use `type = building_target`)
         for bb in re.finditer(r"ai_strategy\s*=\s*\{([^}]*)\}", txt):
             bblk = bb.group(1)
@@ -812,15 +885,29 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         for m in re.finditer(r"(?:set_variable|add_to_variable|set_temp_variable|subtract_from_variable)\s*=\s*\{([^}]*)\}", txt):
             for v in re.findall(r"\b((?:kr|kbi|bicekr)\d*_[a-zA-Z0-9_]+)", m.group(1)):
                 set_custom_vars.add(v)
-        for m in re.finditer(r"\b(?:original_tag|tag)\s*=\s*([A-Z]{3})\b", txt):
-            if m.group(1) in DEPRECATED_KR_TAGS:
+        for m in re.finditer(r"\b(?:original_tag|tag|has_war_with)\s*=\s*([A-Z]{3})\b", txt):
+            tcode = m.group(1)
+            if tcode in DEPRECATED_KR_TAGS:
                 deprecated_tag_hits += 1
-                errors.append(f"DEPRECATED_KR_TAG: {rel} -> {m.group(1)}")
+                errors.append(f"DEPRECATED_KR_TAG: {rel} -> {tcode}")
+            elif kr_valid_tags and tcode not in kr_valid_tags:
+                deprecated_tag_hits += 1
+                errors.append(f"UNKNOWN_LIVE_KR_TAG: {rel} -> {tcode} not defined in live KR 1.5+ country_tags")
         for m in re.finditer(r"available_for\s*=\s*\{([^}]*)\}", txt):
             for t in re.findall(r"\b([A-Z]{3})\b", m.group(1)):
                 if t in DEPRECATED_KR_TAGS:
                     deprecated_tag_hits += 1
                     errors.append(f"DEPRECATED_KR_TAG_AVAIL: {rel} -> {t}")
+                elif kr_valid_tags and t not in kr_valid_tags:
+                    deprecated_tag_hits += 1
+                    errors.append(f"UNKNOWN_LIVE_KR_TAG_AVAIL: {rel} -> {t} not defined in live KR 1.5+ country_tags")
+        # Catch invalid `has_design_based_on` on non-designer equipment (silently returns false in HOI4!)
+        for m in re.finditer(r"\bhas_design_based_on\s*=\s*([a-zA-Z0-9_]+)", txt):
+            target = m.group(1)
+            if not (target.startswith("trm_") or target.startswith("nrm_ship_hull_") or target.endswith("_airframe") or target.endswith("_chassis")):
+                errors.append(f"BAD_HAS_DESIGN_BASED_ON: {rel} -> `{target}` is NOT a designer chassis/hull archetype")
+            elif target not in all_eqs:
+                errors.append(f"UNKNOWN_HAS_DESIGN_BASED_ON: {rel} -> `{target}`")
         for m in re.finditer(r"\b((?:kr|kbi|bicekr)_[a-zA-Z0-9_]+)\s*=\s*(?:yes|no)\b", txt):
             name = m.group(1)
             if name not in kr_triggers and name not in kr_effects:
@@ -910,6 +997,7 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         "module_emi_sprites": emi_count,
         "dds_files_verified": len(dds_checked),
         "unique_dds_files": len(dds_hashes),
+        "dds_dxt5_count": dds_dxt5_count,
         "duplicate_dds_files": duplicate_dds_files,
         "gfx_total_kib": round(gfx_total_bytes / 1024.0, 1),
         "ai_strategy_blocks": ai_strategy_blocks,
@@ -947,7 +1035,7 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
 | 新增底盘/船体数（`equipments`，100% 科技解锁） | {len(kr_eqs)} |
 | 新增科技数（`technologies`） | {len(kr_techs)} |
 | HTD / HSD 史实预设数（`on_research_complete` 驱动） | {variant_count} |
-| 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 唯一 `.dds` 贴图数（总显存） | {len(sprites)} / {emi_count} / {len(dds_hashes)} ({gfx_total_bytes / 1048576.0:.2f} MiB, 重复 {duplicate_dds_files}) |
+| 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 唯一 `.dds` 贴图数（GPU 显存） | {len(sprites)} / {emi_count} / {len(dds_hashes)}（`DXT5` {dds_dxt5_count} 张，{gfx_total_bytes / 1048576.0:.2f} MiB，重复 {duplicate_dds_files}） |
 | 运行时性能门禁：每日 `ai_strategy` 块 / `can_research` / 缺失 `allowed` / 州循环 | **{ai_strategy_blocks} / {ai_strategy_can_research} / {ai_strategy_missing_allowed} / {state_loop_triggers}** |
 | AI 编制营连校验条目（`common/ai_templates/`） | {ai_tpl_units_checked} |
 | AI 舰船蓝图校验条目（`common/ai_equipment/`） | {ai_eq_designs_checked} |
@@ -975,7 +1063,7 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
     for k in (
         "syntax_files_checked", "yml_files_checked", "modules", "equipments", "technologies",
         "variants", "sprites", "module_emi_sprites", "dds_files_verified",
-        "unique_dds_files", "duplicate_dds_files", "gfx_total_kib",
+        "unique_dds_files", "dds_dxt5_count", "duplicate_dds_files", "gfx_total_kib",
         "ai_strategy_blocks", "ai_strategy_can_research", "ai_strategy_missing_allowed", "state_loop_triggers",
         "ai_template_units_checked", "ai_equipment_designs_checked",
         "ai_strategy_eq_refs_checked", "ai_tech_refs_checked",
