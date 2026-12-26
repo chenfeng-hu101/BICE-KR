@@ -147,14 +147,14 @@ kr377_deliver_materials = yes }
 
 
 
-else = { army_experience = 10 }
 
 
 
 
 
 
-else = { army_experience = 10 }
+
+
 mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
  }
  } 
@@ -182,10 +182,10 @@ add_ideas = kr377_specialization_CZE
  } }AUS = { 
 
 
-else = { army_experience = 10 }
 
 
-else = { army_experience = 10 }
+
+
 mio:AUS_skoda_organisation = { add_mio_funds = 1500 }
  }
  } 
@@ -294,13 +294,13 @@ kr377_deliver_materials = yes }
 
 
 
-else = { air_experience = 10 }
 
 
 
 
 
-else = { air_experience = 10 }
+
+
 mio:HUN_ungarische_flugzeugfabrik_organisation = { add_mio_funds = 1000 }
 mio:HUN_feigl_rotter_organisation = { add_mio_funds = 1000 }
 mio:HUN_danubian_aircraft_company_organisation = { add_mio_funds = 1000 }
@@ -337,12 +337,12 @@ kr377_deliver_materials = yes }
 
 
 
-else = { air_experience = 10 }
 
 
 
 
-else = { air_experience = 10 }
+
+
 mio:HUN_ungarische_flugzeugfabrik_organisation = { add_mio_funds = 500 }
 mio:HUN_feigl_rotter_organisation = { add_mio_funds = 500 }
 mio:HUN_danubian_aircraft_company_organisation = { add_mio_funds = 500 }
@@ -370,14 +370,14 @@ add_ideas = kr377_specialization_HUN
  } }AUS = { 
 
 
-else = { air_experience = 10 }
 
 
 
 
 
 
-else = { air_experience = 10 }
+
+
 mio:HUN_ungarische_flugzeugfabrik_organisation = { add_mio_funds = 500 }
 mio:HUN_feigl_rotter_organisation = { add_mio_funds = 500 }
 mio:HUN_danubian_aircraft_company_organisation = { add_mio_funds = 500 }

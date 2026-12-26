@@ -356,21 +356,38 @@ def adapt_standalone_austria_and_defines(out: Path) -> dict[str, int]:
 
 
 def collect_standalone_sprites(out: Path) -> tuple[set[str], set[str]]:
-    """Collect all shine-verified non-generic focus icons & non-generic idea icons in standalone mod + vanilla."""
+    """Collect all shine-verified non-generic focus icons & non-generic idea icons whose texturefile EXISTS on disk."""
     hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+    sprite_tex: dict[str, str] = {}
     all_names: set[str] = set()
-    for root in (out, hoi4_dir):
+    for root in (hoi4_dir, out):
         if not (root / "interface").is_dir():
             continue
         for p in (root / "interface").rglob("*.gfx"):
             txt = read_text_safe(p)
-            all_names.update(re.findall(r'name\s*=\s*"([^"]+)"', txt))
+            for m in re.finditer(r"(?:spriteType|SpriteType)\s*=\s*\{([^}]*)\}", txt, re.S):
+                blk = m.group(1)
+                nm = re.search(r'name\s*=\s*"([^"]+)"', blk)
+                if not nm:
+                    continue
+                name = nm.group(1)
+                all_names.add(name)
+                tm = re.search(r'texturefile\s*=\s*"([^"]+)"', blk, re.I)
+                if tm:
+                    sprite_tex[name] = tm.group(1)
+
+    def _has_real_tex(name: str) -> bool:
+        tex = sprite_tex.get(name, "")
+        if not tex:
+            return False
+        return (out / tex).is_file() or (hoi4_dir / tex).is_file()
 
     shine_goals = {
         n for n in all_names
         if (n.startswith("GFX_goal_") or n.startswith("GFX_focus_") or n.startswith("GFX_bicekr_goal_") or n.startswith("GFX_bicekr_maj_"))
         and not n.endswith("_shine")
         and f"{n}_shine" in all_names
+        and _has_real_tex(n)
         and "generic" not in n.lower()
         and n != "GFX_goal_unknown"
         and "bicekr_tank_" not in n
@@ -381,10 +398,118 @@ def collect_standalone_sprites(out: Path) -> tuple[set[str], set[str]]:
         n[len("GFX_idea_") :]
         for n in all_names
         if n.startswith("GFX_idea_")
+        and _has_real_tex(n)
         and "generic" not in n.lower()
         and "unknown" not in n.lower()
     }
     return shine_goals, ideas
+
+
+def bundle_missing_kr_sprites(out: Path) -> tuple[int, int]:
+    """
+    Scan all focus/idea/dynamic_modifier sprites referenced in `out`; for any sprite missing from
+    (out + Vanilla HOI4) that exists in local Workshop KR (1521695605), copy its texturefile into
+    `out` and register both base `spriteType` and `_shine` `SpriteType` in
+    `interface/bicekr_standalone_kr_icons.gfx` so zero `?` icons appear anywhere in standalone mode!
+    """
+    hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+    kr_ws = Path(r"E:\SteamLibrary\steamapps\workshop\content\394360\1521695605")
+    if not kr_ws.is_dir():
+        return 0, 0
+
+    def _index_sprites(roots: tuple[Path, ...]) -> dict[str, tuple[str, Path]]:
+        idx: dict[str, tuple[str, Path]] = {}
+        for r in roots:
+            if not (r / "interface").is_dir():
+                continue
+            for p in (r / "interface").rglob("*.gfx"):
+                txt = read_text_safe(p)
+                for m in re.finditer(r"(?:spriteType|SpriteType)\s*=\s*\{([^}]*)\}", txt, re.S):
+                    blk = m.group(1)
+                    nm = re.search(r'name\s*=\s*"([^"]+)"', blk)
+                    tm = re.search(r'texturefile\s*=\s*"([^"]+)"', blk, re.I)
+                    if nm and tm:
+                        idx[nm.group(1)] = (tm.group(1), r)
+        return idx
+
+    live_idx = _index_sprites((hoi4_dir, out))
+    needed_goals: set[str] = set()
+    needed_ideas: set[str] = set()
+
+    for fp in (out / "common/national_focus").glob("*.txt"):
+        if fp.name == "00_titlebar_styles.txt":
+            continue
+        clean = re.sub(r"#.*", "", read_text_safe(fp))
+        for ic in re.findall(r"\bicon\s*=\s*([A-Za-z0-9_]+)", clean):
+            tex, _ = live_idx.get(ic, ("", out))
+            if not tex or (not (out / tex).is_file() and not (hoi4_dir / tex).is_file()):
+                needed_goals.add(ic)
+
+    for ip in (out / "common/ideas").glob("*.txt"):
+        clean = re.sub(r"#.*", "", read_text_safe(ip))
+        for pic in re.findall(r"\bpicture\s*=\s*([A-Za-z0-9_]+)", clean):
+            sp = f"GFX_idea_{pic}"
+            tex, _ = live_idx.get(sp, ("", out))
+            if not tex or (not (out / tex).is_file() and not (hoi4_dir / tex).is_file()):
+                needed_ideas.add(sp)
+
+    for dp in (out / "common/dynamic_modifiers").glob("*.txt"):
+        clean = re.sub(r"#.*", "", read_text_safe(dp))
+        for ic in re.findall(r"\bicon\s*=\s*([A-Za-z0-9_]+)", clean):
+            tex, _ = live_idx.get(ic, ("", out))
+            if not tex or (not (out / tex).is_file() and not (hoi4_dir / tex).is_file()):
+                needed_ideas.add(ic)
+
+    needed_all = needed_goals | needed_ideas
+    if not needed_all:
+        return 0, 0
+
+    kr_idx = _index_sprites((kr_ws,))
+    gfx_entries: list[str] = ["spriteTypes = {"]
+    bundled_goals = 0
+    bundled_ideas = 0
+
+    for name in sorted(needed_all):
+        hit = kr_idx.get(name)
+        if not hit:
+            continue
+        tex, _ = hit
+        src_tex = kr_ws / tex
+        if not src_tex.is_file():
+            continue
+        dst_tex = out / tex
+        dst_tex.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_tex, dst_tex)
+        tex_posix = tex.replace("\\", "/")
+        gfx_entries.append(f'\tspriteType = {{ name = "{name}" texturefile = "{tex_posix}" }}')
+        if name in needed_goals:
+            bundled_goals += 1
+            gfx_entries.append(
+                f'\tSpriteType = {{\n'
+                f'\t\tname = "{name}_shine"\n'
+                f'\t\ttexturefile = "{tex_posix}"\n'
+                f'\t\teffectFile = "gfx/FX/buttonstate.lua"\n'
+                f'\t\tanimation = {{\n'
+                f'\t\t\tanimationmaskfile = "{tex_posix}"\n'
+                f'\t\t\tanimationtexturefile = "gfx/interface/goals/shine_overlay.dds"\n'
+                f'\t\t\tanimationrotation = -90.0\n'
+                f'\t\t\tanimationlooping = no\n'
+                f'\t\t\tanimationtime = 0.75\n'
+                f'\t\t\tanimationdelay = 0\n'
+                f'\t\t\tanimationblendmode = "add"\n'
+                f'\t\t\tanimationtype = "scrolling"\n'
+                f'\t\t\tanimationrotationoffset = {{ x = 0.0 y = 0.0 }}\n'
+                f'\t\t\tanimationtexturescale = {{ x = 1.0 y = 1.0 }}\n'
+                f'\t\t}}\n'
+                f'\t\tlegacy_lazy_load = no\n'
+                f'\t}}'
+            )
+        else:
+            bundled_ideas += 1
+
+    gfx_entries.append("}\n")
+    write_txt_lf(out / "interface/bicekr_standalone_kr_icons.gfx", "\n".join(gfx_entries))
+    return bundled_goals, bundled_ideas
 
 
 def _infer_tag(filename: str) -> str:
@@ -645,6 +770,33 @@ def audit_standalone(out: Path) -> list[str]:
     if missing_slots:
         errors.append(f"STANDALONE_MISSING_AMMO_SLOTS: {len(missing_slots)} missing ({missing_slots[:5]})")
 
+    # 8. Verify 0 missing textures on ALL BICE-KR Austria focus & idea icons!
+    hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+    live_tex: dict[str, str] = {}
+    for root in (hoi4_dir, out):
+        if not (root / "interface").is_dir():
+            continue
+        for gp in (root / "interface").rglob("*.gfx"):
+            gtxt = read_text_safe(gp)
+            for gm in re.finditer(r"(?:spriteType|SpriteType)\s*=\s*\{([^}]*)\}", gtxt, re.S):
+                blk = gm.group(1)
+                nm = re.search(r'name\s*=\s*"([^"]+)"', blk)
+                tm_m = re.search(r'texturefile\s*=\s*"([^"]+)"', blk, re.I)
+                if nm and tm_m:
+                    live_tex[nm.group(1)] = tm_m.group(1)
+    for rel in ("common/national_focus/bicekr_aus_federation.txt", "common/national_focus/bicekr_aus_imperial_joint.txt"):
+        clean = re.sub(r"#.*", "", read_text_safe(out / rel))
+        for ic in sorted(set(re.findall(r"\bicon\s*=\s*([A-Za-z0-9_]+)", clean))):
+            tx = live_tex.get(ic, "")
+            if not tx or (not (out / tx).is_file() and not (hoi4_dir / tx).is_file()):
+                errors.append(f"STANDALONE_MISSING_AUS_ICON: {rel} -> {ic} (tex={tx!r})")
+    clean_ideas = re.sub(r"#.*", "", read_text_safe(out / "common/ideas/bicekr_aus_ideas.txt"))
+    for pic in sorted(set(re.findall(r"\bpicture\s*=\s*([A-Za-z0-9_]+)", clean_ideas))):
+        sp = f"GFX_idea_{pic}"
+        tx = live_tex.get(sp, "")
+        if not tx or (not (out / tx).is_file() and not (hoi4_dir / tx).is_file()):
+            errors.append(f"STANDALONE_MISSING_AUS_IDEA_ICON: {sp} (tex={tx!r})")
+
     return errors
 
 
@@ -680,9 +832,11 @@ def main() -> None:
     )
     print(f"      newly patched gun ammo slots={n_ammo}")
 
-    print("[5/6] Replacing generic focus & national spirit icons across standalone mod ...")
+    print("[5/6] Replacing generic focus & national spirit icons & bundling missing KR textures ...")
     ff, fr, inf, ir = replace_generic_icons_in_standalone(args.out)
+    bg, bi = bundle_missing_kr_sprites(args.out)
     print(f"      focus icons replaced: {fr} across {ff} files; idea icons replaced: {ir} across {inf} files")
+    print(f"      bundled missing KR textures: goals={bg}, ideas={bi}")
 
     print("[6/6] Emitting descriptor.mod & running Standalone Integrity Audit ...")
     lmod = emit_standalone_descriptor(args.base, args.out, args.version, args.name, args.install_launcher_mod)

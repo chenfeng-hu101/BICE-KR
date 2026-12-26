@@ -585,7 +585,6 @@ kr377_deliver_materials = yes }
 
 
 
-else = { army_experience = 10 }
 
 
 
@@ -594,7 +593,6 @@ else = { army_experience = 10 }
 
 
 
-else = { army_experience = 10 }
 
 
 
@@ -603,14 +601,16 @@ else = { army_experience = 10 }
 
 
 
-else = { army_experience = 10 }
 
 
 
 
 
 
-else = { army_experience = 10 }
+
+
+
+
 army_experience = 20
  
 		add_tech_bonus = { name = AUS_L20 bonus = 1.0 uses = 2 category = armor_tech }
@@ -633,7 +633,6 @@ set_technology = { kr377_mobile_supply = 1 popup = no } add_ideas = kr377_armour
 
 
 
-else = { army_experience = 10 }
 
 
 
@@ -645,13 +644,14 @@ else = { army_experience = 10 }
 
 
 
-else = { army_experience = 10 }
 
 
 
 
 
-else = { army_experience = 10 }
+
+
+
 army_experience = 25
 add_tech_bonus = { name = AUS_L21 bonus = 0.5 uses = 1 category = land_doctrine }
  
@@ -690,7 +690,7 @@ kr377_deliver_materials = yes }
 custom_effect_tooltip = kr378_research_armour_tt add_research_slot = 1 set_temp_variable = { target_slot = 0 } set_temp_variable = { loc = 0 } kr385_add_dedicated_centre = yes SLOT:armor_folder = yes SLOT:tank_techs_folder = yes  set_technology = { kr377_mobile_breakthrough = 1 popup = no }
 
 
-else = { army_experience = 10 }
+
 add_to_variable = { kr377_service_army_reinforce_rate = 0.02 }
 if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_reforms } } } add_dynamic_modifier = { modifier = kr377_service_reforms } } 
 		add_tech_bonus = { name = AUS_L24 bonus = 1.0 uses = 2 category = armor_tech }
@@ -828,13 +828,13 @@ add_ideas = kr377_air_research
 
 
 
-else = { air_experience = 10 }
 
 
 
 
 
-else = { air_experience = 10 }
+
+
 add_tech_bonus = { name = AUS_A03 bonus = 0.5 uses = 2 category = air_engine }
  
 		add_tech_bonus = { name = AUS_A03 bonus = 0.75 uses = 2 category = light_air }
@@ -879,14 +879,14 @@ kr377_deliver_materials = yes }
 
 
 
-else = { air_experience = 10 }
 
 
 
 
 
 
-else = { air_experience = 10 }
+
+
 air_experience = 15
  
  kr395_grant_air_research_slot = yes
@@ -914,7 +914,7 @@ add_ideas = kr377_fighter_agility
 
 
 
-else = { air_experience = 10 }
+
 air_experience = 20
 add_tech_bonus = { name = AUS_A07 bonus = 0.5 uses = 1 category = radar_tech }
 add_to_variable = { kr377_service_air_mission_efficiency = 0.05 }
@@ -939,7 +939,7 @@ kr377_deliver_materials = yes }
 
 
 
-else = { air_experience = 10 }
+
 add_to_variable = { kr377_service_air_superiority_efficiency = 0.1 }
 add_to_variable = { kr377_service_air_interception_detect_factor = 0.05 }
 if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_reforms } } } add_dynamic_modifier = { modifier = kr377_service_reforms } } 
@@ -961,7 +961,7 @@ kr377_deliver_materials = yes }
 
 
 
-else = { air_experience = 10 }
+
 air_experience = 15
 add_tech_bonus = { name = AUS_A09 bonus = 0.5 uses = 1 category = signal_company_tech }
 add_to_variable = { kr377_service_air_cas_present_factor = 0.1 }
@@ -983,9 +983,9 @@ kr377_deliver_materials = yes }
 add_ideas = kr377_close_support_damage
 
 
-else = { air_experience = 10 }
 
-else = { air_experience = 10 }
+
+
 army_experience = 20
 air_experience = 25
 add_to_variable = { kr377_service_air_cas_efficiency = 0.1 }
@@ -1009,11 +1009,11 @@ kr377_deliver_materials = yes }
 
 
 
-else = { air_experience = 10 }
 
 
 
-else = { air_experience = 10 }
+
+
  
 		add_tech_bonus = { name = AUS_A13 bonus = 0.75 uses = 2 category = medium_air }
 	}
@@ -1033,9 +1033,9 @@ kr377_deliver_materials = yes }
 
 
 
-else = { air_experience = 10 }
 
-else = { air_experience = 10 }
+
+
 add_tech_bonus = { name = AUS_A14 bonus = 0.5 uses = 1 category = naval_bomber }
 add_to_variable = { kr377_service_naval_strike_targetting_factor = 0.1 }
 if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_reforms } } } add_dynamic_modifier = { modifier = kr377_service_reforms } } 
@@ -1058,7 +1058,7 @@ kr377_deliver_materials = yes }
 
 
 
-else = { air_experience = 10 }
+
 add_to_variable = { kr377_service_air_accidents_factor = -0.1 }
 add_to_variable = { kr377_service_air_mission_efficiency = 0.05 }
 if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_reforms } } } add_dynamic_modifier = { modifier = kr377_service_reforms } } 
@@ -1081,10 +1081,10 @@ kr377_deliver_materials = yes }
 custom_effect_tooltip = kr378_research_aviation_tt add_research_slot = 1 set_temp_variable = { target_slot = 0 } set_temp_variable = { loc = 0 } kr385_add_dedicated_centre = yes SLOT:air_techs_folder = yes SLOT:air_doctrine_folder = yes 
 
 
-else = { air_experience = 10 }
 
 
-else = { air_experience = 10 }
+
+
 air_experience = 25
  
 		add_tech_bonus = { name = AUS_A16 bonus = 0.75 uses = 2 category = medium_air }
@@ -1122,12 +1122,12 @@ prerequisite = { focus = AUS_A17 }
 kr377_deliver_materials = yes }
 
 
-else = { air_experience = 10 }
 
 
 
 
-else = { air_experience = 10 }
+
+
 add_to_variable = { kr377_service_air_range_factor = 0.1 }
 if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_service_reforms } } } add_dynamic_modifier = { modifier = kr377_service_reforms } } 
 		add_tech_bonus = { name = AUS_A18 bonus = 0.75 uses = 2 category = medium_air }

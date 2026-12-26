@@ -269,21 +269,32 @@ def strip_kr355_chains(focus_block: str, focus_id: str) -> str:
     if "kr355_" not in focus_block:
         return focus_block
 
-    # Parse and drop ONLY `if = { ... }` / `else_if = { ... }` blocks whose OWN `limit = { ... }` references `kr355_`
+    # Parse and drop `if = { ... }` / `else_if = { ... }` blocks whose OWN `limit = { ... }` references `kr355_`,
+    # plus any trailing `else = { ... }` that immediately followed a stripped `kr355_` chain!
     out = []
     pos = 0
     had_armor = "kr355_aus_armour_" in focus_block
     had_air = "kr355_aus_air_" in focus_block
+    stripped_chain = False
 
-    pattern = re.compile(r"\b(?:else_if|if)\s*=\s*\{")
+    pattern = re.compile(r"\b(?:else_if|if|else)\s*=\s*\{")
     while True:
         m = pattern.search(focus_block, pos)
         if not m:
             out.append(focus_block[pos:])
             break
+        between = focus_block[pos : m.start()]
+        if between.strip():
+            stripped_chain = False
         open_idx = focus_block.index("{", m.start())
         end_idx = find_balanced_end(focus_block, open_idx)
         sub = focus_block[m.start() : end_idx]
+        kw = re.match(r"\s*(else_if|if|else)\b", sub).group(1)
+        if kw == "else" and stripped_chain:
+            out.append(between)
+            pos = end_idx
+            stripped_chain = False
+            continue
         # Inspect ONLY the direct `limit = { ... }` header of this `if`/`else_if`
         lim_m = re.match(r"\s*(?:else_if|if)\s*=\s*\{\s*limit\s*=\s*\{", sub)
         is_kr355_leaf = False
@@ -293,11 +304,13 @@ def strip_kr355_chains(focus_block: str, focus_id: str) -> str:
             if "kr355_" in sub[lim_open:lim_end]:
                 is_kr355_leaf = True
         if is_kr355_leaf:
-            out.append(focus_block[pos : m.start()])
+            out.append(between)
             pos = end_idx
+            stripped_chain = True
         else:
             out.append(focus_block[pos : m.end()])
             pos = m.end()
+            stripped_chain = False
 
     cleaned = "".join(out)
     # Inject real BICE-KR / BICE 12.10.1 tech bonuses right before the closing brace of completion_reward
@@ -1717,6 +1730,7 @@ def port_and_merge_ideas(verified_ideas: set[str]) -> str:
                     eb_open = blk.index("{", eb_m.start())
                     eb_end = find_balanced_end(blk, eb_open)
                     blk = blk[: eb_m.start()] + AUS_IDEA_EQUIP_BONUS_OVERRIDES[iid] + blk[eb_end:]
+            blk = blk.replace("army_reinforce_rate", "land_reinforce_rate")
             extracted_blocks.append("\t\t" + blk.strip())
 
     return (
@@ -1755,6 +1769,7 @@ def port_dynamic_modifiers() -> str:
                 rf"\1{ic}",
                 txt,
             )
+        txt = txt.replace("army_reinforce_rate", "land_reinforce_rate")
         parts.append(txt.strip() + "\n")
 
     # Add kr567_hungarian_war_fatigue cleanly with non-generic icon
@@ -2000,6 +2015,13 @@ def main() -> None:
     eff_all = eff_all.replace("has_global_flag = kr057_crownland_start_ready", "AUS = { has_country_flag = kr377_opening_ready }")
     eff_all = eff_all.replace("NOT = { has_country_flag = kr038_baseline_ready }", "NOT = { has_country_flag = kr377_opening_ready }")
     eff_all = eff_all.replace("any_owned_state = { always = yes }", "num_of_controlled_states > 0")
+    eff_all = eff_all.replace("include_invisible = yes ", "").replace("include_invisible = yes", "")
+    eff_all = eff_all.replace("has_faction = no", "is_in_faction = no")
+    eff_all = re.sub(
+        r"set_variable\s*=\s*\{\s*(kr377_[A-Z]{3}_mission_elapsed)\s*=\s*\{\s*value\s*=\s*global\.num_days\s+subtract\s*=\s*(kr377_[A-Z]{3}_mission_start_day)\s+clamp\s*=\s*\{\s*min\s*=\s*0\s+max\s*=\s*180\s*\}\s*\}\s*\}",
+        r"set_variable = { \1 = global.num_days } subtract_from_variable = { \1 = \2 } clamp_variable = { var = \1 min = 0 max = 180 }",
+        eff_all,
+    )
     write_txt_lf(root / "common/scripted_effects/bicekr_aus_effects.txt", eff_all)
 
     trig_files = [
