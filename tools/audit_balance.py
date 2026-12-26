@@ -17,6 +17,8 @@ Outputs:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import os
 import re
 import statistics
 import sys
@@ -141,12 +143,33 @@ def main() -> int:
         print("[ERROR] Balance audit requires live BICE 12.10.1 files. Set BICE_DIR or pass --bice <path>.", file=sys.stderr)
         return 1
 
-    # Load all BICE + KR modules
-    bice_tmods = parse_module_dict(read_text_safe(bice / "common/units/equipment/modules/00_tank_modules.txt"))
-    bice_smods = parse_module_dict(read_text_safe(bice / "common/units/equipment/modules/00_ship_modules.txt"))
-    kr_ammo = parse_module_dict(read_text_safe(root / "common/units/equipment/modules/bicekr_ammo_modules.txt"))
-    kr_amods = parse_module_dict(read_text_safe(root / "common/units/equipment/modules/bicekr_armor_modules.txt"))
-    kr_smods = parse_module_dict(read_text_safe(root / "common/units/equipment/modules/bicekr_ship_modules.txt"))
+    # Parallelize ONLY pure OS file reads (releases GIL); parse lock-free on main thread (zero GIL thrashing!)
+    bice_eq_paths = [p for p in sorted((bice / "common/units/equipment").glob("*.txt")) if p.name != "trm_tank_variants.txt"]
+    io_paths = [
+        bice / "common/units/equipment/modules/00_tank_modules.txt",
+        bice / "common/units/equipment/modules/00_ship_modules.txt",
+        root / "common/units/equipment/modules/bicekr_ammo_modules.txt",
+        root / "common/units/equipment/modules/bicekr_armor_modules.txt",
+        root / "common/units/equipment/modules/bicekr_ship_modules.txt",
+        bice / "common/scripted_effects/HTD_scripted_effects.txt",
+        bice / "common/units/equipment/trm_tank_variants.txt",
+        *bice_eq_paths,
+    ]
+    workers = max(1, min(4, os.cpu_count() or 1))
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        raw_map = dict(zip(io_paths, ex.map(read_text_safe, io_paths)))
+
+    bice_tmods = parse_module_dict(raw_map[bice / "common/units/equipment/modules/00_tank_modules.txt"])
+    bice_smods = parse_module_dict(raw_map[bice / "common/units/equipment/modules/00_ship_modules.txt"])
+    kr_ammo = parse_module_dict(raw_map[root / "common/units/equipment/modules/bicekr_ammo_modules.txt"])
+    kr_amods = parse_module_dict(raw_map[root / "common/units/equipment/modules/bicekr_armor_modules.txt"])
+    kr_smods = parse_module_dict(raw_map[root / "common/units/equipment/modules/bicekr_ship_modules.txt"])
+    bice_htd_txt = strip_c(raw_map[bice / "common/scripted_effects/HTD_scripted_effects.txt"])
+    vt = strip_c(raw_map[bice / "common/units/equipment/trm_tank_variants.txt"])
+    bice_eq_blks = {}
+    for p in bice_eq_paths:
+        for k, b in extract_blocks(strip_c(raw_map[p])).items():
+            bice_eq_blks[k] = b
 
     all_tmods = {**bice_tmods, **kr_ammo, **kr_amods}
     all_smods = {**bice_smods, **kr_smods}
@@ -291,15 +314,7 @@ def main() -> int:
     # ------------------------------------------------------------------
     # 4. ASSEMBLED 44 HTD TANKS vs NATIVE BICE 12.10.1 HISTORICAL TANKS
     # ------------------------------------------------------------------
-    bice_eq_blks = {}
-    for p in sorted((bice / "common/units/equipment").glob("*.txt")):
-        if p.name == "trm_tank_variants.txt":
-            continue
-        for k, b in extract_blocks(strip_c(read_text_safe(p))).items():
-            bice_eq_blks[k] = b
-
     dup_arch = {}
-    vt = strip_c(read_text_safe(bice / "common/units/equipment/trm_tank_variants.txt"))
     for vn, vb in extract_blocks(vt).items():
         a = rx1(r"\barchetype\s*=\s*([a-zA-Z0-9_]+)", vb)
         if a:
@@ -343,8 +358,7 @@ def main() -> int:
         if st.get("reliability", 0) < 0.52 or st.get("reliability", 0) > 0.95:
             failures.append(f"HTD_REL_OUTLIER: {eq} rel={st.get('reliability')}")
 
-    # Benchmark native BICE 12.10.1 historical variants from HTD_scripted_effects.txt (O(N) zero-slice scan!)
-    bice_htd_txt = strip_c(read_text_safe(bice / "common/scripted_effects/HTD_scripted_effects.txt"))
+    # Benchmark native BICE 12.10.1 historical variants from preloaded HTD_scripted_effects.txt
     bice_benchmarks = []
     bench_targets = {
         "trm_medium_tank_chassis_ger_panzer4_4",

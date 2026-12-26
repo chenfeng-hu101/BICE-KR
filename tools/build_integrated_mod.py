@@ -29,7 +29,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -208,7 +210,8 @@ def patch_kr_major_icons(kr_dir: Path, out: Path, manifest_path: Path) -> tuple[
 
 
 def copy_clean_tree(src: Path, dst: Path) -> int:
-    copied = 0
+    """Copy directory tree excluding OS junk, parallelized across CPU threads for fast APFS/NTFS installs."""
+    files_to_copy: list[tuple[Path, Path]] = []
     for p in sorted(src.rglob("*")):
         if is_ignored_os_artifact(p):
             continue
@@ -218,9 +221,13 @@ def copy_clean_tree(src: Path, dst: Path) -> int:
             target.mkdir(parents=True, exist_ok=True)
         elif p.is_file():
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(p, target)
-            copied += 1
-    return copied
+            files_to_copy.append((p, target))
+    if not files_to_copy:
+        return 0
+    workers = max(1, min(8, os.cpu_count() or 1))
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(lambda pair: shutil.copy2(pair[0], pair[1]), files_to_copy))
+    return len(files_to_copy)
 
 
 def emit_launcher_mod_file(descriptor_src: Path, mod_folder: Path, mod_dir: Path, slug: str) -> Path:

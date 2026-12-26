@@ -1,15 +1,53 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			# Direct O(1) tag scope (zero global country scan, no player double-init, no 1945 leaks).
-			# All 1937-1945 HTD & HSD presets are created cleanly on technology `on_research_complete`,
-			# automatically supporting human players, AI, and dynamically spawned 2ACW tags (WCA/APG/ACC/NEE).
+			# Direct O(1) tag scopes (0 global every_country scan, 0 player double-init, 0 1945 leaks).
+			# Ensures BICE 12.10.1 `trm_armour_*_folder` visibility flags (`*_armor`) are present on all KR 1.5+ tags.
+			GER = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			RUS = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			ENG = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			IMP = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			FRA = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			NFA = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			AUS = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			ITA = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			SRI = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			SIC = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			PAP = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			SRD = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			USA = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			JAP = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			HUN = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			POL = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
+			SWE = { if = { limit = { exists = yes } bicekr_sync_armor_folder_flags = yes } }
 			GER = {
 				if = {
 					limit = { has_tech = tech_bicekr_chs_ger_imp_lk3 }
 					bicekr_create_htd_ger_imp_lk3 = yes
 				}
 			}
+		}
+	}
+	# Dynamically spawned KR tags (2ACW WCA/APG/ACC/NEE, restored GBP, released VNC/LOM/CZE) sync on event with 0 daily cost.
+	on_war = {
+		effect = {
+			ROOT = { bicekr_sync_armor_folder_flags = yes }
+			FROM = { bicekr_sync_armor_folder_flags = yes }
+		}
+	}
+	on_release_as_free = {
+		effect = {
+			ROOT = { bicekr_sync_armor_folder_flags = yes }
+		}
+	}
+	on_release_as_puppet = {
+		effect = {
+			ROOT = { bicekr_sync_armor_folder_flags = yes }
+		}
+	}
+	on_civil_war_end = {
+		effect = {
+			ROOT = { bicekr_sync_armor_folder_flags = yes }
 		}
 	}
 }

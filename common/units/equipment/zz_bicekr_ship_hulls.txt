@@ -5,7 +5,7 @@ equipments = {
 		year = 1939
 		archetype = nrm_ship_hull_carrier
 		parent = nrm_ship_hull_carrier_3
-		priority = 120
+		priority = 2725
 		build_cost_ic = 2650
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -15,7 +15,7 @@ equipments = {
 		year = 1940
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_3
-		priority = 120
+		priority = 2750
 		build_cost_ic = 1050
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -25,7 +25,7 @@ equipments = {
 		year = 1941
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_3
-		priority = 120
+		priority = 2775
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -35,7 +35,7 @@ equipments = {
 		year = 1943
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_3
-		priority = 120
+		priority = 2825
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -45,7 +45,7 @@ equipments = {
 		year = 1938
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_3
-		priority = 120
+		priority = 2700
 		build_cost_ic = 3500
 		resources = { steel = 11 shipyard_capital = 5 }
 		module_slots = inherit
@@ -55,7 +55,7 @@ equipments = {
 		year = 1939
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_3
-		priority = 120
+		priority = 2725
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -65,7 +65,7 @@ equipments = {
 		year = 1940
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_3
-		priority = 120
+		priority = 2750
 		build_cost_ic = 1050
 		resources = { steel = 9 }
 		module_slots = inherit
@@ -75,7 +75,7 @@ equipments = {
 		year = 1942
 		archetype = nrm_ship_hull_carrier
 		parent = nrm_ship_hull_carrier_3
-		priority = 120
+		priority = 2800
 		build_cost_ic = 2650
 		resources = { steel = 11 shipyard_capital = 5 }
 		module_slots = inherit
@@ -85,7 +85,7 @@ equipments = {
 		year = 1938
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_3
-		priority = 120
+		priority = 2700
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -95,7 +95,7 @@ equipments = {
 		year = 1939
 		archetype = nrm_ship_hull_carrier
 		parent = nrm_ship_hull_carrier_3
-		priority = 120
+		priority = 2725
 		build_cost_ic = 2650
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -105,7 +105,7 @@ equipments = {
 		year = 1942
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_4
-		priority = 120
+		priority = 2800
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -115,7 +115,7 @@ equipments = {
 		year = 1944
 		archetype = nrm_ship_hull_submarine
 		parent = nrm_ship_hull_submarine_4
-		priority = 120
+		priority = 2850
 		build_cost_ic = 350
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -125,7 +125,7 @@ equipments = {
 		year = 1937
 		archetype = nrm_ship_hull_submarine
 		parent = nrm_ship_hull_submarine_2
-		priority = 120
+		priority = 2675
 		build_cost_ic = 350
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -135,7 +135,7 @@ equipments = {
 		year = 1939
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_2
-		priority = 120
+		priority = 2725
 		build_cost_ic = 1050
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -145,7 +145,7 @@ equipments = {
 		year = 1940
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_2
-		priority = 120
+		priority = 2750
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -155,7 +155,7 @@ equipments = {
 		year = 1942
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_3
-		priority = 120
+		priority = 2800
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -165,7 +165,7 @@ equipments = {
 		year = 1938
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_2
-		priority = 120
+		priority = 2700
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -175,7 +175,7 @@ equipments = {
 		year = 1940
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_3
-		priority = 120
+		priority = 2750
 		build_cost_ic = 1050
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -185,7 +185,7 @@ equipments = {
 		year = 1941
 		archetype = nrm_ship_hull_submarine
 		parent = nrm_ship_hull_submarine_3
-		priority = 120
+		priority = 2775
 		build_cost_ic = 350
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -195,7 +195,7 @@ equipments = {
 		year = 1943
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_3
-		priority = 120
+		priority = 2825
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -205,7 +205,7 @@ equipments = {
 		year = 1937
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_2
-		priority = 120
+		priority = 2675
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -215,7 +215,7 @@ equipments = {
 		year = 1938
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_3
-		priority = 120
+		priority = 2700
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -225,7 +225,7 @@ equipments = {
 		year = 1941
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_3
-		priority = 120
+		priority = 2775
 		build_cost_ic = 1050
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -235,7 +235,7 @@ equipments = {
 		year = 1942
 		archetype = nrm_ship_hull_carrier
 		parent = nrm_ship_hull_carrier_2
-		priority = 120
+		priority = 2800
 		build_cost_ic = 2650
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -245,7 +245,7 @@ equipments = {
 		year = 1941
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_3
-		priority = 120
+		priority = 2775
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -255,7 +255,7 @@ equipments = {
 		year = 1941
 		archetype = nrm_ship_hull_carrier
 		parent = nrm_ship_hull_carrier_3
-		priority = 120
+		priority = 2775
 		build_cost_ic = 2650
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -265,7 +265,7 @@ equipments = {
 		year = 1942
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_3
-		priority = 120
+		priority = 2800
 		build_cost_ic = 1050
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -275,7 +275,7 @@ equipments = {
 		year = 1942
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_4
-		priority = 120
+		priority = 2800
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -285,7 +285,7 @@ equipments = {
 		year = 1937
 		archetype = nrm_ship_hull_destroyer_escort
 		parent = nrm_ship_hull_destroyer_escort_2
-		priority = 120
+		priority = 2675
 		build_cost_ic = 400
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -295,7 +295,7 @@ equipments = {
 		year = 1940
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_2
-		priority = 120
+		priority = 2750
 		build_cost_ic = 1050
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -305,7 +305,7 @@ equipments = {
 		year = 1941
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_2
-		priority = 120
+		priority = 2775
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -315,7 +315,7 @@ equipments = {
 		year = 1943
 		archetype = nrm_ship_hull_carrier_light
 		parent = nrm_ship_hull_carrier_light_2
-		priority = 120
+		priority = 2825
 		build_cost_ic = 2300
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -325,7 +325,7 @@ equipments = {
 		year = 1938
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_2
-		priority = 120
+		priority = 2700
 		build_cost_ic = 1050
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -335,7 +335,7 @@ equipments = {
 		year = 1940
 		archetype = nrm_ship_hull_carrier
 		parent = nrm_ship_hull_carrier_3
-		priority = 120
+		priority = 2750
 		build_cost_ic = 2650
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -345,7 +345,7 @@ equipments = {
 		year = 1940
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_4
-		priority = 120
+		priority = 2750
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -355,7 +355,7 @@ equipments = {
 		year = 1943
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_3
-		priority = 120
+		priority = 2825
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -365,7 +365,7 @@ equipments = {
 		year = 1938
 		archetype = nrm_ship_hull_cruiser
 		parent = nrm_ship_hull_cruiser_2
-		priority = 120
+		priority = 2700
 		build_cost_ic = 1050
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit
@@ -375,7 +375,7 @@ equipments = {
 		year = 1940
 		archetype = nrm_ship_hull_capital
 		parent = nrm_ship_hull_capital_3
-		priority = 120
+		priority = 2750
 		build_cost_ic = 3500
 		resources = { steel = 10 chromium = 1 shipyard_capital = 5 }
 		module_slots = inherit
@@ -385,7 +385,7 @@ equipments = {
 		year = 1941
 		archetype = nrm_ship_hull_destroyer
 		parent = nrm_ship_hull_destroyer_3
-		priority = 120
+		priority = 2775
 		build_cost_ic = 550
 		resources = { steel = 7 }
 		module_slots = inherit
@@ -395,7 +395,7 @@ equipments = {
 		year = 1942
 		archetype = nrm_ship_hull_carrier_light
 		parent = nrm_ship_hull_carrier_light_2
-		priority = 120
+		priority = 2800
 		build_cost_ic = 2300
 		resources = { steel = 8 chromium = 1 }
 		module_slots = inherit

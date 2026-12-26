@@ -889,7 +889,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_ita_mare_nostrum_opt_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }
 		}
 		enable_equipments = {
 			bicekr_ship_ita_kr_dd_soldati
@@ -923,7 +923,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_ita_pugliese_torp_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }
 		}
 		enable_equipments = {
 			bicekr_ship_ita_kr_bb_veneto
@@ -961,7 +961,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_ita_maiale_xmas_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }
 		}
 		enable_equipment_modules = {
 			bicekr_nmod_ita_maiale_xmas
@@ -993,7 +993,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_ita_capitani_romani_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }
 		}
 		enable_equipments = {
 			bicekr_ship_ita_kr_cl_romani
@@ -1031,7 +1031,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_ita_aquila_cv_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }
 		}
 		enable_equipments = {
 			bicekr_ship_ita_kr_cv_aquila
@@ -1245,7 +1245,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_can_flower_corvette_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipments = {
 			bicekr_ship_can_dom_de_flower
@@ -1283,7 +1283,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_can_halifax_repair_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipment_modules = {
 			bicekr_nmod_can_halifax_repair
@@ -1315,7 +1315,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_can_asdic_escort_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipments = {
 			bicekr_ship_can_dom_cl_uganda
@@ -1353,7 +1353,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_can_tribal_can_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipments = {
 			bicekr_ship_can_dom_dd_tribal
@@ -1391,7 +1391,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_nav_can_home_fleet_cvl_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipments = {
 			bicekr_ship_can_dom_cvl_warrior

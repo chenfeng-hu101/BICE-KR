@@ -1,12 +1,12 @@
 # BICE-KR Flavor Armor Tree: CAN (Dominion of Canada / British Exiles)
-# Modern KR tags: IMP, CAN
+# Modern KR tags: IMP
 # Placed strictly outside native BICE 12.10.1 trm_armour_eng_folder bounds.
 technologies = {
 	tech_bicekr_sub_can_montreal_cast = {
 		custom_modifier_tooltip = tech_bicekr_sub_can_montreal_cast_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipment_modules = {
 			bicekr_mod_can_montreal_cast
@@ -38,7 +38,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_can_ws19_can_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipment_modules = {
 			bicekr_mod_can_ws19_can
@@ -70,7 +70,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_can_sexton_hull_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipment_modules = {
 			bicekr_mod_can_sexton_hull
@@ -102,7 +102,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_can_dd_wading_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipment_modules = {
 			bicekr_mod_can_dd_wading
@@ -134,7 +134,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_can_firefly_rack_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipment_modules = {
 			bicekr_mod_can_firefly_rack
@@ -166,7 +166,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_sub_can_skink_turret_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipment_modules = {
 			bicekr_mod_can_skink_turret
@@ -194,7 +194,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_chs_can_dom_ram2_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipments = {
 			bicekr_chassis_can_dom_ram2
@@ -229,7 +229,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_chs_can_dom_sexton_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipments = {
 			bicekr_chassis_can_dom_sexton
@@ -264,7 +264,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_chs_can_dom_grizzly_ff_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipments = {
 			bicekr_chassis_can_dom_grizzly_ff
@@ -299,7 +299,7 @@ technologies = {
 		custom_modifier_tooltip = tech_bicekr_chs_can_dom_skink_tooltip
 		force_use_small_tech_layout = yes
 		allow_branch = {
-			OR = { original_tag = IMP original_tag = CAN }
+			original_tag = IMP
 		}
 		enable_equipments = {
 			bicekr_chassis_can_dom_skink

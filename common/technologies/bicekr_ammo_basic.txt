@@ -74,7 +74,7 @@ technologies = {
 		xp_boost_cost = 15
 		xp_research_bonus = 0.20
 		allow_branch = {
-			OR = { original_tag = ENG original_tag = GBP original_tag = IMP original_tag = CAN }
+			OR = { original_tag = ENG original_tag = GBP original_tag = IMP }
 		}
 		enable_equipment_modules = {
 			bicekr_ammo_apcbc_c_eng_40_2pdr
@@ -116,7 +116,7 @@ technologies = {
 		xp_boost_cost = 15
 		xp_research_bonus = 0.20
 		allow_branch = {
-			OR = { original_tag = ENG original_tag = GBP original_tag = IMP original_tag = CAN }
+			OR = { original_tag = ENG original_tag = GBP original_tag = IMP }
 		}
 		enable_equipment_modules = {
 			bicekr_ammo_aphe_c_eng_40_2pdr
@@ -482,7 +482,7 @@ technologies = {
 		xp_boost_cost = 15
 		xp_research_bonus = 0.20
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }
 		}
 		enable_equipment_modules = {
 			bicekr_ammo_apcbc_ac_ita_20_breda35
@@ -521,7 +521,7 @@ technologies = {
 		xp_boost_cost = 15
 		xp_research_bonus = 0.20
 		allow_branch = {
-			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD }
+			OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }
 		}
 		enable_equipment_modules = {
 			bicekr_ammo_aphe_ac_ita_20_breda35
