@@ -353,6 +353,52 @@ def load_verified_sprite_set() -> tuple[set[str], set[str]]:
     return goals, ideas
 
 
+# Focus duration balance calibration (BICE 12.10.1 day-scale: FOCUS_POINT_DAYS = 1)
+# Streamlines bloated 28d mid-tree transition nodes to 21d and quick administrative/tactical steps to 14d,
+# so Austria's 1936->1940 pre-2WK critical path lands squarely in ~1,400 days (3.85 years) while keeping
+# 28d for true capstones / research slots / heavy industrial leaps and 35d only for AUS_L30.
+AUS_COST_BALANCE_OVERRIDES: dict[str, int] = {
+    # Black Monday & Politics quick administrative steps
+    "AUS_BM_02": 14,
+    "AUS_POL_common_industrial_register": 14,
+    # Federal Rearmament: keep E2_04/E2_08/E2_09/E2_10 tight for pre-2WK readiness
+    "AUS_E2_04": 21,
+    "AUS_E2_08": 21,
+    "AUS_E2_09": 21,
+    "AUS_E2_10": 21,
+    # Army / Air / Navy mid-tree 28d -> 21d (save ~180 days so armor/air finish before 1940!)
+    "AUS_L03": 21,
+    "AUS_L14": 21,
+    "AUS_L18": 21,
+    "AUS_L21": 21,
+    "AUS_L23": 21,
+    "AUS_L24": 21,
+    "AUS_L32": 21,
+    "AUS_A07": 21,
+    "AUS_A08": 21,
+    "AUS_A11": 21,
+    "AUS_A16": 21,
+    "AUS_A17": 21,
+    "AUS_A18": 21,
+    "AUS_N04": 21,
+    "AUS_N06": 21,
+    "AUS_N10": 21,
+    "AUS_N16": 21,
+    # Diplomacy mid-branch trim
+    "AUS_D06": 21,
+    "AUS_D15": 21,
+    "AUS_D20": 21,
+    "AUS_D34": 21,
+    "AUS_D37": 21,
+    # Imperial Joint: keep pillar mid-nodes at 21d (openers 14d, J26 capstone 28d)
+    "AUS_IMP_J03": 21,
+    "AUS_IMP_J10": 21,
+    "AUS_IMP_J16": 21,
+    "AUS_IMP_J21": 21,
+    "AUS_IMP_J22": 21,
+}
+
+
 def rewrite_focus_file(src_txt: str, verified_goals: set[str], extra_focuses: str, is_joint: bool = False) -> str:
     # Remove unported kr_blackice-only shared_focus lines
     txt = re.sub(r"(?m)^\s*shared_focus\s*=\s*(?:KR287_eastern_wall_conference|AUS608_command|AUS604_pending_alliance)\s*\r?\n?", "", src_txt)
@@ -380,6 +426,9 @@ def rewrite_focus_file(src_txt: str, verified_goals: set[str], extra_focuses: st
         if fid_m:
             fid = fid_m.group(1)
             blk = strip_kr355_chains(blk, fid)
+            # Apply calibrated BICE day-scale focus cost override
+            if fid in AUS_COST_BALANCE_OVERRIDES:
+                blk = re.sub(r"\bcost\s*=\s*[0-9.]+", f"cost = {AUS_COST_BALANCE_OVERRIDES[fid]}", blk, count=1)
             # Replace icon with verified non-generic icon
             mapped = AUS_FOCUS_ICON_MAP.get(fid)
             if mapped:
@@ -416,13 +465,16 @@ focus = {
 	icon = GFX_bicekr_goal_aus_danube_customs
 	x = 2
 	y = 7
-	cost = 21
+	cost = 14
 	prerequisite = { focus = AUS_BM_11 }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	available_if_capitulated = no
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
-	ai_will_do = { factor = 35 }
+	ai_will_do = {
+		factor = 35
+		modifier = { factor = 1.4 has_war = no }
+	}
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_danube_customs_union"
 		add_ideas = bicekr_aus_danube_customs_union
@@ -539,7 +591,7 @@ focus = {
 	icon = GFX_bicekr_goal_aus_crownland_fund
 	x = 17
 	y = 7
-	cost = 21
+	cost = 14
 	prerequisite = { focus = AUS_POL_crown_of_all_peoples }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
@@ -566,7 +618,10 @@ focus = {
 	continue_if_invalid = no
 	available_if_capitulated = no
 	search_filters = { FOCUS_FILTER_ARMY_XP }
-	ai_will_do = { factor = 35 }
+	ai_will_do = {
+		factor = 30
+		modifier = { factor = 2.0 OR = { has_war = yes threat > 0.35 } }
+	}
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_kuk_general_staff"
 		add_ideas = bicekr_aus_kuk_general_staff
@@ -613,7 +668,10 @@ focus = {
 	continue_if_invalid = no
 	available_if_capitulated = no
 	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-	ai_will_do = { factor = 45 }
+	ai_will_do = {
+		factor = 40
+		modifier = { factor = 2.0 OR = { has_war = yes threat > 0.35 } }
+	}
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_skoda_t21_t25_program"
 		add_ideas = bicekr_aus_skoda_armor_program
@@ -633,13 +691,16 @@ focus = {
 	icon = GFX_bicekr_goal_aus_bohler_at
 	x = 32
 	y = 6
-	cost = 21
+	cost = 14
 	prerequisite = { focus = AUS_L24 }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	available_if_capitulated = no
 	search_filters = { FOCUS_FILTER_RESEARCH }
-	ai_will_do = { factor = 35 }
+	ai_will_do = {
+		factor = 30
+		modifier = { factor = 2.0 OR = { has_war = yes threat > 0.35 } }
+	}
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_bohler_tank_destroyer"
 		add_ideas = bicekr_aus_bohler_ordnance
@@ -700,14 +761,17 @@ focus = {
 	icon = GFX_bicekr_goal_aus_alpine_radar
 	x = 43
 	y = 7
-	cost = 21
+	cost = 14
 	prerequisite = { focus = AUS_A08 }
 	prerequisite = { focus = AUS_A17 }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	available_if_capitulated = no
 	search_filters = { FOCUS_FILTER_RESEARCH }
-	ai_will_do = { factor = 25 }
+	ai_will_do = {
+		factor = 20
+		modifier = { factor = 1.5 has_war = yes }
+	}
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_alpine_radar_shield"
 		add_tech_bonus = { name = AUS_EXP_alpine_radar_shield bonus = 1.0 uses = 2 category = radar_tech }
@@ -729,7 +793,10 @@ focus = {
 	continue_if_invalid = no
 	available_if_capitulated = no
 	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-	ai_will_do = { factor = 25 }
+	ai_will_do = {
+		factor = 20
+		modifier = { factor = 0.25 has_war = yes }
+	}
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_ersatz_monarch_program"
 		add_tech_bonus = { name = AUS_EXP_ersatz_monarch_program bonus = 1.0 uses = 2 category = bb_tech }
@@ -756,7 +823,10 @@ focus = {
 	continue_if_invalid = no
 	available_if_capitulated = no
 	search_filters = { FOCUS_FILTER_NAVY_XP }
-	ai_will_do = { factor = 25 }
+	ai_will_do = {
+		factor = 20
+		modifier = { factor = 0.35 has_war = yes }
+	}
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_adriatic_bastion_fleet"
 		add_ideas = bicekr_aus_adriatic_bastion
@@ -800,14 +870,17 @@ focus = {
 	icon = GFX_bicekr_maj_fuel_refinery
 	x = 15
 	y = 14
-	cost = 21
+	cost = 14
 	prerequisite = { focus = AUS_E2_11 }
 	prerequisite = { focus = AUS_E2_12 }
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	available_if_capitulated = no
 	search_filters = { FOCUS_FILTER_INDUSTRY }
-	ai_will_do = { factor = 35 }
+	ai_will_do = {
+		factor = 35
+		modifier = { factor = 1.6 has_war = yes }
+	}
 	completion_reward = {
 		log = "[GetLogRoot]: Focus Completed AUS_EXP_danube_strategic_reserves"
 		add_ideas = bicekr_aus_strategic_reserves

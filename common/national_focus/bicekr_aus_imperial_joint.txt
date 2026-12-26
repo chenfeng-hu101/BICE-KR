@@ -35,7 +35,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J03 icon = GFX_bicekr_maj_artillery_ordnance x = 18 y = 14 cost = 28
+ id = AUS_IMP_J03 icon = GFX_bicekr_maj_artillery_ordnance x = 18 y = 14 cost = 21
  prerequisite = { focus = AUS_IMP_J02 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J03 = yes }
@@ -247,7 +247,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J10 icon = GFX_focus_AUS_invest_in_alpen_elektrowerke x = 20 y = 15 cost = 28
+ id = AUS_IMP_J10 icon = GFX_focus_AUS_invest_in_alpen_elektrowerke x = 20 y = 15 cost = 21
  prerequisite = { focus = AUS_IMP_J09 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J10 = yes }
@@ -437,7 +437,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J16 icon = GFX_focus_AUS_the_matzen_oil_fields x = 22 y = 15 cost = 28
+ id = AUS_IMP_J16 icon = GFX_focus_AUS_the_matzen_oil_fields x = 22 y = 15 cost = 21
  prerequisite = { focus = AUS_IMP_J15 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J16 = yes }
@@ -565,7 +565,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J21 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 24 y = 14 cost = 28
+ id = AUS_IMP_J21 icon = GFX_bicekr_goal_aus_adriatic_fleet x = 24 y = 14 cost = 21
  prerequisite = { focus = AUS_IMP_J20 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J21 = yes }
@@ -589,7 +589,7 @@ kr377_deliver_materials = yes }
 }
 
 joint_focus = {
- id = AUS_IMP_J22 icon = GFX_focus_AUS_reestablish_austrian_navy x = 24 y = 15 cost = 28
+ id = AUS_IMP_J22 icon = GFX_focus_AUS_reestablish_austrian_navy x = 24 y = 15 cost = 21
  prerequisite = { focus = AUS_IMP_J21 }
  joint_trigger = { OR = { tag = AUS AND = { is_subject_of = AUS OR = { tag = CZE tag = HUN tag = GAL tag = CRO tag = SLO tag = TRS } } } }
  available = { kr377_can_start_AUS_IMP_J22 = yes }

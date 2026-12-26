@@ -850,6 +850,27 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
     for xy, fids in aus_focus_coords.items():
         if len(fids) > 1:
             errors.append(f"FOCUS_COORD_OVERLAP: {xy} -> {fids}")
+    # Verify AI strategy plan references 100% valid focus IDs with zero duplicates and 100% AUS coverage
+    aus_defined_focuses = {fid for fids in aus_focus_coords.values() for fid in fids}
+    plan_dir = root / "common/ai_strategy_plans"
+    if plan_dir.is_dir() and aus_defined_focuses:
+        for pp in sorted(plan_dir.glob("*.txt")):
+            ptxt = strip_comments(read_text_safe(pp))
+            for pm in re.finditer(r"ai_national_focuses\s*=\s*\{([^}]*)\}", ptxt, flags=re.S):
+                listed = pm.group(1).split()
+                seen_in_plan = set()
+                for fid in listed:
+                    if fid not in aus_defined_focuses:
+                        errors.append(f"BAD_AI_PLAN_FOCUS: {pp.name} -> {fid}")
+                    if fid in seen_in_plan:
+                        errors.append(f"DUP_AI_PLAN_FOCUS: {pp.name} -> {fid}")
+                    seen_in_plan.add(fid)
+            if pp.name == "bicekr_aus_federation_plan.txt":
+                main_m = re.search(r"bicekr_aus_federation_plan\s*=\s*\{.*?ai_national_focuses\s*=\s*\{([^}]*)\}", ptxt, flags=re.S)
+                if main_m:
+                    covered = set(main_m.group(1).split())
+                    for missing_f in sorted(aus_defined_focuses - covered):
+                        errors.append(f"UNCOVERED_AUS_AI_FOCUS: {missing_f}")
     for sub in ("common/ideas", "common/dynamic_modifiers"):
         d = root / sub
         if not d.is_dir():

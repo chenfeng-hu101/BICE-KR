@@ -1,0 +1,269 @@
+# BICE-KR Austria & Crownlands AI Focus Strategy Plans
+# Calibrated to BICE 12.10.1 FOCUS_POINT_DAYS = 1 (1936->1940 pre-2WK critical path ~1,400 days)
+# Interleaves all 18 expanded BICE-KR focuses in strategic historical cadence, while Crownlands
+# develop their own Imperial Joint pillars in parallel prior to Federation.
+
+bicekr_aus_federation_plan = {
+	name = "bicekr_aus_federation_plan"
+	desc = "BICE-KR Austria Danubian Federation & Pre-2WK Rearmament Plan"
+	allowed = { tag = AUS }
+	enable = {
+		is_ai = yes
+		has_focus_tree = kr377_austrian_federation
+	}
+	abort = {
+		NOT = { has_focus_tree = kr377_austrian_federation }
+	}
+	ai_national_focuses = {
+		# Phase 1 (1936): Opening Vienna Diplomacy + Full Black Monday Recovery + Hydro/Customs Union (~301d)
+		AUS_D01
+		AUS_D04
+		AUS_BM_01
+		AUS_BM_02
+		AUS_BM_03
+		AUS_BM_04
+		AUS_BM_05
+		AUS_BM_06
+		AUS664_power
+		AUS_BM_07
+		AUS_BM_08
+		AUS_BM_09
+		AUS_BM_10
+		AUS_BM_11
+		AUS_EXP_danube_customs_union
+		AUS_EXP_alpine_hydro_grid
+
+		# Phase 2 (Late 1936 - Late 1937): Ausgleich, Federal Crown, Research Slot & Civil Service (~357d)
+		AUS_POL_karl_speech
+		AUS_L01
+		AUS664_pontoons
+		AUS_POL_ferdinand_vision
+		AUS_POL_german_cultural_pearl
+		AUS_POL_no_more_defenestrations
+		AUS_POL_illyrian_dream
+		AUS_POL_magyar_companions
+		AUS_POL_diverse_but_united
+		AUS_POL_common_industrial_register
+		AUS_IMP_J01
+		AUS_IMP_J02
+		AUS_IMP_J08
+		AUS_IMP_J14
+		AUS_IMP_J20
+		AUS_POL_common_procurement
+		AUS_POL_federal_working_languages
+		AUS_POL_regional_language_rights
+		AUS_POL_common_education
+		AUS_POL_university_network
+		AUS_EXP_imperial_council_charter
+		AUS_POL_crown_of_all_peoples
+		AUS_EXP_federal_civil_service
+		AUS_EXP_crownland_integration_fund
+
+		# Phase 3 (1938 - Early 1939): Federal Rearmament, Rail Backbone, MIC & Joint Cleanup (~455d)
+		AUS664_ore
+		AUS664_steyr
+		AUS664_linz
+		AUS664_arsenal
+		AUS664_orderbook
+		AUS_EXP_federal_railway_backbone
+		AUS_E2_01
+		AUS_E2_03
+		AUS_E2_04
+		AUS_E2_06
+		AUS_E2_07
+		AUS_E2_08
+		AUS_E2_11
+		AUS_E2_12
+		AUS_EXP_danubian_military_industrial_complex
+		AUS_EXP_danube_strategic_reserves
+		AUS_IMP_J03
+		AUS_IMP_J04
+		AUS_IMP_J05
+		AUS_IMP_J06
+		AUS_IMP_J07
+		AUS_IMP_J26
+
+		# Phase 4 (1939 - Mid 1940): Core Army, Skoda Armor, Bohler AT, Alpine Corps & Air Defense (~441d)
+		AUS_L02
+		AUS_L07
+		AUS_L08
+		AUS_L09
+		AUS_L11
+		AUS_L12
+		AUS_EXP_kuk_general_staff
+		AUS_L13
+		AUS_L14
+		AUS_L16
+		AUS_L18
+		AUS_L31
+		AUS_EXP_alpine_fortress_corps
+		AUS_L19
+		AUS_L20
+		AUS_L21
+		AUS_L23
+		AUS_L24
+		AUS_EXP_skoda_t21_t25_program
+		AUS_EXP_bohler_tank_destroyer
+		AUS_L30
+		AUS_L32
+		AUS_EXP_danubian_blitz_doctrine
+		AUS_A01
+		AUS_A03
+		AUS_A04
+		AUS_A05
+		AUS_A07
+		AUS_A08
+		AUS_A09
+		AUS_A11
+		AUS_A16
+		AUS_A17
+		AUS_A18
+		AUS_EXP_danube_air_arsenal
+		AUS_EXP_alpine_radar_shield
+
+		# Phase 5 (Wartime / Late Game): Remaining Joint Pillars, Secondary Army/Air, Navy & Regional Diplomacy
+		AUS_D05
+		AUS_D06
+		AUS_D07
+		AUS_D09
+		AUS_D10
+		AUS_D11
+		AUS_D12
+		AUS_D13
+		AUS_D14
+		AUS_D15
+		AUS_D16
+		AUS_D32
+		AUS_D17
+		AUS_D18
+		AUS_D19
+		AUS_D20
+		AUS_D21
+		AUS_D34
+		AUS_D35
+		AUS_D28
+		AUS_D29
+		AUS_D30
+		AUS_D02
+		AUS_D03
+		AUS_D36
+		AUS_D37
+		AUS_L03
+		AUS_L05
+		AUS_L06
+		AUS_L25
+		AUS_L26
+		AUS664_pack
+		AUS_E2_09
+		AUS_E2_10
+		AUS_A13
+		AUS_A14
+		AUS_A15
+		AUS664_airfield
+		AUS664_fitters
+		AUS_IMP_J09
+		AUS_IMP_J10
+		AUS_IMP_J11
+		AUS_IMP_J12
+		AUS_IMP_J13
+		AUS_IMP_J15
+		AUS_IMP_J16
+		AUS_IMP_J17
+		AUS_IMP_J18
+		AUS_IMP_J19
+		AUS_IMP_J21
+		AUS_IMP_J22
+		AUS_IMP_J23
+		AUS_IMP_J24
+		AUS_IMP_J25
+		AUS_N01
+		AUS_N04
+		AUS_N05
+		AUS664_boats
+		AUS664_pilots
+		AUS_N06
+		AUS_N08
+		AUS_N09
+		AUS_N10
+		AUS_N12
+		AUS_N13
+		AUS_N14
+		AUS_N15
+		AUS_N16
+		AUS_EXP_ersatz_monarch_program
+		AUS_EXP_adriatic_bastion_fleet
+	}
+}
+
+# Crownland Parallel Imperial Joint Plans: each Crownland develops its own pillar while subject of AUS
+bicekr_aus_crownland_cze_joint = {
+	name = "bicekr_aus_crownland_cze_joint"
+	desc = "Bohemia Skoda Joint Pillar Plan"
+	allowed = { tag = CZE }
+	enable = {
+		is_ai = yes
+		is_subject_of = AUS
+		has_global_flag = kr377_done_AUS_IMP_J01
+	}
+	abort = {
+		OR = {
+			NOT = { is_subject_of = AUS }
+			has_global_flag = kr377_done_AUS_IMP_J07
+		}
+	}
+	ai_national_focuses = { AUS_IMP_J02 AUS_IMP_J03 AUS_IMP_J04 AUS_IMP_J05 AUS_IMP_J06 AUS_IMP_J07 }
+}
+
+bicekr_aus_crownland_hun_joint = {
+	name = "bicekr_aus_crownland_hun_joint"
+	desc = "Hungary Bauxite & Aviation Joint Pillar Plan"
+	allowed = { tag = HUN }
+	enable = {
+		is_ai = yes
+		is_subject_of = AUS
+		has_global_flag = kr377_done_AUS_IMP_J01
+	}
+	abort = {
+		OR = {
+			NOT = { is_subject_of = AUS }
+			has_global_flag = kr377_done_AUS_IMP_J13
+		}
+	}
+	ai_national_focuses = { AUS_IMP_J08 AUS_IMP_J09 AUS_IMP_J10 AUS_IMP_J11 AUS_IMP_J12 AUS_IMP_J13 }
+}
+
+bicekr_aus_crownland_gal_joint = {
+	name = "bicekr_aus_crownland_gal_joint"
+	desc = "Galicia Granary & Mining Joint Pillar Plan"
+	allowed = { tag = GAL }
+	enable = {
+		is_ai = yes
+		is_subject_of = AUS
+		has_global_flag = kr377_done_AUS_IMP_J01
+	}
+	abort = {
+		OR = {
+			NOT = { is_subject_of = AUS }
+			has_global_flag = kr377_done_AUS_IMP_J19
+		}
+	}
+	ai_national_focuses = { AUS_IMP_J14 AUS_IMP_J15 AUS_IMP_J16 AUS_IMP_J17 AUS_IMP_J18 AUS_IMP_J19 }
+}
+
+bicekr_aus_crownland_cro_joint = {
+	name = "bicekr_aus_crownland_cro_joint"
+	desc = "Illyria Adriatic Shipyard Joint Pillar Plan"
+	allowed = { tag = CRO }
+	enable = {
+		is_ai = yes
+		is_subject_of = AUS
+		has_global_flag = kr377_done_AUS_IMP_J01
+	}
+	abort = {
+		OR = {
+			NOT = { is_subject_of = AUS }
+			has_global_flag = kr377_done_AUS_IMP_J25
+		}
+	}
+	ai_national_focuses = { AUS_IMP_J20 AUS_IMP_J21 AUS_IMP_J22 AUS_IMP_J23 AUS_IMP_J24 AUS_IMP_J25 }
+}
