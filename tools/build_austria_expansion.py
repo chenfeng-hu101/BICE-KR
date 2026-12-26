@@ -1508,6 +1508,8 @@ NEW_LOC_ZH: dict[str, str] = {
     "kr377_alpine_fortress_bonus": "帝国高山猎兵精锐编制",
     "kr377_bohler_at_bonus": "伯勒尔高初速穿甲战术",
     "bicekr_aus_alpine_master": "阿尔卑斯山地名将",
+    "kr377_multinational_peacetime": "多民族的军队（初步整合）",
+    "kr377_multinational_peacetime_desc": "尽管各军区已初步统一军令口径与联络程序，多民族兵源带来的语言隔阂与协调迟缓仍未根除，尚需在联邦彻底成型后通过共同服役制度加以化解。",
     "kr395_air_research_slot_tt": "解锁额外的§Y联邦航空科研槽§!（最多至 8 槽）并提升航空科研效率。",
     "kr395_army_research_slot_tt": "解锁额外的§Y帝国陆军科研槽§!（最多至 8 槽）并提升陆军科研效率。",
 }
@@ -1599,6 +1601,8 @@ NEW_LOC_EN: dict[str, str] = {
     "kr377_alpine_fortress_bonus": "Imperial Alpine Jager Elite Organization",
     "kr377_bohler_at_bonus": "Bohler High-Velocity Anti-Armor Tactics",
     "bicekr_aus_alpine_master": "Alpine Warfare Master",
+    "kr377_multinational_peacetime": "A Multinational Army (Initial Integration)",
+    "kr377_multinational_peacetime_desc": "Standardized command procedures have eased the worst friction across the crownland garrisons, yet lingering linguistic and administrative divides still blunt army cohesion until full federal military integration is achieved.",
     "kr395_air_research_slot_tt": "Grants an additional §YFederal Aviation Research Slot§! (up to 8 slots) and accelerates air research.",
     "kr395_army_research_slot_tt": "Grants an additional §YImperial Army Research Slot§! (up to 8 slots) and accelerates land research.",
 }
@@ -1730,6 +1734,11 @@ def port_and_merge_ideas(verified_ideas: set[str]) -> str:
                     eb_open = blk.index("{", eb_m.start())
                     eb_end = find_balanced_end(blk, eb_open)
                     blk = blk[: eb_m.start()] + AUS_IDEA_EQUIP_BONUS_OVERRIDES[iid] + blk[eb_end:]
+            if iid == "kr377_multinational_peacetime":
+                blk = (
+                    "kr377_multinational_peacetime = { picture = AUS_army_spirit allowed = { always = no } removal_cost = -1 "
+                    "modifier = { army_org_factor = -0.03 army_morale_factor = -0.02 planning_speed = -0.03 } }"
+                )
             blk = blk.replace("army_reinforce_rate", "land_reinforce_rate")
             extracted_blocks.append("\t\t" + blk.strip())
 

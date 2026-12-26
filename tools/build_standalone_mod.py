@@ -742,7 +742,7 @@ def emit_standalone_descriptor(base: Path, out: Path, version: str, name: str, i
     replace_lines = [
         l.strip()
         for l in base_desc.splitlines()
-        if l.strip().startswith("replace_path=")
+        if l.strip().startswith("replace_path=") and l.strip() != 'replace_path="map/terrain"'
     ]
     desc = (
         f'version="{version}"\n'
