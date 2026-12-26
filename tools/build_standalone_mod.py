@@ -64,6 +64,8 @@ from env_paths import (
     to_posix_str,
     write_txt_lf,
 )
+from patch_ger_tarnow_baade import patch_ger_tarnow_baade, patch_nanjing_terrain
+from port_bice_research_queue import port_bice1211_research_queue
 
 DEFAULT_BASE = Path(r"E:\SteamLibrary\mod_projects\kr_blackice\runtime_lab\current_mod")
 DEFAULT_OUT = Path(r"E:\SteamLibrary\mod_projects\BICE-KR_Standalone")
@@ -417,6 +419,10 @@ def bundle_missing_kr_sprites(out: Path) -> tuple[int, int]:
     if not kr_ws.is_dir():
         return 0, 0
 
+    stale_gfx = out / "interface/bicekr_standalone_kr_icons.gfx"
+    if stale_gfx.is_file():
+        stale_gfx.unlink()
+
     def _index_sprites(roots: tuple[Path, ...]) -> dict[str, tuple[str, Path]]:
         idx: dict[str, tuple[str, Path]] = {}
         for r in roots:
@@ -613,45 +619,118 @@ def replace_generic_icons_in_standalone(out: Path) -> tuple[int, int, int, int]:
             focus_files_touched += 1
             focus_replaced += hits
 
-    gen_idea_re = re.compile(r"\bpicture\s*=\s*(generic_[A-Za-z0-9_]+)\b")
+    # Comprehensive national spirit icon pass: covers ALL `country = { ... }` blocks in ALL common/ideas/*.txt
+    # Fixes: (a) picture = generic_* / unknown, (b) missing `picture = ...` with no GFX_idea_<id> on disk,
+    #        (c) `picture = X` whose GFX_idea_X texture is missing on disk!
+    hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+    live_idea_tex: dict[str, str] = {}
+    for root_dir in (hoi4_dir, out):
+        if not (root_dir / "interface").is_dir():
+            continue
+        for gp in (root_dir / "interface").rglob("*.gfx"):
+            gtxt = read_text_safe(gp)
+            for gm in re.finditer(r"(?:spriteType|SpriteType)\s*=\s*\{([^}]*)\}", gtxt, re.S):
+                blk_g = gm.group(1)
+                nm = re.search(r'name\s*=\s*"(GFX_idea_[^"]+)"', blk_g)
+                tm = re.search(r'texturefile\s*=\s*"([^"]+)"', blk_g, re.I)
+                if nm and tm:
+                    live_idea_tex[nm.group(1)] = tm.group(1)
+
+    def _idea_tex_exists(pic_name: str) -> bool:
+        tx = live_idea_tex.get(f"GFX_idea_{pic_name}", "")
+        return bool(tx) and ((out / tx).is_file() or (hoi4_dir / tx).is_file())
+
     for ip in sorted((out / "common/ideas").glob("*.txt")):
-        if ip.name.startswith("bicekr_") or ip.name.startswith("_"):
+        if ip.name.startswith("bicekr_"):
             continue
         txt = read_text_safe(ip)
-        if not gen_idea_re.search(txt):
+        if not re.search(r"\bcountry\s*=\s*\{", txt):
             continue
         tag = _infer_tag(ip.name)
-        cm = re.search(r"\bcountry\s*=\s*\{", txt)
-        if not cm:
+        file_pieces: list[str] = []
+        fpos = 0
+        file_hits = 0
+        for cm in re.finditer(r"\bcountry\s*=\s*\{", txt):
+            if cm.start() < fpos:
+                continue
+            c_open = txt.index("{", cm.start())
+            c_end = _find_balanced_end(txt, c_open)
+            inner = txt[c_open + 1 : c_end - 1]
+            id_pat = re.compile(r"(?m)^\s*([A-Za-z0-9_]+)\s*=\s*\{")
+            pieces = []
+            pos = 0
+            file_hits_sec = 0
+            while True:
+                m = id_pat.search(inner, pos)
+                if not m:
+                    pieces.append(inner[pos:])
+                    break
+                iid = m.group(1)
+                b_open = inner.index("{", m.start())
+                b_end = _find_balanced_end(inner, b_open)
+                blk = inner[m.start() : b_end]
+                clean_blk = re.sub(r"#.*", "", blk)
+                pm = re.search(r"\bpicture\s*=\s*([A-Za-z0-9_]+)", clean_blk)
+                if pm:
+                    old_pic = pm.group(1)
+                    if ("generic" in old_pic.lower()) or ("unknown" in old_pic.lower()) or (not _idea_tex_exists(old_pic)):
+                        theme = detect_theme(iid, old_pic, clean_blk[:500])
+                        new_pic = _pick_icon(tag, iid, theme, idea_pool, THEME_IDEAS, is_focus=False, idx=file_hits_sec)
+                        blk = re.sub(rf"(\bpicture\s*=\s*){re.escape(old_pic)}\b", rf"\g<1>{new_pic}", blk, count=1)
+                        file_hits_sec += 1
+                else:
+                    if not _idea_tex_exists(iid):
+                        theme = detect_theme(iid, "", clean_blk[:500])
+                        new_pic = _pick_icon(tag, iid, theme, idea_pool, THEME_IDEAS, is_focus=False, idx=file_hits_sec)
+                        blk = blk.replace("{", f"{{ picture = {new_pic} ", 1)
+                        file_hits_sec += 1
+                pieces.append(inner[pos : m.start()])
+                pieces.append(blk)
+                pos = b_end
+            file_pieces.append(txt[fpos : c_open + 1])
+            file_pieces.append("".join(pieces))
+            file_pieces.append(txt[c_end - 1 : c_end])
+            fpos = c_end
+            file_hits += file_hits_sec
+        if file_hits:
+            file_pieces.append(txt[fpos:])
+            write_txt_lf(ip, "".join(file_pieces))
+            idea_files_touched += 1
+            idea_replaced += file_hits
+
+    # Also fix generic/missing GFX_idea_* icons on country dynamic_modifiers!
+    for dp in sorted((out / "common/dynamic_modifiers").glob("*.txt")):
+        if dp.name.startswith("bicekr_"):
             continue
-        c_open = txt.index("{", cm.start())
-        c_end = _find_balanced_end(txt, c_open)
-        inner = txt[c_open + 1 : c_end - 1]
+        txt = read_text_safe(dp)
+        tag = _infer_tag(dp.name)
         pieces = []
         pos = 0
         hits = 0
-        id_pat = re.compile(r"(?m)^\s*([A-Za-z0-9_]+)\s*=\s*\{")
+        pat_dm = re.compile(r"(?m)^([A-Za-z0-9_]+)\s*=\s*\{")
         while True:
-            m = id_pat.search(inner, pos)
+            m = pat_dm.search(txt, pos)
             if not m:
-                pieces.append(inner[pos:])
+                pieces.append(txt[pos:])
                 break
-            iid = m.group(1)
-            b_open = inner.index("{", m.start())
-            b_end = _find_balanced_end(inner, b_open)
-            blk = inner[m.start() : b_end]
-            pm = gen_idea_re.search(blk)
-            if pm:
-                theme = detect_theme(iid, pm.group(1), blk[:500])
-                new_pic = _pick_icon(tag, iid, theme, idea_pool, THEME_IDEAS, is_focus=False, idx=hits)
-                blk = blk[: pm.start(1)] + new_pic + blk[pm.end(1) :]
-                hits += 1
-            pieces.append(inner[pos : m.start()])
+            did = m.group(1)
+            bo = txt.index("{", m.start())
+            be = _find_balanced_end(txt, bo)
+            blk = txt[m.start() : be]
+            im = re.search(r"\bicon\s*=\s*(GFX_idea_[A-Za-z0-9_]+)", re.sub(r"#.*", "", blk))
+            if im:
+                old_sp = im.group(1)
+                old_pic = old_sp[len("GFX_idea_") :]
+                if ("generic" in old_pic.lower()) or ("unknown" in old_pic.lower()) or (not _idea_tex_exists(old_pic)):
+                    theme = detect_theme(did, old_pic, blk[:500])
+                    new_pic = _pick_icon(tag, did, theme, idea_pool, THEME_IDEAS, is_focus=False, idx=hits)
+                    blk = re.sub(rf"(\bicon\s*=\s*){re.escape(old_sp)}\b", rf"\g<1>GFX_idea_{new_pic}", blk, count=1)
+                    hits += 1
+            pieces.append(txt[pos : m.start()])
             pieces.append(blk)
-            pos = b_end
+            pos = be
         if hits:
-            new_txt = txt[: c_open + 1] + "".join(pieces) + txt[c_end - 1 :]
-            write_txt_lf(ip, new_txt)
+            write_txt_lf(dp, "".join(pieces))
             idea_files_touched += 1
             idea_replaced += hits
 
@@ -797,6 +876,47 @@ def audit_standalone(out: Path) -> list[str]:
         if not tx or (not (out / tx).is_file() and not (hoi4_dir / tx).is_file()):
             errors.append(f"STANDALONE_MISSING_AUS_IDEA_ICON: {sp} (tex={tx!r})")
 
+    # 9. Verify Germany Tarnow-Baade nerf + disable during recovery, Nanjing urban terrain, & BICE 12.11 research queue
+    ger_dm = read_text_safe(out / "common/dynamic_modifiers/KR_GER_crisis_115.txt")
+    if "consumer_goods_factor = -0.12" not in ger_dm or "has_country_flag = kr115_construction_complete" not in ger_dm:
+        errors.append("STANDALONE_GER_TARNOW_BAADE_NOT_PATCHED")
+    defn_csv = read_text_safe(out / "map/definition.csv")
+    if not re.search(r"(?m)^11913;[^;]+;[^;]+;[^;]+;land;[^;]+;urban;", defn_csv):
+        errors.append("STANDALONE_NANJING_NOT_URBAN")
+    rag_txt = read_text_safe(out / "history/units/_BI_research_array_generation.txt")
+    for req_rel in (
+        "common/scripted_guis/BI_research_scripted_gui.txt",
+        "common/scripted_effects/generated_initialize_idea_research_modifiers.txt",
+        "common/scripted_effects/generated_initialize_research_mios.txt",
+        "common/on_actions/zz_bice1211_research_on_actions.txt",
+        "common/synchronized_dynamic_tokens/research_bonus.txt",
+    ):
+        if not (out / req_rel).is_file():
+            errors.append(f"STANDALONE_MISSING_BICE1211_RESEARCH_FILE: {req_rel}")
+    # Verify ALL BICE-KR researchable technologies are compiled into _BI_research_array_generation.txt
+    for tf in sorted((get_repo_root() / "common/technologies").glob("*.txt")):
+        ttxt = re.sub(r"#.*", "", read_text_safe(tf))
+        for tm_m in re.finditer(r"(?m)^\t([A-Za-z0-9_]+)\s*=\s*\{", ttxt):
+            tid = tm_m.group(1)
+            blk_t = ttxt[tm_m.start() : _find_balanced_end(ttxt, ttxt.index("{", tm_m.start()))]
+            if re.search(r"\ballow\s*=\s*\{\s*always\s*=\s*no\s*\}", blk_t):
+                continue
+            if f"global.tech_cost@{tid} =" not in rag_txt:
+                errors.append(f"STANDALONE_UNCOMPILED_BICEKR_TECH: {tid}")
+
+    # 10. Brace balance gate on all key script folders (including wrapped add_tech_bonus files!)
+    for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/on_actions", "common/dynamic_modifiers", "events"):
+        d = out / sub
+        if not d.is_dir():
+            continue
+        for fp in d.glob("*.txt"):
+            if fp.name == "_ai_scripted_gui.txt":
+                continue
+            clean = "\n".join(re.sub(r"#.*", "", l) for l in read_text_safe(fp).splitlines())
+            clean = re.sub(r'"[^"]*"', '""', clean)
+            if clean.count("{") != clean.count("}"):
+                errors.append(f"STANDALONE_BRACE_MISMATCH: {sub}/{fp.name} ({clean.count('{')} vs {clean.count('}')})")
+
     return errors
 
 
@@ -832,13 +952,22 @@ def main() -> None:
     )
     print(f"      newly patched gun ammo slots={n_ammo}")
 
-    print("[5/6] Replacing generic focus & national spirit icons & bundling missing KR textures ...")
-    ff, fr, inf, ir = replace_generic_icons_in_standalone(args.out)
+    print("[5/8] Bundling missing KR textures & replacing ALL generic/missing focus & national spirit icons ...")
     bg, bi = bundle_missing_kr_sprites(args.out)
-    print(f"      focus icons replaced: {fr} across {ff} files; idea icons replaced: {ir} across {inf} files")
+    ff, fr, inf, ir = replace_generic_icons_in_standalone(args.out)
     print(f"      bundled missing KR textures: goals={bg}, ideas={bi}")
+    print(f"      focus icons replaced: {fr} across {ff} files; spirit/dm icons fixed: {ir} across {inf} files")
 
-    print("[6/6] Emitting descriptor.mod & running Standalone Integrity Audit ...")
+    print("[6/8] Applying gameplay balance patches (GER Tarnow-Baade nerf + recovery disable, Nanjing -> urban) ...")
+    tb_stats = patch_ger_tarnow_baade(args.out)
+    nj_ok = patch_nanjing_terrain(args.out)
+    print(f"      Tarnow-Baade: {tb_stats}; Nanjing 11913 -> urban: {nj_ok}")
+
+    print("[7/8] Porting & compiling BICE TEST (12.11.0) Scripted Research Queue & Research Centres ...")
+    rq_stats = port_bice1211_research_queue(args.out)
+    print(f"      BICE 12.11 Research Queue compiled: {rq_stats}")
+
+    print("[8/8] Emitting descriptor.mod & running Standalone Integrity Audit ...")
     lmod = emit_standalone_descriptor(args.base, args.out, args.version, args.name, args.install_launcher_mod)
     if lmod:
         print(f"      launcher descriptor written: {lmod}")
