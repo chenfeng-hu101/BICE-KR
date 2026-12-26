@@ -912,11 +912,33 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             name = m.group(1)
             if name not in kr_triggers and name not in kr_effects and name not in all_techs:
                 errors.append(f"UNDEFINED_CUSTOM_TRIGGER_OR_EFFECT: {rel} -> {name}")
+        if re.search(r"\bnum_owned_states\b", txt):
+            errors.append(f"INVALID_HOI4_TRIGGER: {rel} uses `num_owned_states` (use `num_of_controlled_states`)")
         if rel.startswith(("common/national_focus/", "events/")):
             for cm in re.finditer(r"\b(?:add_tech_bonus|add_doctrine_cost_reduction)\s*=\s*\{([^}]*)\}", txt):
                 for cat in re.findall(r"\bcategory\s*=\s*([a-z0-9_]+)", cm.group(1)):
                     if cat not in b_tech_cats:
                         errors.append(f"BAD_FOCUS_OR_EVENT_TECH_CATEGORY: {rel} -> {cat}")
+
+    # Permanent live error.log regression gates:
+    # 1. Light/cavalry/amph tank archetypes only have special_type_slot_1..5 (never special_type_slot_6 = inherit!)
+    tc_path = root / "common/units/equipment/zz_bicekr_tank_chassis.txt"
+    if tc_path.is_file():
+        tc_txt = strip_comments(read_text_safe(tc_path))
+        for cid, cblk in extract_top_blocks(tc_txt).items():
+            am = re.search(r"\barchetype\s*=\s*([a-zA-Z0-9_]+)", cblk)
+            if am and any(k in am.group(1) for k in ("light", "cavalry", "amph", "para", "tankette")):
+                if "special_type_slot_6" in cblk:
+                    errors.append(f"INVALID_SLOT6_INHERIT: {cid} ({am.group(1)}) does not have special_type_slot_6")
+    # 2. Verify every equipment_bonus key in common/ideas/*.txt exists in BICE / BICE-KR equipments
+    if (root / "common/ideas").is_dir():
+        for ip in sorted((root / "common/ideas").glob("*.txt")):
+            itxt = strip_comments(read_text_safe(ip))
+            for ebm in re.finditer(r"\bequipment_bonus\s*=\s*\{", itxt):
+                eb_body = _extract_brace_body(itxt, ebm.end() - 1)
+                for eqk in re.findall(r"(?:^|\s)([A-Za-z0-9_]+)\s*=\s*\{", eb_body):
+                    if eqk not in all_eqs:
+                        errors.append(f"UNKNOWN_IDEA_EQUIP_BONUS_KEY: {ip.name} -> {eqk}")
 
     dead_flags = sorted(read_flags - set_flags - UPSTREAM_KR_FLAGS)
     dead_vars = sorted(read_custom_vars - set_custom_vars)

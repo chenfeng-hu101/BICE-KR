@@ -47,8 +47,8 @@ def main() -> None:
     ap.add_argument(
         "--src",
         type=Path,
-        default=Path(r"E:\SteamLibrary\mod_projects\BICE-KR_steam_upload"),
-        help="Built BICE-KR mod directory (output of build_integrated_mod.py).",
+        default=Path(r"E:\SteamLibrary\mod_projects\BICE-KR_Standalone"),
+        help="Built BICE-KR mod directory (standalone or overlay).",
     )
     ap.add_argument(
         "--out-dir",
@@ -56,13 +56,25 @@ def main() -> None:
         default=Path(r"E:\SteamLibrary\mod_projects\BICE-KR_MP_Release"),
         help="Destination folder for MP ZIP, SHA-256 manifest, verifier, and guide.",
     )
+    ap.add_argument(
+        "--standalone",
+        action="store_true",
+        help="Package as Route A Standalone Single-Mod (zero Workshop KR/BICE dependencies).",
+    )
+    ap.add_argument(
+        "--skip-zip",
+        action="store_true",
+        help="Only emit SHA-256 manifest, verifier, and guide (skip writing large ZIP).",
+    )
     args = ap.parse_args()
 
     src = args.src.expanduser().resolve()
     out_dir = args.out_dir.expanduser().resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     ver = read_mod_version(src)
-    zip_name = f"BICE-KR_v{ver}_MP.zip"
+    is_standalone = args.standalone or "standalone" in src.name.lower()
+    folder_inside = "BICE-KR_Standalone" if is_standalone else "BICE-KR_MP"
+    zip_name = f"BICE-KR_Standalone_v{ver}_MP.zip" if is_standalone else f"BICE-KR_v{ver}_MP.zip"
     zip_path = out_dir / zip_name
 
     files: list[tuple[str, Path]] = []
@@ -78,7 +90,8 @@ def main() -> None:
     gameplay_count = 0
     total_bytes = 0
 
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+    zf = None if args.skip_zip else zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=3)
+    try:
         for rel, p in files:
             digest = sha256_file(p)
             total_bytes += p.stat().st_size
@@ -86,10 +99,14 @@ def main() -> None:
             if rel.startswith(CHECKSUM_DIRS):
                 gameplay_hasher.update(f"{rel}:{digest}\n".encode("utf-8"))
                 gameplay_count += 1
-            zi = zipfile.ZipInfo(filename=f"BICE-KR_MP/{rel}", date_time=(2026, 12, 26, 0, 0, 0))
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.external_attr = 0o644 << 16
-            zf.writestr(zi, p.read_bytes())
+            if zf is not None:
+                zi = zipfile.ZipInfo(filename=f"{folder_inside}/{rel}", date_time=(2026, 12, 26, 0, 0, 0))
+                zi.compress_type = zipfile.ZIP_DEFLATED
+                zi.external_attr = 0o644 << 16
+                zf.writestr(zi, p.read_bytes())
+    finally:
+        if zf is not None:
+            zf.close()
 
     master_fp = gameplay_hasher.hexdigest()
     manifest_txt = (
@@ -162,65 +179,62 @@ if __name__ == "__main__":
 '''
     write_txt_lf(out_dir / "verify_mp_checksum.py", verifier_py)
 
-    guide_md = f"""# BICE-KR `v{ver}` 启动与跨平台联机（Windows ↔ macOS）使用说明
+    zip_size_mib = zip_path.stat().st_size / (1024 * 1024) if zip_path.is_file() else 0.0
+    if is_standalone:
+        replace_block = "\n".join(
+            l.strip()
+            for l in read_text_safe(src / "descriptor.mod").splitlines()
+            if l.strip().startswith("replace_path=")
+        )
+        guide_md = f"""# BICE-KR Standalone `v{ver}` 独立单包启动与跨平台联机说明（路线 A）
 
 ## 包内校验指纹
-- **归档文件**：`{zip_name}`（`{zip_path.stat().st_size / (1024*1024):.2f} MiB`，共 `{len(files)}` 个清洁文件）
+- **形态**：**完全独立单 Mod 包**（内置 KR 1936 地图/事件/国策 + BICE 建筑/科技/TRM装甲/NRM海军 + `BICE-KR` 十国装备/零钨弹药/奥地利扩展/全图非通用图标/CPU-GPU 优化），**零工坊依赖**！
+- **归档文件**：`{zip_name}`（`{zip_size_mib:.2f} MiB`，共 `{len(files)}` 个清洁文件，解压后约 `{total_bytes / (1024*1024*1024):.2f} GiB`）
 - **联机核心校验指纹（`MASTER_GAMEPLAY_SHA256`）**：`{master_fp}`
-- **全仓贴图**：`236 / 236` 张 `100%` GPU 硬件直解 `DXT5`（`1.62 MiB`，Windows DX11 与 macOS OpenGL/Metal 双端零报错兼容）
 
 ---
 
-## 一、Windows 房主（本机已自动配置好）
-1. 本地启动目录已同步更新至与联机包 **100% 比特一致**：
-   - 模组目录：`E:/SteamLibrary/mod_projects/BICE-KR_steam_upload`
-   - 启动器描述文件：`C:/Users/admin/Documents/Paradox Interactive/Hearts of Iron IV/mod/bice_kr.mod`
-2. 打开 Paradox Launcher → 播放集（Playset）勾选 **`BICE-KR: BlackICE 12.10.1 Adaptation & 10-Nation Equipment Overhaul`** 并确保其位于播放集**最底部（最后加载）**。
+## 一、Windows 房主（本机已自动配置为默认激活播放集）
+1. 本地独立目录：`E:/SteamLibrary/mod_projects/BICE-KR_Standalone`
+2. 启动器描述文件：`C:/Users/admin/Documents/Paradox Interactive/Hearts of Iron IV/mod/bice_kr_standalone.mod`
+3. 播放集已自动切换并激活为：**`BICE-KR 独立单包 (v{ver})`**（**仅含这 1 个 Mod**，不要勾选工坊 `Kaiserreich`、不要勾选工坊 `Blackice HOI IV TEST`、也不要勾选 `KR - 黑冰建筑数值`）。
+4. 打开 Paradox Launcher → 确认顶部显示播放集为 **`BICE-KR 独立单包 (v{ver})`** → 直接点 **开始游戏** 即可进入 1936 KR 世界地图。
 
 ---
 
-## 二、macOS 合作者安装步骤（30 秒完成，零校验码偏差）
+## 二、macOS 合作者安装步骤（单包零冲突、100% 同校验码）
 1. 将 `{zip_name}` 解压至 HOI4 本地模组目录：
    ```bash
    unzip {zip_name} -d "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/"
    ```
-   解压后目录为：`$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/BICE-KR_MP/`
-2. 在同一 `mod/` 目录下创建描述文件 `bice_kr_mp.mod`（把 `<你的用户名>` 改为 macOS 实际用户名，或直接用绝对路径）：
-   ```ini
-   name="BICE-KR: BlackICE 12.10.1 Adaptation & 10-Nation Equipment Overhaul"
-   version="{ver}"
-   picture="thumbnail.png"
-   supported_version="1.20.*"
-   tags={{
-   	"Alternative History"
-   	"Gameplay"
-   	"Technologies"
-   	"Military"
-   }}
-   dependencies={{
-   	"Kaiserreich"
-   	"Blackice HOI IV TEST"
-   }}
-   path="/Users/<你的用户名>/Documents/Paradox Interactive/Hearts of Iron IV/mod/BICE-KR_MP"
-   ```
-3. （可选）1 秒核对联机文件 100% 比特一致：
+   解压后目录为：`$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/BICE-KR_Standalone/`
+2. 在 `$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/` 下创建 `bice_kr_standalone.mod`（把 `<你的用户名>` 改为 macOS 实际用户名，直接复用包内 `descriptor.mod` 全部内容并追加 `path="..."`）：
    ```bash
-   python3 verify_mp_checksum.py "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/BICE-KR_MP"
+   cp "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/BICE-KR_Standalone/descriptor.mod" \\
+      "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/bice_kr_standalone.mod"
+   printf 'path="%s/Documents/Paradox Interactive/Hearts of Iron IV/mod/BICE-KR_Standalone"\\n' "$HOME" \\
+      >> "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/bice_kr_standalone.mod"
    ```
-   看到 `MP PARITY VERIFIED: 100% BIT-EXACT MATCH!` 即代表与房主零偏差。
+3. 在 Paradox Launcher 新建一个播放集，**只勾选 `BICE-KR Standalone (v{ver})`**（不挂工坊 KR、不挂工坊 BICE、不挂任何其他改校验码的 Mod）。
+4. （可选）运行校验脚本核对 100% 比特一致：
+   ```bash
+   python3 verify_mp_checksum.py "$HOME/Documents/Paradox Interactive/Hearts of Iron IV/mod/BICE-KR_Standalone"
+   ```
+   看到 `MP PARITY VERIFIED: 100% BIT-EXACT MATCH!` 且双方游戏主菜单右下角 4 位校验码一致即可直接开房联机！
+"""
+    else:
+        guide_md = f"""# BICE-KR `v{ver}` 启动与跨平台联机（Windows ↔ macOS）使用说明
 
----
-
-## 三、联机与启动必看清单（防止校验码不一致或启动闪退）
-1. **底座架构说明**：`BICE-KR` 是**叠加模组**（提供十国装甲/海军/零钨弹药、奥地利扩展国策与机制、主要大国非通用图标与 CPU/GPU 性能优化），不能直接把原版工坊的 `Kaiserreich`（`1521695605`）和 `Blackice HOI IV TEST`（`1851181613`）两款总改模组生硬双挂在一起（二者 `map`/`history/states` 互斥）；请确保将 `BICE-KR` 挂载在你们共同使用的 **KR-BICE 整合基座** 最上方（最后加载）！
-2. **双端版本严格对齐**：双方须保证 HOI4 本体版本一致（`1.20.2.x`）、底层 KR-BICE 基座版本完全一致，且不额外挂载改校验码的 Mod（纯音乐/纯汉化若修改 `common/` 也会改变校验码）。
-3. **进房前核对主菜单右下角 4 位校验码**：房主与合作者主菜单右下角 4 位字母数字校验码完全相同，即可直接联机零不同步。
+## 包内校验指纹
+- **归档文件**：`{zip_name}`（`{zip_size_mib:.2f} MiB`，共 `{len(files)}` 个清洁文件）
+- **联机核心校验指纹（`MASTER_GAMEPLAY_SHA256`）**：`{master_fp}`
 """
     write_txt_lf(out_dir / "LAUNCH_AND_MP_GUIDE.md", guide_md)
 
     print(
         f"MP Release Package ready in {out_dir.as_posix()}:\n"
-        f"  ZIP: {zip_path.name} ({zip_path.stat().st_size / (1024*1024):.2f} MiB, {len(files)} files)\n"
+        f"  ZIP: {zip_path.name} ({zip_size_mib:.2f} MiB, {len(files)} files)\n"
         f"  MASTER_GAMEPLAY_SHA256: {master_fp}"
     )
 

@@ -1591,6 +1591,71 @@ NEW_LOC_EN: dict[str, str] = {
 }
 
 
+# Clean BICE-native equipment_bonus overrides for ported kr377_* ideas that previously referenced
+# legacy kr_blackice stage-355/357/214/329 equipment IDs (verified archetypes in BICE 12.10.1 & kr_blackice).
+AUS_IDEA_EQUIP_BONUS_OVERRIDES: dict[str, str] = {
+    "kr377_armoured_reliability": (
+        "equipment_bonus = { "
+        "trm_light_tank_chassis = { reliability = 0.05 instant = yes } "
+        "trm_cavalry_tank_chassis = { reliability = 0.05 instant = yes } "
+        "trm_medium_tank_chassis = { reliability = 0.05 instant = yes } "
+        "trm_medium_advanced_tank_chassis = { reliability = 0.05 instant = yes } "
+        "trm_heavy_tank_chassis = { reliability = 0.05 instant = yes } }"
+    ),
+    "kr377_fighter_agility": (
+        "equipment_bonus = { "
+        "fighter_equipment = { air_agility = 0.05 instant = yes } "
+        "interceptor_equipment = { air_agility = 0.05 instant = yes } "
+        "mr_fighter_equipment = { air_agility = 0.05 instant = yes } }"
+    ),
+    "kr377_close_support_damage": (
+        "equipment_bonus = { "
+        "CAS_equipment = { air_ground_attack = 0.05 instant = yes } "
+        "light_bomber_equipment = { air_ground_attack = 0.05 instant = yes } "
+        "mr_fighter_equipment = { air_ground_attack = 0.05 instant = yes } }"
+    ),
+    "kr377_AUS_E2_CONTRACT_02": (
+        "equipment_bonus = { "
+        "HVanti_air_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "HVanti_tank_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "Hvartillery_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "anti_air_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "anti_tank_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "artillery_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "infantrygun_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "medanti_tank_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "medartillery_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "mountain_artillery_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "railartillery_equipment = { build_cost_ic = -0.08 instant = yes } }"
+    ),
+    "kr377_AUS_E2_CONTRACT_05": (
+        "equipment_bonus = { "
+        "trm_light_tank_chassis = { build_cost_ic = -0.08 instant = yes } "
+        "trm_cavalry_tank_chassis = { build_cost_ic = -0.08 instant = yes } "
+        "trm_medium_tank_chassis = { build_cost_ic = -0.08 instant = yes } "
+        "trm_medium_advanced_tank_chassis = { build_cost_ic = -0.08 instant = yes } }"
+    ),
+    "kr377_AUS_E2_CONTRACT_06": (
+        "equipment_bonus = { "
+        "trm_heavy_tank_chassis = { build_cost_ic = -0.05 instant = yes } "
+        "trm_infantry_tank_chassis = { build_cost_ic = -0.05 instant = yes } }"
+    ),
+    "kr377_AUS_E2_CONTRACT_07": (
+        "equipment_bonus = { "
+        "fighter_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "interceptor_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "CAS_equipment = { build_cost_ic = -0.08 instant = yes } "
+        "mr_fighter_equipment = { build_cost_ic = -0.08 instant = yes } }"
+    ),
+    "kr377_AUS_E2_CONTRACT_08": (
+        "equipment_bonus = { "
+        "light_bomber_equipment = { build_cost_ic = -0.05 instant = yes } "
+        "tac_bomber_equipment = { build_cost_ic = -0.05 instant = yes } "
+        "twin_cas_equipment = { build_cost_ic = -0.05 instant = yes } }"
+    ),
+}
+
+
 def port_and_merge_ideas(verified_ideas: set[str]) -> str:
     idea_files = [
         "common/ideas/KR_AUS_federation_377.txt",
@@ -1646,6 +1711,12 @@ def port_and_merge_ideas(verified_ideas: set[str]) -> str:
                 blk = re.sub(r"\bpicture\s*=\s*[A-Za-z0-9_]+", f"picture = {pic}", blk, count=1)
             else:
                 blk = blk.replace("{", f"{{ picture = {pic} ", 1)
+            if iid in AUS_IDEA_EQUIP_BONUS_OVERRIDES:
+                eb_m = re.search(r"\bequipment_bonus\s*=\s*\{", blk)
+                if eb_m:
+                    eb_open = blk.index("{", eb_m.start())
+                    eb_end = find_balanced_end(blk, eb_open)
+                    blk = blk[: eb_m.start()] + AUS_IDEA_EQUIP_BONUS_OVERRIDES[iid] + blk[eb_end:]
             extracted_blocks.append("\t\t" + blk.strip())
 
     return (
@@ -1928,7 +1999,7 @@ def main() -> None:
     eff_all = eff_all.replace("kr085_balkan_settled", "balkan_war_ended")
     eff_all = eff_all.replace("has_global_flag = kr057_crownland_start_ready", "AUS = { has_country_flag = kr377_opening_ready }")
     eff_all = eff_all.replace("NOT = { has_country_flag = kr038_baseline_ready }", "NOT = { has_country_flag = kr377_opening_ready }")
-    eff_all = eff_all.replace("any_owned_state = { always = yes }", "num_owned_states > 0")
+    eff_all = eff_all.replace("any_owned_state = { always = yes }", "num_of_controlled_states > 0")
     write_txt_lf(root / "common/scripted_effects/bicekr_aus_effects.txt", eff_all)
 
     trig_files = [

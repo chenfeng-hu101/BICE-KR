@@ -967,8 +967,7 @@ def build_chassis_module_slots(parent_arch: str, tag: str, tur_cat: str, eng_id:
 			special_type_slot_2 = inherit
 			special_type_slot_3 = inherit
 			special_type_slot_4 = inherit
-			special_type_slot_5 = inherit
-			special_type_slot_6 = inherit
+			special_type_slot_5 = inherit{"" if cls_tier == "light" else "\n\t\t\tspecial_type_slot_6 = inherit"}
 		}}"""
 
 

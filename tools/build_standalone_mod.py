@@ -1,0 +1,700 @@
+# -*- coding: utf-8 -*-
+"""
+BICE-KR Standalone Single-Mod Builder (Route A — Zero Workshop KR / Zero Workshop BICE)
+
+Assembles a completely self-contained, single-mod HOI4 1.20.x package (`BICE-KR_Standalone`)
+from a READ-ONLY local standalone base (`kr_blackice/runtime_lab/current_mod`) plus the full
+`BICE-KR` repository content:
+
+  1. Mirrors the read-only standalone base cleanly into `--out` (never modifies the base!).
+  2. Removes superseded Austria 377/373/374/397 files in `--out` that BICE-KR replaces with
+     expanded versions (preserving MIOs, equipment groups, mountaineer strategy, and base hooks).
+  3. Overlays all BICE-KR content (`common/`, `events/`, `interface/`, `gfx/`, `localisation/`,
+     `thumbnail.png`) and applies clean standalone-mode adaptations ONLY inside `--out`:
+       - Keeps base `FOCUS_POINT_DAYS = 1` (removes `FOCUS_POINT_DAYS = 7` override) and rescales
+         Austria focus costs back to exact day-scale (7/14/21/28/35 days).
+       - Restores `KR287_eastern_wall_conference`, `AUS608_command`, `AUS604_pending_alliance`
+         shared_focus links present in the standalone base.
+       - Strips standalone-redundant compatibility wrapper blocks from `bicekr_aus_effects.txt`,
+         `bicekr_aus_triggers.txt`, and `bicekr_aus_dynamic_modifiers.txt` so the base's full
+         implementations (`kr038`, `kr045`, `kr307`, `kr385`, `kr387`, `kr395`, `kr399`, `kr567`,
+         `kr689`) execute with ZERO duplicate IDs.
+       - Guards Balkan war checks for both `kr085_balkan_settled` and `balkan_war_ended`.
+  4. Idempotently patches all 59 gun ammo slots (`adaptation/gun_ammo_slot_patches.json`) into
+     `common/units/equipment/modules/00_tank_modules.txt`.
+  5. Runs the v3 whole-token, shine-verified, cross-branch-guarded icon replacer across all
+     major-nation focus & national spirit files in `--out` (0 generic icons remaining).
+  6. Emits a clean standalone `descriptor.mod` (`supported_version="1.20.*"`, 0 dependencies,
+     preserving the base's full `replace_path` list) and optionally installs the launcher `.mod`.
+  7. Runs a full Standalone Integrity & Duplicate-ID Audit on `--out`.
+
+Usage:
+  python tools/build_standalone_mod.py --install-launcher-mod
+"""
+
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from build_integrated_mod import patch_gun_ammo_slots
+from build_major_icon_replacements import (
+    FORBIDDEN_TOKENS,
+    THEME_IDEAS,
+    NAVY_EXCLUSIVE_WORDS,
+    AIR_EXCLUSIVE_WORDS,
+    NEGATIVE_WORDS,
+    STRICT_TAG_PREFIXES,
+    THEME_COMPAT_PREFIXES,
+    THEME_GOALS,
+    detect_theme,
+    tokenize_words,
+)
+from env_paths import (
+    get_repo_root,
+    is_ignored_os_artifact,
+    read_text_safe,
+    resolve_hoi4_mod_dir,
+    to_posix_str,
+    write_txt_lf,
+)
+
+DEFAULT_BASE = Path(r"E:\SteamLibrary\mod_projects\kr_blackice\runtime_lab\current_mod")
+DEFAULT_OUT = Path(r"E:\SteamLibrary\mod_projects\BICE-KR_Standalone")
+
+# Exact Austria 377/373/374/397 files superseded by BICE-KR's expanded Austria suite.
+# Explicitly PRESERVES:
+#   - common/ai_strategy/KR_AUS_mountaineers_377.txt
+#   - common/equipment_groups/KR_AUS_skoda_377.txt
+#   - common/military_industrial_organization/organizations/KR_AUS_{industry,templates}_377.txt
+#   - localisation/*/KR_AUS_{manufacturers,mio_source,presentation,projects,loading}_*.yml
+SUPERSEDED_BASE_FILES: tuple[str, ...] = (
+    "common/ai_strategy_plans/KR_AUS_federation_377.txt",
+    "common/decisions/KR_AUS_diplomacy_377.txt",
+    "common/decisions/KR_AUS_foreign_office_ui_377.txt",
+    "common/decisions/KR_AUS_mit_presidency_377.txt",
+    "common/decisions/KR_AUS_vienna_377.txt",
+    "common/decisions/categories/KR_AUS_diplomacy_377.txt",
+    "common/decisions/categories/KR_AUS_mit_presidency_377.txt",
+    "common/decisions/categories/KR_AUS_vienna_377.txt",
+    "common/dynamic_modifiers/KR_AUS_diplomacy_377.txt",
+    "common/dynamic_modifiers/KR_AUS_federation_377.txt",
+    "common/dynamic_modifiers/KR_AUS_service_377.txt",
+    "common/ideas/KR_AUS_diplomacy_377.txt",
+    "common/ideas/KR_AUS_federation_377.txt",
+    "common/ideas/KR_AUS_imperial_joint_377.txt",
+    "common/ideas/KR_AUS_mit_presidency_377.txt",
+    "common/ideas/KR_AUS_opening_373.txt",
+    "common/ideas/KR_AUS_service_377.txt",
+    "common/ideas/KR_AUS_spirits_374.txt",
+    "common/ideas/KR_AUS_vienna_377.txt",
+    "common/national_focus/KR_AUS_federation_377.txt",
+    "common/national_focus/KR_AUS_imperial_joint_377.txt",
+    "common/on_actions/KR_AUS_diplomacy_377.txt",
+    "common/on_actions/KR_AUS_federation_377.txt",
+    "common/on_actions/KR_AUS_mit_presidency_377.txt",
+    "common/on_actions/KR_AUS_opening_373.txt",
+    "common/on_actions/KR_AUS_vienna_377.txt",
+    "common/opinion_modifiers/KR_AUS_diplomacy_377.txt",
+    "common/opinion_modifiers/KR_AUS_vienna_377.txt",
+    "common/scripted_effects/KR_AUS_diplomacy_377.txt",
+    "common/scripted_effects/KR_AUS_federation_377.txt",
+    "common/scripted_effects/KR_AUS_foreign_office_377.txt",
+    "common/scripted_effects/KR_AUS_imperial_joint_377.txt",
+    "common/scripted_effects/KR_AUS_mit_presidency_377.txt",
+    "common/scripted_effects/KR_AUS_opening_373.txt",
+    "common/scripted_effects/KR_AUS_service_377.txt",
+    "common/scripted_effects/KR_AUS_vienna_377.txt",
+    "common/scripted_guis/KR_AUS_foreign_office_377.txt",
+    "common/scripted_localisation/KR_AUS_federation_377.txt",
+    "common/scripted_localisation/KR_AUS_foreign_office_377.txt",
+    "common/scripted_triggers/KR_AUS_diplomacy_377.txt",
+    "common/scripted_triggers/KR_AUS_federation_377.txt",
+    "common/scripted_triggers/KR_AUS_imperial_joint_377.txt",
+    "common/scripted_triggers/KR_AUS_mit_presidency_377.txt",
+    "common/scripted_triggers/KR_AUS_vienna_377.txt",
+    "common/technologies/KR_AUS_service_bonuses_377.txt",
+    "common/unit_leader/KR_AUS_vienna_377.txt",
+    "events/KR_AUS_diplomacy_377.txt",
+    "events/KR_AUS_federation_377.txt",
+    "events/KR_AUS_mit_presidency_377.txt",
+    "events/KR_AUS_vienna_377.txt",
+    "events/KR_crownland_settlement_397.txt",
+    "interface/KR_AUS_assets_377.gfx",
+    "interface/KR_AUS_foreign_office_377.gui",
+    "localisation/english/KR_AUS_diplomacy_377_l_english.yml",
+    "localisation/english/KR_AUS_federation_377_l_english.yml",
+    "localisation/english/KR_AUS_focus_tree_377_l_english.yml",
+    "localisation/english/KR_AUS_foreign_office_ui_377_l_english.yml",
+    "localisation/english/KR_AUS_imperial_joint_377_l_english.yml",
+    "localisation/english/KR_AUS_mit_presidency_377_l_english.yml",
+    "localisation/english/KR_AUS_opening_373_l_english.yml",
+    "localisation/english/KR_AUS_service_377_l_english.yml",
+    "localisation/english/KR_AUS_spirits_374_l_english.yml",
+    "localisation/english/KR_AUS_vienna_377_l_english.yml",
+    "localisation/simp_chinese/KR_AUS_diplomacy_377_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_federation_377_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_focus_tree_377_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_foreign_office_ui_377_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_imperial_joint_377_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_mit_presidency_377_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_opening_373_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_service_377_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_spirits_374_l_simp_chinese.yml",
+    "localisation/simp_chinese/KR_AUS_vienna_377_l_simp_chinese.yml",
+)
+
+# Standalone base already implements these natively — strip compatibility stubs from standalone copies!
+BASE_NATIVE_EFFECTS = {
+    "kr038_country_bootstrap",
+    "kr045_refresh_crownland_industry",
+    "kr377_native_GER_add_to_mitteleuropa",
+    "kr377_native_GER_remove_from_mitteleuropa_effect",
+    "kr377_native_MIT_set_new_chairman",
+    "kr385_add_dedicated_centre",
+    "kr395_grant_air_research_slot",
+    "kr395_grant_army_research_slot",
+    "kr387_call_crownlands_against_hungary",
+    "kr399_repair_austrian_deadlines",
+    "kr689_recheck_hungarian_settlement",
+    "kr689_restore_hungarian_regions",
+}
+BASE_NATIVE_TRIGGERS = {
+    "kr689_state_owned_by_realm",
+    "kr689_state_controlled_by_realm",
+    "kr689_unsettled_hungarian_crownlands",
+}
+BASE_NATIVE_DYNMODS = {
+    "kr567_hungarian_war_fatigue",
+}
+
+# Major-nation focus & idea file hints for tag-aware icon replacement in standalone base
+FILE_TAG_HINTS: list[tuple[str, str]] = [
+    ("KR_GER_", "GER"), ("germany", "GER"),
+    ("KR_ENG_", "ENG"), ("britain", "ENG"), ("KR_Entente_579_Britain", "ENG"),
+    ("KR_FRA_", "FRA"), ("france", "FRA"), ("KR_french_war_", "FRA"), ("KR601_internationale", "FRA"),
+    ("KR_RUS_", "RUS"), ("KR_turkestan_", "RUS"),
+    ("KR_SRI_", "SRI"), ("KR_ITA_", "ITA"), ("KR_Italy_", "ITA"), ("italy", "ITA"),
+    ("KR_SIC_", "SIC"), ("KR_Sicily_", "SIC"),
+    ("KR_US_", "USA"), ("usa", "USA"),
+    ("KR_Entente_573_CAN", "CAN"), ("KR573_CAN", "CAN"), ("canada", "CAN"),
+    ("KR_Entente_573_NFA", "NFA"), ("KR573_NFA", "NFA"), ("vichy_france", "NFA"),
+    ("KR_asia_trees_621_JAP", "JAP"), ("japan", "JAP"),
+]
+
+
+def _find_balanced_end(txt: str, open_idx: int) -> int:
+    depth = 0
+    for j in range(open_idx, len(txt)):
+        c = txt[j]
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    return len(txt)
+
+
+def strip_top_level_blocks(txt: str, names_to_strip: set[str]) -> tuple[str, int]:
+    """Remove top-level `name = { ... }` blocks while preserving all other blocks verbatim."""
+    out: list[str] = []
+    pos = 0
+    removed = 0
+    pat = re.compile(r"(?m)^([A-Za-z0-9_]+)\s*=\s*\{")
+    while True:
+        m = pat.search(txt, pos)
+        if not m:
+            out.append(txt[pos:])
+            break
+        key = m.group(1)
+        open_idx = txt.index("{", m.start())
+        end_idx = _find_balanced_end(txt, open_idx)
+        if key in names_to_strip:
+            out.append(txt[pos : m.start()])
+            pos = end_idx
+            removed += 1
+        else:
+            out.append(txt[pos:end_idx])
+            pos = end_idx
+    return "".join(out), removed
+
+
+def mirror_base_to_out(base: Path, out: Path) -> tuple[int, int]:
+    """Fast incremental mirror of read-only base -> out (copies only missing or size/mtime-changed files)."""
+    out.mkdir(parents=True, exist_ok=True)
+    jobs: list[tuple[Path, Path]] = []
+    skipped = 0
+    superseded_norm = {s.replace("\\", "/").lower() for s in SUPERSEDED_BASE_FILES}
+
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__")]
+        rel_dir = Path(dirpath).relative_to(base)
+        dst_dir = out / rel_dir
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        for fn in filenames:
+            if is_ignored_os_artifact(Path(fn)):
+                continue
+            src = Path(dirpath) / fn
+            rel_posix = (rel_dir / fn).as_posix()
+            if rel_posix.lower() in superseded_norm:
+                continue
+            dst = dst_dir / fn
+            if dst.exists():
+                st_s = src.stat()
+                st_d = dst.stat()
+                if st_s.st_size == st_d.st_size and int(st_s.st_mtime) == int(st_d.st_mtime):
+                    skipped += 1
+                    continue
+            jobs.append((src, dst))
+
+    # Remove any superseded Austria files if present from a prior run
+    for rel in SUPERSEDED_BASE_FILES:
+        p = out / rel
+        if p.is_file():
+            p.unlink()
+
+    if jobs:
+        workers = min(12, max(4, (os.cpu_count() or 4)))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(lambda pair: shutil.copy2(pair[0], pair[1]), jobs))
+
+    return len(jobs), skipped
+
+
+def overlay_bicekr(repo: Path, out: Path) -> int:
+    """Copy all BICE-KR runtime folders & thumbnail onto out."""
+    copied = 0
+    for sub in ("common", "events", "interface", "gfx", "localisation"):
+        src_root = repo / sub
+        if not src_root.is_dir():
+            continue
+        for dirpath, dirnames, filenames in os.walk(src_root):
+            dirnames[:] = [d for d in dirnames if not is_ignored_os_artifact(Path(d))]
+            rel_dir = Path(dirpath).relative_to(repo)
+            dst_dir = out / rel_dir
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            for fn in filenames:
+                if is_ignored_os_artifact(Path(fn)):
+                    continue
+                shutil.copy2(Path(dirpath) / fn, dst_dir / fn)
+                copied += 1
+    thumb = repo / "thumbnail.png"
+    if thumb.is_file():
+        shutil.copy2(thumb, out / "thumbnail.png")
+        copied += 1
+    return copied
+
+
+def adapt_standalone_austria_and_defines(out: Path) -> dict[str, int]:
+    stats: dict[str, int] = {}
+
+    # 1. Remove FOCUS_POINT_DAYS = 7 from standalone defines so base FOCUS_POINT_DAYS = 1 stays intact
+    def_lua = out / "common/defines/zz_bicekr_production_stability.lua"
+    if def_lua.is_file():
+        txt = read_text_safe(def_lua)
+        txt = re.sub(
+            r"(?m)^NDefines\.NFocus\.FOCUS_POINT_DAYS\s*=\s*7\b.*$",
+            "-- Standalone Route A uses base FOCUS_POINT_DAYS = 1 (day-scale for all nations)",
+            txt,
+        )
+        write_txt_lf(def_lua, txt)
+
+    # 2. Rescale Austria focus costs back to exact day-scale (x7) and restore base shared_focus hooks
+    def _scale_to_days(m: re.Match[str]) -> str:
+        val = float(m.group(2))
+        if val <= 6.0:
+            days = int(round(val * 7.0))
+            return f"{m.group(1)}{days}"
+        return m.group(0)
+
+    for fn in ("bicekr_aus_federation.txt", "bicekr_aus_imperial_joint.txt"):
+        fp = out / "common/national_focus" / fn
+        txt = read_text_safe(fp)
+        txt = re.sub(r"(\bcost\s*=\s*)([0-9.]+)", _scale_to_days, txt)
+        if fn == "bicekr_aus_federation.txt" and "shared_focus = AUS_IMP_J26" in txt:
+            if "shared_focus = KR287_eastern_wall_conference" not in txt:
+                txt = txt.replace(
+                    "shared_focus = AUS_IMP_J26",
+                    "shared_focus = AUS_IMP_J26\n"
+                    "shared_focus = KR287_eastern_wall_conference\n"
+                    "shared_focus = AUS608_command\n"
+                    "shared_focus = AUS604_pending_alliance",
+                )
+        write_txt_lf(fp, txt)
+
+    # 3. Strip standalone-redundant base wrappers from bicekr_aus_effects/triggers/dynamic_modifiers
+    eff_p = out / "common/scripted_effects/bicekr_aus_effects.txt"
+    eff_txt, n_eff = strip_top_level_blocks(read_text_safe(eff_p), BASE_NATIVE_EFFECTS)
+    eff_txt = eff_txt.replace("has_global_flag = balkan_war_ended", "OR = { has_global_flag = kr085_balkan_settled has_global_flag = balkan_war_ended }")
+    write_txt_lf(eff_p, eff_txt)
+    stats["stripped_effects"] = n_eff
+
+    trig_p = out / "common/scripted_triggers/bicekr_aus_triggers.txt"
+    trig_txt, n_trig = strip_top_level_blocks(read_text_safe(trig_p), BASE_NATIVE_TRIGGERS)
+    trig_txt = trig_txt.replace("has_global_flag = balkan_war_ended", "OR = { has_global_flag = kr085_balkan_settled has_global_flag = balkan_war_ended }")
+    write_txt_lf(trig_p, trig_txt)
+    stats["stripped_triggers"] = n_trig
+
+    dm_p = out / "common/dynamic_modifiers/bicekr_aus_dynamic_modifiers.txt"
+    dm_txt, n_dm = strip_top_level_blocks(read_text_safe(dm_p), BASE_NATIVE_DYNMODS)
+    write_txt_lf(dm_p, dm_txt)
+    stats["stripped_dynmods"] = n_dm
+
+    oa_p = out / "common/on_actions/bicekr_aus_on_actions.txt"
+    oa_txt = read_text_safe(oa_p)
+    oa_txt = oa_txt.replace("has_global_flag = balkan_war_ended", "OR = { has_global_flag = kr085_balkan_settled has_global_flag = balkan_war_ended }")
+    write_txt_lf(oa_p, oa_txt)
+
+    return stats
+
+
+def collect_standalone_sprites(out: Path) -> tuple[set[str], set[str]]:
+    """Collect all shine-verified non-generic focus icons & non-generic idea icons in standalone mod + vanilla."""
+    hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+    all_names: set[str] = set()
+    for root in (out, hoi4_dir):
+        if not (root / "interface").is_dir():
+            continue
+        for p in (root / "interface").rglob("*.gfx"):
+            txt = read_text_safe(p)
+            all_names.update(re.findall(r'name\s*=\s*"([^"]+)"', txt))
+
+    shine_goals = {
+        n for n in all_names
+        if (n.startswith("GFX_goal_") or n.startswith("GFX_focus_") or n.startswith("GFX_bicekr_goal_") or n.startswith("GFX_bicekr_maj_"))
+        and not n.endswith("_shine")
+        and f"{n}_shine" in all_names
+        and "generic" not in n.lower()
+        and n != "GFX_goal_unknown"
+        and "bicekr_tank_" not in n
+        and "bicekr_ship_" not in n
+        and "bicekr_ammo_" not in n
+    }
+    ideas = {
+        n[len("GFX_idea_") :]
+        for n in all_names
+        if n.startswith("GFX_idea_")
+        and "generic" not in n.lower()
+        and "unknown" not in n.lower()
+    }
+    return shine_goals, ideas
+
+
+def _infer_tag(filename: str) -> str:
+    for prefix, tag in FILE_TAG_HINTS:
+        if prefix.lower() in filename.lower():
+            return tag
+    m = re.search(r"_([A-Z]{3})(?:_|\.)", filename)
+    if m:
+        return m.group(1)
+    return "GENERIC"
+
+
+def _pick_icon(
+    tag: str,
+    item_id: str,
+    theme: str,
+    pool: set[str],
+    fallback_map: dict[str, list[str]],
+    is_focus: bool,
+    idx: int,
+) -> str:
+    item_toks = set(tokenize_words(item_id))
+    forbid = set(FORBIDDEN_TOKENS.get(tag, ()))
+    compat = THEME_COMPAT_PREFIXES.get(theme, ())
+    prefixes = STRICT_TAG_PREFIXES.get(tag, (f"{tag.lower()}_",))
+
+    # Try tag-specific thematic sprite first
+    scored: list[tuple[int, str]] = []
+    for sp in pool:
+        sl = sp.lower()
+        # Strip GFX_focus_ / GFX_goal_ prefix for prefix check
+        core = re.sub(r"^gfx_(?:focus|goal|bicekr_goal|bicekr_maj)_", "", sl)
+        if not any(core.startswith(pref) for pref in prefixes):
+            continue
+        sp_toks = set(tokenize_words(core))
+        if sp_toks & forbid or sp_toks & NEGATIVE_WORDS:
+            continue
+        if theme != "navy" and (sp_toks & NAVY_EXCLUSIVE_WORDS):
+            continue
+        if theme != "air" and (sp_toks & AIR_EXCLUSIVE_WORDS):
+            continue
+        overlap = len(sp_toks & item_toks)
+        compat_hit = sum(1 for t in sp_toks if any(t.startswith(cp) for cp in compat))
+        if overlap == 0 and compat_hit == 0:
+            continue
+        scored.append((overlap * 4 + compat_hit * 2, sp))
+
+    if scored:
+        scored.sort(key=lambda x: (-x[0], x[1]))
+        return scored[idx % min(3, len(scored))][1]
+
+    # Curated theme pool (always shine-verified & non-generic)
+    cands = [c for c in fallback_map.get(theme, []) if c in pool]
+    if cands:
+        return cands[idx % len(cands)]
+    # Guaranteed safe fallback from our bespoke icons
+    return "GFX_bicekr_maj_diplomatic_summit" if is_focus else "bicekr_maj_diplomatic_summit"
+
+
+def replace_generic_icons_in_standalone(out: Path) -> tuple[int, int, int, int]:
+    """Replace all generic focus icons & national spirit icons across the standalone mod."""
+    shine_goals, idea_pool = collect_standalone_sprites(out)
+    focus_files_touched = 0
+    focus_replaced = 0
+    idea_files_touched = 0
+    idea_replaced = 0
+
+    gen_focus_re = re.compile(r"\bicon\s*=\s*(GFX_goal_generic_[A-Za-z0-9_]+|GFX_focus_generic_[A-Za-z0-9_]+|GFX_goal_unknown)\b")
+    for fp in sorted((out / "common/national_focus").glob("*.txt")):
+        if fp.name.startswith("bicekr_") or fp.name == "00_titlebar_styles.txt":
+            continue
+        txt = read_text_safe(fp)
+        if not gen_focus_re.search(txt):
+            continue
+        tag = _infer_tag(fp.name)
+        pieces: list[str] = []
+        pos = 0
+        hits = 0
+        pat = re.compile(r"(?m)^\s*(?:focus|shared_focus|joint_focus)\s*=\s*\{")
+        while True:
+            m = pat.search(txt, pos)
+            if not m:
+                pieces.append(txt[pos:])
+                break
+            open_idx = txt.index("{", m.start())
+            end_idx = _find_balanced_end(txt, open_idx)
+            blk = txt[m.start() : end_idx]
+            im = gen_focus_re.search(blk)
+            if im:
+                fid_m = re.search(r"\bid\s*=\s*([A-Za-z0-9_]+)", blk)
+                fid = fid_m.group(1) if fid_m else f"focus_{hits}"
+                theme = detect_theme(fid, im.group(1), blk[:500])
+                new_ic = _pick_icon(tag, fid, theme, shine_goals, THEME_GOALS, is_focus=True, idx=hits)
+                blk = blk[: im.start(1)] + new_ic + blk[im.end(1) :]
+                hits += 1
+            pieces.append(txt[pos : m.start()])
+            pieces.append(blk)
+            pos = end_idx
+        if hits:
+            write_txt_lf(fp, "".join(pieces))
+            focus_files_touched += 1
+            focus_replaced += hits
+
+    gen_idea_re = re.compile(r"\bpicture\s*=\s*(generic_[A-Za-z0-9_]+)\b")
+    for ip in sorted((out / "common/ideas").glob("*.txt")):
+        if ip.name.startswith("bicekr_") or ip.name.startswith("_"):
+            continue
+        txt = read_text_safe(ip)
+        if not gen_idea_re.search(txt):
+            continue
+        tag = _infer_tag(ip.name)
+        cm = re.search(r"\bcountry\s*=\s*\{", txt)
+        if not cm:
+            continue
+        c_open = txt.index("{", cm.start())
+        c_end = _find_balanced_end(txt, c_open)
+        inner = txt[c_open + 1 : c_end - 1]
+        pieces = []
+        pos = 0
+        hits = 0
+        id_pat = re.compile(r"(?m)^\s*([A-Za-z0-9_]+)\s*=\s*\{")
+        while True:
+            m = id_pat.search(inner, pos)
+            if not m:
+                pieces.append(inner[pos:])
+                break
+            iid = m.group(1)
+            b_open = inner.index("{", m.start())
+            b_end = _find_balanced_end(inner, b_open)
+            blk = inner[m.start() : b_end]
+            pm = gen_idea_re.search(blk)
+            if pm:
+                theme = detect_theme(iid, pm.group(1), blk[:500])
+                new_pic = _pick_icon(tag, iid, theme, idea_pool, THEME_IDEAS, is_focus=False, idx=hits)
+                blk = blk[: pm.start(1)] + new_pic + blk[pm.end(1) :]
+                hits += 1
+            pieces.append(inner[pos : m.start()])
+            pieces.append(blk)
+            pos = b_end
+        if hits:
+            new_txt = txt[: c_open + 1] + "".join(pieces) + txt[c_end - 1 :]
+            write_txt_lf(ip, new_txt)
+            idea_files_touched += 1
+            idea_replaced += hits
+
+    return focus_files_touched, focus_replaced, idea_files_touched, idea_replaced
+
+
+def emit_standalone_descriptor(base: Path, out: Path, version: str, name: str, install_launcher: bool) -> Path | None:
+    base_desc = read_text_safe(base / "descriptor.mod")
+    replace_lines = [
+        l.strip()
+        for l in base_desc.splitlines()
+        if l.strip().startswith("replace_path=")
+    ]
+    desc = (
+        f'version="{version}"\n'
+        f'tags={{\n\t"Alternative History"\n\t"Historical"\n\t"Gameplay"\n\t"Military"\n\t"Technologies"\n\t"Graphics"\n}}\n'
+        f'name="{name}"\n'
+        f'picture="thumbnail.png"\n'
+        f'supported_version="1.20.*"\n'
+        + "\n".join(replace_lines)
+        + "\n"
+    )
+    write_txt_lf(out / "descriptor.mod", desc)
+
+    if install_launcher:
+        mod_dir = resolve_hoi4_mod_dir()
+        mod_dir.mkdir(parents=True, exist_ok=True)
+        launcher_mod = mod_dir / "bice_kr_standalone.mod"
+        write_txt_lf(launcher_mod, desc + f'path="{to_posix_str(out)}"\n')
+        return launcher_mod
+    return None
+
+
+def audit_standalone(out: Path) -> list[str]:
+    errors: list[str] = []
+
+    def _top_keys(p: Path) -> list[str]:
+        txt = read_text_safe(p)
+        lines = [re.sub(r"#.*", "", l) for l in txt.splitlines()]
+        depth = 0
+        keys = []
+        for l in lines:
+            if depth == 0:
+                m = re.match(r"^\s*([A-Za-z0-9_:\.-]+)\s*=\s*\{", l)
+                if m:
+                    keys.append(m.group(1))
+            depth += l.count("{") - l.count("}")
+        return keys
+
+    # 1. Verify ZERO duplicate IDs between bicekr_* files and any other file in standalone mod
+    for folder in ("common/scripted_effects", "common/scripted_triggers", "common/dynamic_modifiers", "common/decisions/categories"):
+        bicekr_keys: dict[str, str] = {}
+        other_keys: dict[str, str] = {}
+        for fp in sorted((out / folder).glob("*.txt")):
+            ks = _top_keys(fp)
+            target = bicekr_keys if fp.name.startswith("bicekr_") else other_keys
+            for k in ks:
+                target[k] = fp.name
+        for dup in sorted(set(bicekr_keys) & set(other_keys)):
+            errors.append(f"STANDALONE_DUP_{folder}: {dup} in {bicekr_keys[dup]} AND {other_keys[dup]}")
+
+    # 2. Verify ZERO duplicate focus IDs for Austria
+    seen_focus: dict[str, str] = {}
+    for fp in sorted((out / "common/national_focus").glob("*.txt")):
+        txt = re.sub(r"#.*", "", read_text_safe(fp))
+        for m in re.finditer(r"(?m)^\s*(?:focus|shared_focus|joint_focus)\s*=\s*\{", txt):
+            blk = txt[m.start() : _find_balanced_end(txt, txt.index("{", m.start()))]
+            fm = re.search(r"\bid\s*=\s*([A-Za-z0-9_]+)", blk)
+            if fm:
+                fid = fm.group(1)
+                if fid in seen_focus and (fp.name.startswith("bicekr_") or seen_focus[fid].startswith("bicekr_")):
+                    errors.append(f"STANDALONE_DUP_FOCUS: {fid} in {seen_focus[fid]} AND {fp.name}")
+                seen_focus[fid] = fp.name
+
+    # 3. Verify ZERO duplicate event IDs involving bicekr_*
+    seen_ev: dict[str, str] = {}
+    for fp in sorted((out / "events").glob("*.txt")):
+        txt = re.sub(r"#.*", "", read_text_safe(fp))
+        for eid in re.findall(r"(?m)^\s*id\s*=\s*([A-Za-z0-9_]+\.\d+)\b", txt):
+            if eid in seen_ev and (fp.name.startswith("bicekr_") or seen_ev[eid].startswith("bicekr_")):
+                errors.append(f"STANDALONE_DUP_EVENT: {eid} in {seen_ev[eid]} AND {fp.name}")
+            seen_ev[eid] = fp.name
+
+    # 4. Verify 0 FOCUS_POINT_DAYS = 7 & day-scale Austria focus costs (>= 7)
+    def_lua = read_text_safe(out / "common/defines/zz_bicekr_production_stability.lua")
+    if re.search(r"(?m)^[^-]*FOCUS_POINT_DAYS\s*=\s*7\b", def_lua):
+        errors.append("STANDALONE_FOCUS_SCALE: FOCUS_POINT_DAYS = 7 must not be set in standalone mode")
+    for fn in ("bicekr_aus_federation.txt", "bicekr_aus_imperial_joint.txt"):
+        txt = re.sub(r"#.*", "", read_text_safe(out / "common/national_focus" / fn))
+        for cm in re.finditer(r"\bcost\s*=\s*([0-9.]+)", txt):
+            if float(cm.group(1)) < 7.0:
+                errors.append(f"STANDALONE_AUS_COST_TOO_LOW: {fn} cost={cm.group(1)} (expected day-scale >= 7)")
+
+    # 5. Verify 0 live error.log regressions in bicekr_* files
+    for p in list((out / "common").rglob("bicekr_*.txt")) + list((out / "common").rglob("zz_bicekr_*.txt")):
+        txt = re.sub(r"#.*", "", read_text_safe(p))
+        if re.search(r"\bnum_owned_states\b", txt):
+            errors.append(f"STANDALONE_INVALID_TRIGGER: {p.name} uses num_owned_states")
+        if p.name == "bicekr_aus_ideas.txt" and re.search(r"\bkr(?:355|357|214|329)_", txt):
+            errors.append("STANDALONE_LEGACY_EQ_IN_AUS_IDEAS: bicekr_aus_ideas.txt still references legacy equipment")
+
+    # 6. Verify 0 remaining generic focus icons across entire standalone mod (ignoring comments)
+    gen_f = 0
+    for fp in (out / "common/national_focus").glob("*.txt"):
+        if fp.name == "00_titlebar_styles.txt":
+            continue
+        clean_txt = re.sub(r"#.*", "", read_text_safe(fp))
+        gen_f += len(re.findall(r"\bicon\s*=\s*(?:GFX_goal_generic_[A-Za-z0-9_]+|GFX_focus_generic_[A-Za-z0-9_]+|GFX_goal_unknown)\b", clean_txt))
+    if gen_f > 0:
+        errors.append(f"STANDALONE_GENERIC_FOCUS_ICONS_LEFT: {gen_f}")
+
+    # 7. Verify all 59 gun ammo slots exist in 00_tank_modules.txt
+    tm = read_text_safe(out / "common/units/equipment/modules/00_tank_modules.txt")
+    patches = json.loads((get_repo_root() / "adaptation/gun_ammo_slot_patches.json").read_text(encoding="utf-8"))
+    missing_slots = [p["ammo_category"] for p in patches if p["ammo_category"] not in tm]
+    if missing_slots:
+        errors.append(f"STANDALONE_MISSING_AMMO_SLOTS: {len(missing_slots)} missing ({missing_slots[:5]})")
+
+    return errors
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Build BICE-KR Standalone Single-Mod Package (Route A).")
+    ap.add_argument("--base", type=Path, default=DEFAULT_BASE, help="Read-only kr_blackice current_mod base.")
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output directory for standalone mod.")
+    ap.add_argument("--version", type=str, default="0.5.0", help="Standalone release version.")
+    ap.add_argument("--name", type=str, default="BICE-KR Standalone (v0.5.0)", help="Mod display name.")
+    ap.add_argument("--install-launcher-mod", action="store_true", help="Write bice_kr_standalone.mod to HOI4 mod dir.")
+    args = ap.parse_args()
+
+    repo = get_repo_root()
+    if not args.base.is_dir():
+        raise FileNotFoundError(f"Standalone base not found: {args.base}")
+
+    print(f"[1/6] Mirroring read-only base -> {args.out} ...")
+    copied_base, skipped_base = mirror_base_to_out(args.base, args.out)
+    print(f"      base files copied={copied_base}, unchanged_skipped={skipped_base}")
+
+    print("[2/6] Overlaying BICE-KR content ...")
+    copied_ov = overlay_bicekr(repo, args.out)
+    print(f"      BICE-KR files overlaid={copied_ov}")
+
+    print("[3/6] Applying standalone Route A adaptations (day-scale focus, zero duplicate helpers) ...")
+    st = adapt_standalone_austria_and_defines(args.out)
+    print(f"      {st}")
+
+    print("[4/6] Patching 59 tank gun ammo slots into 00_tank_modules.txt ...")
+    n_ammo = patch_gun_ammo_slots(
+        args.out / "common/units/equipment/modules/00_tank_modules.txt",
+        repo / "adaptation/gun_ammo_slot_patches.json",
+    )
+    print(f"      newly patched gun ammo slots={n_ammo}")
+
+    print("[5/6] Replacing generic focus & national spirit icons across standalone mod ...")
+    ff, fr, inf, ir = replace_generic_icons_in_standalone(args.out)
+    print(f"      focus icons replaced: {fr} across {ff} files; idea icons replaced: {ir} across {inf} files")
+
+    print("[6/6] Emitting descriptor.mod & running Standalone Integrity Audit ...")
+    lmod = emit_standalone_descriptor(args.base, args.out, args.version, args.name, args.install_launcher_mod)
+    if lmod:
+        print(f"      launcher descriptor written: {lmod}")
+
+    errors = audit_standalone(args.out)
+    print(f"=== STANDALONE AUDIT: error_count = {len(errors)} ===")
+    for e in errors[:30]:
+        print("  ERROR:", e)
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()

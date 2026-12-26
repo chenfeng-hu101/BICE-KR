@@ -60,7 +60,7 @@ kr395_grant_army_research_slot = {
 kr387_call_crownlands_against_hungary = {
  if = { limit = { tag = AUS exists = yes has_country_flag = kr377_hungarian_war_started has_war_with = HUN HUN = { exists = yes } }
   every_subject_country = {
-   limit = { exists = yes num_owned_states > 0 has_autonomy_state = crownland
+   limit = { exists = yes num_of_controlled_states > 0 has_autonomy_state = crownland
     OR = { tag = CZE tag = CRO tag = GAL tag = SLO tag = TRS }
     NOT = { has_war_with = HUN } NOT = { has_war_with = AUS } NOT = { is_in_faction_with = HUN }
     NOT = { has_country_flag = kr387_hungarian_join_issued }
