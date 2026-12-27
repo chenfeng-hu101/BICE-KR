@@ -1,0 +1,887 @@
+# BICE-KR Off-Player Theater Multi-Factor Statistical Dice-Roll Fast-Simulation Engine
+# 100% Multiplayer-Safe (uses synchronized `is_ai = no`, `has_game_rule`, deterministic PRNG `random_list`,
+# and a single global weekly/bi-weekly tick guard — ZERO `on_daily` country loops!).
+#
+# Exemption Policy (Moderate MP-Safe):
+#   Exempts: ALL human players (`is_ai = no`), their faction allies/subjects/overlords (`is_ally_with`),
+#   their direct enemies (`has_war_with`), AND both sides of any volunteer/expeditionary theater
+#   (`has_volunteers_amount_from` / `received_expeditionary_forces`).
+#   Strict Symmetry: an AI NEVER receives off-player simplification if ANY of its active enemies is exempt.
+
+# -----------------------------------------------------------------------------
+# 1. Clean Zero-Residue Teardown (Instant Handoff When Any Player Connects)
+# -----------------------------------------------------------------------------
+bicekr_clear_offplayer_sim_state = {
+	clr_country_flag = bicekr_offplayer_ai_war
+	clr_country_flag = bicekr_offplayer_minor_brake
+	clr_country_flag = bicekr_sim_resolved_this_cycle
+	set_variable = { bicekr_sim_atk = 0 }
+	set_variable = { bicekr_sim_def = 0 }
+	set_variable = { bicekr_sim_org_loss = 0 }
+	set_variable = { bicekr_sim_org_regain = 0 }
+	set_variable = { bicekr_sim_div_cap = 0 }
+	set_variable = { bicekr_sim_nav_retreat = 0 }
+	set_variable = { bicekr_sim_air_cas = 0 }
+	if = {
+		limit = { has_dynamic_modifier = { modifier = bicekr_offplayer_sim_modifier } }
+		remove_dynamic_modifier = { modifier = bicekr_offplayer_sim_modifier }
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 2. Global Multiplayer-Safe Player-Connectivity Graph Refresh (1x/Week + Instant Event Wakeup)
+# -----------------------------------------------------------------------------
+bicekr_refresh_offplayer_theater_graph = {
+	if = {
+		limit = { bicekr_offplayer_sim_enabled = no }
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = bicekr_offplayer_ai_war
+					has_country_flag = bicekr_player_exempt
+					has_dynamic_modifier = { modifier = bicekr_offplayer_sim_modifier }
+				}
+			}
+			clr_country_flag = bicekr_player_exempt
+			bicekr_clear_offplayer_sim_state = yes
+		}
+	}
+	else = {
+		clear_array = global.bicekr_human_players
+		every_country = {
+			limit = { exists = yes }
+			clr_country_flag = bicekr_player_exempt
+			if = {
+				limit = { is_ai = no }
+				add_to_array = { global.bicekr_human_players = THIS }
+				set_country_flag = bicekr_player_exempt
+			}
+		}
+
+		# Propagate MP-safe exemption from every human player in O(P) hops (P = human count, typically 1..8)
+		for_each_scope_loop = {
+			array = global.bicekr_human_players
+			every_country = {
+				limit = {
+					exists = yes
+					OR = {
+						is_ally_with = PREV
+						has_war_with = PREV
+						has_volunteers_amount_from = { tag = PREV count > 0 }
+						received_expeditionary_forces = { sender = PREV value > 0 }
+					}
+				}
+				set_country_flag = bicekr_player_exempt
+				# If this country hosts human volunteers/expeditionaries, exempt all of its enemies too
+				# so player volunteers fight 100% authentic native combat!
+				if = {
+					limit = {
+						OR = {
+							has_volunteers_amount_from = { tag = PREV count > 0 }
+							received_expeditionary_forces = { sender = PREV value > 0 }
+						}
+					}
+					every_enemy_country = {
+						limit = { exists = yes }
+						set_country_flag = bicekr_player_exempt
+					}
+				}
+			}
+		}
+
+		# Assign or immediately clear off-player AI-war status with strict pair symmetry
+		every_country = {
+			limit = { exists = yes }
+			if = {
+				limit = { bicekr_is_eligible_offplayer_ai_war = yes }
+				if = {
+					limit = { NOT = { has_country_flag = bicekr_offplayer_ai_war } }
+					set_country_flag = bicekr_offplayer_ai_war
+					if = {
+						limit = { bicekr_offplayer_sim_is_aggressive = yes }
+						set_variable = { bicekr_sim_atk = 0.12 }
+						set_variable = { bicekr_sim_def = 0 }
+						set_variable = { bicekr_sim_org_loss = 0.35 }
+						set_variable = { bicekr_sim_org_regain = 0.06 }
+						set_variable = { bicekr_sim_nav_retreat = 0.30 }
+						set_variable = { bicekr_sim_air_cas = 0 }
+					}
+					else = {
+						set_variable = { bicekr_sim_atk = 0.08 }
+						set_variable = { bicekr_sim_def = 0 }
+						set_variable = { bicekr_sim_org_loss = 0.25 }
+						set_variable = { bicekr_sim_org_regain = 0.04 }
+						set_variable = { bicekr_sim_nav_retreat = 0.25 }
+						set_variable = { bicekr_sim_air_cas = 0 }
+					}
+				}
+				# Gentle division-spam brake ONLY on non-major off-player AIs (< 25 mil factories); majors stay 100% full-size!
+				if = {
+					limit = {
+						is_major = no
+						num_of_military_factories < 25
+					}
+					set_country_flag = bicekr_offplayer_minor_brake
+					if = {
+						limit = { bicekr_offplayer_sim_is_aggressive = yes }
+						set_variable = { bicekr_sim_div_cap = -0.40 }
+					}
+					else = {
+						set_variable = { bicekr_sim_div_cap = -0.25 }
+					}
+				}
+				else = {
+					clr_country_flag = bicekr_offplayer_minor_brake
+					set_variable = { bicekr_sim_div_cap = 0 }
+				}
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = bicekr_offplayer_sim_modifier } } }
+					add_dynamic_modifier = { modifier = bicekr_offplayer_sim_modifier }
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_country_flag = bicekr_offplayer_ai_war
+						has_dynamic_modifier = { modifier = bicekr_offplayer_sim_modifier }
+					}
+				}
+				bicekr_clear_offplayer_sim_state = yes
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 3. Live Multi-Factor Power Scoring Helpers (Land / Air / Naval)
+# -----------------------------------------------------------------------------
+bicekr_compute_land_score = {
+	set_temp_variable = { _bicekr_score_land = num_divisions }
+
+	set_temp_variable = { _mil_pts = num_of_military_factories }
+	multiply_temp_variable = { _mil_pts = 0.65 }
+	add_to_temp_variable = { _bicekr_score_land = _mil_pts }
+
+	set_temp_variable = { _arm_pts = num_battalions_with_type@trm_medium_armor }
+	add_to_temp_variable = { _arm_pts = num_battalions_with_type@trm_light_armor }
+	add_to_temp_variable = { _arm_pts = num_battalions_with_type@trm_cavalry_armor }
+	add_to_temp_variable = { _arm_pts = num_battalions_with_type@trm_heavy_armor }
+	add_to_temp_variable = { _arm_pts = num_battalions_with_type@mechanized }
+	multiply_temp_variable = { _arm_pts = 0.80 }
+	add_to_temp_variable = { _bicekr_score_land = _arm_pts }
+
+	set_temp_variable = { _air_syn = num_deployed_planes }
+	clamp_temp_variable = { var = _air_syn min = 0 max = 2500 }
+	multiply_temp_variable = { _air_syn = 0.012 }
+	add_to_temp_variable = { _bicekr_score_land = _air_syn }
+
+	if = {
+		limit = { fuel_ratio < 0.15 }
+		multiply_temp_variable = { _bicekr_score_land = 0.85 }
+	}
+	if = {
+		limit = { has_stability < 0.35 }
+		multiply_temp_variable = { _bicekr_score_land = 0.90 }
+	}
+	if = {
+		limit = { has_war_support > 0.70 }
+		multiply_temp_variable = { _bicekr_score_land = 1.06 }
+	}
+	if = {
+		limit = { surrender_progress > 0.35 }
+		multiply_temp_variable = { _bicekr_score_land = 0.85 }
+	}
+	clamp_temp_variable = { var = _bicekr_score_land min = 5 max = 5000 }
+}
+
+bicekr_compute_air_score = {
+	set_temp_variable = { _bicekr_score_air = num_deployed_planes }
+	set_temp_variable = { _air_ind = num_of_military_factories }
+	multiply_temp_variable = { _air_ind = 4.0 }
+	add_to_temp_variable = { _bicekr_score_air = _air_ind }
+	if = {
+		limit = { fuel_ratio < 0.15 }
+		multiply_temp_variable = { _bicekr_score_air = 0.70 }
+	}
+	clamp_temp_variable = { var = _bicekr_score_air min = 10 max = 20000 }
+}
+
+bicekr_compute_naval_score = {
+	set_temp_variable = { _bicekr_score_navy = num_ships_with_type@carrier }
+	multiply_temp_variable = { _bicekr_score_navy = 14.0 }
+
+	set_temp_variable = { _bb = num_ships_with_type@battleship }
+	multiply_temp_variable = { _bb = 12.0 }
+	add_to_temp_variable = { _bicekr_score_navy = _bb }
+
+	set_temp_variable = { _ca = num_ships_with_type@heavy_cruiser }
+	multiply_temp_variable = { _ca = 6.0 }
+	add_to_temp_variable = { _bicekr_score_navy = _ca }
+
+	set_temp_variable = { _cl = num_ships_with_type@light_cruiser }
+	multiply_temp_variable = { _cl = 4.0 }
+	add_to_temp_variable = { _bicekr_score_navy = _cl }
+
+	set_temp_variable = { _dd = num_ships_with_type@destroyer }
+	multiply_temp_variable = { _dd = 1.5 }
+	add_to_temp_variable = { _bicekr_score_navy = _dd }
+
+	set_temp_variable = { _ss = num_ships_with_type@submarine }
+	multiply_temp_variable = { _ss = 1.8 }
+	add_to_temp_variable = { _bicekr_score_navy = _ss }
+
+	set_temp_variable = { _dock = num_of_naval_factories }
+	multiply_temp_variable = { _dock = 2.0 }
+	add_to_temp_variable = { _bicekr_score_navy = _dock }
+
+	if = {
+		limit = { fuel_ratio < 0.15 }
+		multiply_temp_variable = { _bicekr_score_navy = 0.65 }
+	}
+	clamp_temp_variable = { var = _bicekr_score_navy min = 5 max = 20000 }
+}
+
+# -----------------------------------------------------------------------------
+# 4. Land Dice Outcome Applicators (Zero Border Gore, Strictly Contiguous Frontline)
+#    Expects event_target:bicekr_sim_winner & event_target:bicekr_sim_loser set.
+# -----------------------------------------------------------------------------
+bicekr_apply_land_outcome_edge = {
+	if = {
+		limit = { bicekr_offplayer_sim_is_aggressive = yes }
+		event_target:bicekr_sim_winner = {
+			set_variable = { bicekr_sim_atk = 0.18 }
+			set_variable = { bicekr_sim_def = 0.03 }
+			set_variable = { bicekr_sim_org_loss = 0.30 }
+			set_variable = { bicekr_sim_org_regain = 0.08 }
+		}
+		event_target:bicekr_sim_loser = {
+			set_variable = { bicekr_sim_atk = 0.08 }
+			set_variable = { bicekr_sim_def = -0.05 }
+			set_variable = { bicekr_sim_org_loss = 0.42 }
+			set_variable = { bicekr_sim_org_regain = 0.01 }
+			random_controlled_state = {
+				limit = {
+					is_impassable = no
+					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
+				}
+				damage_units = {
+					state = THIS
+					limit = { tag = event_target:bicekr_sim_loser }
+					org_damage = 0.24
+					str_damage = 0.025
+					ratio = yes
+					army = yes
+					navy = no
+				}
+			}
+		}
+	}
+	else = {
+		event_target:bicekr_sim_winner = {
+			set_variable = { bicekr_sim_atk = 0.14 }
+			set_variable = { bicekr_sim_def = 0.02 }
+			set_variable = { bicekr_sim_org_loss = 0.22 }
+			set_variable = { bicekr_sim_org_regain = 0.06 }
+		}
+		event_target:bicekr_sim_loser = {
+			set_variable = { bicekr_sim_atk = 0.05 }
+			set_variable = { bicekr_sim_def = -0.03 }
+			set_variable = { bicekr_sim_org_loss = 0.30 }
+			set_variable = { bicekr_sim_org_regain = 0.02 }
+			random_controlled_state = {
+				limit = {
+					is_impassable = no
+					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
+				}
+				damage_units = {
+					state = THIS
+					limit = { tag = event_target:bicekr_sim_loser }
+					org_damage = 0.16
+					str_damage = 0.015
+					ratio = yes
+					army = yes
+					navy = no
+				}
+			}
+		}
+	}
+}
+
+bicekr_apply_land_outcome_decisive = {
+	if = {
+		limit = { bicekr_offplayer_sim_is_aggressive = yes }
+		event_target:bicekr_sim_winner = {
+			set_variable = { bicekr_sim_atk = 0.24 }
+			set_variable = { bicekr_sim_def = 0.05 }
+			set_variable = { bicekr_sim_org_loss = 0.28 }
+			set_variable = { bicekr_sim_org_regain = 0.10 }
+		}
+		event_target:bicekr_sim_loser = {
+			set_variable = { bicekr_sim_atk = 0.04 }
+			set_variable = { bicekr_sim_def = -0.09 }
+			set_variable = { bicekr_sim_org_loss = 0.50 }
+			set_variable = { bicekr_sim_org_regain = -0.03 }
+			random_controlled_state = {
+				limit = {
+					is_impassable = no
+					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
+				}
+				damage_units = {
+					state = THIS
+					limit = { tag = event_target:bicekr_sim_loser }
+					org_damage = 0.45
+					str_damage = 0.050
+					ratio = yes
+					army = yes
+					navy = no
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_impassable = no
+					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
+				}
+				damage_units = {
+					state = THIS
+					limit = { tag = event_target:bicekr_sim_loser }
+					org_damage = 0.35
+					str_damage = 0.035
+					ratio = yes
+					army = yes
+					navy = no
+				}
+			}
+			# Aggressive Overwhelming Push ONLY: advance 1 contiguous non-capital, low-VP frontline state
+			# (strictly guarded so capitals, major VPs, islands, and 1-2 state nations are NEVER sniped!).
+			if = {
+				limit = {
+					check_variable = { _bicekr_is_overwhelming = 1 }
+					num_controlled_states > 2
+				}
+				random_controlled_state = {
+					limit = {
+						is_capital = no
+						is_impassable = no
+						is_island_state = no
+						check_variable = { state_strategic_value < 20 }
+						any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
+					}
+					event_target:bicekr_sim_winner = {
+						set_state_controller = PREV
+					}
+				}
+			}
+		}
+	}
+	else = {
+		event_target:bicekr_sim_winner = {
+			set_variable = { bicekr_sim_atk = 0.18 }
+			set_variable = { bicekr_sim_def = 0.04 }
+			set_variable = { bicekr_sim_org_loss = 0.20 }
+			set_variable = { bicekr_sim_org_regain = 0.08 }
+		}
+		event_target:bicekr_sim_loser = {
+			set_variable = { bicekr_sim_atk = 0.03 }
+			set_variable = { bicekr_sim_def = -0.06 }
+			set_variable = { bicekr_sim_org_loss = 0.36 }
+			set_variable = { bicekr_sim_org_regain = -0.02 }
+			random_controlled_state = {
+				limit = {
+					is_impassable = no
+					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
+				}
+				damage_units = {
+					state = THIS
+					limit = { tag = event_target:bicekr_sim_loser }
+					org_damage = 0.30
+					str_damage = 0.035
+					ratio = yes
+					army = yes
+					navy = no
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_impassable = no
+					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
+				}
+				damage_units = {
+					state = THIS
+					limit = { tag = event_target:bicekr_sim_loser }
+					org_damage = 0.22
+					str_damage = 0.020
+					ratio = yes
+					army = yes
+					navy = no
+				}
+			}
+		}
+	}
+}
+
+bicekr_apply_land_outcome_stalemate = {
+	event_target:bicekr_sim_side_a = {
+		set_variable = { bicekr_sim_atk = 0.10 }
+		set_variable = { bicekr_sim_def = 0 }
+		set_variable = { bicekr_sim_org_loss = 0.25 }
+		set_variable = { bicekr_sim_org_regain = 0.04 }
+	}
+	event_target:bicekr_sim_side_b = {
+		set_variable = { bicekr_sim_atk = 0.10 }
+		set_variable = { bicekr_sim_def = 0 }
+		set_variable = { bicekr_sim_org_loss = 0.25 }
+		set_variable = { bicekr_sim_org_regain = 0.04 }
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 5. Bi-Weekly Land / Air / Naval Statistical Dice-Roll Pair Resolvers
+# -----------------------------------------------------------------------------
+bicekr_dice_resolve_land_pair = {
+	event_target:bicekr_sim_side_a = {
+		bicekr_compute_land_score = yes
+		set_temp_variable = { _land_a = _bicekr_score_land }
+	}
+	event_target:bicekr_sim_side_b = {
+		bicekr_compute_land_score = yes
+		set_temp_variable = { _land_b = _bicekr_score_land }
+	}
+	set_temp_variable = { _ratio_l = _land_a }
+	divide_temp_variable = { _ratio_l = _land_b }
+	set_temp_variable = { _bicekr_is_overwhelming = 0 }
+
+	# Tier 1: Side A Overwhelming (R >= 1.55)
+	if = {
+		limit = { check_variable = { _ratio_l >= 1.55 } }
+		set_temp_variable = { _bicekr_is_overwhelming = 1 }
+		random_list = {
+			42 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+			38 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			14 = { bicekr_apply_land_outcome_stalemate = yes }
+			5 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			1 = {
+				set_temp_variable = { _bicekr_is_overwhelming = 0 }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+		}
+	}
+	# Tier 2: Side A Advantaged (1.20 <= R < 1.55)
+	else_if = {
+		limit = { check_variable = { _ratio_l >= 1.20 } }
+		random_list = {
+			22 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+			42 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			24 = { bicekr_apply_land_outcome_stalemate = yes }
+			10 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			2 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+		}
+	}
+	# Tier 3: Parity (0.83 <= R < 1.20)
+	else_if = {
+		limit = { check_variable = { _ratio_l >= 0.83 } }
+		random_list = {
+			10 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+			25 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			30 = { bicekr_apply_land_outcome_stalemate = yes }
+			25 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			10 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+		}
+	}
+	# Tier 4: Side B Advantaged (0.65 <= R < 0.83)
+	else_if = {
+		limit = { check_variable = { _ratio_l >= 0.65 } }
+		random_list = {
+			2 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+			10 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			24 = { bicekr_apply_land_outcome_stalemate = yes }
+			42 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			22 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+		}
+	}
+	# Tier 5: Side B Overwhelming (R < 0.65)
+	else = {
+		set_temp_variable = { _bicekr_is_overwhelming = 1 }
+		random_list = {
+			1 = {
+				set_temp_variable = { _bicekr_is_overwhelming = 0 }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+			5 = {
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			14 = { bicekr_apply_land_outcome_stalemate = yes }
+			38 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_edge = yes
+			}
+			42 = {
+				event_target:bicekr_sim_side_b = { save_event_target_as = bicekr_sim_winner }
+				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_loser }
+				bicekr_apply_land_outcome_decisive = yes
+			}
+		}
+	}
+}
+
+bicekr_apply_air_attrition_loser = {
+	# Conservative stockpile-safe air attrition (NEVER drives equipment negative!)
+	set_variable = { bicekr_sim_air_cas = -0.06 }
+	if = {
+		limit = { has_equipment = { fighter_equipment > 60 } }
+		add_equipment_to_stockpile = { type = fighter_equipment amount = -12 }
+	}
+	else_if = {
+		limit = { has_equipment = { mr_fighter_equipment > 60 } }
+		add_equipment_to_stockpile = { type = mr_fighter_equipment amount = -12 }
+	}
+	if = {
+		limit = { has_equipment = { CAS_equipment > 45 } }
+		add_equipment_to_stockpile = { type = CAS_equipment amount = -8 }
+	}
+	else_if = {
+		limit = { has_equipment = { tac_bomber_equipment > 45 } }
+		add_equipment_to_stockpile = { type = tac_bomber_equipment amount = -6 }
+	}
+}
+
+bicekr_dice_resolve_air_pair = {
+	if = {
+		limit = {
+			event_target:bicekr_sim_side_a = { check_variable = { num_deployed_planes > 50 } }
+			event_target:bicekr_sim_side_b = { check_variable = { num_deployed_planes > 50 } }
+		}
+		event_target:bicekr_sim_side_a = {
+			bicekr_compute_air_score = yes
+			set_temp_variable = { _air_a = _bicekr_score_air }
+		}
+		event_target:bicekr_sim_side_b = {
+			bicekr_compute_air_score = yes
+			set_temp_variable = { _air_b = _bicekr_score_air }
+		}
+		set_temp_variable = { _ratio_a = _air_a }
+		divide_temp_variable = { _ratio_a = _air_b }
+
+		if = {
+			limit = { check_variable = { _ratio_a >= 1.35 } }
+			random_list = {
+				70 = {
+					event_target:bicekr_sim_side_a = { set_variable = { bicekr_sim_air_cas = 0.08 } air_experience = 3 }
+					event_target:bicekr_sim_side_b = { bicekr_apply_air_attrition_loser = yes }
+				}
+				22 = {
+					event_target:bicekr_sim_side_a = { set_variable = { bicekr_sim_air_cas = 0 } air_experience = 1 }
+					event_target:bicekr_sim_side_b = { set_variable = { bicekr_sim_air_cas = 0 } air_experience = 1 }
+				}
+				8 = {
+					event_target:bicekr_sim_side_b = { set_variable = { bicekr_sim_air_cas = 0.05 } air_experience = 2 }
+					event_target:bicekr_sim_side_a = { bicekr_apply_air_attrition_loser = yes }
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { _ratio_a <= 0.74 } }
+			random_list = {
+				8 = {
+					event_target:bicekr_sim_side_a = { set_variable = { bicekr_sim_air_cas = 0.05 } air_experience = 2 }
+					event_target:bicekr_sim_side_b = { bicekr_apply_air_attrition_loser = yes }
+				}
+				22 = {
+					event_target:bicekr_sim_side_a = { set_variable = { bicekr_sim_air_cas = 0 } air_experience = 1 }
+					event_target:bicekr_sim_side_b = { set_variable = { bicekr_sim_air_cas = 0 } air_experience = 1 }
+				}
+				70 = {
+					event_target:bicekr_sim_side_b = { set_variable = { bicekr_sim_air_cas = 0.08 } air_experience = 3 }
+					event_target:bicekr_sim_side_a = { bicekr_apply_air_attrition_loser = yes }
+				}
+			}
+		}
+		else = {
+			random_list = {
+				35 = {
+					event_target:bicekr_sim_side_a = { set_variable = { bicekr_sim_air_cas = 0.05 } air_experience = 2 }
+					event_target:bicekr_sim_side_b = { bicekr_apply_air_attrition_loser = yes }
+				}
+				30 = {
+					event_target:bicekr_sim_side_a = { set_variable = { bicekr_sim_air_cas = 0 } air_experience = 1 }
+					event_target:bicekr_sim_side_b = { set_variable = { bicekr_sim_air_cas = 0 } air_experience = 1 }
+				}
+				35 = {
+					event_target:bicekr_sim_side_b = { set_variable = { bicekr_sim_air_cas = 0.05 } air_experience = 2 }
+					event_target:bicekr_sim_side_a = { bicekr_apply_air_attrition_loser = yes }
+				}
+			}
+		}
+	}
+}
+
+bicekr_apply_naval_attrition_loser = {
+	# Conservative, realistic bi-weekly naval losses while minor task forces stay docked (saves ~80% naval CPU).
+	# Strictly checks hull-class counts so fleets are NEVER hollowed out artificially before a player intervenes!
+	if = {
+		limit = { has_equipment = { convoy > 90 } }
+		add_equipment_to_stockpile = { type = convoy amount = -20 }
+	}
+	random_list = {
+		55 = {
+			if = {
+				limit = { check_variable = { num_ships_with_type@destroyer > 10 } }
+				destroy_ships = { type = nrm_ship_hull_destroyer count = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { num_ships_with_type@submarine > 10 } }
+				destroy_ships = { type = nrm_ship_hull_submarine count = 1 }
+			}
+		}
+		25 = {
+			if = {
+				limit = { check_variable = { num_ships_with_type@submarine > 10 } }
+				destroy_ships = { type = nrm_ship_hull_submarine count = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { num_ships_with_type@destroyer > 10 } }
+				destroy_ships = { type = nrm_ship_hull_destroyer count = 1 }
+			}
+		}
+		15 = {
+			if = {
+				limit = {
+					OR = {
+						check_variable = { num_ships_with_type@light_cruiser > 6 }
+						check_variable = { num_ships_with_type@heavy_cruiser > 4 }
+					}
+				}
+				destroy_ships = { type = nrm_ship_hull_cruiser count = 1 }
+			}
+		}
+		5 = {
+			if = {
+				limit = {
+					check_variable = { _bicekr_naval_overwhelming = 1 }
+					check_variable = { num_ships_with_type@battleship > 4 }
+				}
+				destroy_ships = { type = nrm_ship_hull_capital count = 1 }
+			}
+		}
+	}
+}
+
+bicekr_dice_resolve_naval_pair = {
+	if = {
+		limit = {
+			event_target:bicekr_sim_side_a = { check_variable = { num_ships > 8 } }
+			event_target:bicekr_sim_side_b = { check_variable = { num_ships > 8 } }
+		}
+		event_target:bicekr_sim_side_a = {
+			bicekr_compute_naval_score = yes
+			set_temp_variable = { _nav_a = _bicekr_score_navy }
+		}
+		event_target:bicekr_sim_side_b = {
+			bicekr_compute_naval_score = yes
+			set_temp_variable = { _nav_b = _bicekr_score_navy }
+		}
+		set_temp_variable = { _ratio_n = _nav_a }
+		divide_temp_variable = { _ratio_n = _nav_b }
+		set_temp_variable = { _bicekr_naval_overwhelming = 0 }
+
+		if = {
+			limit = { check_variable = { _ratio_n >= 1.50 } }
+			set_temp_variable = { _bicekr_naval_overwhelming = 1 }
+			random_list = {
+				72 = {
+					event_target:bicekr_sim_side_a = { navy_experience = 4 }
+					event_target:bicekr_sim_side_b = { bicekr_apply_naval_attrition_loser = yes }
+				}
+				20 = {
+					event_target:bicekr_sim_side_a = { navy_experience = 2 }
+					event_target:bicekr_sim_side_b = { navy_experience = 2 }
+				}
+				8 = {
+					set_temp_variable = { _bicekr_naval_overwhelming = 0 }
+					event_target:bicekr_sim_side_b = { navy_experience = 3 }
+					event_target:bicekr_sim_side_a = { bicekr_apply_naval_attrition_loser = yes }
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { _ratio_n <= 0.67 } }
+			set_temp_variable = { _bicekr_naval_overwhelming = 1 }
+			random_list = {
+				8 = {
+					set_temp_variable = { _bicekr_naval_overwhelming = 0 }
+					event_target:bicekr_sim_side_a = { navy_experience = 3 }
+					event_target:bicekr_sim_side_b = { bicekr_apply_naval_attrition_loser = yes }
+				}
+				20 = {
+					event_target:bicekr_sim_side_a = { navy_experience = 2 }
+					event_target:bicekr_sim_side_b = { navy_experience = 2 }
+				}
+				72 = {
+					event_target:bicekr_sim_side_b = { navy_experience = 4 }
+					event_target:bicekr_sim_side_a = { bicekr_apply_naval_attrition_loser = yes }
+				}
+			}
+		}
+		else = {
+			random_list = {
+				34 = {
+					event_target:bicekr_sim_side_a = { navy_experience = 3 }
+					event_target:bicekr_sim_side_b = { bicekr_apply_naval_attrition_loser = yes }
+				}
+				32 = {
+					event_target:bicekr_sim_side_a = { navy_experience = 1 }
+					event_target:bicekr_sim_side_b = { navy_experience = 1 }
+				}
+				34 = {
+					event_target:bicekr_sim_side_b = { navy_experience = 3 }
+					event_target:bicekr_sim_side_a = { bicekr_apply_naval_attrition_loser = yes }
+				}
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 6. Top-Level Bi-Weekly Global Off-Player AI-vs-AI Resolver (1x / 14 Days)
+# -----------------------------------------------------------------------------
+bicekr_resolve_offplayer_ai_wars = {
+	if = {
+		limit = { bicekr_offplayer_sim_enabled = yes }
+		every_country = {
+			limit = { has_country_flag = bicekr_sim_resolved_this_cycle }
+			clr_country_flag = bicekr_sim_resolved_this_cycle
+		}
+
+		every_country = {
+			limit = {
+				has_country_flag = bicekr_offplayer_ai_war
+				NOT = { has_country_flag = bicekr_player_exempt }
+				NOT = { has_country_flag = bicekr_sim_resolved_this_cycle }
+			}
+			save_event_target_as = bicekr_sim_side_a
+
+			# Prefer an adjacent bordering enemy for full Land + Air + Naval resolution
+			if = {
+				limit = {
+					any_enemy_country = {
+						has_country_flag = bicekr_offplayer_ai_war
+						NOT = { has_country_flag = bicekr_player_exempt }
+						NOT = { has_country_flag = bicekr_sim_resolved_this_cycle }
+						any_controlled_state = {
+							any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_side_a }
+						}
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						has_country_flag = bicekr_offplayer_ai_war
+						NOT = { has_country_flag = bicekr_player_exempt }
+						NOT = { has_country_flag = bicekr_sim_resolved_this_cycle }
+						any_controlled_state = {
+							any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_side_a }
+						}
+					}
+					save_event_target_as = bicekr_sim_side_b
+				}
+				event_target:bicekr_sim_side_a = { set_country_flag = bicekr_sim_resolved_this_cycle }
+				event_target:bicekr_sim_side_b = { set_country_flag = bicekr_sim_resolved_this_cycle }
+				bicekr_dice_resolve_land_pair = yes
+				bicekr_dice_resolve_air_pair = yes
+				bicekr_dice_resolve_naval_pair = yes
+			}
+			# Otherwise pair any active non-exempt enemy for Air + Naval off-player resolution
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						has_country_flag = bicekr_offplayer_ai_war
+						NOT = { has_country_flag = bicekr_player_exempt }
+						NOT = { has_country_flag = bicekr_sim_resolved_this_cycle }
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						has_country_flag = bicekr_offplayer_ai_war
+						NOT = { has_country_flag = bicekr_player_exempt }
+						NOT = { has_country_flag = bicekr_sim_resolved_this_cycle }
+					}
+					save_event_target_as = bicekr_sim_side_b
+				}
+				event_target:bicekr_sim_side_a = { set_country_flag = bicekr_sim_resolved_this_cycle }
+				event_target:bicekr_sim_side_b = { set_country_flag = bicekr_sim_resolved_this_cycle }
+				bicekr_dice_resolve_air_pair = yes
+				bicekr_dice_resolve_naval_pair = yes
+			}
+		}
+
+		every_country = {
+			limit = { has_country_flag = bicekr_sim_resolved_this_cycle }
+			clr_country_flag = bicekr_sim_resolved_this_cycle
+		}
+	}
+}

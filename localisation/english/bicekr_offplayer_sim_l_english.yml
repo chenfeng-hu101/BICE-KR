@@ -1,0 +1,10 @@
+﻿l_english:
+ RULE_BICEKR_OFFPLAYER_SIM_MODE:0 "BICE-KR Off-Player Theater Fast Simulation (MP-Safe)"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_STANDARD:0 "Standard (High-Fidelity Hybrid)"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_STANDARD_DESC:0 "Recommended. Simplifies pure AI-vs-AI wars completely disconnected from all human players (in both SP & MP): off-player micro-fleets stay docked and resolve via bi-weekly multi-factor naval dice rolls, while off-player land & air fronts accelerate organically via calibrated bi-weekly power-score dice rolls (zero border gore, full KR event/capitulation compatibility). Human players, their faction allies/subjects, direct enemies, and volunteer/expeditionary theaters remain 100% native and immediately disengage simplification on contact."
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_AGGRESSIVE:0 "Aggressive (Maximum CPU Savings)"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_AGGRESSIVE_DESC:0 "Stronger off-player naval port-hold, heavier minor AI division throttling, deeper bi-weekly frontline org pushes, and contiguous low-VP border-state advances on overwhelming decisive dice rolls (never touches capitals, major VPs, or player-connected theaters)."
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_OFF:0 "Off (100% Native Simulation)"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_OFF_DESC:0 "Disables off-player theater fast simulation completely; all AI-vs-AI theaters run full native combat."
+ bicekr_offplayer_sim_modifier:0 "Off-Player Theater Fast Simulation"
+ bicekr_offplayer_sim_modifier_desc:0 "Active only in purely AI-vs-AI wars disconnected from all human players (SP/MP). Accelerates combat resolution via bi-weekly statistical power-score dice rolls and immediately clears the instant any human player enters, allies into, or sends volunteers to this theater."

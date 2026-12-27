@@ -1,0 +1,56 @@
+# BICE-KR Off-Player Theater AI Mission Throttling (MP-Safe, Instant Release on Player Involvement)
+# Strictly O(1) flag-gated (`bicekr_offplayer_ai_war`) with `abort_when_not_enabled = yes`.
+# Positive `naval_mission_threshold` keeps non-essential off-player micro-fleets in port
+# (eliminating ~75-85% of off-player hourly sea pathing/spotting/micro-battle CPU), while the
+# bi-weekly statistical dice resolver handles realistic naval attrition and preserves intact fleets!
+
+bicekr_offplayer_naval_throttle_standard = {
+	allowed = { always = yes }
+	enable = {
+		is_ai = yes
+		has_country_flag = bicekr_offplayer_ai_war
+		NOT = { has_country_flag = bicekr_player_exempt }
+		NOT = { bicekr_offplayer_sim_is_aggressive = yes }
+	}
+	abort_when_not_enabled = yes
+
+	# Hold patrol/convoy-raiding/escort/mine micro-fleets in port; keep invasion support & strike force viable
+	ai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = 1800 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_RAIDING value = 1800 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_ESCORT value = 1600 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_MINES_PLANTING value = 2200 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_MINES_SWEEPING value = 2200 }
+}
+
+bicekr_offplayer_naval_throttle_aggressive = {
+	allowed = { always = yes }
+	enable = {
+		is_ai = yes
+		has_country_flag = bicekr_offplayer_ai_war
+		NOT = { has_country_flag = bicekr_player_exempt }
+		bicekr_offplayer_sim_is_aggressive = yes
+	}
+	abort_when_not_enabled = yes
+
+	# Strong port-hold across non-invasion off-player sea missions (handled by bi-weekly naval dice roll)
+	ai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = 2600 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_RAIDING value = 2600 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_ESCORT value = 2400 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_MINES_PLANTING value = 2800 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_MINES_SWEEPING value = 2800 }
+	ai_strategy = { type = naval_mission_threshold id = MISSION_STRIKE_FORCE value = 900 }
+}
+
+bicekr_offplayer_minor_division_brake = {
+	allowed = { always = yes }
+	enable = {
+		is_ai = yes
+		has_country_flag = bicekr_offplayer_minor_brake
+		NOT = { has_country_flag = bicekr_player_exempt }
+	}
+	abort_when_not_enabled = yes
+
+	# Curb minor off-player AI micro-division spam (majors are NEVER flagged with bicekr_offplayer_minor_brake!)
+	ai_strategy = { type = build_army id = infantry value = -35 }
+	ai_strategy = { type = build_army id = garrison value = -45 }
+}

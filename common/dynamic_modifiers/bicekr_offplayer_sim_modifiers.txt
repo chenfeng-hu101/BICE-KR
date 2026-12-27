@@ -1,0 +1,19 @@
+# BICE-KR Off-Player Theater Dice-Roll Dynamic Modifier
+# Automatically disabled whenever `bicekr_offplayer_ai_war` is cleared (e.g. instant MP player involvement).
+# Accelerates battle resolution tempo symmetrically while applying calibrated bi-weekly dice-roll momentum.
+
+bicekr_offplayer_sim_modifier = {
+	enable = {
+		has_country_flag = bicekr_offplayer_ai_war
+		NOT = { has_country_flag = bicekr_player_exempt }
+	}
+	icon = GFX_idea_general_staff
+
+	army_attack_factor = bicekr_sim_atk
+	army_defence_factor = bicekr_sim_def
+	org_loss_at_low_org_factor = bicekr_sim_org_loss
+	army_org_regain = bicekr_sim_org_regain
+	ai_desired_divisions_factor = bicekr_sim_div_cap
+	naval_retreat_chance = bicekr_sim_nav_retreat
+	air_cas_efficiency = bicekr_sim_air_cas
+}

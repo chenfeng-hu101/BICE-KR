@@ -1,0 +1,35 @@
+# BICE-KR Off-Player Theater Dice-Roll Fast-Simulation Triggers (MP-Safe)
+
+bicekr_offplayer_sim_enabled = {
+	NOT = {
+		has_game_rule = {
+			rule = bicekr_offplayer_sim_mode
+			option = OFF
+		}
+	}
+}
+
+bicekr_offplayer_sim_is_aggressive = {
+	has_game_rule = {
+		rule = bicekr_offplayer_sim_mode
+		option = AGGRESSIVE
+	}
+}
+
+# True when THIS country is eligible for off-player AI-vs-AI fast simulation:
+# - Must be AI, exist, not capitulated, currently at war
+# - Must NOT be player-exempt (human player, player ally/subject/overlord, player direct enemy, or volunteer/expeditionary theater)
+# - Must NOT be fighting ANY player-exempt enemy (strict symmetry: never handicaps an AI fighting a player/ally/volunteer!)
+bicekr_is_eligible_offplayer_ai_war = {
+	bicekr_offplayer_sim_enabled = yes
+	is_ai = yes
+	exists = yes
+	has_capitulated = no
+	has_war = yes
+	NOT = { has_country_flag = bicekr_player_exempt }
+	NOT = {
+		any_enemy_country = {
+			has_country_flag = bicekr_player_exempt
+		}
+	}
+}

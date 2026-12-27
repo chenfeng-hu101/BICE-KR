@@ -1,7 +1,7 @@
 {
   "audit_mode": "live_bice_12_10_1",
-  "syntax_files_checked": 57,
-  "yml_files_checked": 4,
+  "syntax_files_checked": 63,
+  "yml_files_checked": 6,
   "modules": 338,
   "equipments": 84,
   "technologies": 180,
@@ -13,7 +13,7 @@
   "dds_dxt5_count": 236,
   "duplicate_dds_files": 0,
   "gfx_total_kib": 1659.5,
-  "ai_strategy_blocks": 67,
+  "ai_strategy_blocks": 70,
   "ai_strategy_can_research": 2,
   "ai_strategy_missing_allowed": 0,
   "state_loop_triggers": 0,

@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ RULE_BICEKR_OFFPLAYER_SIM_MODE:0 "BICE-KR 非玩家战区快速骰子推演（联机安全）"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_STANDARD:0 "标准档（高保真混合·推荐）"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_STANDARD_DESC:0 "推荐。对与所有联机人类玩家完全无关的纯 AI 战区进行大幅简化：离线海域微编队停港并改由双周海军实力评分+胜率骰子结算损耗；离线陆/空战每两周按双方真实面板（师数、军工、装甲、空军、燃油、补给）算胜率掷骰子驱动前线组织度推进与高速有机结算（零飞地、100% 兼容 KR 和谈/投降事件）。所有玩家本国、同阵营盟友/附庸、直接交战国及玩家志愿军/远征军所在战区保持 100% 原生计算，玩家一旦介入当小时立即无缝退出简化。"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_AGGRESSIVE:0 "激进档（极限省 CPU）"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_AGGRESSIVE_DESC:0 "在标准档基础上进一步压低离线海域出击、收紧非玩家小国爆师，并对压倒性大胜骰子温和推进 1 个相邻低分边境州（绝不触碰首都、高胜利点或任何玩家关联战区）。"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_OFF:0 "关闭（100% 原生全算力）"
+ RULE_OPTION_BICEKR_OFFPLAYER_SIM_OFF_DESC:0 "完全关闭非玩家战区快速推演，所有 AI 战区均按原生规则运行。"
+ bicekr_offplayer_sim_modifier:0 "非玩家战区高速推演"
+ bicekr_offplayer_sim_modifier_desc:0 "仅在与所有人类玩家（单人/多人联机）均无直接关联的纯 AI 战争中激活，按双周实力评分与胜率骰子加速陆/空/海结算；一旦任意玩家宣战、入阵营或派遣志愿军，本状态立即自动清除并恢复 100% 原生计算。"

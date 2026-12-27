@@ -1,0 +1,26 @@
+# BICE-KR Off-Player Theater Dice-Roll Fast-Simulation Game Rule
+# Host-synced automatically in Multiplayer; default is STANDARD (high-fidelity hybrid).
+
+bicekr_offplayer_sim_mode = {
+	name = "RULE_BICEKR_OFFPLAYER_SIM_MODE"
+	group = "RULE_GROUP_GAMEPLAY"
+	icon = "GFX_wargoals"
+	default = {
+		name = STANDARD
+		text = "RULE_OPTION_BICEKR_OFFPLAYER_SIM_STANDARD"
+		desc = "RULE_OPTION_BICEKR_OFFPLAYER_SIM_STANDARD_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = AGGRESSIVE
+		text = "RULE_OPTION_BICEKR_OFFPLAYER_SIM_AGGRESSIVE"
+		desc = "RULE_OPTION_BICEKR_OFFPLAYER_SIM_AGGRESSIVE_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = OFF
+		text = "RULE_OPTION_BICEKR_OFFPLAYER_SIM_OFF"
+		desc = "RULE_OPTION_BICEKR_OFFPLAYER_SIM_OFF_DESC"
+		allow_achievements = yes
+	}
+}

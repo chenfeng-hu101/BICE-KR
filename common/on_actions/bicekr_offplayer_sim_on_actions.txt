@@ -1,0 +1,111 @@
+# BICE-KR Off-Player Theater Dice-Roll Fast-Simulation On-Actions (MP-Safe, Zero `on_daily`!)
+# Runs exactly ONCE per 7 days globally (graph refresh) and ONCE per 14 days globally (dice resolver),
+# plus instant event-driven wakeup the exact hour any human player starts a war, joins/leaves a faction,
+# or dispatches volunteers/expeditionary forces!
+
+on_actions = {
+	on_startup = {
+		effect = {
+			set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
+			set_variable = { global.bicekr_sim_last_dice_day = global.num_days }
+			bicekr_refresh_offplayer_theater_graph = yes
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { bicekr_offplayer_sim_enabled = yes }
+				set_temp_variable = { _bicekr_sim_days = global.num_days }
+				subtract_from_temp_variable = { _bicekr_sim_days = global.bicekr_sim_last_refresh_day?0 }
+				if = {
+					limit = { check_variable = { _bicekr_sim_days >= 7 } }
+					set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
+					bicekr_refresh_offplayer_theater_graph = yes
+
+					set_temp_variable = { _bicekr_dice_days = global.num_days }
+					subtract_from_temp_variable = { _bicekr_dice_days = global.bicekr_sim_last_dice_day?0 }
+					if = {
+						limit = { check_variable = { _bicekr_dice_days >= 14 } }
+						set_variable = { global.bicekr_sim_last_dice_day = global.num_days }
+						bicekr_resolve_offplayer_ai_wars = yes
+					}
+				}
+			}
+		}
+	}
+
+	# Instant wakeup when ANY human player (or player-exempt ally) enters a war
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					bicekr_offplayer_sim_enabled = yes
+					OR = {
+						ROOT = { OR = { is_ai = no has_country_flag = bicekr_player_exempt } }
+						FROM = { OR = { is_ai = no has_country_flag = bicekr_player_exempt } }
+					}
+				}
+				set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
+				bicekr_refresh_offplayer_theater_graph = yes
+			}
+		}
+	}
+
+	# Instant wakeup when ANY human player joins or leaves a faction
+	on_join_faction = {
+		effect = {
+			if = {
+				limit = {
+					bicekr_offplayer_sim_enabled = yes
+					OR = {
+						ROOT = { OR = { is_ai = no has_country_flag = bicekr_player_exempt } }
+						FROM = { OR = { is_ai = no has_country_flag = bicekr_player_exempt } }
+					}
+				}
+				set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
+				bicekr_refresh_offplayer_theater_graph = yes
+			}
+		}
+	}
+
+	on_leave_faction = {
+		effect = {
+			if = {
+				limit = {
+					bicekr_offplayer_sim_enabled = yes
+					OR = {
+						ROOT = { OR = { is_ai = no has_country_flag = bicekr_player_exempt } }
+						FROM = { OR = { is_ai = no has_country_flag = bicekr_player_exempt } }
+					}
+				}
+				set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
+				bicekr_refresh_offplayer_theater_graph = yes
+			}
+		}
+	}
+
+	# Instant wakeup the exact hour ANY human player dispatches volunteers to a foreign war
+	on_send_volunteers = {
+		effect = {
+			if = {
+				limit = {
+					bicekr_offplayer_sim_enabled = yes
+					ROOT = { is_ai = no }
+				}
+				set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
+				bicekr_refresh_offplayer_theater_graph = yes
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = { bicekr_offplayer_sim_enabled = yes }
+				set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
+				bicekr_refresh_offplayer_theater_graph = yes
+			}
+		}
+	}
+}

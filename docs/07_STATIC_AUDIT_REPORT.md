@@ -5,14 +5,14 @@
 ## 汇总指标
 | 校验项 | 结果 |
 |---|---:|
-| 语法大括号 + LF + 无 BOM 检查文件数（`.txt`/`.gfx`/`.gui`/`.mod`） | 57 |
-| 本地化 UTF-8 BOM + LF + 双语对齐检查文件数（`.yml`） | 4 |
+| 语法大括号 + LF + 无 BOM 检查文件数（`.txt`/`.gfx`/`.gui`/`.mod`） | 63 |
+| 本地化 UTF-8 BOM + LF + 双语对齐检查文件数（`.yml`） | 6 |
 | 新增模块数（`equipment_modules`） | 338 |
 | 新增底盘/船体数（`equipments`，100% 科技解锁） | 84 |
 | 新增科技数（`technologies`） | 180 |
 | HTD / HSD 史实预设数（`on_research_complete` 驱动） | 84 |
 | 注册精灵总数 / 模块 `GFX_EMI_*` 图标数 / 唯一 `.dds` 贴图数（GPU 显存） | 923 / 338 / 236（`DXT5` 236 张，1.62 MiB，重复 0） |
-| 运行时性能门禁：每日 `ai_strategy` 块 / `can_research` / 缺失 `allowed` / 州循环 | **67 / 2 / 0 / 0** |
+| 运行时性能门禁：每日 `ai_strategy` 块 / `can_research` / 缺失 `allowed` / 州循环 | **70 / 2 / 0 / 0** |
 | AI 编制营连校验条目（`common/ai_templates/`） | 569 |
 | AI 舰船蓝图校验条目（`common/ai_equipment/`） | 40 |
 | AI 生产策略装备引用校验（`common/ai_strategy/`） | 60 |

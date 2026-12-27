@@ -1141,8 +1141,22 @@ def audit_standalone(out: Path) -> list[str]:
         if tok_req not in a455_v2:
             errors.append(f"STANDALONE_AIR_455_MISSING_ROLE: {tok_req}")
 
-    # 10. Brace balance gate on all key script folders (including technologies, units, scripted_localisation, ai_areas, ai_equipment, wrapped add_tech_bonus & ai_strategy files!)
-    for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/scripted_localisation", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "common/ai_templates", "common/ai_equipment", "common/ai_areas", "common/technologies", "common/units", "events"):
+    # 9f. Verify MP-safe Off-Player Theater Dice-Roll Fast-Simulation files are present
+    for req_sim in (
+        "common/game_rules/bicekr_offplayer_sim_rules.txt",
+        "common/dynamic_modifiers/bicekr_offplayer_sim_modifiers.txt",
+        "common/scripted_triggers/bicekr_offplayer_sim_triggers.txt",
+        "common/scripted_effects/bicekr_offplayer_sim_effects.txt",
+        "common/ai_strategy/bicekr_offplayer_sim_ai.txt",
+        "common/on_actions/bicekr_offplayer_sim_on_actions.txt",
+        "localisation/english/bicekr_offplayer_sim_l_english.yml",
+        "localisation/simp_chinese/bicekr_offplayer_sim_l_simp_chinese.yml",
+    ):
+        if not (out / req_sim).is_file():
+            errors.append(f"STANDALONE_MISSING_OFFPLAYER_SIM_FILE: {req_sim}")
+
+    # 10. Brace balance gate on all key script folders (including game_rules, technologies, units, scripted_localisation, ai_areas, ai_equipment, wrapped add_tech_bonus & ai_strategy files!)
+    for sub in ("common/game_rules", "common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/scripted_localisation", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "common/ai_templates", "common/ai_equipment", "common/ai_areas", "common/technologies", "common/units", "events"):
         d = out / sub
         if not d.is_dir():
             continue
