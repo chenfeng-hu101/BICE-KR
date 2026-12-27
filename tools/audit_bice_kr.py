@@ -408,6 +408,87 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         "fixed_trm_tank_construction_slot",
     )
 
+    REQUIRED_SHIP_SLOTS_BY_ARCH: dict[str, tuple[str, ...]] = {
+        "nrm_ship_hull_capital": (
+            "fixed_ship_hullform_slot",
+            "fixed_ship_engine_slot",
+            "fixed_ship_armor_layout_slot",
+            "fixed_ship_armor_slot",
+            "fixed_ship_subdivision_slot",
+            "fixed_ship_damagecontrol_slot",
+            "fixed_ship_range_slot",
+            "fixed_ship_fire_control_system_slot",
+            "fixed_ship_battery_slot",
+            "fixed_ship_secondary_slot",
+            "fixed_ship_tertiary_slot",
+        ),
+        "nrm_ship_hull_carrier": (
+            "fixed_ship_hullform_slot",
+            "fixed_ship_engine_slot",
+            "fixed_ship_armor_layout_slot",
+            "fixed_ship_armor_slot",
+            "fixed_ship_subdivision_slot",
+            "fixed_ship_damagecontrol_slot",
+            "fixed_ship_range_slot",
+            "fixed_ship_fire_control_system_slot",
+            "fixed_ship_secondary_slot",
+            "fixed_ship_tertiary_slot",
+            "fixed_ship_flightdeck_slot",
+        ),
+        "nrm_ship_hull_carrier_light": (
+            "fixed_ship_hullform_slot",
+            "fixed_ship_engine_slot",
+            "fixed_ship_armor_layout_slot",
+            "fixed_ship_armor_slot",
+            "fixed_ship_subdivision_slot",
+            "fixed_ship_damagecontrol_slot",
+            "fixed_ship_range_slot",
+            "fixed_ship_fire_control_system_slot",
+            "fixed_ship_secondary_slot",
+            "fixed_ship_tertiary_slot",
+            "fixed_ship_flightdeck_slot",
+        ),
+        "nrm_ship_hull_cruiser": (
+            "fixed_ship_hullform_slot",
+            "fixed_ship_engine_slot",
+            "fixed_ship_armor_layout_slot",
+            "fixed_ship_armor_slot",
+            "fixed_ship_subdivision_slot",
+            "fixed_ship_damagecontrol_slot",
+            "fixed_ship_range_slot",
+            "fixed_ship_fire_control_system_slot",
+            "fixed_ship_battery_slot",
+            "fixed_ship_tertiary_slot",
+        ),
+        "nrm_ship_hull_destroyer": (
+            "fixed_ship_hullform_slot",
+            "fixed_ship_engine_slot",
+            "fixed_ship_battery_slot",
+            "fixed_ship_subdivision_slot",
+            "fixed_ship_damagecontrol_slot",
+            "fixed_ship_range_slot",
+            "fixed_ship_fire_control_system_slot",
+        ),
+        "nrm_ship_hull_destroyer_escort": (
+            "fixed_ship_hullform_slot",
+            "fixed_ship_engine_slot",
+            "fixed_ship_battery_slot",
+            "fixed_ship_subdivision_slot",
+            "fixed_ship_damagecontrol_slot",
+            "fixed_ship_range_slot",
+            "fixed_ship_fire_control_system_slot",
+        ),
+        "nrm_ship_hull_submarine": (
+            "fixed_ship_sub_hull_slot",
+            "fixed_ship_engine_slot",
+            "fixed_ship_noise_slot",
+            "fixed_ship_subdivision_slot",
+            "fixed_ship_damagecontrol_slot",
+            "fixed_ship_range_slot",
+            "fixed_ship_torpedo_slot",
+        ),
+    }
+
     kr_eqs: dict[str, str] = {}
     kr_eq_archetypes: dict[str, str] = {}
     kr_eq_slots: dict[str, dict[str, set[str]]] = {}
@@ -419,12 +500,18 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             return
         mod_map = dict(mod_pairs)
         is_tank = eq_id.startswith("bicekr_chassis_")
+        is_ship = eq_id.startswith("bicekr_ship_")
         tur_id = mod_map.get("fixed_trm_tank_turret_slot", "")
         tur_info = turret_catalog.get(tur_id) if is_tank else None
         if is_tank and require_all_tank:
             for rslot in REQUIRED_TANK_SLOTS:
                 if not mod_map.get(rslot) or mod_map.get(rslot) == "empty":
                     errors.append(f"MISSING_REQUIRED_TANK_SLOT: {ctx} {eq_id} missing `{rslot}`")
+        if is_ship and require_all_tank:
+            ship_arch = kr_eq_archetypes.get(eq_id, "")
+            for rslot in REQUIRED_SHIP_SLOTS_BY_ARCH.get(ship_arch, ()):
+                if not mod_map.get(rslot) or mod_map.get(rslot) == "empty":
+                    errors.append(f"MISSING_REQUIRED_SHIP_SLOT: {ctx} {eq_id} ({ship_arch}) missing `{rslot}`")
         for slot, mod in mod_pairs:
             if mod == "empty":
                 continue
@@ -1022,6 +1109,45 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                 body = _extract_brace_body(txt, m.end() - 1)
                 if re.search(r"\bevery_country\b", body):
                     errors.append(f"ON_DAILY_EVERY_COUNTRY_LEAK: {p.name} uses every_country inside on_daily")
+
+    # Gate: Verbatim Clausewitz NDefines & NDefines_Graphics key verification against live HOI4/BICE defines
+    def_dir = root / "common/defines"
+    if def_dir.is_dir():
+        valid_ndefs: set[tuple[str, str, str]] = set()
+        ref_roots = [p for p in (resolve_hoi4_dir(), bice_dir) if p is not None and (p / "common/defines").is_dir()]
+        for rroot in ref_roots:
+            for dname, ns in (("00_defines.lua", "NDefines"), ("00_graphics.lua", "NDefines_Graphics")):
+                dp = rroot / "common/defines" / dname
+                if not dp.is_file():
+                    continue
+                cur_sec = ""
+                depth = 0
+                for raw_l in read_text_safe(dp).splitlines():
+                    s = re.sub(r"--.*", "", raw_l).strip()
+                    if not s:
+                        continue
+                    if depth == 1:
+                        sm = re.match(r"^(N[A-Za-z0-9_]+)\s*=\s*\{", s)
+                        if sm:
+                            cur_sec = sm.group(1)
+                    elif depth == 2 and cur_sec:
+                        km = re.match(r"^([A-Z0-9_]+)\s*=", s)
+                        if km:
+                            valid_ndefs.add((ns, cur_sec, km.group(1)))
+                    depth += s.count("{") - s.count("}")
+        if valid_ndefs:
+            seen_override_keys: dict[tuple[str, str, str], str] = {}
+            for dp in sorted(def_dir.glob("*.lua")):
+                for raw_l in read_text_safe(dp).splitlines():
+                    s = re.sub(r"--.*", "", raw_l).strip()
+                    dm = re.match(r"^(NDefines(?:_Graphics)?)\.(N[A-Za-z0-9_]+)\.([A-Z0-9_]+)\s*=", s)
+                    if dm:
+                        key_t = (dm.group(1), dm.group(2), dm.group(3))
+                        if key_t not in valid_ndefs:
+                            errors.append(f"UNKNOWN_DEFINE_KEY: {dp.name} -> {'.'.join(key_t)}")
+                        if key_t in seen_override_keys:
+                            errors.append(f"DUP_DEFINE_OVERRIDE: {'.'.join(key_t)} in {seen_override_keys[key_t]} AND {dp.name}")
+                        seen_override_keys[key_t] = dp.name
 
     for sub in ("common/ideas", "common/dynamic_modifiers"):
         d = root / sub

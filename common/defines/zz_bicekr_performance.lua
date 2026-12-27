@@ -6,11 +6,10 @@
 NDefines.NAI.DIVISION_DESIGN_MAX_FAILED_DAYS = 14
 NDefines.NAI.EQUIPMENT_DESIGN_MAX_FAILED_DAYS = 14
 
--- Gently widen non-critical periodic AI graph scans (market, air sorting, naval goals, convoy cache, force concentration, raids)
+-- Gently widen non-critical periodic AI graph scans (market, air sorting, force concentration, raids)
+-- Note: naval goal / convoy cache pacing is centralized in `zz_bicekr_naval_performance.lua`.
 NDefines.NAI.EQUIPMENT_MARKET_UPDATE_FREQUENCY_DAYS = 45
 NDefines.NAI.DAYS_BETWEEN_AIR_PRIORITIES_UPDATE = 6
-NDefines.NAI.AI_NAVAL_GOALS_UPDATE_FREQUENCY_DAYS = 10
-NDefines.NAI.AI_CONVOY_COUNT_CACHE_REBUILD_INTERVAL_HOURS = 120
 NDefines.NAI.AIFC_UPDATE_FREQUENCY_DAYS = 12
 NDefines.NAI.AIFC_UNIT_NUDGE_FREQUENCY_DAYS = 21
 NDefines.NAI.RAIDS_CREATE_FREQUENCY_DAYS = 60

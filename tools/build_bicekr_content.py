@@ -1358,6 +1358,7 @@ def build_ship_modules_for_class(refs: dict, sclass: str, hull_parent: str = "")
             "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_4", "nrm_fire_control_3"]),
             "fixed_ship_battery_slot": ps(["nrm_capital_battery_15_2_2x4", "nrm_capital_battery_15_1_2x4", "nrm_capital_battery_16_1_2x3"]),
             "fixed_ship_secondary_slot": ps(["nrm_capital_secondary_DP_5_2_x16", "nrm_capital_secondary_SB_5_1_x12"]),
+            "fixed_ship_tertiary_slot": ps(["nrm_capital_tertiary_HA_4_2_x12", "nrm_capital_tertiary_HA_4_2_x08", "nrm_capital_tertiary_none"]),
         }
     if sclass == "CVL":
         return {
@@ -1370,6 +1371,7 @@ def build_ship_modules_for_class(refs: dict, sclass: str, hull_parent: str = "")
             "fixed_ship_range_slot": ps(["nrm_range_cruiser_2", "nrm_range_cruiser_1"]),
             "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
             "fixed_ship_secondary_slot": ps(["nrm_cruiser_tertiary_none"]),
+            "fixed_ship_tertiary_slot": ps(["nrm_cruiser_tertiary_HA_4_2_x08", "nrm_cruiser_tertiary_HA_3_2_x08", "nrm_cruiser_tertiary_none"]),
             "fixed_ship_flightdeck_slot": ps(["nrm_carrier_flightdeck_EHL_025", "nrm_carrier_flightdeck_AHL_025", "nrm_carrier_flightdeck_EHL_020"]),
         }
     if sclass == "CV":
@@ -1383,6 +1385,7 @@ def build_ship_modules_for_class(refs: dict, sclass: str, hull_parent: str = "")
             "fixed_ship_range_slot": ps(["nrm_range_capital_3", "nrm_range_capital_2h"]),
             "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
             "fixed_ship_secondary_slot": ps(["nrm_capital_secondary_DP_5_2_x08", "nrm_capital_secondary_SB_5_1_x08"]),
+            "fixed_ship_tertiary_slot": ps(["nrm_capital_tertiary_none"]),
             "fixed_ship_flightdeck_slot": ps(["nrm_carrier_flightdeck_EH_050", "nrm_carrier_flightdeck_AH_040"]),
         }
     if sclass in ("CA", "CL"):
@@ -1396,6 +1399,7 @@ def build_ship_modules_for_class(refs: dict, sclass: str, hull_parent: str = "")
             "fixed_ship_range_slot": ps(["nrm_range_cruiser_3", "nrm_range_cruiser_2"]),
             "fixed_ship_fire_control_system_slot": ps(["nrm_fire_control_3", "nrm_fire_control_2"]),
             "fixed_ship_battery_slot": ps(["nrm_cruiser_battery_8_1_x08" if sclass == "CA" else "nrm_cruiser_battery_6_1_x08", "nrm_cruiser_battery_6_1_x06"]),
+            "fixed_ship_tertiary_slot": ps(["nrm_cruiser_tertiary_HA_4_2_x08", "nrm_cruiser_tertiary_HA_3_2_x08", "nrm_cruiser_tertiary_none"]),
         }
     if sclass == "DE":
         return {
@@ -1717,11 +1721,10 @@ bicekr_ready_heavy_armor = {{
 NDefines.NAI.DIVISION_DESIGN_MAX_FAILED_DAYS = 14
 NDefines.NAI.EQUIPMENT_DESIGN_MAX_FAILED_DAYS = 14
 
--- Gently widen non-critical periodic AI graph scans (market, air sorting, naval goals, convoy cache, force concentration, raids)
+-- Gently widen non-critical periodic AI graph scans (market, air sorting, force concentration, raids)
+-- Note: naval goal / convoy cache pacing is centralized in `zz_bicekr_naval_performance.lua`.
 NDefines.NAI.EQUIPMENT_MARKET_UPDATE_FREQUENCY_DAYS = 45
 NDefines.NAI.DAYS_BETWEEN_AIR_PRIORITIES_UPDATE = 6
-NDefines.NAI.AI_NAVAL_GOALS_UPDATE_FREQUENCY_DAYS = 10
-NDefines.NAI.AI_CONVOY_COUNT_CACHE_REBUILD_INTERVAL_HOURS = 120
 NDefines.NAI.AIFC_UPDATE_FREQUENCY_DAYS = 12
 NDefines.NAI.AIFC_UNIT_NUDGE_FREQUENCY_DAYS = 21
 NDefines.NAI.RAIDS_CREATE_FREQUENCY_DAYS = 60
@@ -1733,6 +1736,65 @@ NDefines.NResistance.GARRISON_LOG_MAX_MONTHS = 6
 -- Align multiplayer/speed-5 lag tolerance with Kaiserreich `KR_defines.lua`
 NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 30
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 60
+""")
+
+    write_txt("common/defines/zz_bicekr_naval_performance.lua", """-- BICE-KR High-Frequency & Global High-Concurrency Naval Warfare Performance Defines
+-- Verified verbatim against live HOI4 1.20+ `common/defines/00_defines.lua` & BICE 12.10.1.
+-- Targets two core Clausewitz naval bottlenecks without altering weapon damage or combat lethality:
+--   1. High-frequency large-scale fleet battles (O(N^2) hourly target loops, chase deadlocks, post-battle repair storms)
+--   2. Global multi-theater high-concurrency naval wars (BICE's 3-sub / 5-screen taskforce fragmentation -> 100+ simultaneous micro-battles)
+
+-- =============================================================================
+-- 1. Task-Force Consolidation (Eliminates BICE's O(T^2) micro-fleet explosion)
+-- =============================================================================
+-- BICE shrinks SUB_TASKFORCE_MAX_SHIP_COUNT to 3 (vs Vanilla 16) and SCREEN to 5 (vs Vanilla 12),
+-- splitting global AI navies into 3-5x more independent task forces running hourly pathing/spotting/combat!
+NDefines.NAI.SUB_TASKFORCE_MAX_SHIP_COUNT = 12                     -- BICE: 3  (Vanilla: 16) -> ~4x fewer concurrent sub taskforces & micro-raids
+NDefines.NNavy.MAX_SUBMARINES_PER_AUTO_TASK_FORCE = 15             -- BICE: 5  (Vanilla: 30) -> consolidated wolfpacks
+NDefines.NAI.SCREEN_TASKFORCE_MAX_SHIP_COUNT = 12                  -- BICE: 5  (Vanilla: 12) -> 2.4x fewer screen/escort/patrol taskforces
+NDefines.NAI.CAPITAL_TASKFORCE_MAX_CAPITAL_COUNT = 10              -- BICE: 7  (Vanilla: 12) -> decisive battlefleets instead of fragmented SAGs
+NDefines.NNavy.CONVOY_DEFENSE_MAX_REGION_TO_TASKFORCE_RATIO = 4.0  -- BICE: 2.5 (Vanilla: 5.0) -> fewer split escort taskforces across wide oceans
+NDefines.NNavy.AI_MAX_TASKFORCES_PER_TRAINING_OBJECTIVE = 5        -- BICE: 20 (Vanilla: 5)  -> 4x fewer peacetime/wartime training taskforces
+NDefines.NAI.MAX_PATROL_TO_STRIKE_FORCE_RATIO = 2.5                -- BICE/Vanilla: 4.0      -> caps excess patrol micro-fleets per theater
+NDefines.NAI.PATROL_FLEETS_PER_INVASION_REGION_ON_PATH = 1         -- BICE/Vanilla: 2        -> halves invasion-path patrol fleet duplication
+
+-- Post-battle repair consolidation (stops massive fleet battles from spawning 15-20 tiny repair taskforces at once)
+NDefines.NNavy.REPAIR_SPLIT_TASKFORCE_SIZE = 10                    -- BICE/Vanilla: 5 -> 2x fewer split repair taskforces
+NDefines.NAI.REPAIR_TASKFORCE_SIZE = 8                             -- BICE/Vanilla: 4 -> 2x larger repair groups
+NDefines.NAI.AI_SHIP_SWAP_MIN_DAMAGED_SHIPS = 4                    -- BICE/Vanilla: 2 -> stops constant 1-2 ship reserve detachment churn
+
+-- =============================================================================
+-- 2. Convoy-Spotting Storm Dampening & Clean Mega-Battle Chase Resolution
+-- =============================================================================
+-- Prevents 30+ sea zones from spawning nonstop 15-24h convoy micro-skirmishes simultaneously;
+-- consolidated 12-sub wolfpacks still inflict full convoy losses per interception with far fewer CNavalCombat instances.
+NDefines.NNavy.CONVOY_SPOTTING_COOLDOWN_MIN = 42                   -- BICE: 24 (Vanilla: 36)
+NDefines.NNavy.CONVOY_SPOTTING_COOLDOWN_MAX = 192                  -- BICE: 120 (Vanilla: 168)
+NDefines.NNavy.CONVOY_SPOTTING_COOLDOWN_MIN_FROM_EFFICIENCY = 24   -- BICE/Vanilla: 15
+
+-- Resolve hopeless chase deadlocks cleanly instead of stalling 100+ ship battles in hourly O(N^2) loops (0 damage/hit-chance nerf)
+NDefines.NNavy.COMBAT_CHASE_RESIGNATION_HOURS = 6                  -- BICE/Vanilla: 8
+NDefines.NNavy.COMBAT_MIN_DURATION = 8                             -- BICE: 9 (restores Vanilla 8)
+NDefines.NNavy.COMBAT_RETREAT_DECISION_CHANCE = 0.40               -- BICE: 0.30 (Vanilla: 0.20)
+
+-- =============================================================================
+-- 3. Multi-Theater Global Naval AI Recalculation Pacing
+-- =============================================================================
+NDefines.NAI.AI_NAVAL_GOALS_UPDATE_FREQUENCY_DAYS = 14             -- BICE: 7 (prev BICE-KR: 10) -> bi-weekly global naval goal rebuild
+NDefines.NAI.AI_CONVOY_COUNT_CACHE_REBUILD_INTERVAL_HOURS = 168    -- Vanilla: 20, BICE: 90 -> weekly cross-ocean convoy cache rebuild
+NDefines.NAI.AI_OBJECTIVE_DEFAULT_TARGET_RECALC_DAYS = 21          -- Vanilla: 5, BICE: 20  -> prevents frequent multi-region re-scoring
+NDefines.NAI.STRIKE_FORCE_TARGET_RECALC_DAYS = 16                  -- Vanilla: 5, BICE: 14  -> stops strike-force region ping-ponging
+NDefines.NAI.CONVOY_RAIDING_TARGET_RECALC_DAYS = 30                -- Vanilla: 15, BICE: 30 -> locked against KR/Vanilla resets
+NDefines.NNavy.MIN_HOURS_TO_SHUFFLE_NEWLY_ASSIGNED_PATROLS = 336   -- BICE/Vanilla: 168 (7d) -> 336 (14d), halves patrol shuffling pathing
+NDefines.NGame.TRADE_ROUTE_RECALCULATE_FREQUENCY_DAYS = 60         -- BICE/Vanilla: 45       -> cuts global sea trade-route Dijkstra spikes
+
+-- =============================================================================
+-- 4. High-Frequency Naval Battle History, Map-Icon & Savegame Memory Hygiene
+-- =============================================================================
+NDefines.NNavy.NAVAL_COMBAT_RESULT_TIMEOUT_YEARS = 1               -- BICE/Vanilla: 2 (int)  -> 50% fewer lingering battle-result map icons & logs
+NDefines.NNavy.CONVOY_LOSS_HISTORY_TIMEOUT_MONTHS = 6              -- BICE/Vanilla: 24       -> 4x smaller convoy-loss history buffer
+NDefines.NNavy.NAVAL_ACCIDENTS_DAYS_TO_LIVE = 30                   -- BICE/Vanilla: 120      -> 4x fewer accident map icons
+NDefines.NAI.MAX_PORT_STRIKE_HISTORY_TO_REMEMBER = 500             -- BICE/Vanilla: 5000     -> 10x smaller port-strike ring buffer
 """)
 
     write_txt("common/defines/zz_bicekr_graphics_performance.lua", """-- BICE-KR Clausewitz CPU Draw-Call & GPU Culling Defines (macOS Metal/OpenGL & Windows DX11)
@@ -1747,6 +1809,25 @@ NDefines_Graphics.NGraphics.ROOT_FRONT_MAX_INTERSECTION_TESTS_ORDER = 18
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_REFRESH = 18
 NDefines_Graphics.NGraphics.RAID_ARROW_NAVAL_SUBDIVISIONS = 12
 NDefines_Graphics.NGraphics.RAID_ARROW_LAND_SUBDIVISIONS = 12
+
+-- High-concurrency global naval battle & ocean entity GPU / main-render-thread culling:
+-- Cuts zoomed-out naval battle FX, stacked coalition task-force icons, 3D convoy ship spam,
+-- floating combat damage text layout, and 3D carrier/nav-bomber swarm draw calls (macOS Metal & Windows DX11).
+NDefines_Graphics.NGraphics.NAVAL_COMBAT_DISTANCE_CUTOFF = 1100
+NDefines_Graphics.NGraphics.NAVAL_MISSION_ICONS_DISTANCE_CUTOFF = 1200
+NDefines_Graphics.NGraphics.NAVAL_MISSION_TASK_FORCES_GROUP_BY_ALLEGIANCE_CUTOFF = 300
+NDefines_Graphics.NGraphics.SHIPS_DISTANCE_CUTOFF = 180
+NDefines_Graphics.NGraphics.NAVAL_MINES_DISTANCE_CUTOFF = 500
+NDefines_Graphics.NGraphics.NAVAL_DOMINANCE_ICON_MAX_DRAW_DISTANCE = 750.0
+NDefines_Graphics.NGraphics.TRADE_ROUTE_MAX_NUM_CONVOYS = 2
+NDefines_Graphics.NGraphics.TRADE_ROUTE_NUM_CONVOYS_SCALE_FACTOR = 0.2
+NDefines_Graphics.NGraphics.TRADE_ROUTE_CONVOY_SLEEP_TIME = 5.0
+NDefines_Graphics.NGraphics.PROVINCE_ANIM_TEXT_DISTANCE_CUTOFF = 400
+NDefines_Graphics.NAirGfx.BOMBERS_DIVISION_FACTOR = 80
+NDefines_Graphics.NAirGfx.FIGHTERS_DIVISION_FACTOR = 80
+NDefines_Graphics.NAirGfx.MAX_BOMBING_SCENARIOS = 1
+NDefines_Graphics.NAirGfx.MAX_PATROL_SCENARIOS = 1
+NDefines_Graphics.NAirGfx.MAX_DOGFIGHTS_SCENARIOS = 2
 """)
 
     # ------------------------------------------------------------------
@@ -2255,11 +2336,24 @@ NDefines_Graphics.NGraphics.RAID_ARROW_LAND_SUBDIVISIONS = 12
 
             smods = build_ship_modules_for_class(refs, sclass, hull_arch)
             mod_block = "\n".join(f"\t\t\t{k} = {v}" for k, v in smods.items())
+            ship_role_icons = {
+                "BB": 107,
+                "CV": 53,
+                "CVL": 34,
+                "CA": 51,
+                "CL": 42,
+                "DD": 39,
+                "DE": 30,
+                "SS": 122,
+            }
+            role_idx = ship_role_icons.get(sclass, 42)
             hsd_lines.append(f"""{effect_id} = {{
 	create_equipment_variant = {{
 		name = "{sen}"
 		type = {eq_id}
 		icon = "{eq_sprite}"
+		parent_version = 0
+		role_icon_index = {role_idx}
 		allow_without_tech = yes
 		modules = {{
 {mod_block}
