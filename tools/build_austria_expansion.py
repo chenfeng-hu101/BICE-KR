@@ -21,13 +21,14 @@ BICE-KR on top of Kaiserreich 1.5+ (1521695605) and BICE 12.10.1 (1851181613):
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 from pathlib import Path
 
-from env_paths import get_repo_root, read_text_safe, write_txt_lf
+from env_paths import get_repo_root, read_text_safe, resolve_bice_dir, resolve_hoi4_dir, resolve_kr_dir, write_txt_lf
 
-KR_BLACKICE_CM = Path(r"E:\SteamLibrary\mod_projects\kr_blackice\runtime_lab\current_mod")
+KR_BLACKICE_CM = Path(os.environ.get("KR_BLACKICE_CM", str(get_repo_root().parent / "kr_blackice/runtime_lab/current_mod")))
 
 
 # Curated 100% non-generic icon map for EVERY ported Austria focus (125 federation + 25 joint).
@@ -345,10 +346,7 @@ def load_verified_sprite_set() -> tuple[set[str], set[str]]:
     root = get_repo_root()
     goals, ideas = set(), set()
     search_roots = [
-        root,
-        Path(r"E:\SteamLibrary\steamapps\workshop\content\394360\1521695605"),
-        Path(r"E:\SteamLibrary\steamapps\workshop\content\394360\1851181613"),
-        Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV"),
+        p for p in (root, resolve_kr_dir(), resolve_bice_dir(), resolve_hoi4_dir()) if p is not None
     ]
     for sr in search_roots:
         iface = sr / "interface"
@@ -1222,10 +1220,8 @@ bicekr_aus_federal_development = {
 		allowed = { tag = AUS }
 		visible = { has_country_flag = bicekr_aus_dev_council_unlocked }
 		available = {
-			has_political_power > 34
 			command_power > 19
 		}
-		cost = 35
 		custom_cost_trigger = { command_power > 19 }
 		custom_cost_text = bicekr_aus_cp_20_tt
 		days_remove = 45
@@ -1271,9 +1267,12 @@ kr377_mit_category = {
 			NOT = { has_global_flag = kr377_mit_ballot_running }
 			any_neighbor_country = {
 				is_subject = no
+				NOT = { GER_is_in_mitteleuropa = yes }
 				NOT = { has_war_with = ROOT }
 				NOT = { is_in_faction_with = FRA }
 				NOT = { has_country_flag = kr377_mit_requested_1 }
+				NOT = { has_country_flag = kr377_mit_requested_2 }
+				NOT = { has_country_flag = kr377_mit_requested_3 }
 			}
 		}
 		cost = 25
@@ -1283,8 +1282,12 @@ kr377_mit_category = {
 			random_neighbor_country = {
 				limit = {
 					is_subject = no
+					NOT = { GER_is_in_mitteleuropa = yes }
 					NOT = { has_war_with = ROOT }
 					NOT = { is_in_faction_with = FRA }
+					NOT = { has_country_flag = kr377_mit_requested_1 }
+					NOT = { has_country_flag = kr377_mit_requested_2 }
+					NOT = { has_country_flag = kr377_mit_requested_3 }
 				}
 				if = {
 					limit = { is_in_faction_with = AUS }
@@ -2059,10 +2062,11 @@ def main() -> None:
         + "\n"
     )
     write_txt_lf(root / "common/scripted_localisation/bicekr_aus_scripted_loc.txt", sloc)
-    write_txt_lf(
-        root / "interface/bicekr_aus_foreign_office.gui",
-        read_text_safe(KR_BLACKICE_CM / "interface/KR_AUS_foreign_office_377.gui"),
-    )
+    gui_src = read_text_safe(KR_BLACKICE_CM / "interface/KR_AUS_foreign_office_377.gui")
+    gui_src = gui_src.replace('font = "kr429_aus_title24"', 'font = "hoi_24header"')
+    gui_src = gui_src.replace('font = "kr429_aus_body14"', 'font = "hoi_16mbs"')
+    gui_src = gui_src.replace('quadTextureSprite = "GFX_kr429_aus_button"', 'quadTextureSprite = "GFX_button_221x34"')
+    write_txt_lf(root / "interface/bicekr_aus_foreign_office.gui", gui_src)
 
     # 7. Performance-Optimized On Actions (ZERO every_country inside on_daily, native KR 1.5+ balkan_war_ended!)
     vienna_oa = read_text_safe(KR_BLACKICE_CM / "common/on_actions/KR_AUS_vienna_377.txt")

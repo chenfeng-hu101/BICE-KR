@@ -72,6 +72,8 @@ bicekr_aus_federation_plan = {
 		AUS_E2_06
 		AUS_E2_07
 		AUS_E2_08
+		AUS_E2_09
+		AUS_E2_10
 		AUS_E2_11
 		AUS_E2_12
 		AUS_EXP_danubian_military_industrial_complex
@@ -85,6 +87,8 @@ bicekr_aus_federation_plan = {
 
 		# Phase 4 (1939 - Mid 1940): Core Army, Skoda Armor, Bohler AT, Alpine Corps & Air Defense (~441d)
 		AUS_L02
+		AUS_L03
+		AUS_L05
 		AUS_L07
 		AUS_L08
 		AUS_L09
@@ -95,6 +99,8 @@ bicekr_aus_federation_plan = {
 		AUS_L14
 		AUS_L16
 		AUS_L18
+		AUS_L25
+		AUS_L30
 		AUS_L31
 		AUS_EXP_alpine_fortress_corps
 		AUS_L19
@@ -104,7 +110,6 @@ bicekr_aus_federation_plan = {
 		AUS_L24
 		AUS_EXP_skoda_t21_t25_program
 		AUS_EXP_bohler_tank_destroyer
-		AUS_L30
 		AUS_L32
 		AUS_EXP_danubian_blitz_doctrine
 		AUS_A01
@@ -115,6 +120,8 @@ bicekr_aus_federation_plan = {
 		AUS_A08
 		AUS_A09
 		AUS_A11
+		AUS_A13
+		AUS_A15
 		AUS_A16
 		AUS_A17
 		AUS_A18
@@ -122,6 +129,8 @@ bicekr_aus_federation_plan = {
 		AUS_EXP_alpine_radar_shield
 
 		# Phase 5 (Wartime / Late Game): Remaining Joint Pillars, Secondary Army/Air, Navy & Regional Diplomacy
+		AUS_D02
+		AUS_D03
 		AUS_D05
 		AUS_D06
 		AUS_D07
@@ -144,21 +153,12 @@ bicekr_aus_federation_plan = {
 		AUS_D28
 		AUS_D29
 		AUS_D30
-		AUS_D02
-		AUS_D03
 		AUS_D36
 		AUS_D37
-		AUS_L03
-		AUS_L05
 		AUS_L06
-		AUS_L25
 		AUS_L26
 		AUS664_pack
-		AUS_E2_09
-		AUS_E2_10
-		AUS_A13
 		AUS_A14
-		AUS_A15
 		AUS664_airfield
 		AUS664_fitters
 		AUS_IMP_J09

@@ -107,6 +107,22 @@ def resolve_kr_dir(explicit: Optional[Path] = None) -> Optional[Path]:
     return resolve_workshop_mod(KR_WORKSHOP_ID, "KR_MOD_DIR", explicit)
 
 
+def resolve_hoi4_dir(explicit: Optional[Path] = None) -> Optional[Path]:
+    if explicit is not None:
+        p = Path(explicit).expanduser()
+        return p.resolve() if p.exists() else None
+    env_val = os.environ.get("HOI4_DIR")
+    if env_val:
+        p = Path(env_val).expanduser()
+        if p.exists():
+            return p.resolve()
+    for steam_root in _candidate_steam_roots():
+        cand = steam_root / "steamapps" / "common" / "Hearts of Iron IV"
+        if cand.is_dir():
+            return cand.resolve()
+    return None
+
+
 def resolve_hoi4_mod_dir(explicit: Optional[Path] = None) -> Path:
     if explicit is not None:
         return Path(explicit).expanduser().resolve()
