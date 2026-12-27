@@ -183,7 +183,7 @@ def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
             " if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } } clamp_variable = { var = kr410_max_divisions max = 50 } }\n"
             " else_if = { limit = { is_ai = yes tag = NFA NOT = { OR = { has_country_flag = bicekr_nfa_homecoming_done owns_state = 16 } } } clamp_variable = { var = kr410_max_divisions max = 35 } }\n"
             " else_if = { limit = { is_ai = yes tag = NFA } clamp_variable = { var = kr410_max_divisions max = 80 } }\n"
-            " else_if = { limit = { is_ai = yes OR = { is_in_faction_with = IMP is_in_faction_with = CAN is_in_faction_with = NFA } NOT = { tag = USA tag = GBR tag = ENG tag = FRA tag = CAN tag = IMP tag = NFA } } multiply_variable = { kr410_max_divisions = 0.80 } round_variable = kr410_max_divisions }\n"
+            " else_if = { limit = { is_ai = yes OR = { is_in_faction_with = IMP is_in_faction_with = CAN is_in_faction_with = NFA } NOT = { tag = USA tag = WCA tag = APG tag = ACC tag = GBR tag = GBP tag = ENG tag = FRA tag = CAN tag = IMP tag = NFA } } multiply_variable = { kr410_max_divisions = 0.80 } round_variable = kr410_max_divisions }\n"
         )
         entente_caps_clamp = (
             " if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } } clamp_variable = { var = kr410_max_divisions max = 50 } }\n"
@@ -1133,12 +1133,23 @@ bicekr_aus_no_belgrade_nap = {
 bicekr_belgrade_no_aus_nap = {
 \tallowed = { OR = { original_tag = SER original_tag = ROM original_tag = GRE } }
 \tenable = {
+\t\tis_ai = yes
 \t\tNOT = { is_in_faction_with = AUS }
 \t\tNOT = { is_subject_of = AUS }
 \t}
 \tabort_when_not_enabled = yes
 \tai_strategy = { type = diplo_action_desire id = AUS target = non_aggression_pact value = -1000 }
 \tai_strategy = { type = diplo_action_acceptance id = AUS target = non_aggression_pact value = -1000 }
+}
+
+bicekr_belgrade_no_ger_nap = {
+\tallowed = { OR = { original_tag = SER original_tag = ROM original_tag = GRE } }
+\tenable = {
+\t\tis_ai = yes
+\t\tNOT = { is_in_faction_with = GER }
+\t\tNOT = { is_subject_of = GER }
+\t}
+\tabort_when_not_enabled = yes
 \tai_strategy = { type = diplo_action_desire id = GER target = non_aggression_pact value = -1000 }
 \tai_strategy = { type = diplo_action_acceptance id = GER target = non_aggression_pact value = -1000 }
 }
@@ -1194,7 +1205,7 @@ bicekr_aus_alpine_mountain_hold = {
 \t\tstate = 835
 \t\tstate = 836
 \t\tratio = 0.75
-\t\tpriority = 335
+\t\tpriority = 380
 \t\tordertype = front
 \t\texecution_type = careful
 \t\texecute_order = no

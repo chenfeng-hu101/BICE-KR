@@ -21,11 +21,11 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from env_paths import get_repo_root, read_text_safe, write_txt_lf
+from env_paths import get_repo_root, read_text_safe, resolve_bice_dir, resolve_hoi4_dir, resolve_kr_dir, write_txt_lf
 
-KR_DIR = Path(r"E:\SteamLibrary\steamapps\workshop\content\394360\1521695605")
-BICE_DIR = Path(r"E:\SteamLibrary\steamapps\workshop\content\394360\1851181613")
-HOI4_DIR = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+KR_DIR = resolve_kr_dir()
+BICE_DIR = resolve_bice_dir()
+HOI4_DIR = resolve_hoi4_dir()
 
 MAJOR_TAGS = ["GER", "ENG", "FRA", "RUS", "ITA", "SRI", "SIC", "USA", "WCA", "APG", "ACC", "CAN", "JAP", "NFA"]
 
@@ -188,6 +188,8 @@ def load_verified_pools() -> tuple[list[str], list[str]]:
     root = get_repo_root()
     raw_names: set[str] = set()
     for sr in (root, KR_DIR, BICE_DIR, HOI4_DIR):
+        if sr is None:
+            continue
         iface = sr / "interface"
         if not iface.is_dir():
             continue
@@ -291,6 +293,8 @@ def pick_best_sprite(
 
 
 def main() -> None:
+    if KR_DIR is None:
+        raise FileNotFoundError("Kaiserreich workshop directory (1521695605) not found. Set KR_MOD_DIR or install KR via Steam.")
     root = get_repo_root()
     all_goals, all_ideas = load_verified_pools()
     verified_goals = set(all_goals)

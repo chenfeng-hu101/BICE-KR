@@ -42,6 +42,7 @@ from env_paths import (
     path_exists_exact_case,
     read_text_safe,
     resolve_bice_dir,
+    resolve_hoi4_dir,
     resolve_kr_dir,
     write_txt_lf,
 )
@@ -351,8 +352,8 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         if b"\r\n" in raw:
             errors.append(f"CRLF_IN_YML: {rel}")
         txt = raw.decode("utf-8-sig")
-        keys = set(re.findall(r"^\s+([a-zA-Z0-9_]+):\d+", txt, re.M))
-        loc_sets[p.parent.name] = keys
+        keys = set(re.findall(r'^\s+([a-zA-Z0-9_.\-]+):\d*\s+"', txt, re.M))
+        loc_sets.setdefault(p.parent.name, set()).update(keys)
     if "english" in loc_sets and "simp_chinese" in loc_sets:
         for k in sorted(loc_sets["english"] - loc_sets["simp_chinese"]):
             errors.append(f"LOC_MISSING_ZH: {k}")
@@ -912,8 +913,8 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             name = m.group(1)
             if name not in kr_triggers and name not in kr_effects and name not in all_techs:
                 errors.append(f"UNDEFINED_CUSTOM_TRIGGER_OR_EFFECT: {rel} -> {name}")
-        if re.search(r"\bnum_owned_states\b", txt):
-            errors.append(f"INVALID_HOI4_TRIGGER: {rel} uses `num_owned_states` (use `num_of_controlled_states`)")
+        if re.search(r"\bnum_(?:of_)?owned_states\b", txt):
+            errors.append(f"INVALID_HOI4_TRIGGER: {rel} uses `num_owned_states` / `num_of_owned_states` (use `num_of_controlled_states`)")
         if rel.startswith(("common/national_focus/", "events/")):
             for cm in re.finditer(r"\b(?:add_tech_bonus|add_doctrine_cost_reduction)\s*=\s*\{([^}]*)\}", txt):
                 for cat in re.findall(r"\bcategory\s*=\s*([a-z0-9_]+)", cm.group(1)):
@@ -947,8 +948,9 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
     for v in dead_vars:
         errors.append(f"DEAD_UNSET_VAR: {v}")
 
-    # Permanent Quality Gate: 0 generic icons & 0 focus overlaps in BICE-KR national focus / ideas / major manifest
+    # Permanent Quality Gate: 0 generic icons, 0 focus overlaps, valid prereq order, valid GUI/decision/on_daily/modifier refs
     aus_focus_coords: dict[tuple[int, int], list[str]] = {}
+    aus_focus_prereqs: dict[str, list[list[str]]] = {}
     for p in sorted((root / "common/national_focus").glob("*.txt")) if (root / "common/national_focus").is_dir() else []:
         txt = strip_comments(read_text_safe(p))
         for m in re.finditer(r"\bicon\s*=\s*([A-Za-z0-9_]+)", txt):
@@ -959,8 +961,14 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             fid_m = re.search(r"\bid\s*=\s*([A-Za-z0-9_]+)", body)
             xm = re.search(r"\bx\s*=\s*(-?\d+)", body)
             ym = re.search(r"\by\s*=\s*(-?\d+)", body)
-            if fid_m and xm and ym:
-                aus_focus_coords.setdefault((int(xm.group(1)), int(ym.group(1))), []).append(fid_m.group(1))
+            if fid_m:
+                fid = fid_m.group(1)
+                aus_focus_prereqs[fid] = [
+                    re.findall(r"\bfocus\s*=\s*([A-Za-z0-9_]+)", pm.group(1))
+                    for pm in re.finditer(r"\bprerequisite\s*=\s*\{([^{}]*)\}", body, flags=re.S)
+                ]
+                if xm and ym:
+                    aus_focus_coords.setdefault((int(xm.group(1)), int(ym.group(1))), []).append(fid)
     for xy, fids in aus_focus_coords.items():
         if len(fids) > 1:
             errors.append(f"FOCUS_COORD_OVERLAP: {xy} -> {fids}")
@@ -973,8 +981,8 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         for cm in re.finditer(r"\bcost\s*=\s*([0-9.]+)", txt):
             if float(cm.group(1)) > 7.0:
                 errors.append(f"AUS_FOCUS_COST_NOT_WEEK_SCALE: {p.name} has cost = {cm.group(1)} (expected <= 7 under FOCUS_POINT_DAYS = 7)")
-    # Verify AI strategy plan references 100% valid focus IDs with zero duplicates and 100% AUS coverage
-    aus_defined_focuses = {fid for fids in aus_focus_coords.values() for fid in fids}
+    # Verify AI strategy plan references 100% valid focus IDs, 0 duplicates, 100% AUS coverage, and valid prerequisite ordering!
+    aus_defined_focuses = set(aus_focus_prereqs.keys())
     plan_dir = root / "common/ai_strategy_plans"
     if plan_dir.is_dir() and aus_defined_focuses:
         for pp in sorted(plan_dir.glob("*.txt")):
@@ -991,9 +999,27 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             if pp.name == "bicekr_aus_federation_plan.txt":
                 main_m = re.search(r"bicekr_aus_federation_plan\s*=\s*\{.*?ai_national_focuses\s*=\s*\{([^}]*)\}", ptxt, flags=re.S)
                 if main_m:
-                    covered = set(main_m.group(1).split())
+                    main_list = main_m.group(1).split()
+                    covered = set(main_list)
                     for missing_f in sorted(aus_defined_focuses - covered):
                         errors.append(f"UNCOVERED_AUS_AI_FOCUS: {missing_f}")
+                    seen_topo: set[str] = set()
+                    for fid in main_list:
+                        for grp in aus_focus_prereqs.get(fid, []):
+                            if grp and not any(pr in seen_topo for pr in grp):
+                                errors.append(f"AI_FOCUS_PLAN_PREREQ_ORDER: {pp.name} lists {fid} before prerequisite {grp}")
+                        seen_topo.add(fid)
+
+    # Gate: 0 every_country leaks inside on_daily / on_daily_* blocks
+    oa_dir = root / "common/on_actions"
+    if oa_dir.is_dir():
+        for p in sorted(oa_dir.glob("*.txt")):
+            txt = strip_comments(read_text_safe(p))
+            for m in re.finditer(r"\bon_daily(?:_[A-Z]{3})?\s*=\s*\{", txt):
+                body = _extract_brace_body(txt, m.end() - 1)
+                if re.search(r"\bevery_country\b", body):
+                    errors.append(f"ON_DAILY_EVERY_COUNTRY_LEAK: {p.name} uses every_country inside on_daily")
+
     for sub in ("common/ideas", "common/dynamic_modifiers"):
         d = root / sub
         if not d.is_dir():
@@ -1003,6 +1029,37 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             for m in re.finditer(r"\b(?:picture|icon)\s*=\s*([A-Za-z0-9_]+)", txt):
                 if "generic" in m.group(1).lower():
                     errors.append(f"GENERIC_IDEA_ICON: {p.name} -> {m.group(1)}")
+            if re.search(r"\barmy_reinforce_rate\s*=", txt):
+                errors.append(f"INVALID_MODIFIER_KEY: {p.name} uses nonexistent `army_reinforce_rate` (use `land_reinforce_rate`)")
+
+    # Gate: GUI fonts/sprites & Decision icons (offline legacy block + live 4-way verification when HOI4 is installed)
+    hoi4_dir_live = None if bice_dir is None else resolve_hoi4_dir()
+    kr_dir_live = None if bice_dir is None else resolve_kr_dir()
+    live_fonts: set[str] = set()
+    live_sprites: set[str] = set()
+    if hoi4_dir_live is not None:
+        for sr in (root, hoi4_dir_live, bice_dir, kr_dir_live):
+            if sr is None or not (sr / "interface").is_dir():
+                continue
+            for gf in (sr / "interface").rglob("*.gfx"):
+                gt = strip_comments(read_text_safe(gf))
+                live_fonts.update(re.findall(r'bitmapfont\s*=\s*\{[^{}]*name\s*=\s*"([^"]+)"', gt, flags=re.S))
+                live_sprites.update(re.findall(r'name\s*=\s*"([^"]+)"', gt))
+    for gp in sorted((root / "interface").glob("*.gui")) if (root / "interface").is_dir() else []:
+        gtxt = strip_comments(read_text_safe(gp))
+        for fn in set(re.findall(r'\bfont\s*=\s*"([^"]+)"', gtxt)):
+            if fn.startswith("kr429_") or (live_fonts and fn not in live_fonts):
+                errors.append(f"MISSING_GUI_FONT: {gp.name} -> {fn}")
+        for sp in set(re.findall(r'\b(?:spriteType|quadTextureSprite)\s*=\s*"([^"]+)"', gtxt)):
+            if sp.startswith("GFX_kr429_") or (live_sprites and sp not in live_sprites):
+                errors.append(f"MISSING_GUI_SPRITE: {gp.name} -> {sp}")
+    for dp in sorted((root / "common/decisions").glob("*.txt")) if (root / "common/decisions").is_dir() else []:
+        dtxt = strip_comments(read_text_safe(dp))
+        for ic in set(re.findall(r"\bicon\s*=\s*([A-Za-z0-9_]+)", dtxt)):
+            if ic in ("GFX_decision_generic_political_reform", "GFX_decision_generic_send_equipment"):
+                errors.append(f"MISSING_DECISION_ICON: {dp.name} -> {ic}")
+            elif live_sprites and ic not in live_sprites and f"GFX_decision_{ic}" not in live_sprites:
+                errors.append(f"MISSING_DECISION_ICON: {dp.name} -> {ic}")
     maj_manifest = root / "adaptation/major_icon_replacements.json"
     if maj_manifest.is_file():
         mdata = json.loads(read_text_safe(maj_manifest))

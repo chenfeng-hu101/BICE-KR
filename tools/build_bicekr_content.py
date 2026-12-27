@@ -919,6 +919,7 @@ def build_chassis_module_slots(parent_arch: str, tag: str, tur_cat: str, eng_id:
     eng_lines = "\n\t\t\t\t\t".join(eng_cats)
     arm_lines = "\n\t\t\t\t\t".join(arm_cats)
     des_lines = "\n\t\t\t\t\t".join(design_cats)
+    slot6_line = "" if cls_tier == "light" else "\n\t\t\tspecial_type_slot_6 = inherit"
 
     return f"""\t\tmodule_slots = {{
 			fixed_trm_tank_turret_slot = {{
@@ -967,7 +968,7 @@ def build_chassis_module_slots(parent_arch: str, tag: str, tur_cat: str, eng_id:
 			special_type_slot_2 = inherit
 			special_type_slot_3 = inherit
 			special_type_slot_4 = inherit
-			special_type_slot_5 = inherit{"" if cls_tier == "light" else "\n\t\t\tspecial_type_slot_6 = inherit"}
+			special_type_slot_5 = inherit{slot6_line}
 		}}"""
 
 

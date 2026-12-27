@@ -60,7 +60,9 @@ from env_paths import (
     get_repo_root,
     is_ignored_os_artifact,
     read_text_safe,
+    resolve_hoi4_dir,
     resolve_hoi4_mod_dir,
+    resolve_kr_dir,
     to_posix_str,
     write_txt_lf,
 )
@@ -77,8 +79,8 @@ from patch_ger_tarnow_baade import (
 )
 from port_bice_research_queue import port_bice1211_research_queue
 
-DEFAULT_BASE = Path(r"E:\SteamLibrary\mod_projects\kr_blackice\runtime_lab\current_mod")
-DEFAULT_OUT = Path(r"E:\SteamLibrary\mod_projects\BICE-KR_Standalone")
+DEFAULT_BASE = Path(os.environ.get("KR_BLACKICE_CM", str(get_repo_root().parent / "kr_blackice/runtime_lab/current_mod")))
+DEFAULT_OUT = Path(os.environ.get("BICEKR_STANDALONE_OUT", str(get_repo_root().parent / "BICE-KR_Standalone")))
 
 # Exact Austria 377/373/374/397 files superseded by BICE-KR's expanded Austria suite.
 # Explicitly PRESERVES:
@@ -369,10 +371,10 @@ def adapt_standalone_austria_and_defines(out: Path) -> dict[str, int]:
 
 def collect_standalone_sprites(out: Path) -> tuple[set[str], set[str]]:
     """Collect all shine-verified non-generic focus icons & non-generic idea icons whose texturefile EXISTS on disk."""
-    hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+    hoi4_dir = resolve_hoi4_dir()
     sprite_tex: dict[str, str] = {}
     all_names: set[str] = set()
-    for root in (hoi4_dir, out):
+    for root in [p for p in (hoi4_dir, out) if p is not None]:
         if not (root / "interface").is_dir():
             continue
         for p in (root / "interface").rglob("*.gfx"):
@@ -392,7 +394,7 @@ def collect_standalone_sprites(out: Path) -> tuple[set[str], set[str]]:
         tex = sprite_tex.get(name, "")
         if not tex:
             return False
-        return (out / tex).is_file() or (hoi4_dir / tex).is_file()
+        return (out / tex).is_file() or (hoi4_dir is not None and (hoi4_dir / tex).is_file())
 
     shine_goals = {
         n for n in all_names
@@ -424,19 +426,19 @@ def bundle_missing_kr_sprites(out: Path) -> tuple[int, int]:
     `out` and register both base `spriteType` and `_shine` `SpriteType` in
     `interface/bicekr_standalone_kr_icons.gfx` so zero `?` icons appear anywhere in standalone mode!
     """
-    hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
-    kr_ws = Path(r"E:\SteamLibrary\steamapps\workshop\content\394360\1521695605")
-    if not kr_ws.is_dir():
+    hoi4_dir = resolve_hoi4_dir()
+    kr_ws = resolve_kr_dir()
+    if kr_ws is None or not kr_ws.is_dir():
         return 0, 0
 
     stale_gfx = out / "interface/bicekr_standalone_kr_icons.gfx"
     if stale_gfx.is_file():
         stale_gfx.unlink()
 
-    def _index_sprites(roots: tuple[Path, ...]) -> dict[str, tuple[str, Path]]:
+    def _index_sprites(roots: tuple[Path | None, ...]) -> dict[str, tuple[str, Path]]:
         idx: dict[str, tuple[str, Path]] = {}
         for r in roots:
-            if not (r / "interface").is_dir():
+            if r is None or not (r / "interface").is_dir():
                 continue
             for p in (r / "interface").rglob("*.gfx"):
                 txt = read_text_safe(p)
@@ -452,13 +454,16 @@ def bundle_missing_kr_sprites(out: Path) -> tuple[int, int]:
     needed_goals: set[str] = set()
     needed_ideas: set[str] = set()
 
+    def _tex_present(tex: str) -> bool:
+        return bool(tex) and ((out / tex).is_file() or (hoi4_dir is not None and (hoi4_dir / tex).is_file()))
+
     for fp in (out / "common/national_focus").glob("*.txt"):
         if fp.name == "00_titlebar_styles.txt":
             continue
         clean = re.sub(r"#.*", "", read_text_safe(fp))
         for ic in re.findall(r"\bicon\s*=\s*([A-Za-z0-9_]+)", clean):
             tex, _ = live_idx.get(ic, ("", out))
-            if not tex or (not (out / tex).is_file() and not (hoi4_dir / tex).is_file()):
+            if not _tex_present(tex):
                 needed_goals.add(ic)
 
     for ip in (out / "common/ideas").glob("*.txt"):
@@ -466,14 +471,14 @@ def bundle_missing_kr_sprites(out: Path) -> tuple[int, int]:
         for pic in re.findall(r"\bpicture\s*=\s*([A-Za-z0-9_]+)", clean):
             sp = f"GFX_idea_{pic}"
             tex, _ = live_idx.get(sp, ("", out))
-            if not tex or (not (out / tex).is_file() and not (hoi4_dir / tex).is_file()):
+            if not _tex_present(tex):
                 needed_ideas.add(sp)
 
     for dp in (out / "common/dynamic_modifiers").glob("*.txt"):
         clean = re.sub(r"#.*", "", read_text_safe(dp))
         for ic in re.findall(r"\bicon\s*=\s*([A-Za-z0-9_]+)", clean):
             tex, _ = live_idx.get(ic, ("", out))
-            if not tex or (not (out / tex).is_file() and not (hoi4_dir / tex).is_file()):
+            if not _tex_present(tex):
                 needed_ideas.add(ic)
 
     needed_all = needed_goals | needed_ideas
@@ -632,9 +637,9 @@ def replace_generic_icons_in_standalone(out: Path) -> tuple[int, int, int, int]:
     # Comprehensive national spirit icon pass: covers ALL `country = { ... }` blocks in ALL common/ideas/*.txt
     # Fixes: (a) picture = generic_* / unknown, (b) missing `picture = ...` with no GFX_idea_<id> on disk,
     #        (c) `picture = X` whose GFX_idea_X texture is missing on disk!
-    hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+    hoi4_dir = resolve_hoi4_dir()
     live_idea_tex: dict[str, str] = {}
-    for root_dir in (hoi4_dir, out):
+    for root_dir in [p for p in (hoi4_dir, out) if p is not None]:
         if not (root_dir / "interface").is_dir():
             continue
         for gp in (root_dir / "interface").rglob("*.gfx"):
@@ -648,7 +653,7 @@ def replace_generic_icons_in_standalone(out: Path) -> tuple[int, int, int, int]:
 
     def _idea_tex_exists(pic_name: str) -> bool:
         tx = live_idea_tex.get(f"GFX_idea_{pic_name}", "")
-        return bool(tx) and ((out / tx).is_file() or (hoi4_dir / tx).is_file())
+        return bool(tx) and ((out / tx).is_file() or (hoi4_dir is not None and (hoi4_dir / tx).is_file()))
 
     for ip in sorted((out / "common/ideas").glob("*.txt")):
         if ip.name.startswith("bicekr_"):
@@ -846,8 +851,8 @@ def audit_standalone(out: Path) -> list[str]:
     # 5. Verify 0 live error.log regressions in bicekr_* files
     for p in list((out / "common").rglob("bicekr_*.txt")) + list((out / "common").rglob("zz_bicekr_*.txt")):
         txt = re.sub(r"#.*", "", read_text_safe(p))
-        if re.search(r"\bnum_owned_states\b", txt):
-            errors.append(f"STANDALONE_INVALID_TRIGGER: {p.name} uses num_owned_states")
+        if re.search(r"\bnum_(?:of_)?owned_states\b", txt):
+            errors.append(f"STANDALONE_INVALID_TRIGGER: {p.name} uses num_owned_states / num_of_owned_states")
         if p.name == "bicekr_aus_ideas.txt" and re.search(r"\bkr(?:355|357|214|329)_", txt):
             errors.append("STANDALONE_LEGACY_EQ_IN_AUS_IDEAS: bicekr_aus_ideas.txt still references legacy equipment")
 
@@ -869,9 +874,9 @@ def audit_standalone(out: Path) -> list[str]:
         errors.append(f"STANDALONE_MISSING_AMMO_SLOTS: {len(missing_slots)} missing ({missing_slots[:5]})")
 
     # 8. Verify 0 missing textures on ALL BICE-KR Austria focus & idea icons!
-    hoi4_dir = Path(r"E:\SteamLibrary\steamapps\common\Hearts of Iron IV")
+    hoi4_dir = resolve_hoi4_dir()
     live_tex: dict[str, str] = {}
-    for root in (hoi4_dir, out):
+    for root in [p for p in (hoi4_dir, out) if p is not None]:
         if not (root / "interface").is_dir():
             continue
         for gp in (root / "interface").rglob("*.gfx"):
@@ -886,13 +891,13 @@ def audit_standalone(out: Path) -> list[str]:
         clean = re.sub(r"#.*", "", read_text_safe(out / rel))
         for ic in sorted(set(re.findall(r"\bicon\s*=\s*([A-Za-z0-9_]+)", clean))):
             tx = live_tex.get(ic, "")
-            if not tx or (not (out / tx).is_file() and not (hoi4_dir / tx).is_file()):
+            if not tx or (not (out / tx).is_file() and (hoi4_dir is None or not (hoi4_dir / tx).is_file())):
                 errors.append(f"STANDALONE_MISSING_AUS_ICON: {rel} -> {ic} (tex={tx!r})")
     clean_ideas = re.sub(r"#.*", "", read_text_safe(out / "common/ideas/bicekr_aus_ideas.txt"))
     for pic in sorted(set(re.findall(r"\bpicture\s*=\s*([A-Za-z0-9_]+)", clean_ideas))):
         sp = f"GFX_idea_{pic}"
         tx = live_tex.get(sp, "")
-        if not tx or (not (out / tx).is_file() and not (hoi4_dir / tx).is_file()):
+        if not tx or (not (out / tx).is_file() and (hoi4_dir is None or not (hoi4_dir / tx).is_file())):
             errors.append(f"STANDALONE_MISSING_AUS_IDEA_ICON: {sp} (tex={tx!r})")
 
     # 9. Verify Germany Tarnow-Baade nerf + disable during recovery, Nanjing urban terrain, & BICE 12.11 research queue

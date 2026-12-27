@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import re
 import zipfile
 from pathlib import Path
@@ -47,13 +48,13 @@ def main() -> None:
     ap.add_argument(
         "--src",
         type=Path,
-        default=Path(r"E:\SteamLibrary\mod_projects\BICE-KR_Standalone"),
+        default=Path(os.environ.get("BICEKR_STANDALONE_OUT", str(get_repo_root().parent / "BICE-KR_Standalone"))),
         help="Built BICE-KR mod directory (standalone or overlay).",
     )
     ap.add_argument(
         "--out-dir",
         type=Path,
-        default=Path(r"E:\SteamLibrary\mod_projects\BICE-KR_MP_Release"),
+        default=Path(os.environ.get("BICEKR_MP_OUT", str(get_repo_root().parent / "BICE-KR_MP_Release"))),
         help="Destination folder for MP ZIP, SHA-256 manifest, verifier, and guide.",
     )
     ap.add_argument(

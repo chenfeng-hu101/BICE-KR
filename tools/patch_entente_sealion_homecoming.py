@@ -174,15 +174,15 @@ bicekr_entente_britain_landing_after_france = {
 \tenable = {
 \t\tis_ai = yes
 \t\thas_capitulated = no
-\t\tkr462_entente_member = yes
-\t\tOR = {
-\t\t\thas_war_with = ENG
-\t\t\thas_war_with = GBP
-\t\t}
 \t\tOR = {
 \t\t\tNOT = { country_exists = FRA }
 \t\t\tFRA = { has_capitulated = yes }
 \t\t}
+\t\tOR = {
+\t\t\thas_war_with = ENG
+\t\t\thas_war_with = GBP
+\t\t}
+\t\tkr462_entente_member = yes
 \t\tOR = {
 \t\t\tENG = { exists = yes has_capitulated = no }
 \t\t\tGBP = { exists = yes has_capitulated = no }
@@ -346,10 +346,10 @@ bicekr_can_convoy_replenishment = {
 # 3. Post-3I Entente Preparation & War Strategy Against Germany (once authorized)
 bicekr_entente_post3i_ger_war = {
 	enable = {
+		has_global_flag = bicekr_entente_ger_war_authorized
 		is_ai = yes
 		has_capitulated = no
 		kr462_entente_member = yes
-		has_global_flag = bicekr_entente_ger_war_authorized
 		GER = { exists = yes has_capitulated = no }
 		NOT = { is_in_faction_with = GER }
 	}
@@ -489,6 +489,9 @@ bicekr_shipbuilding_usa = {
 \tallowed = {
 \t\tOR = {
 \t\t\toriginal_tag = USA
+\t\t\toriginal_tag = WCA
+\t\t\toriginal_tag = APG
+\t\t\toriginal_tag = ACC
 \t\t\toriginal_tag = CSA
 \t\t\toriginal_tag = TEX
 \t\t\toriginal_tag = PSA
@@ -608,7 +611,7 @@ bicekr_shipbuilding_regional_majors = {
     stats["shipbuilding_written"] += 1
 
     # Always-available base NRM ai_equipment blueprints for all major tags (match_value=500 so 1940-43 national designs at 1000 take precedence once researched)
-    major_tags_str = "GER USA CSA TEX PSA NEE ENG GBP GBR FRA NFA JAP ITA SRI SIC IMP CAN RUS AUS"
+    major_tags_str = "GER USA WCA APG ACC CSA TEX PSA NEE ENG GBP GBR FRA NFA JAP ITA SRI SIC IMP CAN RUS AUS"
     base_nav_bp = f"""# BICE-KR Standalone: Base NRM AI Ship Blueprints for All Major Naval Powers
 # Ensures GER, USA, and every major always have valid buildable designs from 1936 onward (zero idle dockyards).
 
@@ -711,7 +714,7 @@ bicekr_base_naval_submarine = {{
     if p_rt.is_file():
         rt = read_text_safe(p_rt)
         rt_new = rt
-        extra_cv_tags = "\n\t\ttag = GER\n\t\ttag = FRA\n\t\ttag = CAN\n\t\ttag = IMP\n\t\ttag = GBR\n\t\ttag = NFA\n\t\ttag = SRI\n\t\ttag = RUS\n\t\ttag = CSA\n\t\ttag = TEX\n\t\ttag = PSA"
+        extra_cv_tags = "\n\t\ttag = GER\n\t\ttag = FRA\n\t\ttag = CAN\n\t\ttag = IMP\n\t\ttag = GBR\n\t\ttag = GBP\n\t\ttag = NFA\n\t\ttag = SRI\n\t\ttag = RUS\n\t\ttag = WCA\n\t\ttag = APG\n\t\ttag = ACC\n\t\ttag = CSA\n\t\ttag = TEX\n\t\ttag = PSA"
         for trig_name in ("ai_carrier_hull_tech", "ai_escort_carrier_hull_tech", "ai_carrier_hull_conversion_tech"):
             rt_new = re.sub(
                 rf"({trig_name}\s*=\s*\{{[^}}]*?tag\s*=\s*ITA\b)",
@@ -867,9 +870,9 @@ kr455_update_air_floors = { if = { limit = { is_ai = yes }
 \t\telse_if = { limit = { has_design_based_on = light_bomber_equipment } set_variable = { kr455_selected@token:light_bomber_equipment = 1 } set_temp_variable = { kr455_has_tac = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_tac } }
 \t\telse_if = { limit = { has_design_based_on = fast_bomber_equipment } set_variable = { kr455_selected@token:fast_bomber_equipment = 1 } set_temp_variable = { kr455_has_tac = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_tac } }
 
-\t\t# Role 5: Naval Bomber (for coastal industrial / maritime nations)
+\t\t# Role 5: Naval Bomber (for coastal industrial / maritime nations; O(1) dockyard check)
 \t\tset_temp_variable = { kr455_has_nav = 0 } set_temp_variable = { kr455_quota_nav = 0 }
-\t\tif = { limit = { num_of_military_factories > 19 any_owned_state = { is_coastal = yes } }
+\t\tif = { limit = { num_of_military_factories > 19 num_of_naval_factories > 0 }
 \t\t\tif = { limit = { has_design_based_on = nav_bomber_equipment } set_variable = { kr455_selected@token:nav_bomber_equipment = 1 } set_temp_variable = { kr455_has_nav = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_nav } }
 \t\t\telse_if = { limit = { has_design_based_on = heavy_nav_bomber_equipment } set_variable = { kr455_selected@token:heavy_nav_bomber_equipment = 1 } set_temp_variable = { kr455_has_nav = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_nav } }
 \t\t\telse_if = { limit = { has_design_based_on = flying_boat_equipment } set_variable = { kr455_selected@token:flying_boat_equipment = 1 } set_temp_variable = { kr455_has_nav = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_nav } }
@@ -959,7 +962,7 @@ bicekr_air_naval_bombers = {
 \t\tis_ai = yes
 \t\thas_capitulated = no
 \t\tnum_of_military_factories > 19
-\t\tany_owned_state = { is_coastal = yes }
+\t\tnum_of_naval_factories > 0
 \t\tOR = {
 \t\t\thas_design_based_on = nav_bomber_equipment
 \t\t\thas_design_based_on = heavy_nav_bomber_equipment
@@ -1184,7 +1187,7 @@ bicekr_trigger_nfa_homecoming = {
 				has_capitulated = no
 				OR = {
 					owns_state = 16
-					num_of_owned_states > 18
+					num_of_controlled_states > 18
 				}
 				any_owned_state = { is_mainland_france = yes }
 			}
@@ -1282,6 +1285,21 @@ bicekr_check_post3i_entente_vs_ger = {
 			}
 			set_global_flag = { flag = bicekr_entente_ger_war_cooldown days = 180 value = 1 }
 			IMP = { country_event = { id = bicekr_entente_homecoming.10 days = 5 } }
+		}
+		else_if = {
+			limit = {
+				CAN = {
+					exists = yes
+					is_subject = no
+					has_capitulated = no
+					kr462_entente_member = yes
+					NOT = { has_war_with = GER }
+					NOT = { is_in_faction_with = GER }
+					NOT = { has_war_with = USA }
+				}
+			}
+			set_global_flag = { flag = bicekr_entente_ger_war_cooldown days = 180 value = 1 }
+			CAN = { country_event = { id = bicekr_entente_homecoming.10 days = 5 } }
 		}
 		else_if = {
 			limit = {
@@ -1406,6 +1424,7 @@ bicekr_entente_homecoming_cat = {
 			}
 		}
 		visible = {
+			NOT = { has_global_flag = bicekr_entente_ger_war_authorized }
 			kr462_entente_member = yes
 			is_subject = no
 			OR = { NOT = { country_exists = FRA } FRA = { has_capitulated = yes } }
@@ -1460,13 +1479,15 @@ bicekr_entente_homecoming_cat = {
         "bicekr_entente_homecoming_cat = {\n"
         "\ticon = generic_political_actions\n"
         "\tpriority = 95\n"
-        "\tvisible = {\n"
+        "\tallowed = {\n"
         "\t\tOR = {\n"
         "\t\t\toriginal_tag = GBR\n"
         "\t\t\toriginal_tag = NFA\n"
         "\t\t\toriginal_tag = IMP\n"
         "\t\t\toriginal_tag = CAN\n"
         "\t\t}\n"
+        "\t}\n"
+        "\tvisible = {\n"
         "\t\tOR = {\n"
         "\t\t\thas_global_flag = bicekr_gbr_homecoming_started\n"
         "\t\t\thas_global_flag = bicekr_nfa_homecoming_started\n"
@@ -1573,6 +1594,9 @@ country_event = {
 			declare_war_on = { target = GER type = annex_everything }
 			news_event = { id = bicekr_entente_homecoming.11 days = 1 }
 		}
+		else = {
+			clr_global_flag = bicekr_entente_ger_war_authorized
+		}
 	}
 }
 
@@ -1604,7 +1628,9 @@ news_event = {
 						original_tag = GBR
 						original_tag = NFA
 					}
+					NOT = { check_variable = { global.bicekr_homecoming_last_day = global.num_days } }
 				}
+				set_variable = { global.bicekr_homecoming_last_day = global.num_days }
 				bicekr_trigger_gbr_homecoming = yes
 				bicekr_trigger_nfa_homecoming = yes
 				bicekr_check_post3i_entente_vs_ger = yes
