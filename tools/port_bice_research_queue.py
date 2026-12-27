@@ -79,7 +79,6 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         "interface/alerts.gui",
         "interface/alerts.gfx",
         "gfx/interface/alerts/global_diplorequest_icons.dds",
-        "gfx/interface/alerts/global_alert_icons.dds",
     ]
     for rel in direct_copies:
         src = bice / rel
@@ -123,7 +122,8 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         "# BICE-KR Standalone: no WW2 BICE starting research bonuses\ncreate_starting_research_bonuses = {\n}\n",
     )
 
-    # 4. BI_tab_view.txt: route BOTH HTD & HSD buttons to BICE-KR's clean 10-Nation Historical Design panel
+    # 4. BI_tab_view.txt: take BICE 12.11 version and wire BOTH KR HTD (Historical Tank Designs) &
+    #    KR HSD (Historical Ship Designs) top-right buttons cleanly in the Production view!
     btv_txt = read_text_safe(bice / "common/scripted_guis/BI_tab_view.txt")
     m_hsd_c = re.search(r"open_HSD_menu_click\s*=\s*\{", btv_txt)
     if m_hsd_c:
@@ -133,13 +133,20 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             btv_txt[: m_hsd_c.start()]
             + "open_HSD_menu_click = {\n"
             "\t\t\t\tif = {\n"
-            "\t\t\t\t\tlimit = { has_country_flag = bicekr_show_htd_ui NOT = { has_country_flag = bicekr_htd_tab_armor } }\n"
-            "\t\t\t\t\tclr_country_flag = bicekr_show_htd_ui\n"
-            "\t\t\t\t\tadd_to_variable = { bicekr_htd_ui_dirty = 1 }\n"
+            "\t\t\t\t\tlimit = { has_country_flag = show_HTD NOT = { has_country_flag = HED_armor } }\n"
+            "\t\t\t\t\tclr_country_flag = show_HTD\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse_if = {\n"
-            "\t\t\t\t\tlimit = { bicekr_has_htd_hsd_nation = yes }\n"
-            "\t\t\t\t\tbicekr_open_hsd_navy = yes\n"
+            "\t\t\t\t\tlimit = { tag = GER }\n"
+            "\t\t\t\t\tset_country_flag = show_HTD\n"
+            "\t\t\t\t\tclr_country_flag = HED_armor\n"
+            "\t\t\t\t\tkr118_naval_open = yes\n"
+            "\t\t\t\t}\n"
+            "\t\t\t\telse_if = {\n"
+            "\t\t\t\t\tlimit = { kr760_naval_supported_tag = yes }\n"
+            "\t\t\t\t\tset_country_flag = show_HTD\n"
+            "\t\t\t\t\tclr_country_flag = HED_armor\n"
+            "\t\t\t\t\tkr760_naval_open = yes\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse = {\n"
             "\t\t\t\t\tset_country_flag = show_HTD\n"
@@ -157,13 +164,12 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             btv_txt[: m_htd_c.start()]
             + "open_HTD_menu_click = {\n"
             "\t\t\t\tif = {\n"
-            "\t\t\t\t\tlimit = { has_country_flag = bicekr_show_htd_ui has_country_flag = bicekr_htd_tab_armor }\n"
-            "\t\t\t\t\tclr_country_flag = bicekr_show_htd_ui\n"
-            "\t\t\t\t\tadd_to_variable = { bicekr_htd_ui_dirty = 1 }\n"
+            "\t\t\t\t\tlimit = { has_country_flag = show_HTD has_country_flag = HED_armor }\n"
+            "\t\t\t\t\tclr_country_flag = show_HTD\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse_if = {\n"
-            "\t\t\t\t\tlimit = { bicekr_has_htd_hsd_nation = yes }\n"
-            "\t\t\t\t\tbicekr_open_htd_armor = yes\n"
+            "\t\t\t\t\tlimit = { kr096_htd_available = yes }\n"
+            "\t\t\t\t\tkr096_htd_open = yes\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse = {\n"
             "\t\t\t\t\tset_country_flag = show_HTD\n"
@@ -181,7 +187,8 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             btv_txt[: m_hsd_v.start()]
             + "open_HSD_menu_visible = {\n"
             "\t\t\t\tOR = {\n"
-            "\t\t\t\t\tbicekr_has_htd_hsd_nation = yes\n"
+            "\t\t\t\t\ttag = GER\n"
+            "\t\t\t\t\tkr760_naval_supported_tag = yes\n"
             "\t\t\t\t\tmajor_country = yes\n"
             "\t\t\t\t}\n"
             "\t\t\t}"
@@ -195,8 +202,11 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             btv_txt[: m_htd_v.start()]
             + "open_HTD_menu_visible = {\n"
             "\t\t\t\tOR = {\n"
-            "\t\t\t\t\tbicekr_has_htd_hsd_nation = yes\n"
+            "\t\t\t\t\tkr096_htd_available = yes\n"
             "\t\t\t\t\tmajor_country = yes\n"
+            "\t\t\t\t\ttag = CAN\n"
+            "\t\t\t\t\ttag = AST\n"
+            "\t\t\t\t\ttag = CZE\n"
             "\t\t\t\t}\n"
             "\t\t\t}"
             + btv_txt[e:]
@@ -205,7 +215,8 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
     stats["files_copied"] += 1
 
     # 4a-2. Restore BICE 12.11 `research_alert_entry_container` & `overlay_research` in `_BI_dynamic_topbar_scripted_gui.gui`
-    #       AND widen Row 1 alert width in `alerts.gui` (315 -> 450) so Row 1 vanilla alerts never collide with Row 2 BICE alerts!
+    #       AND align Row 1 (y=38, full 315 margin), Row 2 BICE scripted alerts (y=80), and Row 3 vanilla overflow (y=38+84=122)
+    #       so vanilla Row 2 NEVER collides with BICE `alert_entry_container`!
     tb_p = out / "interface/_BI_dynamic_topbar_scripted_gui.gui"
     b_tb_p = bice / "interface/_BI_dynamic_topbar_scripted_gui.gui"
     if tb_p.is_file() and b_tb_p.is_file():
@@ -225,13 +236,27 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
                 'iconType = {\n\t\t\t\tname = "overlay_research"\n\t\t\t\tposition = { x = 28 y = 1 }\n\t\t\t\tspriteType = "GFX_alert_empty"\n\t\t\t}\n\t\t\t# this grid will be dynamically populated\n\t\t\tgridboxtype = {\n\t\t\t\tname = "alert_list"',
                 1,
             )
+        tb_txt = re.sub(
+            r'(name\s*=\s*"alert_entry_container"\s*position\s*=\s*\{\s*x\s*=\s*674\s+y\s*=\s*)\d+(\s*\})',
+            r"\g<1>80\2",
+            tb_txt,
+            count=1,
+            flags=re.S,
+        )
         write_txt_lf(tb_p, tb_txt)
     ag_p = out / "interface/alerts.gui"
     if ag_p.is_file():
         ag_txt = read_text_safe(ag_p)
         ag_txt = re.sub(
             r'(name\s*=\s*"alerticon_endposition"\s*position\s*=\s*\{\s*x\s*=\s*)\d+(\s+y\s*=\s*0\s*\})',
-            r"\g<1>450\2",
+            r"\g<1>315\2",
+            ag_txt,
+            count=1,
+            flags=re.S,
+        )
+        ag_txt = re.sub(
+            r'(name\s*=\s*"alerticon_offset"\s*position\s*=\s*\{\s*x\s*=\s*45\s+y\s*=\s*)\d+(\s*\})',
+            r"\g<1>84\2",
             ag_txt,
             count=1,
             flags=re.S,
@@ -443,6 +468,7 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             ref_sprites.update(re.findall(r'"(GFX_[A-Za-z0-9_]+)"', read_text_safe(bp)))
             ref_sprites.update(re.findall(r"\b(GFX_[A-Za-z0-9_]+)\b", read_text_safe(bp)))
     ref_sprites.update({
+        "GFX_alert_empty",
         "GFX_alert_empty_research",
         "GFX_research_line_active_bg",
         "GFX_research_line_inactive_bg",
@@ -453,6 +479,7 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
 
     # Also copy all new research/techtree .dds textures from BICE 12.11
     tex_dirs = [
+        "gfx/interface/alerts/alert_empty.dds",
         "gfx/interface/alerts/alert_empty_research.dds",
         "gfx/interface/empty_research_slot_glow.dds",
         "gfx/interface/research_aot_icon.dds",

@@ -946,11 +946,14 @@ def audit_standalone(out: Path) -> list[str]:
         if req_lk not in res_loc:
             errors.append(f"STANDALONE_RESEARCH_LOC_MISSING_KEY: {req_lk}")
     btv_txt = read_text_safe(out / "common/scripted_guis/BI_tab_view.txt")
-    if "bicekr_open_htd_armor = yes" not in btv_txt or "bicekr_open_hsd_navy = yes" not in btv_txt or "HTD_open_window = yes" in btv_txt:
+    if "kr096_htd_open = yes" not in btv_txt or "kr760_naval_open = yes" not in btv_txt or "HTD_open_window = yes" in btv_txt:
         errors.append("STANDALONE_PRODUCTION_HTD_HSD_BUTTONS_BROKEN")
     tb_gui_txt = read_text_safe(out / "interface/_BI_dynamic_topbar_scripted_gui.gui")
-    if "research_alert_entry_container" not in tb_gui_txt:
-        errors.append("STANDALONE_MISSING_RESEARCH_ALERT_ENTRY_CONTAINER")
+    if "research_alert_entry_container" not in tb_gui_txt or "y = 80" not in tb_gui_txt:
+        errors.append("STANDALONE_TOPBAR_ALERT_LAYOUT_BROKEN")
+    ag_gui_txt = read_text_safe(out / "interface/alerts.gui")
+    if "x = 315 y = 0" not in ag_gui_txt or "x = 45 y = 84" not in ag_gui_txt:
+        errors.append("STANDALONE_ALERTS_GUI_OFFSET_BROKEN")
     # 9c. Verify ENG/FRA armor upgrades, gun breakthrough fix, RUS 340 cap/front/air, & 21-frame diplo icons
     fra_oob = read_text_safe(out / "history/units/kr342_fra_armor.txt")
     if "trm_medium_armor" not in fra_oob or "trm_cavalry_armor" in fra_oob:
@@ -990,21 +993,24 @@ def audit_standalone(out: Path) -> list[str]:
         if not (out / req_hc).is_file():
             errors.append(f"STANDALONE_MISSING_HOMECOMING_FILE: {req_hc}")
 
-    # 9d. Verify 10-nation unified TRM reset (0 overlaps!), BICE-KR gridboxes, HTD/HSD GUI, heavy-tank support-only, & standardized loc
+    # 9d. Verify 4-nation custom folder remapping (0 overlaps!), cloned ammo icons/arrays, heavy-tank support-only rule, & all 84 HTD/HSD auto-unlocks
     sync_htd = read_text_safe(out / "common/scripted_effects/zz_bicekr_sync_htd_hsd.txt")
-    if sync_htd.count("bicekr_variant_") < 84:
-        errors.append(f"STANDALONE_HTD_HSD_SYNC_INCOMPLETE: {sync_htd.count('bicekr_variant_')}/84")
-    for req_ui in (
-        "interface/zz_bicekr_htd_hsd.gui",
-        "common/scripted_guis/zz_bicekr_htd_hsd_gui.txt",
-        "common/scripted_effects/zz_bicekr_htd_hsd_ui.txt",
-        "common/scripted_triggers/zz_bicekr_htd_hsd_ui.txt",
-        "common/scripted_localisation/zz_bicekr_htd_hsd_loc.txt",
-        "common/synchronized_dynamic_tokens/zz_bicekr_htd_hsd_tokens.txt",
-        "common/synchronized_dynamic_tokens/zz_bicekr_research_tokens.txt",
+    if sync_htd.count("bicekr_variant_") < 168:  # 2 occurrences per variant * 84 variants
+        errors.append(f"STANDALONE_HTD_HSD_SYNC_INCOMPLETE: {sync_htd.count('bicekr_variant_') // 2}/84")
+    if not (out / "common/synchronized_dynamic_tokens/zz_bicekr_research_tokens.txt").is_file():
+        errors.append("STANDALONE_MISSING_RESEARCH_SYNC_TOKENS")
+    for cloned_tid in (
+        "tech_bicekr_ammo_kr096_eng_basic_apcbc",
+        "tech_bicekr_ammo_kr096_eng_basic_aphe",
+        "tech_bicekr_ammo_kr096_fra_basic_apcbc",
+        "tech_bicekr_ammo_kr096_fra_basic_aphe",
     ):
-        if not (out / req_ui).is_file():
-            errors.append(f"STANDALONE_MISSING_HTD_HSD_UI_FILE: {req_ui}")
+        if f"global.tech_cost@{cloned_tid} =" not in rag_txt:
+            errors.append(f"STANDALONE_UNCOMPILED_CLONED_AMMO_TECH: {cloned_tid}")
+    ammo_gfx = read_text_safe(out / "interface/zz_bicekr_standalone_ammo.gfx")
+    for tm_tex in re.findall(r'texturefile\s*=\s*"([^"]+)"', ammo_gfx, re.I):
+        if not (out / tm_tex).is_file():
+            errors.append(f"STANDALONE_MISSING_AMMO_TEXTURE: {tm_tex}")
     # Verify standardized naming (0 "武器总成" remaining)
     p093_zh = out / "localisation/simp_chinese/KR_military_projects_093_l_simp_chinese.yml"
     if p093_zh.is_file() and "武器总成" in read_text_safe(p093_zh):
@@ -1032,16 +1038,13 @@ def audit_standalone(out: Path) -> list[str]:
                     errors.append(f"STANDALONE_HEAVY_ARMOR_IN_REGIMENTS: {sub}/{fp.name}")
                     break
     checked_flds = {
-        "trm_armour_eng_folder",
-        "trm_armour_fra_folder",
-        "trm_armour_ger_folder",
-        "trm_armour_sov_folder",
-        "trm_armour_ita_folder",
-        "trm_armour_usa_folder",
-        "trm_armour_jap_folder",
-        "trm_armour_minor_cze_folder",
-        "tank_techs_folder",
-        "mtg_navaltechs_folder",
+        "kr096_armour_eng_folder",
+        "kr096_armour_fra_folder",
+        "kr096_tank_parts_folder",
+        "kr355_austrian_armour_folder",
+        "kr383_ita_armor_folder",
+        "kr383_sri_armor_folder",
+        "kr383_sic_armor_folder",
     }
     fld_pts: dict[str, list[tuple[str, float, float, bool]]] = {f: [] for f in checked_flds}
     bk_roots_check: dict[str, set[str]] = {}
