@@ -122,10 +122,8 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         "# BICE-KR Standalone: no WW2 BICE starting research bonuses\ncreate_starting_research_bonuses = {\n}\n",
     )
 
-    # 4. BI_tab_view.txt: take BICE 12.11 version and wire BOTH KR HTD (Historical Tank Designs) &
-    #    KR HSD (Historical Ship Designs) top-right buttons cleanly in the Production view!
+    # 4. BI_tab_view.txt: route BOTH HTD & HSD buttons to BICE-KR's clean 10-Nation Historical Design panel
     btv_txt = read_text_safe(bice / "common/scripted_guis/BI_tab_view.txt")
-    # Replace BICE 12.11 open_HSD_menu_click / open_HTD_menu_click (which call nonexistent HTD_open_window)
     m_hsd_c = re.search(r"open_HSD_menu_click\s*=\s*\{", btv_txt)
     if m_hsd_c:
         o = btv_txt.index("{", m_hsd_c.start())
@@ -134,20 +132,13 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             btv_txt[: m_hsd_c.start()]
             + "open_HSD_menu_click = {\n"
             "\t\t\t\tif = {\n"
-            "\t\t\t\t\tlimit = { has_country_flag = show_HTD NOT = { has_country_flag = HED_armor } }\n"
-            "\t\t\t\t\tclr_country_flag = show_HTD\n"
+            "\t\t\t\t\tlimit = { has_country_flag = bicekr_show_htd_ui NOT = { has_country_flag = bicekr_htd_tab_armor } }\n"
+            "\t\t\t\t\tclr_country_flag = bicekr_show_htd_ui\n"
+            "\t\t\t\t\tadd_to_variable = { bicekr_htd_ui_dirty = 1 }\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse_if = {\n"
-            "\t\t\t\t\tlimit = { tag = GER }\n"
-            "\t\t\t\t\tset_country_flag = show_HTD\n"
-            "\t\t\t\t\tclr_country_flag = HED_armor\n"
-            "\t\t\t\t\tkr118_naval_open = yes\n"
-            "\t\t\t\t}\n"
-            "\t\t\t\telse_if = {\n"
-            "\t\t\t\t\tlimit = { kr760_naval_supported_tag = yes }\n"
-            "\t\t\t\t\tset_country_flag = show_HTD\n"
-            "\t\t\t\t\tclr_country_flag = HED_armor\n"
-            "\t\t\t\t\tkr760_naval_open = yes\n"
+            "\t\t\t\t\tlimit = { bicekr_has_htd_hsd_nation = yes }\n"
+            "\t\t\t\t\tbicekr_open_hsd_navy = yes\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse = {\n"
             "\t\t\t\t\tset_country_flag = show_HTD\n"
@@ -165,12 +156,13 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             btv_txt[: m_htd_c.start()]
             + "open_HTD_menu_click = {\n"
             "\t\t\t\tif = {\n"
-            "\t\t\t\t\tlimit = { has_country_flag = show_HTD has_country_flag = HED_armor }\n"
-            "\t\t\t\t\tclr_country_flag = show_HTD\n"
+            "\t\t\t\t\tlimit = { has_country_flag = bicekr_show_htd_ui has_country_flag = bicekr_htd_tab_armor }\n"
+            "\t\t\t\t\tclr_country_flag = bicekr_show_htd_ui\n"
+            "\t\t\t\t\tadd_to_variable = { bicekr_htd_ui_dirty = 1 }\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse_if = {\n"
-            "\t\t\t\t\tlimit = { kr096_htd_available = yes }\n"
-            "\t\t\t\t\tkr096_htd_open = yes\n"
+            "\t\t\t\t\tlimit = { bicekr_has_htd_hsd_nation = yes }\n"
+            "\t\t\t\t\tbicekr_open_htd_armor = yes\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse = {\n"
             "\t\t\t\t\tset_country_flag = show_HTD\n"
@@ -180,7 +172,6 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             "\t\t\t}"
             + btv_txt[e:]
         )
-    # Restore BOTH open_HSD_menu_visible & open_HTD_menu_visible for all KR major/supported tags!
     m_hsd_v = re.search(r"open_HSD_menu_visible\s*=\s*\{", btv_txt)
     if m_hsd_v:
         o = btv_txt.index("{", m_hsd_v.start())
@@ -189,8 +180,7 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             btv_txt[: m_hsd_v.start()]
             + "open_HSD_menu_visible = {\n"
             "\t\t\t\tOR = {\n"
-            "\t\t\t\t\ttag = GER\n"
-            "\t\t\t\t\tkr760_naval_supported_tag = yes\n"
+            "\t\t\t\t\tbicekr_has_htd_hsd_nation = yes\n"
             "\t\t\t\t\tmajor_country = yes\n"
             "\t\t\t\t}\n"
             "\t\t\t}"
@@ -204,17 +194,48 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             btv_txt[: m_htd_v.start()]
             + "open_HTD_menu_visible = {\n"
             "\t\t\t\tOR = {\n"
-            "\t\t\t\t\tkr096_htd_available = yes\n"
+            "\t\t\t\t\tbicekr_has_htd_hsd_nation = yes\n"
             "\t\t\t\t\tmajor_country = yes\n"
-            "\t\t\t\t\ttag = CAN\n"
-            "\t\t\t\t\ttag = AST\n"
-            "\t\t\t\t\ttag = CZE\n"
             "\t\t\t\t}\n"
             "\t\t\t}"
             + btv_txt[e:]
         )
     write_txt_lf(out / "common/scripted_guis/BI_tab_view.txt", btv_txt)
     stats["files_copied"] += 1
+
+    # 4a-2. Restore BICE 12.11 `research_alert_entry_container` & `overlay_research` in `_BI_dynamic_topbar_scripted_gui.gui`
+    #       AND widen Row 1 alert width in `alerts.gui` (315 -> 450) so Row 1 vanilla alerts never collide with Row 2 BICE alerts!
+    tb_p = out / "interface/_BI_dynamic_topbar_scripted_gui.gui"
+    b_tb_p = bice / "interface/_BI_dynamic_topbar_scripted_gui.gui"
+    if tb_p.is_file() and b_tb_p.is_file():
+        tb_txt = read_text_safe(tb_p)
+        b_tb_txt = read_text_safe(b_tb_p)
+        if "research_alert_entry_container" not in tb_txt:
+            rm = re.search(r'containerWindowType\s*=\s*\{\s*name\s*=\s*"research_alert_entry_container"', b_tb_txt)
+            if rm:
+                ro = b_tb_txt.index("{", rm.start())
+                re_end = _find_balanced_end(b_tb_txt, ro)
+                rblk = b_tb_txt[rm.start() : re_end]
+                last_b = tb_txt.rfind("}")
+                tb_txt = tb_txt[:last_b].rstrip() + "\n\t" + rblk + "\n}\n"
+        if "overlay_research" not in tb_txt:
+            tb_txt = tb_txt.replace(
+                '# this grid will be dynamically populated\n\t\t\tgridboxtype = {\n\t\t\t\tname = "alert_list"',
+                'iconType = {\n\t\t\t\tname = "overlay_research"\n\t\t\t\tposition = { x = 28 y = 1 }\n\t\t\t\tspriteType = "GFX_alert_empty"\n\t\t\t}\n\t\t\t# this grid will be dynamically populated\n\t\t\tgridboxtype = {\n\t\t\t\tname = "alert_list"',
+                1,
+            )
+        write_txt_lf(tb_p, tb_txt)
+    ag_p = out / "interface/alerts.gui"
+    if ag_p.is_file():
+        ag_txt = read_text_safe(ag_p)
+        ag_txt = re.sub(
+            r'(name\s*=\s*"alerticon_endposition"\s*position\s*=\s*\{\s*x\s*=\s*)\d+(\s+y\s*=\s*0\s*\})',
+            r"\g<1>450\2",
+            ag_txt,
+            count=1,
+            flags=re.S,
+        )
+        write_txt_lf(ag_p, ag_txt)
 
     # 4b. Ensure HTD_GUI.txt window stays visible for both HTD and HSD supported tags (incl. JAP/SRD/GER)
     htd_gui_p = out / "common/scripted_guis/HTD_GUI.txt"
@@ -381,7 +402,7 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
     b_sprites: dict[str, str] = {}
     for gp in (bice / "interface").rglob("*.gfx"):
         gt = read_text_safe(gp)
-        for m in re.finditer(r"(?:spriteType|SpriteType|progressbartype|corneredTileSpriteType|textSpriteType)\s*=\s*\{", gt):
+        for m in re.finditer(r"\b(?:frameAnimatedSpriteType|spriteType|SpriteType|progressbartype|corneredTileSpriteType|textSpriteType)\s*=\s*\{", gt):
             o = gt.index("{", m.start())
             e = _find_balanced_end(gt, o)
             blk = gt[m.start() : e]
@@ -583,21 +604,74 @@ def _parse_gui_folder_grids(out: Path) -> dict[str, tuple[int, int, int, int, in
     return grids
 
 
+def _calibrate_bice1211_folder_offsets(bice: Path) -> dict[tuple[str, bool], tuple[int, int]]:
+    """
+    Calibrate exact (base_x, base_y) pixel offsets where `tech_x = base_x + 70*x` and `tech_y = base_y + 70*y`
+    directly from BICE 12.11's own `_BI_research_array_generation.txt` + `common/technologies/*.txt`.
+    """
+    b_arr = read_text_safe(bice / "history/units/_BI_research_array_generation.txt")
+    arr_x = {m.group(1): int(m.group(2)) for m in re.finditer(r"global\.tech_x@([A-Za-z0-9_]+)\s*=\s*(-?\d+)", b_arr)}
+    arr_y = {m.group(1): int(m.group(2)) for m in re.finditer(r"global\.tech_y@([A-Za-z0-9_]+)\s*=\s*(-?\d+)", b_arr)}
+
+    counts: dict[tuple[str, bool], dict[tuple[int, int], int]] = {}
+    for tf in sorted((bice / "common/technologies").glob("*.txt")):
+        raw = _strip_comments(read_text_safe(tf))
+        at_v = {m.group(1): float(m.group(2)) for m in re.finditer(r"^\s*(@[A-Za-z0-9_]+)\s*=\s*(-?[0-9.]+)", raw, re.M)}
+        for m in re.finditer(r"(?m)^\t([A-Za-z0-9_]+)\s*=\s*\{", raw):
+            tid = m.group(1)
+            if tid not in arr_x or tid not in arr_y:
+                continue
+            bo = raw.index("{", m.start())
+            be = _find_balanced_end(raw, bo)
+            blk = raw[m.start() : be]
+            fm = re.search(
+                r"folder\s*=\s*\{\s*name\s*=\s*([A-Za-z0-9_]+)\s+position\s*=\s*\{\s*x\s*=\s*(@?[A-Za-z0-9_.-]+)\s+y\s*=\s*(@?[A-Za-z0-9_.-]+)",
+                blk,
+                re.S,
+            )
+            if not fm:
+                continue
+            fld = fm.group(1)
+            xv = at_v.get(fm.group(2)) if fm.group(2).startswith("@") else float(fm.group(2))
+            yv = at_v.get(fm.group(3)) if fm.group(3).startswith("@") else float(fm.group(3))
+            if xv is None or yv is None:
+                continue
+            is_small = bool(re.search(r"force_use_small_tech_layout\s*=\s*yes", blk))
+            ox = int(round(arr_x[tid] - 70.0 * xv))
+            oy = int(round(arr_y[tid] - 70.0 * yv))
+            bucket = counts.setdefault((fld, is_small), {})
+            bucket[(ox, oy)] = bucket.get((ox, oy), 0) + 1
+
+    offsets: dict[tuple[str, bool], tuple[int, int]] = {}
+    for key, bucket in counts.items():
+        offsets[key] = max(bucket.items(), key=lambda kv: kv[1])[0]
+    return offsets
+
+
 def _compile_research_array_generation(bice: Path, out: Path) -> tuple[int, dict[str, list[str]]]:
     """
-    Start from BICE 12.11's `_BI_research_array_generation.txt` and append ALL additional technologies
-    present in `out/common/technologies/*.txt` (including all 180 BICE-KR techs + all KR custom folder techs!).
-    Returns (extra_techs_added, eq_to_techs_map).
+    Start from BICE 12.11's `_BI_research_array_generation.txt`, RECOMPUTE pixel-exact
+    `global.tech_x` & `global.tech_y` for 100% of visible technologies in `out/common/technologies/*.txt`
+    (fixing all BICE 12.4 vs 12.11 layout drifts like T-70/T-80!), append all BICE-KR & KR custom
+    technologies, and emit `common/synchronized_dynamic_tokens/zz_bicekr_research_tokens.txt`
+    so Multiplayer runs with ZERO dynamic-token OOS warnings!
     """
     rag_txt = read_text_safe(bice / "history/units/_BI_research_array_generation.txt")
     existing_techs: set[str] = set(re.findall(r"global\.tech_cost@([A-Za-z0-9_]+)\s*=", rag_txt))
     existing_in_folder: set[tuple[str, str]] = set(
         re.findall(r"add_to_array\s*=\s*\{\s*global\.([A-Za-z0-9_]+)\s*=\s*token:([A-Za-z0-9_]+)\s*\}", rag_txt)
     )
+    bice_sync_tokens: set[str] = set()
+    for tp in (out / "common/synchronized_dynamic_tokens").glob("*.txt"):
+        if tp.name == "zz_bicekr_research_tokens.txt":
+            continue
+        bice_sync_tokens.update(re.findall(r"\b([A-Za-z0-9_]+)\b", _strip_comments(read_text_safe(tp))))
 
-    grids = _parse_gui_folder_grids(out)
+    offsets = _calibrate_bice1211_folder_offsets(bice)
     eq_to_techs: dict[str, list[str]] = {}
+    coord_overrides: dict[str, tuple[int, int]] = {}
     append_lines: list[str] = []
+    extra_tokens: set[str] = set()
     added = 0
 
     for tf in sorted((out / "common/technologies").glob("*.txt")):
@@ -627,13 +701,11 @@ def _compile_research_array_generation(bice: Path, out: Path) -> tuple[int, dict
             if tid.startswith("@"):
                 continue
 
-            # Track equipment unlocks for MIO generator regardless of whether tech is already in BICE
             ee_m = re.search(r"enable_equipments\s*=\s*\{([^}]*)\}", blk)
             unlocks = ee_m.group(1).split() if ee_m else []
             for eq in unlocks:
                 eq_to_techs.setdefault(eq, []).append(tid)
 
-            # Skip non-researchable hidden bonus techs (`allow = { always = no }`)
             if re.search(r"\ballow\s*=\s*\{\s*always\s*=\s*no\s*\}", blk):
                 continue
 
@@ -659,20 +731,27 @@ def _compile_research_array_generation(bice: Path, out: Path) -> tuple[int, dict
 
             for fm in fms:
                 fld, xs, ys = fm.group(1), fm.group(2), fm.group(3)
-                if tid in existing_techs and (fld, tid) in existing_in_folder:
-                    continue
                 x_val = at_vars.get(xs) if xs.startswith("@") else float(xs)
                 y_val = at_vars.get(ys) if ys.startswith("@") else float(ys)
                 if x_val is None or y_val is None:
                     continue
-                gx, gy, wdx, wdy, sdx, sdy = grids.get(fld, (328, 167, -66, -7, -1, -2))
-                tx = int(round(gx + 70.0 * x_val + (sdx if is_small else wdx)))
-                ty = int(round(gy + 70.0 * y_val + (sdy if is_small else wdy)))
+                if (fld, is_small) in offsets:
+                    ox, oy = offsets[(fld, is_small)]
+                elif (fld, False) in offsets:
+                    wx, wy = offsets[(fld, False)]
+                    ox, oy = (wx - 65, wy - 5) if is_small else (wx, wy)
+                else:
+                    ox, oy = (262, 160) if is_small else (327, 165)
+                tx = int(round(ox + 70.0 * x_val))
+                ty = int(round(oy + 70.0 * y_val))
+                coord_overrides[tid] = (tx, ty)
+
                 if (fld, tid) not in existing_in_folder:
                     append_lines.append(f"\tadd_to_array = {{ global.{fld} = token:{tid} }}")
                     existing_in_folder.add((fld, tid))
                 if tid not in existing_techs:
                     existing_techs.add(tid)
+                    extra_tokens.add(tid)
                     append_lines.append(f"\tset_variable = {{ global.tech_x@{tid} = {tx} }}")
                     append_lines.append(f"\tset_variable = {{ global.tech_y@{tid} = {ty} }}")
                     append_lines.append(f"\tset_variable = {{ global.tech_cost@{tid} = {days} }}")
@@ -685,11 +764,27 @@ def _compile_research_array_generation(bice: Path, out: Path) -> tuple[int, dict
                         append_lines.append(f"\tadd_to_array = {{ global.tech_dependents@{tid} = token:{lt} }}")
                     added += 1
 
-    # Also emit air_doctrine_folder alias if needed, and append our instant_effect block cleanly
+    # Rewrite ALL existing BICE techs' tech_x / tech_y in rag_txt to match Standalone's ACTUAL tech file positions!
+    def _rep_xy(m: re.Match[str]) -> str:
+        axis, tid = m.group(1), m.group(2)
+        if tid in coord_overrides:
+            val = coord_overrides[tid][0] if axis == "x" else coord_overrides[tid][1]
+            return f"global.tech_{axis}@{tid} = {val}"
+        return m.group(0)
+
+    rag_txt = re.sub(r"global\.tech_(x|y)@([A-Za-z0-9_]+)\s*=\s*-?\d+", _rep_xy, rag_txt)
+
     extra_block = "\ninstant_effect = {\n\t# BICE-KR & KR custom technologies compiled for BICE 12.11 Research Queue\n" + "\n".join(append_lines) + "\n}\n"
     dst = out / "history/units/_BI_research_array_generation.txt"
     dst.parent.mkdir(parents=True, exist_ok=True)
     write_txt_lf(dst, rag_txt.rstrip() + "\n" + extra_block)
+
+    # Register all new tech tokens as synchronized dynamic tokens (prevents MP OOS warnings!)
+    new_sync = sorted(extra_tokens - bice_sync_tokens)
+    if new_sync:
+        tok_txt = "tokens = {\n" + "".join(f"\t{t}\n" for t in new_sync) + "}\n"
+        write_txt_lf(out / "common/synchronized_dynamic_tokens/zz_bicekr_research_tokens.txt", tok_txt)
+
     return added, eq_to_techs
 
 

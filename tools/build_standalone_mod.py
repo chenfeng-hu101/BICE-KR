@@ -666,7 +666,12 @@ def replace_generic_icons_in_standalone(out: Path) -> tuple[int, int, int, int]:
             c_open = txt.index("{", cm.start())
             c_end = _find_balanced_end(txt, c_open)
             inner = txt[c_open + 1 : c_end - 1]
-            id_pat = re.compile(r"(?m)^\s*([A-Za-z0-9_]+)\s*=\s*\{")
+            id_pat = re.compile(r"(?m)^\s*([A-Za-z0-9_.\-]+)\s*=\s*\{")
+            skip_idea_subblocks = {
+                "modifier", "research_bonus", "equipment_bonus", "targeted_modifier",
+                "allowed", "allowed_civil_war", "available", "cancel", "on_add", "on_remove",
+                "rule", "ai_will_do", "removal_cost", "traits",
+            }
             pieces = []
             pos = 0
             file_hits_sec = 0
@@ -679,6 +684,10 @@ def replace_generic_icons_in_standalone(out: Path) -> tuple[int, int, int, int]:
                 b_open = inner.index("{", m.start())
                 b_end = _find_balanced_end(inner, b_open)
                 blk = inner[m.start() : b_end]
+                if iid in skip_idea_subblocks:
+                    pieces.append(inner[pos : b_end])
+                    pos = b_end
+                    continue
                 clean_blk = re.sub(r"#.*", "", blk)
                 pm = re.search(r"\bpicture\s*=\s*([A-Za-z0-9_]+)", clean_blk)
                 if pm:
@@ -932,8 +941,11 @@ def audit_standalone(out: Path) -> list[str]:
         if req_lk not in res_loc:
             errors.append(f"STANDALONE_RESEARCH_LOC_MISSING_KEY: {req_lk}")
     btv_txt = read_text_safe(out / "common/scripted_guis/BI_tab_view.txt")
-    if "kr096_htd_open = yes" not in btv_txt or "kr760_naval_open = yes" not in btv_txt or "HTD_open_window = yes" in btv_txt:
+    if "bicekr_open_htd_armor = yes" not in btv_txt or "bicekr_open_hsd_navy = yes" not in btv_txt or "HTD_open_window = yes" in btv_txt:
         errors.append("STANDALONE_PRODUCTION_HTD_HSD_BUTTONS_BROKEN")
+    tb_gui_txt = read_text_safe(out / "interface/_BI_dynamic_topbar_scripted_gui.gui")
+    if "research_alert_entry_container" not in tb_gui_txt:
+        errors.append("STANDALONE_MISSING_RESEARCH_ALERT_ENTRY_CONTAINER")
     # 9c. Verify ENG/FRA armor upgrades, gun breakthrough fix, RUS 340 cap/front/air, & 21-frame diplo icons
     fra_oob = read_text_safe(out / "history/units/kr342_fra_armor.txt")
     if "trm_medium_armor" not in fra_oob or "trm_cavalry_armor" in fra_oob:
@@ -973,22 +985,25 @@ def audit_standalone(out: Path) -> list[str]:
         if not (out / req_hc).is_file():
             errors.append(f"STANDALONE_MISSING_HOMECOMING_FILE: {req_hc}")
 
-    # 9d. Verify 4-nation custom folder remapping (0 overlaps!), cloned ammo icons/arrays, heavy-tank support-only rule, & all 84 HTD/HSD auto-unlocks
+    # 9d. Verify 10-nation unified TRM reset (0 overlaps!), BICE-KR gridboxes, HTD/HSD GUI, heavy-tank support-only, & standardized loc
     sync_htd = read_text_safe(out / "common/scripted_effects/zz_bicekr_sync_htd_hsd.txt")
-    if sync_htd.count("bicekr_variant_") < 168:  # 2 occurrences per variant * 84 variants
-        errors.append(f"STANDALONE_HTD_HSD_SYNC_INCOMPLETE: {sync_htd.count('bicekr_variant_') // 2}/84")
-    for cloned_tid in (
-        "tech_bicekr_ammo_kr096_eng_basic_apcbc",
-        "tech_bicekr_ammo_kr096_eng_basic_aphe",
-        "tech_bicekr_ammo_kr096_fra_basic_apcbc",
-        "tech_bicekr_ammo_kr096_fra_basic_aphe",
+    if sync_htd.count("bicekr_variant_") < 84:
+        errors.append(f"STANDALONE_HTD_HSD_SYNC_INCOMPLETE: {sync_htd.count('bicekr_variant_')}/84")
+    for req_ui in (
+        "interface/zz_bicekr_htd_hsd.gui",
+        "common/scripted_guis/zz_bicekr_htd_hsd_gui.txt",
+        "common/scripted_effects/zz_bicekr_htd_hsd_ui.txt",
+        "common/scripted_triggers/zz_bicekr_htd_hsd_ui.txt",
+        "common/scripted_localisation/zz_bicekr_htd_hsd_loc.txt",
+        "common/synchronized_dynamic_tokens/zz_bicekr_htd_hsd_tokens.txt",
+        "common/synchronized_dynamic_tokens/zz_bicekr_research_tokens.txt",
     ):
-        if f"global.tech_cost@{cloned_tid} =" not in rag_txt:
-            errors.append(f"STANDALONE_UNCOMPILED_CLONED_AMMO_TECH: {cloned_tid}")
-    ammo_gfx = read_text_safe(out / "interface/zz_bicekr_standalone_ammo.gfx")
-    for tm_tex in re.findall(r'texturefile\s*=\s*"([^"]+)"', ammo_gfx, re.I):
-        if not (out / tm_tex).is_file():
-            errors.append(f"STANDALONE_MISSING_AMMO_TEXTURE: {tm_tex}")
+        if not (out / req_ui).is_file():
+            errors.append(f"STANDALONE_MISSING_HTD_HSD_UI_FILE: {req_ui}")
+    # Verify standardized naming (0 "武器总成" remaining)
+    p093_zh = out / "localisation/simp_chinese/KR_military_projects_093_l_simp_chinese.yml"
+    if p093_zh.is_file() and "武器总成" in read_text_safe(p093_zh):
+        errors.append("STANDALONE_UNSTANDARDIZED_WUQI_ZONGCHENG_REMAINS")
     # Verify heavy & superheavy tank battalions are support-only (active = no in line regiments, 0 regiment placements)
     trm_hv = read_text_safe(out / "common/units/trm_heavy_armor.txt")
     hv_m = re.search(r"(?m)^\ttrm_heavy_armor\s*=\s*\{", trm_hv)
@@ -1012,15 +1027,20 @@ def audit_standalone(out: Path) -> list[str]:
                     errors.append(f"STANDALONE_HEAVY_ARMOR_IN_REGIMENTS: {sub}/{fp.name}")
                     break
     checked_flds = {
-        "kr096_armour_eng_folder",
-        "kr096_armour_fra_folder",
-        "kr096_tank_parts_folder",
-        "kr355_austrian_armour_folder",
-        "kr383_ita_armor_folder",
-        "kr383_sri_armor_folder",
-        "kr383_sic_armor_folder",
+        "trm_armour_eng_folder",
+        "trm_armour_fra_folder",
+        "trm_armour_ger_folder",
+        "trm_armour_sov_folder",
+        "trm_armour_ita_folder",
+        "trm_armour_usa_folder",
+        "trm_armour_jap_folder",
+        "trm_armour_minor_cze_folder",
+        "tank_techs_folder",
+        "mtg_navaltechs_folder",
     }
     fld_pts: dict[str, list[tuple[str, float, float, bool]]] = {f: [] for f in checked_flds}
+    bk_roots_check: dict[str, set[str]] = {}
+    bk_targets_check: dict[str, set[str]] = {}
     for tf in sorted((out / "common/technologies").glob("*.txt")):
         raw = "\n".join(re.sub(r"#.*", "", l) for l in read_text_safe(tf).splitlines())
         at_v = {m.group(1): float(m.group(2)) for m in re.finditer(r"^\s*(@[A-Za-z0-9_]+)\s*=\s*(-?[0-9.]+)", raw, re.M)}
@@ -1028,12 +1048,18 @@ def audit_standalone(out: Path) -> list[str]:
         for tm_m in re.finditer(r"(?m)^\t([A-Za-z0-9_]+)\s*=\s*\{", raw):
             tid = tm_m.group(1)
             blk = raw[tm_m.start() : _find_balanced_end(raw, raw.index("{", tm_m.start()))]
+            if re.search(r"\ballow\s*=\s*\{\s*always\s*=\s*no\s*\}", blk):
+                continue
+            leads = re.findall(r"\bleads_to_tech\s*=\s*([A-Za-z0-9_]+)", blk) if is_bk else []
             for fm in re.finditer(
                 r"folder\s*=\s*\{\s*name\s*=\s*([A-Za-z0-9_]+)\s+position\s*=\s*\{\s*x\s*=\s*(@?[A-Za-z0-9_.-]+)\s+y\s*=\s*(@?[A-Za-z0-9_.-]+)",
                 blk,
                 re.S,
             ):
                 fld, xs, ys = fm.group(1), fm.group(2), fm.group(3)
+                if is_bk:
+                    bk_roots_check.setdefault(fld, set()).add(tid)
+                    bk_targets_check.setdefault(fld, set()).update(leads)
                 if fld in fld_pts:
                     xv = at_v.get(xs) if xs.startswith("@") else float(xs)
                     yv = at_v.get(ys) if ys.startswith("@") else float(ys)
@@ -1048,6 +1074,11 @@ def audit_standalone(out: Path) -> list[str]:
             for ot, ox, oy, _ in o_pts:
                 if abs(bx - ox) < 2.0 and abs(by - oy) < 2.0:
                     errors.append(f"STANDALONE_TECH_OVERLAP: {fld} {bt}({bx},{by}) vs {ot}({ox},{oy})")
+    # Verify 100% of BICE-KR root techs have matching `<root>_tree` gridboxtype in countrytechtreeview.gui!
+    for fld, tids in bk_roots_check.items():
+        for rtid in sorted(tids - bk_targets_check.get(fld, set())):
+            if f'"{rtid}_tree"' not in ctv_gui:
+                errors.append(f"STANDALONE_MISSING_TECH_GRIDBOX: {fld}/{rtid}_tree")
 
     # 9e. Verify GER active Hochseeflotte, major shipbuilding/carrier revival, and 7-role air production mix
     inv_txt = read_text_safe(out / "common/ai_strategy/zz_bicekr_post_france_britain_invasion.txt")

@@ -474,11 +474,11 @@ bicekr_shipbuilding_ger = {
 \tai_strategy = { type = role_ratio id = naval_screen value = 38 }
 \tai_strategy = { type = role_ratio id = naval_escort value = 16 }
 \tai_strategy = { type = role_ratio id = naval_submarine value = 18 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_carrier value = 75 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_capital value = 55 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_cruiser value = 45 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_destroyer value = 55 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_submarine value = 35 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_carrier value = 75 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_capital value = 55 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_cruiser value = 45 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_destroyer value = 55 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_submarine value = 35 }
 \tai_strategy = { type = build_ship id = carrier value = 85 }
 \tai_strategy = { type = build_ship id = capital_ship value = 60 }
 \tai_strategy = { type = build_ship id = screen_ship value = 70 }
@@ -516,11 +516,11 @@ bicekr_shipbuilding_usa = {
 \tai_strategy = { type = role_ratio id = naval_screen value = 36 }
 \tai_strategy = { type = role_ratio id = naval_escort value = 22 }
 \tai_strategy = { type = role_ratio id = naval_submarine value = 14 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_carrier value = 90 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_capital value = 55 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_cruiser value = 50 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_destroyer value = 60 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_submarine value = 30 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_carrier value = 90 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_capital value = 55 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_cruiser value = 50 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_destroyer value = 60 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_submarine value = 30 }
 \tai_strategy = { type = equipment_production_factor id = convoy value = 50 }
 \tai_strategy = { type = build_ship id = carrier value = 95 }
 \tai_strategy = { type = build_ship id = capital_ship value = 65 }
@@ -556,11 +556,11 @@ bicekr_shipbuilding_eng_jap = {
 \tai_strategy = { type = role_ratio id = naval_screen value = 38 }
 \tai_strategy = { type = role_ratio id = naval_escort value = 22 }
 \tai_strategy = { type = role_ratio id = naval_submarine value = 14 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_carrier value = 80 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_capital value = 55 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_cruiser value = 45 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_destroyer value = 60 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_submarine value = 30 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_carrier value = 80 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_capital value = 55 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_cruiser value = 45 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_destroyer value = 60 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_submarine value = 30 }
 \tai_strategy = { type = equipment_production_factor id = convoy value = 45 }
 }
 
@@ -596,11 +596,11 @@ bicekr_shipbuilding_regional_majors = {
 \tai_strategy = { type = role_ratio id = naval_screen value = 42 }
 \tai_strategy = { type = role_ratio id = naval_escort value = 22 }
 \tai_strategy = { type = role_ratio id = naval_submarine value = 22 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_carrier value = 45 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_capital value = 45 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_cruiser value = 45 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_destroyer value = 55 }
-\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_submarine value = 40 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_carrier value = 45 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_capital value = 45 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_cruiser value = 45 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_destroyer value = 55 }
+\tai_strategy = { type = equipment_variant_production_factor id = nrm_ship_hull_submarine value = 40 }
 \tai_strategy = { type = equipment_production_factor id = convoy value = 35 }
 }
 """
@@ -951,7 +951,7 @@ bicekr_air_multirole_core = {
 \t}
 \tabort_when_not_enabled = yes
 \tai_strategy = { type = equipment_variant_production_factor id = mr_fighter_equipment value = 115 }
-\tai_strategy = { type = equipment_production_factor id = mr_fighter_equipment value = 55 }
+\tai_strategy = { type = equipment_production_factor id = fighter value = 35 }
 }
 
 bicekr_air_naval_bombers = {
@@ -968,7 +968,7 @@ bicekr_air_naval_bombers = {
 \t}
 \tabort_when_not_enabled = yes
 \tai_strategy = { type = equipment_variant_production_factor id = nav_bomber_equipment value = 75 }
-\tai_strategy = { type = equipment_production_factor id = nav_bomber_equipment value = 45 }
+\tai_strategy = { type = equipment_production_factor id = naval_bomber value = 45 }
 \tai_strategy = { type = equipment_variant_production_factor id = heavy_nav_bomber_equipment value = 45 }
 \tai_strategy = { type = build_airplane id = naval_bomber value = 65 }
 }
@@ -987,11 +987,8 @@ bicekr_air_carrier_airgroups = {
 \t}
 \tabort_when_not_enabled = yes
 \tai_strategy = { type = equipment_variant_production_factor id = cv_fighter_equipment value = 85 }
-\tai_strategy = { type = equipment_production_factor id = cv_fighter_equipment value = 55 }
 \tai_strategy = { type = equipment_variant_production_factor id = cv_nav_bomber_equipment value = 85 }
-\tai_strategy = { type = equipment_production_factor id = cv_nav_bomber_equipment value = 55 }
 \tai_strategy = { type = equipment_variant_production_factor id = cv_CAS_equipment value = 60 }
-\tai_strategy = { type = equipment_production_factor id = cv_CAS_equipment value = 35 }
 }
 """
     write_txt_lf(out / "common/ai_strategy/zz_bicekr_air_mix.txt", air_mix_strat)
