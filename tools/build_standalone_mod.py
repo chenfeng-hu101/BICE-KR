@@ -950,6 +950,12 @@ def audit_standalone(out: Path) -> list[str]:
         errors.append("STANDALONE_ENTENTE_DIV_CAPS_NOT_PATCHED")
     if not (out / "common/ai_strategy/zz_bicekr_rus_front_priority.txt").is_file():
         errors.append("STANDALONE_MISSING_RUS_FRONT_PRIORITY")
+    r330_txt = read_text_safe(out / "common/scripted_effects/KR_RUS_formations_330.txt")
+    if "bicekr_rus_topup_cooldown" not in r330_txt or "multiply_temp_variable = { kr330_gap = 0.12 }" not in r330_txt:
+        errors.append("STANDALONE_RUS_WARTIME_TOPUP_PLAN_B_NOT_APPLIED")
+    air455_txt = read_text_safe(out / "common/scripted_effects/KR_air_production_455.txt")
+    if "tag = GER has_equipment = { infantry_equipment < 0 }" not in air455_txt:
+        errors.append("STANDALONE_GER_ARMY_REFIT_AIR_CAP_MISSING")
     diplo_dds = out / "gfx/interface/alerts/global_diplorequest_icons.dds"
     if not diplo_dds.is_file() or diplo_dds.stat().st_size < 160000:
         errors.append("STANDALONE_STALE_DIPLOREQUEST_ICONS_DDS")

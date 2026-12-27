@@ -355,6 +355,80 @@ bicekr_rus_main_west_front_priority = {
     write_txt_lf(out / "common/ai_strategy/zz_bicekr_rus_front_priority.txt", rus_front_strat)
     stats["rus_front_priority_written"] = 1
 
+    # 8. Plan B: Replace AI RUS infinite weekly 100% equipment printer (`kr330_ai_equipment_topup`)
+    #    with a gentle monthly emergency floor:
+    #      - Only fires when real field rifle fill ratio < 65% (checked at most once every 30 days)
+    #      - Strips all positive surplus buffers (+1400/+1700/+120/etc.) and refills only 12% of the gap
+    #        so AI Russia avoids 0% collapse without ever maintaining cheated 100% equipment vs GER+AUS+Wall!
+    p_r330 = out / "common/scripted_effects/KR_RUS_formations_330.txt"
+    if p_r330.is_file():
+        txt = read_text_safe(p_r330)
+        old_top = "if = { limit = { tag = RUS is_ai = yes has_capitulated = no has_country_flag = kr330_war_formed kr324_has_major_enemy = yes }"
+        new_top = (
+            "if = { limit = {\n"
+            "        tag = RUS is_ai = yes has_capitulated = no has_country_flag = kr330_war_formed kr324_has_major_enemy = yes\n"
+            "        NOT = { has_country_flag = bicekr_rus_topup_cooldown }\n"
+            "        check_variable = { num_target_equipment_in_armies@infantry_equipment > 500 }\n"
+            "        set_temp_variable = { bicekr_rus_fill = num_equipment_in_armies@infantry_equipment }\n"
+            "        divide_temp_variable = { bicekr_rus_fill = num_target_equipment_in_armies@infantry_equipment }\n"
+            "        check_variable = { bicekr_rus_fill < 0.65 }\n"
+            "    }\n"
+            "        set_country_flag = { flag = bicekr_rus_topup_cooldown days = 30 value = 1 }"
+        )
+        if old_top in txt:
+            txt = txt.replace(old_top, new_top, 1)
+            # Strip surplus buffers (`add = 1400` etc.) and cap refill to 12% of deficit
+            txt = re.sub(r"subtract = kr330_available add = \d+ \}\s*\}", "subtract = kr330_available } }\n        multiply_temp_variable = { kr330_gap = 0.12 }", txt)
+            write_txt_lf(p_r330, txt)
+            stats["rus_wartime_topup_capped_plan_b"] = 1
+
+    # 9. Tone down RUS kr607_march_victory (+15% -> +8% attack/defence) for fair GER+AUS+Wall vs RUS balance
+    p_w607 = out / "common/ideas/KR_RUS_winter_entry_607.txt"
+    if p_w607.is_file():
+        txt = read_text_safe(p_w607)
+        old_mv = "modifier = { army_attack_factor = 0.15 army_defence_factor = 0.15 }"
+        new_mv = "modifier = { army_attack_factor = 0.08 army_defence_factor = 0.08 }"
+        if old_mv in txt:
+            write_txt_lf(p_w607, txt.replace(old_mv, new_mv, 1))
+            stats["rus_march_victory_nerfed"] = 1
+
+    # 10. Post-France GER Eastern Front concentration (`kr743_ger_finish_russia_off`):
+    #     Remove deadlocking `infantry_equipment > 0` hard-block & add +160 East front_unit_request
+    p_gf682 = out / "common/ai_strategy/KR_german_fronts_682.txt"
+    if p_gf682.is_file():
+        txt = read_text_safe(p_gf682)
+        old_fin = (
+            "  OR = {\n"
+            "   NOT = { country_exists = FRA }\n"
+            "   FRA = { has_capitulated = yes surrender_progress > 0.80 }\n"
+            "  }\n"
+            "  has_equipment = { infantry_equipment > 0 }\n"
+            "  has_manpower > 0"
+        )
+        new_fin = (
+            "  OR = {\n"
+            "   NOT = { country_exists = FRA }\n"
+            "   FRA = { has_capitulated = yes surrender_progress > 0.80 }\n"
+            "  }\n"
+            "  has_manpower > 0"
+        )
+        old_fin_eff = ' ai_strategy = { type = front_armor_score id = "RUS" value = 1200 }'
+        new_fin_eff = (
+            ' ai_strategy = { type = front_unit_request country_trigger = { kr604_east_enemy = yes has_war_with = FROM } '
+            'state_trigger = { kr682_german_east_main_state = yes } value = 160 }\n'
+            ' ai_strategy = { type = front_armor_score id = "RUS" value = 1200 }'
+        )
+        changed = False
+        if old_fin in txt:
+            txt = txt.replace(old_fin, new_fin, 1)
+            changed = True
+        if old_fin_eff in txt and "state_trigger = { kr682_german_east_main_state = yes } value = 160" not in txt:
+            txt = txt.replace(old_fin_eff, new_fin_eff, 1)
+            changed = True
+        if changed:
+            write_txt_lf(p_gf682, txt)
+            stats["ger_post_france_east_fixed"] = 1
+
     return stats
 
 
@@ -1071,6 +1145,105 @@ bicekr_belgrade_no_aus_nap = {
 """
     write_txt_lf(out / "common/ai_strategy/zz_bicekr_aus_belgrade_no_nap.txt", aus_bpl_no_nap)
     stats["aus_belgrade_no_nap_written"] = 1
+
+    # 9. Austria Italian Front AI Discipline: stop suicidal Alpine frontal assaults into Northern Italy!
+    #    - Hold the Alpine mountain wall (Tyrol/Trentino/Upper Alps: 39, 153, 783, 835, 836, 762, 158)
+    #      with `careful` + `execute_order = no` + `manual_attack = no` (priority 335).
+    #    - Restrict offensive advances into Italy (SRI/ITA/SIC/PAP/VNC) to `careful` with `ratio = 0.70`
+    #      (only attack with strong local superiority & planning bonus) and concentrate armor/breakthroughs
+    #      on the flat Friuli/Veneto/Emilia Po Valley corridor (759, 160, 161, 159) instead of mountains!
+    aus_ita_ai = """# BICE-KR Standalone: Austria Italian Front Offensive Discipline
+# Prevents AI Austria from bleeding manpower & equipment in suicidal Alpine mountain assaults.
+
+bicekr_aus_alpine_mountain_hold = {
+\tallowed = { original_tag = AUS }
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tany_enemy_country = {
+\t\t\tOR = {
+\t\t\t\toriginal_tag = SRI
+\t\t\t\toriginal_tag = ITA
+\t\t\t\toriginal_tag = SIC
+\t\t\t\toriginal_tag = PAP
+\t\t\t\toriginal_tag = VNC
+\t\t\t\toriginal_tag = SRD
+\t\t\t}
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\t# Do NOT launch frontal assaults across the Tyrol / Trentino / Piedmont Alpine wall
+\tai_strategy = {
+\t\ttype = front_control
+\t\tcountry_trigger = {
+\t\t\tOR = {
+\t\t\t\toriginal_tag = SRI
+\t\t\t\toriginal_tag = ITA
+\t\t\t\toriginal_tag = SIC
+\t\t\t\toriginal_tag = PAP
+\t\t\t\toriginal_tag = VNC
+\t\t\t\toriginal_tag = SRD
+\t\t\t}
+\t\t\thas_war_with = FROM
+\t\t}
+\t\tstate = 39
+\t\tstate = 153
+\t\tstate = 783
+\t\tstate = 158
+\t\tstate = 762
+\t\tstate = 835
+\t\tstate = 836
+\t\tratio = 0.75
+\t\tpriority = 335
+\t\tordertype = front
+\t\texecution_type = careful
+\t\texecute_order = no
+\t\tmanual_attack = no
+\t}
+\t# Keep armor & heavy spearheads out of the Alpine passes
+\tai_strategy = {
+\t\ttype = force_concentration_front_factor
+\t\tstate = 39 state = 153 state = 783 state = 158 state = 762
+\t\tratio = 0.0
+\t\tvalue = -600
+\t}
+\t# On the flat Friuli/Veneto/Po Valley corridor, advance carefully ONLY with clear local superiority
+\tai_strategy = {
+\t\ttype = front_control
+\t\tcountry_trigger = {
+\t\t\tOR = {
+\t\t\t\toriginal_tag = SRI
+\t\t\t\toriginal_tag = ITA
+\t\t\t\toriginal_tag = SIC
+\t\t\t\toriginal_tag = PAP
+\t\t\t\toriginal_tag = VNC
+\t\t\t\toriginal_tag = SRD
+\t\t\t}
+\t\t\thas_war_with = FROM
+\t\t}
+\t\tstate = 759
+\t\tstate = 160
+\t\tstate = 159
+\t\tstate = 161
+\t\tstate = 162
+\t\tstate = 736
+\t\tstate = 488
+\t\tratio = 0.70
+\t\tpriority = 325
+\t\tordertype = front
+\t\texecution_type = careful
+\t\texecute_order = yes
+\t}
+\t# Focus breakthrough concentration onto the flat Venetian / Po Valley lowlands
+\tai_strategy = {
+\t\ttype = force_concentration_target_weight
+\t\tstate = 759 state = 160 state = 161 state = 159
+\t\tvalue = 220
+\t}
+}
+"""
+    write_txt_lf(out / "common/ai_strategy/zz_bicekr_aus_italian_front.txt", aus_ita_ai)
+    stats["aus_italian_front_written"] = 1
     return stats
 
 
@@ -1120,6 +1293,17 @@ def patch_eng_fra_air_quality(out: Path) -> dict[str, int]:
         )
         if old_budget in txt:
             txt = txt.replace(old_budget, new_budget, 1)
+            stats["air_455_patched"] += 1
+
+        # GER army-refit guard: when Germany has an infantry rifle deficit (e.g. right after Battle of France),
+        # temporarily ease air factory share from 34-39% -> 22% so mil factories refill Wehrmacht ground equipment!
+        old_ger_b = " else_if = { limit = { tag = GER has_country_flag = kr684_armour_quota_full } multiply_temp_variable = { kr455_budget = 0.39 } }"
+        new_ger_b = (
+            " else_if = { limit = { tag = GER has_equipment = { infantry_equipment < 0 } } multiply_temp_variable = { kr455_budget = 0.22 } }\n"
+            " else_if = { limit = { tag = GER has_country_flag = kr684_armour_quota_full } multiply_temp_variable = { kr455_budget = 0.39 } }"
+        )
+        if old_ger_b in txt:
+            txt = txt.replace(old_ger_b, new_ger_b, 1)
             stats["air_455_patched"] += 1
 
         # Upgrade RUS air budget: 0.12 pre-modern -> 0.24 once Yak-1/LaGG-1/LaGG-3/MiG-1 unlocks (was 0.08!)
