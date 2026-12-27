@@ -103,6 +103,7 @@ bicekr_ger_hochseeflotte_active_war = {
 \tallowed = { original_tag = GER }
 \tenable = {
 \t\tis_ai = yes
+\t\thas_war = yes
 \t\thas_capitulated = no
 \t\tOR = {
 \t\t\thas_war_with = ENG
@@ -173,6 +174,7 @@ bicekr_ger_sealion_after_france = {
 bicekr_entente_britain_landing_after_france = {
 \tenable = {
 \t\tis_ai = yes
+\t\thas_war = yes
 \t\thas_capitulated = no
 \t\tOR = {
 \t\t\tNOT = { country_exists = FRA }
@@ -300,6 +302,7 @@ bicekr_can_atlantic_convoy_escort = {
 \t}
 \tenable = {
 \t\tis_ai = yes
+\t\thas_war = yes
 \t\thas_capitulated = no
 \t\tOR = {
 \t\t\thas_war_with = ENG

@@ -45,12 +45,19 @@ FOLDER_GRID_DEFAULTS: dict[str, tuple[int, int, int, int, int, int]] = {
 def _find_balanced_end(txt: str, open_idx: int) -> int:
     depth = 0
     in_quote = False
+    in_comment = False
     for j in range(open_idx, len(txt)):
         c = txt[j]
+        if in_comment:
+            if c == "\n":
+                in_comment = False
+            continue
         if c == '"':
             in_quote = not in_quote
         elif not in_quote:
-            if c == "{":
+            if c == "#":
+                in_comment = True
+            elif c == "{":
                 depth += 1
             elif c == "}":
                 depth -= 1
@@ -124,6 +131,9 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
 
     # 4. BI_tab_view.txt: take BICE 12.11 version and wire BOTH KR HTD (Historical Tank Designs) &
     #    KR HSD (Historical Ship Designs) top-right buttons cleanly in the Production view!
+    #    IMPORTANT: NEVER expose HSD/HTD buttons to unsupported majors (`major_country = yes`) or fall back to
+    #    setting `show_HTD` — `BI_production_view_menu` hides when `show_HTD` is set, permanently hiding the
+    #    Production header if `HTD_GUI.txt` won't open!
     btv_txt = read_text_safe(bice / "common/scripted_guis/BI_tab_view.txt")
     m_hsd_c = re.search(r"open_HSD_menu_click\s*=\s*\{", btv_txt)
     if m_hsd_c:
@@ -135,20 +145,24 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             "\t\t\t\tif = {\n"
             "\t\t\t\t\tlimit = { has_country_flag = show_HTD NOT = { has_country_flag = HED_armor } }\n"
             "\t\t\t\t\tclr_country_flag = show_HTD\n"
+            "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse_if = {\n"
             "\t\t\t\t\tlimit = { tag = GER }\n"
+            "\t\t\t\t\tclr_country_flag = HED_armor\n"
+            "\t\t\t\t\tclear_array = HED_entry\n"
+            "\t\t\t\t\tset_variable = { HTD_target = THIS }\n"
+            "\t\t\t\t\tkr118_naval_open = yes\n"
             "\t\t\t\t\tset_country_flag = show_HTD\n"
             "\t\t\t\t\tclr_country_flag = HED_armor\n"
-            "\t\t\t\t\tkr118_naval_open = yes\n"
+            "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse_if = {\n"
             "\t\t\t\t\tlimit = { kr760_naval_supported_tag = yes }\n"
-            "\t\t\t\t\tset_country_flag = show_HTD\n"
             "\t\t\t\t\tclr_country_flag = HED_armor\n"
+            "\t\t\t\t\tclear_array = HED_entry\n"
+            "\t\t\t\t\tset_variable = { HTD_target = THIS }\n"
             "\t\t\t\t\tkr760_naval_open = yes\n"
-            "\t\t\t\t}\n"
-            "\t\t\t\telse = {\n"
             "\t\t\t\t\tset_country_flag = show_HTD\n"
             "\t\t\t\t\tclr_country_flag = HED_armor\n"
             "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
@@ -166,12 +180,14 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             "\t\t\t\tif = {\n"
             "\t\t\t\t\tlimit = { has_country_flag = show_HTD has_country_flag = HED_armor }\n"
             "\t\t\t\t\tclr_country_flag = show_HTD\n"
+            "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
             "\t\t\t\t}\n"
             "\t\t\t\telse_if = {\n"
             "\t\t\t\t\tlimit = { kr096_htd_available = yes }\n"
+            "\t\t\t\t\tset_country_flag = HED_armor\n"
+            "\t\t\t\t\tclear_array = HED_entry\n"
+            "\t\t\t\t\tset_variable = { HTD_target = THIS }\n"
             "\t\t\t\t\tkr096_htd_open = yes\n"
-            "\t\t\t\t}\n"
-            "\t\t\t\telse = {\n"
             "\t\t\t\t\tset_country_flag = show_HTD\n"
             "\t\t\t\t\tset_country_flag = HED_armor\n"
             "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
@@ -179,6 +195,7 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             "\t\t\t}"
             + btv_txt[e:]
         )
+    # Match visibility strictly to tags that actually have KR HSD / HTD trees (no dead buttons on unsupported majors!)
     m_hsd_v = re.search(r"open_HSD_menu_visible\s*=\s*\{", btv_txt)
     if m_hsd_v:
         o = btv_txt.index("{", m_hsd_v.start())
@@ -189,7 +206,6 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             "\t\t\t\tOR = {\n"
             "\t\t\t\t\ttag = GER\n"
             "\t\t\t\t\tkr760_naval_supported_tag = yes\n"
-            "\t\t\t\t\tmajor_country = yes\n"
             "\t\t\t\t}\n"
             "\t\t\t}"
             + btv_txt[e:]
@@ -201,13 +217,7 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         btv_txt = (
             btv_txt[: m_htd_v.start()]
             + "open_HTD_menu_visible = {\n"
-            "\t\t\t\tOR = {\n"
-            "\t\t\t\t\tkr096_htd_available = yes\n"
-            "\t\t\t\t\tmajor_country = yes\n"
-            "\t\t\t\t\ttag = CAN\n"
-            "\t\t\t\t\ttag = AST\n"
-            "\t\t\t\t\ttag = CZE\n"
-            "\t\t\t\t}\n"
+            "\t\t\t\tkr096_htd_available = yes\n"
             "\t\t\t}"
             + btv_txt[e:]
         )
@@ -263,14 +273,101 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         )
         write_txt_lf(ag_p, ag_txt)
 
-    # 4b. Ensure HTD_GUI.txt window stays visible for both HTD and HSD supported tags (incl. JAP/SRD/GER)
+    # 4b. Repair legacy HTD_GUI.txt window visibility AND internal ship_tab / armor_tab switching & visibility
+    #     (guards against nonexistent `HTD_open_window` or stale `major_country` checks if legacy HTD_GUI.txt remains)
     htd_gui_p = out / "common/scripted_guis/HTD_GUI.txt"
     if htd_gui_p.is_file():
         htd_txt = read_text_safe(htd_gui_p)
-        htd_txt = htd_txt.replace(
-            "visible = { kr096_htd_available = yes has_country_flag = show_HTD }",
-            "visible = { OR = { kr096_htd_available = yes tag = GER kr760_naval_supported_tag = yes } has_country_flag = show_HTD }",
-        )
+        # 4b-1. Widen `visible = { ... }` (whitespace-tolerant) so GER & all kr760 HSD tags can open the window
+        m_vis = re.search(r"\bvisible\s*=\s*\{", htd_txt)
+        if m_vis:
+            vo = htd_txt.index("{", m_vis.start())
+            ve = _find_balanced_end(htd_txt, vo)
+            vblk = htd_txt[m_vis.start() : ve]
+            if "kr096_htd_available" in vblk and ("kr760_naval_supported_tag" not in vblk or "tag = GER" not in vblk):
+                htd_txt = (
+                    htd_txt[: m_vis.start()]
+                    + "visible = { OR = { kr096_htd_available = yes tag = GER kr760_naval_supported_tag = yes } has_country_flag = show_HTD }"
+                    + htd_txt[ve:]
+                )
+        # 4b-2. Fix `ship_tab_click` if it calls nonexistent `HTD_open_window` or lacks GER/kr760 dispatch
+        m_stc = re.search(r"\bship_tab_click\s*=\s*\{", htd_txt)
+        if m_stc:
+            so = htd_txt.index("{", m_stc.start())
+            se = _find_balanced_end(htd_txt, so)
+            sblk = htd_txt[m_stc.start() : se]
+            if "HTD_open_window" in sblk or "kr760_naval_open" not in sblk or "kr118_naval_open" not in sblk:
+                htd_txt = (
+                    htd_txt[: m_stc.start()]
+                    + "ship_tab_click = {\n"
+                    "\t\t\t\tif = {\n"
+                    "\t\t\t\t\tlimit = { tag = GER }\n"
+                    "\t\t\t\t\tclr_country_flag = HED_armor\n"
+                    "\t\t\t\t\tclear_array = HED_entry\n"
+                    "\t\t\t\t\tset_variable = { HTD_target = THIS }\n"
+                    "\t\t\t\t\tkr118_naval_open = yes\n"
+                    "\t\t\t\t\tset_country_flag = show_HTD\n"
+                    "\t\t\t\t\tclr_country_flag = HED_armor\n"
+                    "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
+                    "\t\t\t\t}\n"
+                    "\t\t\t\telse_if = {\n"
+                    "\t\t\t\t\tlimit = { kr760_naval_supported_tag = yes }\n"
+                    "\t\t\t\t\tclr_country_flag = HED_armor\n"
+                    "\t\t\t\t\tclear_array = HED_entry\n"
+                    "\t\t\t\t\tset_variable = { HTD_target = THIS }\n"
+                    "\t\t\t\t\tkr760_naval_open = yes\n"
+                    "\t\t\t\t\tset_country_flag = show_HTD\n"
+                    "\t\t\t\t\tclr_country_flag = HED_armor\n"
+                    "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
+                    "\t\t\t\t}\n"
+                    "\t\t\t}"
+                    + htd_txt[se:]
+                )
+        # 4b-3. Fix `armor_tab_click` if it calls nonexistent `HTD_open_window` or lacks kr096 guard
+        m_atc = re.search(r"\barmor_tab_click\s*=\s*\{", htd_txt)
+        if m_atc:
+            ao = htd_txt.index("{", m_atc.start())
+            ae = _find_balanced_end(htd_txt, ao)
+            ablk = htd_txt[m_atc.start() : ae]
+            if "HTD_open_window" in ablk or "kr096_htd_open" not in ablk:
+                htd_txt = (
+                    htd_txt[: m_atc.start()]
+                    + "armor_tab_click = {\n"
+                    "\t\t\t\tif = {\n"
+                    "\t\t\t\t\tlimit = { kr096_htd_available = yes }\n"
+                    "\t\t\t\t\tset_country_flag = HED_armor\n"
+                    "\t\t\t\t\tclear_array = HED_entry\n"
+                    "\t\t\t\t\tset_variable = { HTD_target = THIS }\n"
+                    "\t\t\t\t\tkr096_htd_open = yes\n"
+                    "\t\t\t\t\tset_country_flag = show_HTD\n"
+                    "\t\t\t\t\tset_country_flag = HED_armor\n"
+                    "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
+                    "\t\t\t\t}\n"
+                    "\t\t\t}"
+                    + htd_txt[ae:]
+                )
+        # 4b-4. Fix `ship_tab_visible`: replace generic `major_country = yes` with KR HSD tags (preserving HTD_page side-effect!)
+        m_stv = re.search(r"\bship_tab_visible\s*=\s*\{", htd_txt)
+        if m_stv:
+            vo = htd_txt.index("{", m_stv.start())
+            ve = _find_balanced_end(htd_txt, vo)
+            vblk = htd_txt[m_stv.start() : ve]
+            if "major_country = yes" in vblk and "kr760_naval_supported_tag" not in vblk:
+                vblk_new = vblk.replace(
+                    "major_country = yes",
+                    "OR = { tag = GER kr760_naval_supported_tag = yes }",
+                )
+                htd_txt = htd_txt[: m_stv.start()] + vblk_new + htd_txt[ve:]
+        # 4b-5. Hide `armor_tab` on HSD-only nations (e.g. JAP/SRD) that have no kr096 tank tree
+        if "armor_tab_visible" not in htd_txt:
+            m_trig = re.search(r"\btriggers\s*=\s*\{", htd_txt)
+            if m_trig:
+                ins = m_trig.end()
+                htd_txt = (
+                    htd_txt[:ins]
+                    + "\n\t\t\tarmor_tab_visible = {\n\t\t\t\tkr096_htd_available = yes\n\t\t\t}"
+                    + htd_txt[ins:]
+                )
         write_txt_lf(htd_gui_p, htd_txt)
 
     # 4c. Patch interface/countrytechtreeview.gui for BICE 12.11 layout:
@@ -402,21 +499,34 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             )
             write_txt_lf(al_path, al_txt)
 
-    # 8. Merge ALL new defined_text blocks from BICE 12.11 00_scripted_localisation.txt into zz_bice1211_research_loc.txt
+    # 8. Merge ONLY genuinely missing defined_text blocks from BICE 12.11 00_scripted_localisation.txt.
+    #    Scan ALL `out/common/scripted_localisation/*.txt` (not just 00_scripted_localisation.txt!) so
+    #    `zz_bice1211_research_loc.txt` NEVER duplicates or hijacks KR HSD/HTD scripted loc (`GetHEDWindow`,
+    #    `GetHDTTechIcon`, `GetHSDPrerequisite`, etc.) defined in custom KR_* files!
     def _extract_dt(path: Path) -> dict[str, str]:
+        if not path.is_file():
+            return {}
         t = read_text_safe(path)
         res: dict[str, str] = {}
-        for m in re.finditer(r"defined_text\s*=\s*\{", t):
+        for m in re.finditer(r"(?m)^[ \t]*defined_text\s*=\s*\{", t):
             o = t.index("{", m.start())
             e = _find_balanced_end(t, o)
             blk = t[m.start() : e]
-            nm = re.search(r"\bname\s*=\s*([A-Za-z0-9_]+)", blk)
-            if nm:
+            clean_blk = _strip_comments(blk)
+            nm = re.search(r"\bname\s*=\s*([A-Za-z0-9_]+)", clean_blk)
+            clean_q = re.sub(r'"[^"]*"', '""', clean_blk)
+            if nm and clean_q.count("{") == clean_q.count("}") and clean_q.count("{") > 0:
                 res[nm.group(1)] = blk
         return res
 
     dt_bice = _extract_dt(bice / "common/scripted_localisation/00_scripted_localisation.txt")
-    dt_out = _extract_dt(out / "common/scripted_localisation/00_scripted_localisation.txt")
+    dt_out: dict[str, str] = {}
+    sl_dir = out / "common/scripted_localisation"
+    if sl_dir.is_dir():
+        for sp in sorted(sl_dir.glob("*.txt")):
+            if sp.name == "zz_bice1211_research_loc.txt":
+                continue
+            dt_out.update(_extract_dt(sp))
     new_dts = [dt_bice[k] for k in sorted(set(dt_bice) - set(dt_out))]
     if new_dts:
         write_txt_lf(
@@ -428,12 +538,13 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
     b_sprites: dict[str, str] = {}
     for gp in (bice / "interface").rglob("*.gfx"):
         gt = read_text_safe(gp)
-        for m in re.finditer(r"\b(?:frameAnimatedSpriteType|spriteType|SpriteType|progressbartype|corneredTileSpriteType|textSpriteType)\s*=\s*\{", gt):
+        for m in re.finditer(r"(?m)^[ \t]*(?:frameAnimatedSpriteType|spriteType|SpriteType|progressbartype|corneredTileSpriteType|textSpriteType)\s*=\s*\{", gt):
             o = gt.index("{", m.start())
             e = _find_balanced_end(gt, o)
             blk = gt[m.start() : e]
-            nm = re.search(r'name\s*=\s*"([^"]+)"', blk)
-            if nm:
+            clean_blk = _strip_comments(blk)
+            nm = re.search(r'name\s*=\s*"([^"]+)"', clean_blk)
+            if nm and clean_blk.count("{") == clean_blk.count("}"):
                 b_sprites[nm.group(1)] = blk
 
     o_sprites: set[str] = set()
@@ -445,11 +556,13 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
     ref_sprites: set[str] = set()
     for rel in (
         "interface/_BI_misc_scripted_gui.gui",
+        "interface/_BI_historical_tank_scripted_gui.gui",
         "interface/countrytechnologyview.gui",
         "common/scripted_localisation/zz_bice1211_research_loc.txt",
         "common/scripted_effects/dedicated_research_effects.txt",
         "common/scripted_effects/research_gfx_effects.txt",
         "common/scripted_guis/BI_tab_view.txt",
+        "common/scripted_guis/HTD_GUI.txt",
         "common/scripted_guis/BI_research_tabs_scripted_gui.txt",
     ):
         p = out / rel
@@ -499,14 +612,24 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             shutil.copy2(src_t, dst_t)
             stats["textures_copied"] += 1
 
+    # Copy BICE 12.11 research-queue textures (`BI/*.dds`, `queue_line*.dds`, `*_overlay.dds`, `research_time_bg.dds`),
+    # and fill ONLY missing files in `gfx/interface/techtree/` so existing KR HSD/HTD status strips are never clobbered!
+    research_queue_overwrite = {"queue_line.dds", "queue_line_long.dds", "research_time_bg.dds"}
     for sub_t in ("gfx/interface/techtree", "gfx/interface/techtree/BI"):
         src_d = bice / sub_t
         if src_d.is_dir():
             dst_d = out / sub_t
             dst_d.mkdir(parents=True, exist_ok=True)
             for fp in src_d.glob("*.dds"):
-                shutil.copy2(fp, dst_d / fp.name)
-                stats["textures_copied"] += 1
+                dst_fp = dst_d / fp.name
+                force_ov = (
+                    sub_t.endswith("/BI")
+                    or fp.name in research_queue_overwrite
+                    or fp.name.endswith("_overlay.dds")
+                )
+                if force_ov or not dst_fp.is_file():
+                    shutil.copy2(fp, dst_fp)
+                    stats["textures_copied"] += 1
 
     missing_sp_blocks: list[str] = []
     for sp_name in sorted((ref_sprites & set(b_sprites)) - o_sprites):
@@ -582,6 +705,8 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         "RESEARCH_QUEUE_NOTIFICATION": "启用后，科技研发完成时弹出提示通知",
         "RESEARCH_QUEUE_SKIP_UNAVAILABLE": "启用后，队列中暂不可研发的科技将被自动跳过",
         "RESEARCH_QUEUE_OVERLAY": "启用后，点击整个科技图标即可直接加入队列",
+        "HSD_UI_OPEN_TT": "§Y点击§!查看§Y史实海军设计（HSD）§!",
+        "HTD_UI_OPEN_TT": "§Y点击§!查看§Y史实装甲设计（HTD）§!",
     }
 
     en_lines = ["l_english:\n"] + [f' {k}:0 "{v}"\n' for k, v in sorted(new_loc.items())]

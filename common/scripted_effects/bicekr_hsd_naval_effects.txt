@@ -5,6 +5,8 @@ bicekr_create_hsd_eng_uob_cv_indefatigable = {
 		name = "RNS Indefatigable-class Armored CV"
 		type = bicekr_ship_eng_uob_cv_indefatigable
 		icon = "GFX_bicekr_ship_eng_uob_cv_indefatigable_medium"
+		parent_version = 0
+		role_icon_index = 53
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_carrier_3
@@ -16,6 +18,7 @@ bicekr_create_hsd_eng_uob_cv_indefatigable = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
@@ -25,6 +28,8 @@ bicekr_create_hsd_eng_uob_cl_swiftsure = {
 		name = "RNS Swiftsure-class Light Cruiser"
 		type = bicekr_ship_eng_uob_cl_swiftsure
 		icon = "GFX_bicekr_ship_eng_uob_cl_swiftsure_medium"
+		parent_version = 0
+		role_icon_index = 42
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_3
@@ -36,6 +41,7 @@ bicekr_create_hsd_eng_uob_cl_swiftsure = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -44,6 +50,8 @@ bicekr_create_hsd_eng_uob_bb_canguard = {
 		name = "RNS Vanguard-class Battleship"
 		type = bicekr_ship_eng_uob_bb_canguard
 		icon = "GFX_bicekr_ship_eng_uob_bb_canguard_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_3
@@ -56,6 +64,7 @@ bicekr_create_hsd_eng_uob_bb_canguard = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -64,6 +73,8 @@ bicekr_create_hsd_eng_uob_dd_battle = {
 		name = "RNS Battle-class Destroyer"
 		type = bicekr_ship_eng_uob_dd_battle
 		icon = "GFX_bicekr_ship_eng_uob_dd_battle_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_3
@@ -88,6 +99,8 @@ bicekr_create_hsd_fra_com_bb_dunkerque_r = {
 		name = "Commune de Paris-class Fast BB"
 		type = bicekr_ship_fra_com_bb_dunkerque_r
 		icon = "GFX_bicekr_ship_fra_com_bb_dunkerque_r_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_3
@@ -100,6 +113,7 @@ bicekr_create_hsd_fra_com_bb_dunkerque_r = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -108,6 +122,8 @@ bicekr_create_hsd_fra_com_dd_mogador = {
 		name = "Mogador-class Super-Destroyer"
 		type = bicekr_ship_fra_com_dd_mogador
 		icon = "GFX_bicekr_ship_fra_com_dd_mogador_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_3
@@ -125,6 +141,8 @@ bicekr_create_hsd_fra_com_ca_saint_louis = {
 		name = "Saint-Louis-class Heavy Cruiser"
 		type = bicekr_ship_fra_com_ca_saint_louis
 		icon = "GFX_bicekr_ship_fra_com_ca_saint_louis_medium"
+		parent_version = 0
+		role_icon_index = 51
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_3
@@ -136,6 +154,7 @@ bicekr_create_hsd_fra_com_ca_saint_louis = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_8_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -144,6 +163,8 @@ bicekr_create_hsd_fra_com_cv_joffre = {
 		name = "Joffre-class Fleet Carrier"
 		type = bicekr_ship_fra_com_cv_joffre
 		icon = "GFX_bicekr_ship_fra_com_cv_joffre_medium"
+		parent_version = 0
+		role_icon_index = 53
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_carrier_3
@@ -155,6 +176,7 @@ bicekr_create_hsd_fra_com_cv_joffre = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
@@ -171,6 +193,8 @@ bicekr_create_hsd_ger_imp_bb_bismarck = {
 		name = "SMS Bismarck-class Battleship"
 		type = bicekr_ship_ger_imp_bb_bismarck
 		icon = "GFX_bicekr_ship_ger_imp_bb_bismarck_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_3
@@ -183,6 +207,7 @@ bicekr_create_hsd_ger_imp_bb_bismarck = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -191,6 +216,8 @@ bicekr_create_hsd_ger_imp_cv_zeppelin = {
 		name = "SMS Graf Zeppelin-class CV"
 		type = bicekr_ship_ger_imp_cv_zeppelin
 		icon = "GFX_bicekr_ship_ger_imp_cv_zeppelin_medium"
+		parent_version = 0
+		role_icon_index = 53
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_carrier_3
@@ -202,6 +229,7 @@ bicekr_create_hsd_ger_imp_cv_zeppelin = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
@@ -211,6 +239,8 @@ bicekr_create_hsd_ger_imp_bb_h39 = {
 		name = "SMS Hindenburg (H-39) Super-BB"
 		type = bicekr_ship_ger_imp_bb_h39
 		icon = "GFX_bicekr_ship_ger_imp_bb_h39_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_4
@@ -223,6 +253,7 @@ bicekr_create_hsd_ger_imp_bb_h39 = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -231,6 +262,8 @@ bicekr_create_hsd_ger_imp_ss_type21 = {
 		name = "U-Boat Type XXI Electroboat"
 		type = bicekr_ship_ger_imp_ss_type21
 		icon = "GFX_bicekr_ship_ger_imp_ss_type21_medium"
+		parent_version = 0
+		role_icon_index = 122
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_sub_hull_slot = nrm_submarine_hull_4
@@ -256,6 +289,8 @@ bicekr_create_hsd_aus_emp_ss_u40 = {
 		name = "SM U-40 Coastal Submarine"
 		type = bicekr_ship_aus_emp_ss_u40
 		icon = "GFX_bicekr_ship_aus_emp_ss_u40_medium"
+		parent_version = 0
+		role_icon_index = 122
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_sub_hull_slot = nrm_submarine_hull_2
@@ -274,6 +309,8 @@ bicekr_create_hsd_aus_emp_ca_triest = {
 		name = "SMS Triest-class Heavy Cruiser"
 		type = bicekr_ship_aus_emp_ca_triest
 		icon = "GFX_bicekr_ship_aus_emp_ca_triest_medium"
+		parent_version = 0
+		role_icon_index = 51
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_2
@@ -285,6 +322,7 @@ bicekr_create_hsd_aus_emp_ca_triest = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_8_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -293,6 +331,8 @@ bicekr_create_hsd_aus_emp_dd_tatra = {
 		name = "SMS Neu-Tatra-class Destroyer"
 		type = bicekr_ship_aus_emp_dd_tatra
 		icon = "GFX_bicekr_ship_aus_emp_dd_tatra_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_2
@@ -310,6 +350,8 @@ bicekr_create_hsd_aus_emp_bb_monarch = {
 		name = "SMS Ersatz Monarch-class BB"
 		type = bicekr_ship_aus_emp_bb_monarch
 		icon = "GFX_bicekr_ship_aus_emp_bb_monarch_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_3
@@ -322,6 +364,7 @@ bicekr_create_hsd_aus_emp_bb_monarch = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -337,6 +380,8 @@ bicekr_create_hsd_rus_emp_dd_gnevny = {
 		name = "Gnevny-class Destroyer"
 		type = bicekr_ship_rus_emp_dd_gnevny
 		icon = "GFX_bicekr_ship_rus_emp_dd_gnevny_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_2
@@ -354,6 +399,8 @@ bicekr_create_hsd_rus_emp_cl_pobeda = {
 		name = "Pobeda-class Light Cruiser"
 		type = bicekr_ship_rus_emp_cl_pobeda
 		icon = "GFX_bicekr_ship_rus_emp_cl_pobeda_medium"
+		parent_version = 0
+		role_icon_index = 42
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_3
@@ -365,6 +412,7 @@ bicekr_create_hsd_rus_emp_cl_pobeda = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -373,6 +421,8 @@ bicekr_create_hsd_rus_emp_ss_shch = {
 		name = "Shchuka-class Submarine"
 		type = bicekr_ship_rus_emp_ss_shch
 		icon = "GFX_bicekr_ship_rus_emp_ss_shch_medium"
+		parent_version = 0
+		role_icon_index = 122
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_sub_hull_slot = nrm_submarine_hull_3
@@ -391,6 +441,8 @@ bicekr_create_hsd_rus_emp_bb_rossiya = {
 		name = "Rossiya-class Battleship"
 		type = bicekr_ship_rus_emp_bb_rossiya
 		icon = "GFX_bicekr_ship_rus_emp_bb_rossiya_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_3
@@ -403,6 +455,7 @@ bicekr_create_hsd_rus_emp_bb_rossiya = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -418,6 +471,8 @@ bicekr_create_hsd_ita_kr_dd_soldati = {
 		name = "Soldati-class Destroyer"
 		type = bicekr_ship_ita_kr_dd_soldati
 		icon = "GFX_bicekr_ship_ita_kr_dd_soldati_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_2
@@ -435,6 +490,8 @@ bicekr_create_hsd_ita_kr_bb_veneto = {
 		name = "Vittorio Veneto-class BB"
 		type = bicekr_ship_ita_kr_bb_veneto
 		icon = "GFX_bicekr_ship_ita_kr_bb_veneto_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_3
@@ -447,6 +504,7 @@ bicekr_create_hsd_ita_kr_bb_veneto = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -455,6 +513,8 @@ bicekr_create_hsd_ita_kr_cl_romani = {
 		name = "Capitani Romani-class CL"
 		type = bicekr_ship_ita_kr_cl_romani
 		icon = "GFX_bicekr_ship_ita_kr_cl_romani_medium"
+		parent_version = 0
+		role_icon_index = 42
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_3
@@ -466,6 +526,7 @@ bicekr_create_hsd_ita_kr_cl_romani = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -474,6 +535,8 @@ bicekr_create_hsd_ita_kr_cv_aquila = {
 		name = "Aquila-class Fleet Carrier"
 		type = bicekr_ship_ita_kr_cv_aquila
 		icon = "GFX_bicekr_ship_ita_kr_cv_aquila_medium"
+		parent_version = 0
+		role_icon_index = 53
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_carrier_2
@@ -485,6 +548,7 @@ bicekr_create_hsd_ita_kr_cv_aquila = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
@@ -501,6 +565,8 @@ bicekr_create_hsd_usa_kr_dd_fletcher = {
 		name = "Fletcher-class Destroyer"
 		type = bicekr_ship_usa_kr_dd_fletcher
 		icon = "GFX_bicekr_ship_usa_kr_dd_fletcher_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_3
@@ -518,6 +584,8 @@ bicekr_create_hsd_usa_kr_cv_essex = {
 		name = "Essex-class Fleet Carrier"
 		type = bicekr_ship_usa_kr_cv_essex
 		icon = "GFX_bicekr_ship_usa_kr_cv_essex_medium"
+		parent_version = 0
+		role_icon_index = 53
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_carrier_3
@@ -529,6 +597,7 @@ bicekr_create_hsd_usa_kr_cv_essex = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
@@ -538,6 +607,8 @@ bicekr_create_hsd_usa_kr_cl_cleveland = {
 		name = "Cleveland-class Light Cruiser"
 		type = bicekr_ship_usa_kr_cl_cleveland
 		icon = "GFX_bicekr_ship_usa_kr_cl_cleveland_medium"
+		parent_version = 0
+		role_icon_index = 42
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_3
@@ -549,6 +620,7 @@ bicekr_create_hsd_usa_kr_cl_cleveland = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -557,6 +629,8 @@ bicekr_create_hsd_usa_kr_bb_iowa = {
 		name = "Iowa-class Fast Battleship"
 		type = bicekr_ship_usa_kr_bb_iowa
 		icon = "GFX_bicekr_ship_usa_kr_bb_iowa_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_4
@@ -569,6 +643,7 @@ bicekr_create_hsd_usa_kr_bb_iowa = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -584,6 +659,8 @@ bicekr_create_hsd_can_dom_de_flower = {
 		name = "HMCS Flower-class Corvette"
 		type = bicekr_ship_can_dom_de_flower
 		icon = "GFX_bicekr_ship_can_dom_de_flower_medium"
+		parent_version = 0
+		role_icon_index = 30
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_escort_2
@@ -601,6 +678,8 @@ bicekr_create_hsd_can_dom_cl_uganda = {
 		name = "HMCS Uganda-class CL"
 		type = bicekr_ship_can_dom_cl_uganda
 		icon = "GFX_bicekr_ship_can_dom_cl_uganda_medium"
+		parent_version = 0
+		role_icon_index = 42
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_2
@@ -612,6 +691,7 @@ bicekr_create_hsd_can_dom_cl_uganda = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -620,6 +700,8 @@ bicekr_create_hsd_can_dom_dd_tribal = {
 		name = "HMCS Tribal-class DD"
 		type = bicekr_ship_can_dom_dd_tribal
 		icon = "GFX_bicekr_ship_can_dom_dd_tribal_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_2
@@ -637,6 +719,8 @@ bicekr_create_hsd_can_dom_cvl_warrior = {
 		name = "HMCS Warrior-class CVL"
 		type = bicekr_ship_can_dom_cvl_warrior
 		icon = "GFX_bicekr_ship_can_dom_cvl_warrior_medium"
+		parent_version = 0
+		role_icon_index = 34
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_carrier_light_2
@@ -648,6 +732,7 @@ bicekr_create_hsd_can_dom_cvl_warrior = {
 			fixed_ship_range_slot = nrm_range_cruiser_2
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_cruiser_tertiary_none
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EHL_025
 		}
 	}
@@ -664,6 +749,8 @@ bicekr_create_hsd_jap_emp_ca_takao = {
 		name = "Takao-class Heavy Cruiser"
 		type = bicekr_ship_jap_emp_ca_takao
 		icon = "GFX_bicekr_ship_jap_emp_ca_takao_medium"
+		parent_version = 0
+		role_icon_index = 51
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_2
@@ -675,6 +762,7 @@ bicekr_create_hsd_jap_emp_ca_takao = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_8_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -683,6 +771,8 @@ bicekr_create_hsd_jap_emp_cv_shokaku = {
 		name = "Shokaku-class Fleet Carrier"
 		type = bicekr_ship_jap_emp_cv_shokaku
 		icon = "GFX_bicekr_ship_jap_emp_cv_shokaku_medium"
+		parent_version = 0
+		role_icon_index = 53
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_carrier_3
@@ -694,6 +784,7 @@ bicekr_create_hsd_jap_emp_cv_shokaku = {
 			fixed_ship_range_slot = nrm_range_capital_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 		}
 	}
@@ -703,6 +794,8 @@ bicekr_create_hsd_jap_emp_bb_yamato = {
 		name = "Yamato-class Super-BB"
 		type = bicekr_ship_jap_emp_bb_yamato
 		icon = "GFX_bicekr_ship_jap_emp_bb_yamato_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_4
@@ -715,6 +808,7 @@ bicekr_create_hsd_jap_emp_bb_yamato = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -723,6 +817,8 @@ bicekr_create_hsd_jap_emp_dd_akizuki = {
 		name = "Akizuki-class AA Destroyer"
 		type = bicekr_ship_jap_emp_dd_akizuki
 		icon = "GFX_bicekr_ship_jap_emp_dd_akizuki_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_3
@@ -747,6 +843,8 @@ bicekr_create_hsd_nfa_rep_cl_emile = {
 		name = "Emile Bertin-class CL"
 		type = bicekr_ship_nfa_rep_cl_emile
 		icon = "GFX_bicekr_ship_nfa_rep_cl_emile_medium"
+		parent_version = 0
+		role_icon_index = 42
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_cruiser_2
@@ -758,6 +856,7 @@ bicekr_create_hsd_nfa_rep_cl_emile = {
 			fixed_ship_range_slot = nrm_range_cruiser_3
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 		}
 	}
 }
@@ -766,6 +865,8 @@ bicekr_create_hsd_nfa_rep_bb_richelieu = {
 		name = "Richelieu-class Battleship"
 		type = bicekr_ship_nfa_rep_bb_richelieu
 		icon = "GFX_bicekr_ship_nfa_rep_bb_richelieu_medium"
+		parent_version = 0
+		role_icon_index = 107
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_capital_3
@@ -778,6 +879,7 @@ bicekr_create_hsd_nfa_rep_bb_richelieu = {
 			fixed_ship_fire_control_system_slot = nrm_fire_control_4
 			fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 			fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+			fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 		}
 	}
 }
@@ -786,6 +888,8 @@ bicekr_create_hsd_nfa_rep_dd_fantasque = {
 		name = "Le Fantasque-class DD"
 		type = bicekr_ship_nfa_rep_dd_fantasque
 		icon = "GFX_bicekr_ship_nfa_rep_dd_fantasque_medium"
+		parent_version = 0
+		role_icon_index = 39
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_destroyer_3
@@ -803,6 +907,8 @@ bicekr_create_hsd_nfa_rep_cvl_bearn = {
 		name = "Bearn-class Refit CVL"
 		type = bicekr_ship_nfa_rep_cvl_bearn
 		icon = "GFX_bicekr_ship_nfa_rep_cvl_bearn_medium"
+		parent_version = 0
+		role_icon_index = 34
 		allow_without_tech = yes
 		modules = {
 			fixed_ship_hullform_slot = nrm_ship_hullform_carrier_light_2
@@ -814,6 +920,7 @@ bicekr_create_hsd_nfa_rep_cvl_bearn = {
 			fixed_ship_range_slot = nrm_range_cruiser_2
 			fixed_ship_fire_control_system_slot = nrm_fire_control_3
 			fixed_ship_secondary_slot = nrm_cruiser_tertiary_none
+			fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EHL_025
 		}
 	}

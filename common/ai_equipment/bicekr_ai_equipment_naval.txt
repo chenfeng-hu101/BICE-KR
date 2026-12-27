@@ -30,6 +30,7 @@ bicekr_ai_eq_eng_naval_carrier = {
 				fixed_ship_range_slot = nrm_range_capital_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 				fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 			}
 		}
@@ -64,6 +65,7 @@ bicekr_ai_eq_eng_naval_cruiser_light = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -98,6 +100,7 @@ bicekr_ai_eq_eng_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -163,6 +166,7 @@ bicekr_ai_eq_fra_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -227,6 +231,7 @@ bicekr_ai_eq_fra_naval_cruiser_heavy = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_8_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -260,6 +265,7 @@ bicekr_ai_eq_fra_naval_carrier = {
 				fixed_ship_range_slot = nrm_range_capital_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 				fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 			}
 		}
@@ -298,6 +304,7 @@ bicekr_ai_eq_ger_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -319,6 +326,7 @@ bicekr_ai_eq_ger_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -352,6 +360,7 @@ bicekr_ai_eq_ger_naval_carrier = {
 				fixed_ship_range_slot = nrm_range_capital_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 				fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 			}
 		}
@@ -450,6 +459,7 @@ bicekr_ai_eq_aus_naval_cruiser_heavy = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_8_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -515,6 +525,7 @@ bicekr_ai_eq_aus_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -579,6 +590,7 @@ bicekr_ai_eq_rus_naval_cruiser_light = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -645,6 +657,7 @@ bicekr_ai_eq_rus_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -710,6 +723,7 @@ bicekr_ai_eq_ita_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -743,6 +757,7 @@ bicekr_ai_eq_ita_naval_cruiser_light = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -776,6 +791,7 @@ bicekr_ai_eq_ita_naval_carrier = {
 				fixed_ship_range_slot = nrm_range_capital_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 				fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 			}
 		}
@@ -810,6 +826,7 @@ bicekr_ai_eq_usa_naval_carrier = {
 				fixed_ship_range_slot = nrm_range_capital_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 				fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 			}
 		}
@@ -876,6 +893,7 @@ bicekr_ai_eq_usa_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -909,6 +927,7 @@ bicekr_ai_eq_usa_naval_cruiser_light = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -973,6 +992,7 @@ bicekr_ai_eq_can_naval_cruiser_light = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -1037,6 +1057,7 @@ bicekr_ai_eq_can_naval_carrier_light = {
 				fixed_ship_range_slot = nrm_range_cruiser_2
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_secondary_slot = nrm_cruiser_tertiary_none
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 				fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EHL_025
 			}
 		}
@@ -1071,6 +1092,7 @@ bicekr_ai_eq_jap_naval_cruiser_heavy = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_8_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -1105,6 +1127,7 @@ bicekr_ai_eq_jap_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -1138,6 +1161,7 @@ bicekr_ai_eq_jap_naval_carrier = {
 				fixed_ship_range_slot = nrm_range_capital_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_secondary_slot = nrm_capital_secondary_DP_5_2_x08
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_none
 				fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EH_050
 			}
 		}
@@ -1203,6 +1227,7 @@ bicekr_ai_eq_nfa_naval_cruiser_light = {
 				fixed_ship_range_slot = nrm_range_cruiser_3
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_battery_slot = nrm_cruiser_battery_6_1_x08
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 			}
 		}
 	}
@@ -1237,6 +1262,7 @@ bicekr_ai_eq_nfa_naval_capital_bb = {
 				fixed_ship_fire_control_system_slot = nrm_fire_control_4
 				fixed_ship_battery_slot = nrm_capital_battery_15_2_2x4
 				fixed_ship_secondary_slot = nrm_capital_secondary_SB_5_1_x12
+				fixed_ship_tertiary_slot = nrm_capital_tertiary_HA_4_2_x12
 			}
 		}
 	}
@@ -1301,6 +1327,7 @@ bicekr_ai_eq_nfa_naval_carrier_light = {
 				fixed_ship_range_slot = nrm_range_cruiser_2
 				fixed_ship_fire_control_system_slot = nrm_fire_control_3
 				fixed_ship_secondary_slot = nrm_cruiser_tertiary_none
+				fixed_ship_tertiary_slot = nrm_cruiser_tertiary_HA_4_2_x08
 				fixed_ship_flightdeck_slot = nrm_carrier_flightdeck_EHL_025
 			}
 		}

@@ -838,10 +838,13 @@ def audit_standalone(out: Path) -> list[str]:
                 errors.append(f"STANDALONE_DUP_EVENT: {eid} in {seen_ev[eid]} AND {fp.name}")
             seen_ev[eid] = fp.name
 
-    # 4. Verify 0 FOCUS_POINT_DAYS = 7 & day-scale Austria focus costs (>= 7)
+    # 4. Verify 0 FOCUS_POINT_DAYS = 7, naval performance defines present, & day-scale Austria focus costs (>= 7)
     def_lua = read_text_safe(out / "common/defines/zz_bicekr_production_stability.lua")
     if re.search(r"(?m)^[^-]*FOCUS_POINT_DAYS\s*=\s*7\b", def_lua):
         errors.append("STANDALONE_FOCUS_SCALE: FOCUS_POINT_DAYS = 7 must not be set in standalone mode")
+    nav_perf_lua = out / "common/defines/zz_bicekr_naval_performance.lua"
+    if not nav_perf_lua.is_file() or "SUB_TASKFORCE_MAX_SHIP_COUNT = 12" not in read_text_safe(nav_perf_lua):
+        errors.append("STANDALONE_MISSING_NAVAL_PERF_DEFINES")
     for fn in ("bicekr_aus_federation.txt", "bicekr_aus_imperial_joint.txt"):
         txt = re.sub(r"#.*", "", read_text_safe(out / "common/national_focus" / fn))
         for cm in re.finditer(r"\bcost\s*=\s*([0-9.]+)", txt):
@@ -954,6 +957,32 @@ def audit_standalone(out: Path) -> list[str]:
     ag_gui_txt = read_text_safe(out / "interface/alerts.gui")
     if "x = 315 y = 0" not in ag_gui_txt or "x = 45 y = 84" not in ag_gui_txt:
         errors.append("STANDALONE_ALERTS_GUI_OFFSET_BROKEN")
+    m_hsd_v = re.search(r"open_HSD_menu_visible\s*=\s*\{", btv_txt)
+    if m_hsd_v and "major_country = yes" in btv_txt[m_hsd_v.start() : _find_balanced_end(btv_txt, btv_txt.index("{", m_hsd_v.start()))]:
+        errors.append("STANDALONE_HSD_BUTTON_EXPOSED_TO_UNSUPPORTED_MAJORS")
+    m_htd_v = re.search(r"open_HTD_menu_visible\s*=\s*\{", btv_txt)
+    if m_htd_v and "major_country = yes" in btv_txt[m_htd_v.start() : _find_balanced_end(btv_txt, btv_txt.index("{", m_htd_v.start()))]:
+        errors.append("STANDALONE_HTD_BUTTON_EXPOSED_TO_UNSUPPORTED_MAJORS")
+    htd_gui_p = out / "common/scripted_guis/HTD_GUI.txt"
+    if htd_gui_p.is_file():
+        htd_gui_txt = read_text_safe(htd_gui_p)
+        if "HTD_open_window" in htd_gui_txt:
+            errors.append("STANDALONE_HTD_GUI_STILL_CALLS_HTD_OPEN_WINDOW")
+        m_stv = re.search(r"\bship_tab_visible\s*=\s*\{", htd_gui_txt)
+        if m_stv and "major_country = yes" in htd_gui_txt[m_stv.start() : _find_balanced_end(htd_gui_txt, htd_gui_txt.index("{", m_stv.start()))]:
+            errors.append("STANDALONE_HTD_GUI_SHIP_TAB_USES_MAJOR_COUNTRY")
+    # Ensure zz_bice1211_research_loc.txt does NOT duplicate any defined_text from other scripted_localisation files
+    zz_sl = out / "common/scripted_localisation/zz_bice1211_research_loc.txt"
+    if zz_sl.is_file():
+        zz_dt_names = set(re.findall(r"(?m)^[ \t]*defined_text\s*=\s*\{[^}]*\bname\s*=\s*([A-Za-z0-9_]+)", read_text_safe(zz_sl), re.S))
+        other_dt_names: set[str] = set()
+        for sp in (out / "common/scripted_localisation").glob("*.txt"):
+            if sp.name == "zz_bice1211_research_loc.txt":
+                continue
+            other_dt_names.update(re.findall(r"(?m)^[ \t]*defined_text\s*=\s*\{[^}]*\bname\s*=\s*([A-Za-z0-9_]+)", read_text_safe(sp), re.S))
+        dup_dt = sorted(zz_dt_names & other_dt_names)
+        if dup_dt:
+            errors.append(f"STANDALONE_DUP_SCRIPTED_LOC_IN_ZZ_RESEARCH: {dup_dt[:8]}")
     # 9c. Verify ENG/FRA armor upgrades, gun breakthrough fix, RUS 340 cap/front/air, & 21-frame diplo icons
     fra_oob = read_text_safe(out / "history/units/kr342_fra_armor.txt")
     if "trm_medium_armor" not in fra_oob or "trm_cavalry_armor" in fra_oob:
@@ -1108,8 +1137,8 @@ def audit_standalone(out: Path) -> list[str]:
         if tok_req not in a455_v2:
             errors.append(f"STANDALONE_AIR_455_MISSING_ROLE: {tok_req}")
 
-    # 10. Brace balance gate on all key script folders (including technologies, units, ai_areas, ai_equipment, wrapped add_tech_bonus & ai_strategy files!)
-    for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "common/ai_templates", "common/ai_equipment", "common/ai_areas", "common/technologies", "common/units", "events"):
+    # 10. Brace balance gate on all key script folders (including technologies, units, scripted_localisation, ai_areas, ai_equipment, wrapped add_tech_bonus & ai_strategy files!)
+    for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/scripted_localisation", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "common/ai_templates", "common/ai_equipment", "common/ai_areas", "common/technologies", "common/units", "events"):
         d = out / sub
         if not d.is_dir():
             continue
