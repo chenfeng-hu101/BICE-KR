@@ -809,9 +809,8 @@ def _compile_research_array_generation(bice: Path, out: Path) -> tuple[int, dict
 
     # Register all new tech tokens as synchronized dynamic tokens (prevents MP OOS warnings!)
     new_sync = sorted(extra_tokens - bice_sync_tokens)
-    if new_sync:
-        tok_txt = "tokens = {\n" + "".join(f"\t{t}\n" for t in new_sync) + "}\n"
-        write_txt_lf(out / "common/synchronized_dynamic_tokens/zz_bicekr_research_tokens.txt", tok_txt)
+    tok_txt = "".join(f"{t}\n" for t in new_sync)
+    write_txt_lf(out / "common/synchronized_dynamic_tokens/zz_bicekr_research_tokens.txt", tok_txt)
 
     return added, eq_to_techs
 

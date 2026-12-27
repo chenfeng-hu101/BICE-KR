@@ -922,15 +922,18 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
                         errors.append(f"BAD_FOCUS_OR_EVENT_TECH_CATEGORY: {rel} -> {cat}")
 
     # Permanent live error.log regression gates:
-    # 1. Light/cavalry/amph tank archetypes only have special_type_slot_1..5 (never special_type_slot_6 = inherit!)
+    # Light parents only supply slots 1..5. Two cavalry turrets need their own sixth slot.
     tc_path = root / "common/units/equipment/zz_bicekr_tank_chassis.txt"
     if tc_path.is_file():
         tc_txt = strip_comments(read_text_safe(tc_path))
         for cid, cblk in extract_top_blocks(tc_txt).items():
             am = re.search(r"\barchetype\s*=\s*([a-zA-Z0-9_]+)", cblk)
             if am and any(k in am.group(1) for k in ("light", "cavalry", "amph", "para", "tankette")):
-                if "special_type_slot_6" in cblk:
+                if re.search(r"\bspecial_type_slot_6\s*=\s*inherit\b", cblk):
                     errors.append(f"INVALID_SLOT6_INHERIT: {cid} ({am.group(1)}) does not have special_type_slot_6")
+                if re.search(r"\btrm_cavalry_tank_(?:eng_mk6_turret_late|usa_m18_turret_open)\b", cblk):
+                    if not re.search(r"\bspecial_type_slot_6\s*=\s*\{\s*required\s*=\s*no\b", cblk):
+                        errors.append(f"MISSING_TURRET_SLOT6: {cid}")
     # 2. Verify every equipment_bonus key in common/ideas/*.txt exists in BICE / BICE-KR equipments
     if (root / "common/ideas").is_dir():
         for ip in sorted((root / "common/ideas").glob("*.txt")):

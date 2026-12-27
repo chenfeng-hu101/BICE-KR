@@ -178,6 +178,10 @@ equipments = {
 			special_type_slot_3 = inherit
 			special_type_slot_4 = inherit
 			special_type_slot_5 = inherit
+			special_type_slot_6 = {
+				required = no
+				allowed_module_categories = { trm_special_improved_optics trm_special_maintenance }
+			}
 		}
 		default_modules = {
 			fixed_trm_tank_turret_slot = trm_cavalry_tank_eng_mk6_turret_2
@@ -2962,6 +2966,10 @@ equipments = {
 			special_type_slot_3 = inherit
 			special_type_slot_4 = inherit
 			special_type_slot_5 = inherit
+			special_type_slot_6 = {
+				required = no
+				allowed_module_categories = { trm_special_improved_optics trm_special_maintenance }
+			}
 		}
 		default_modules = {
 			fixed_trm_tank_turret_slot = trm_cavalry_tank_usa_m18_turret_open_1

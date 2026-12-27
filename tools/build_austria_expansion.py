@@ -2086,10 +2086,10 @@ def main() -> None:
 on_actions = {{
 \ton_startup = {{
 \t\teffect = {{
-\t\t\tkr393_migrate_aus_hun_ties = yes
 \t\t\tAUS = {{
 \t\t\t\tif = {{
 \t\t\t\t\tlimit = {{ exists = yes }}
+\t\t\t\t\tkr393_migrate_aus_hun_ties = yes
 \t\t\t\t\tkr377_initialize = yes
 \t\t\t\t\tkr377_diplomacy_initialize = yes
 \t\t\t\t\tkr689_recheck_hungarian_settlement = yes

@@ -920,6 +920,13 @@ def build_chassis_module_slots(parent_arch: str, tag: str, tur_cat: str, eng_id:
     arm_lines = "\n\t\t\t\t\t".join(arm_cats)
     des_lines = "\n\t\t\t\t\t".join(design_cats)
     slot6_line = "" if cls_tier == "light" else "\n\t\t\tspecial_type_slot_6 = inherit"
+    # These two turret families add categories to a slot absent on the cavalry parent.
+    if tur_cat in {"trm_cavalry_tank_eng_mk6_turret_late", "trm_cavalry_tank_usa_m18_turret_open"}:
+        slot6_line = """
+			special_type_slot_6 = {
+				required = no
+				allowed_module_categories = { trm_special_improved_optics trm_special_maintenance }
+			}"""
 
     return f"""\t\tmodule_slots = {{
 			fixed_trm_tank_turret_slot = {{
@@ -2164,7 +2171,7 @@ NDefines_Graphics.NGraphics.RAID_ARROW_LAND_SUBDIVISIONS = 12
 	}}
 }}""")
             init_calls.append(f"\tif = {{ limit = {{ has_tech = {tech_id} }} {effect_id} = yes }}")
-            tok_lines.append(f"bicekr_htd_{cid}")
+            tok_lines.extend((f"bicekr_htd_{cid}", eq_id))
             total_chassis += 1
 
             loc_zh.append(f' {eq_id}:0 "{czh}"')
@@ -2259,7 +2266,7 @@ NDefines_Graphics.NGraphics.RAID_ARROW_LAND_SUBDIVISIONS = 12
 		}}
 	}}
 }}""")
-            tok_lines.append(f"bicekr_hsd_{sid}")
+            tok_lines.extend((f"bicekr_hsd_{sid}", eq_id))
             total_ships += 1
             loc_zh.append(f' {eq_id}:0 "{szh}"')
             loc_en.append(f' {eq_id}:0 "{sen}"')

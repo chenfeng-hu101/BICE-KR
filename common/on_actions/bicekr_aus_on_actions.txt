@@ -2,10 +2,10 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			kr393_migrate_aus_hun_ties = yes
 			AUS = {
 				if = {
 					limit = { exists = yes }
+					kr393_migrate_aus_hun_ties = yes
 					kr377_initialize = yes
 					kr377_diplomacy_initialize = yes
 					kr689_recheck_hungarian_settlement = yes
