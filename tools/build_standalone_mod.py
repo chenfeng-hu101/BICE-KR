@@ -64,9 +64,11 @@ from env_paths import (
     to_posix_str,
     write_txt_lf,
 )
+from patch_entente_sealion_homecoming import patch_post_france_homecoming_and_escort
 from patch_ger_tarnow_baade import (
     patch_ai_offensive_discipline,
     patch_eng_fra_air_quality,
+    patch_fra_armor_quality,
     patch_ger_tarnow_baade,
     patch_jap_ally_and_china_ai,
     patch_nanjing_terrain,
@@ -911,6 +913,57 @@ def audit_standalone(out: Path) -> list[str]:
             if f"global.tech_cost@{tid} =" not in rag_txt:
                 errors.append(f"STANDALONE_UNCOMPILED_BICEKR_TECH: {tid}")
 
+    # 9b. Verify BICE 12.11 research UI layout, sprites, loc, and production HTD/HSD buttons
+    ctv_gui = read_text_safe(out / "interface/countrytechtreeview.gui")
+    if "@TECH_X_OFFSET = 500" not in ctv_gui:
+        errors.append("STANDALONE_RESEARCH_GUI_MISSING_TECH_X_OFFSET")
+    if "_overlay_folder_tab" in ctv_gui:
+        errors.append("STANDALONE_RESEARCH_GUI_LEGACY_OVERLAY_TABS_REMAIN")
+    tt_txt = read_text_safe(out / "common/technology_tags/00_technology.txt")
+    if "_overlay_folder =" in tt_txt:
+        errors.append("STANDALONE_TECH_TAGS_LEGACY_OVERLAY_FOLDERS_REMAIN")
+    res_gfx = read_text_safe(out / "interface/zz_bice1211_research.gfx")
+    for req_sp in ("GFX_research_line_active_bg", "GFX_research_line_inactive_bg", "GFX_research_aot_texticon", "GFX_research_old_texticon"):
+        if req_sp not in res_gfx:
+            errors.append(f"STANDALONE_RESEARCH_GFX_MISSING_SPRITE: {req_sp}")
+    res_loc = read_text_safe(out / "localisation/simp_chinese/zz_bice1211_research_l_simp_chinese.yml")
+    for req_lk in ("TECH_RESEARCH_SPEED:", "TECH_AHEAD_OF_TIME_SPEED:", "TECH_RESEARCH_SPEED_PER_YEAR:"):
+        if req_lk not in res_loc:
+            errors.append(f"STANDALONE_RESEARCH_LOC_MISSING_KEY: {req_lk}")
+    btv_txt = read_text_safe(out / "common/scripted_guis/BI_tab_view.txt")
+    if "kr096_htd_open = yes" not in btv_txt or "kr760_naval_open = yes" not in btv_txt or "HTD_open_window = yes" in btv_txt:
+        errors.append("STANDALONE_PRODUCTION_HTD_HSD_BUTTONS_BROKEN")
+    # 9c. Verify ENG/FRA armor upgrades, gun breakthrough fix, RUS 340 cap/front/air, & 21-frame diplo icons
+    fra_oob = read_text_safe(out / "history/units/kr342_fra_armor.txt")
+    if "trm_medium_armor" not in fra_oob or "trm_cavalry_armor" in fra_oob:
+        errors.append("STANDALONE_FRA_ARMOR_NOT_UPGRADED_TO_MEDIUM")
+    eng_oob_l = read_text_safe(out / "history/units/kr342_eng_armor_late.txt")
+    if "mechanized = {" not in eng_oob_l or "trm_cavalry_armor" not in eng_oob_l:
+        errors.append("STANDALONE_ENG_LATE_ARMOR_NOT_UPGRADED")
+    mod92 = read_text_safe(out / "common/units/equipment/modules/KR_tank_modules_092.txt")
+    if "breakthrough = 3.22" not in mod92 or "breakthrough = 3.25" not in mod92:
+        errors.append("STANDALONE_ENG_FRA_GUN_BREAKTHROUGH_NOT_FIXED")
+    rus_ul = read_text_safe(out / "common/scripted_effects/KR_unit_limits_410.txt")
+    if "kr410_max_divisions = 340" not in rus_ul:
+        errors.append("STANDALONE_RUS_DIV_CAP_NOT_340")
+    if "clamp_variable = { var = kr410_max_divisions max = 50 }" not in rus_ul or "clamp_variable = { var = kr410_max_divisions max = 35 }" not in rus_ul:
+        errors.append("STANDALONE_ENTENTE_DIV_CAPS_NOT_PATCHED")
+    if not (out / "common/ai_strategy/zz_bicekr_rus_front_priority.txt").is_file():
+        errors.append("STANDALONE_MISSING_RUS_FRONT_PRIORITY")
+    diplo_dds = out / "gfx/interface/alerts/global_diplorequest_icons.dds"
+    if not diplo_dds.is_file() or diplo_dds.stat().st_size < 160000:
+        errors.append("STANDALONE_STALE_DIPLOREQUEST_ICONS_DDS")
+    for req_hc in (
+        "common/ai_strategy/zz_bicekr_post_france_britain_invasion.txt",
+        "common/ideas/zz_bicekr_entente_homecoming.txt",
+        "common/decisions/zz_bicekr_entente_homecoming.txt",
+        "common/scripted_effects/zz_bicekr_entente_homecoming.txt",
+        "events/zz_bicekr_entente_homecoming.txt",
+        "common/on_actions/zz_bicekr_entente_homecoming.txt",
+    ):
+        if not (out / req_hc).is_file():
+            errors.append(f"STANDALONE_MISSING_HOMECOMING_FILE: {req_hc}")
+
     # 10. Brace balance gate on all key script folders (including wrapped add_tech_bonus & ai_strategy files!)
     for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "events"):
         d = out / sub
@@ -965,18 +1018,22 @@ def main() -> None:
     print(f"      bundled missing KR textures: goals={bg}, ideas={bi}")
     print(f"      focus icons replaced: {fr} across {ff} files; spirit/dm icons fixed: {ir} across {inf} files")
 
-    print("[6/8] Applying gameplay balance patches (GER Tarnow-Baade, Nanjing -> urban, RUS/JAP/Front/Air AI) ...")
+    print("[6/8] Applying gameplay balance patches (GER Tarnow-Baade, Nanjing -> urban, RUS/JAP/Front/Air/FRA-Armor AI) ...")
     tb_stats = patch_ger_tarnow_baade(args.out)
     nj_ok = patch_nanjing_terrain(args.out)
     rus_stats = patch_rus_army_and_armor(args.out)
     jap_stats = patch_jap_ally_and_china_ai(args.out)
     disc_stats = patch_ai_offensive_discipline(args.out)
     air_stats = patch_eng_fra_air_quality(args.out)
+    fra_arm_stats = patch_fra_armor_quality(args.out)
+    hc_stats = patch_post_france_homecoming_and_escort(args.out)
     print(f"      Tarnow-Baade: {tb_stats}; Nanjing 11913 -> urban: {nj_ok}")
     print(f"      RUS army & armor buildup: {rus_stats}")
     print(f"      JAP ally-front, China & GEA/DEI landings: {jap_stats}")
     print(f"      AI offensive discipline & equipment brake: {disc_stats}")
     print(f"      ENG/FRA air quality rebalance: {air_stats}")
+    print(f"      FRA/ENG armor division & gun breakthrough upgrade: {fra_arm_stats}")
+    print(f"      Sealion surge, CAN escort & KR Homecoming/Entente-vs-GER: {hc_stats}")
 
     print("[7/8] Porting & compiling BICE TEST (12.11.0) Scripted Research Queue & Research Centres ...")
     rq_stats = port_bice1211_research_queue(args.out)

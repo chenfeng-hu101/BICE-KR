@@ -75,6 +75,10 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         "interface/countrytechnologyview.gui",
         "interface/countrytechnologyview.gfx",
         "interface/_BI_misc_scripted_gui.gui",
+        "interface/alerts.gui",
+        "interface/alerts.gfx",
+        "gfx/interface/alerts/global_diplorequest_icons.dds",
+        "gfx/interface/alerts/global_alert_icons.dds",
     ]
     for rel in direct_copies:
         src = bice / rel
@@ -84,7 +88,8 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             shutil.copy2(src, dst)
             stats["files_copied"] += 1
 
-    # 2. dedicated_research_effects.txt (strip WW2 SOV-specific state IDs in BI_special_research_centre_slot_scores)
+    # 2. dedicated_research_effects.txt (strip WW2 SOV-specific state IDs in BI_special_research_centre_slot_scores
+    #    and map vanilla island state categories tiny_island/small_island -> KR zero_island/one_island)
     dre_src = bice / "common/scripted_effects/dedicated_research_effects.txt"
     dre_txt = read_text_safe(dre_src)
     m_sp = re.search(r"(?m)^BI_special_research_centre_slot_scores\s*=\s*\{", dre_txt)
@@ -96,9 +101,20 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             + "BI_special_research_centre_slot_scores = {\n\t# KR map uses universal vp/industry scoring\n}"
             + dre_txt[sp_end:]
         )
-    # Also ensure every placed starting research centre (other than 273/514) with 0 rights gets full rights during startup
+    dre_txt = dre_txt.replace("has_state_category = tiny_island", "has_state_category = zero_island")
+    dre_txt = dre_txt.replace("has_state_category = small_island", "has_state_category = one_island")
     write_txt_lf(out / "common/scripted_effects/dedicated_research_effects.txt", dre_txt)
     stats["files_copied"] += 1
+
+    # 2b. Fix vanilla `has_government = communism` in BI_research_tabs_scripted_gui.txt -> KR socialist ideologies
+    brt_path = out / "common/scripted_guis/BI_research_tabs_scripted_gui.txt"
+    if brt_path.is_file():
+        brt_txt = read_text_safe(brt_path)
+        brt_txt = brt_txt.replace(
+            "has_government = communism",
+            "OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist }",
+        )
+        write_txt_lf(brt_path, brt_txt)
 
     # 3. Clean KR-safe generate_research_bonus.txt (no WW2 AST/BEL starting bonuses leaking into KR)
     write_txt_lf(
@@ -106,17 +122,172 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         "# BICE-KR Standalone: no WW2 BICE starting research bonuses\ncreate_starting_research_bonuses = {\n}\n",
     )
 
-    # 4. BI_tab_view.txt: take BICE 12.11 version and preserve Standalone's 3 `kr096_htd_available` lines!
+    # 4. BI_tab_view.txt: take BICE 12.11 version and wire BOTH KR HTD (Historical Tank Designs) &
+    #    KR HSD (Historical Ship Designs) top-right buttons cleanly in the Production view!
     btv_txt = read_text_safe(bice / "common/scripted_guis/BI_tab_view.txt")
-    # Preserve KR HTD menu visibility/click hook if present in Standalone
-    btv_txt = re.sub(
-        r"(open_HTD_menu_click\s*=\s*\{)",
-        r"\1\n\t\t\t\tif = { limit = { kr096_htd_available = yes } if = { limit = { has_country_flag = show_HTD } clr_country_flag = show_HTD } else = { set_country_flag = show_HTD } }",
-        btv_txt,
-        count=1,
-    )
+    # Replace BICE 12.11 open_HSD_menu_click / open_HTD_menu_click (which call nonexistent HTD_open_window)
+    m_hsd_c = re.search(r"open_HSD_menu_click\s*=\s*\{", btv_txt)
+    if m_hsd_c:
+        o = btv_txt.index("{", m_hsd_c.start())
+        e = _find_balanced_end(btv_txt, o)
+        btv_txt = (
+            btv_txt[: m_hsd_c.start()]
+            + "open_HSD_menu_click = {\n"
+            "\t\t\t\tif = {\n"
+            "\t\t\t\t\tlimit = { has_country_flag = show_HTD NOT = { has_country_flag = HED_armor } }\n"
+            "\t\t\t\t\tclr_country_flag = show_HTD\n"
+            "\t\t\t\t}\n"
+            "\t\t\t\telse_if = {\n"
+            "\t\t\t\t\tlimit = { tag = GER }\n"
+            "\t\t\t\t\tset_country_flag = show_HTD\n"
+            "\t\t\t\t\tclr_country_flag = HED_armor\n"
+            "\t\t\t\t\tkr118_naval_open = yes\n"
+            "\t\t\t\t}\n"
+            "\t\t\t\telse_if = {\n"
+            "\t\t\t\t\tlimit = { kr760_naval_supported_tag = yes }\n"
+            "\t\t\t\t\tset_country_flag = show_HTD\n"
+            "\t\t\t\t\tclr_country_flag = HED_armor\n"
+            "\t\t\t\t\tkr760_naval_open = yes\n"
+            "\t\t\t\t}\n"
+            "\t\t\t\telse = {\n"
+            "\t\t\t\t\tset_country_flag = show_HTD\n"
+            "\t\t\t\t\tclr_country_flag = HED_armor\n"
+            "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
+            "\t\t\t\t}\n"
+            "\t\t\t}"
+            + btv_txt[e:]
+        )
+    m_htd_c = re.search(r"open_HTD_menu_click\s*=\s*\{", btv_txt)
+    if m_htd_c:
+        o = btv_txt.index("{", m_htd_c.start())
+        e = _find_balanced_end(btv_txt, o)
+        btv_txt = (
+            btv_txt[: m_htd_c.start()]
+            + "open_HTD_menu_click = {\n"
+            "\t\t\t\tif = {\n"
+            "\t\t\t\t\tlimit = { has_country_flag = show_HTD has_country_flag = HED_armor }\n"
+            "\t\t\t\t\tclr_country_flag = show_HTD\n"
+            "\t\t\t\t}\n"
+            "\t\t\t\telse_if = {\n"
+            "\t\t\t\t\tlimit = { kr096_htd_available = yes }\n"
+            "\t\t\t\t\tkr096_htd_open = yes\n"
+            "\t\t\t\t}\n"
+            "\t\t\t\telse = {\n"
+            "\t\t\t\t\tset_country_flag = show_HTD\n"
+            "\t\t\t\t\tset_country_flag = HED_armor\n"
+            "\t\t\t\t\tadd_to_variable = { ui_HTD = 1 }\n"
+            "\t\t\t\t}\n"
+            "\t\t\t}"
+            + btv_txt[e:]
+        )
+    # Restore BOTH open_HSD_menu_visible & open_HTD_menu_visible for all KR major/supported tags!
+    m_hsd_v = re.search(r"open_HSD_menu_visible\s*=\s*\{", btv_txt)
+    if m_hsd_v:
+        o = btv_txt.index("{", m_hsd_v.start())
+        e = _find_balanced_end(btv_txt, o)
+        btv_txt = (
+            btv_txt[: m_hsd_v.start()]
+            + "open_HSD_menu_visible = {\n"
+            "\t\t\t\tOR = {\n"
+            "\t\t\t\t\ttag = GER\n"
+            "\t\t\t\t\tkr760_naval_supported_tag = yes\n"
+            "\t\t\t\t\tmajor_country = yes\n"
+            "\t\t\t\t}\n"
+            "\t\t\t}"
+            + btv_txt[e:]
+        )
+    m_htd_v = re.search(r"open_HTD_menu_visible\s*=\s*\{", btv_txt)
+    if m_htd_v:
+        o = btv_txt.index("{", m_htd_v.start())
+        e = _find_balanced_end(btv_txt, o)
+        btv_txt = (
+            btv_txt[: m_htd_v.start()]
+            + "open_HTD_menu_visible = {\n"
+            "\t\t\t\tOR = {\n"
+            "\t\t\t\t\tkr096_htd_available = yes\n"
+            "\t\t\t\t\tmajor_country = yes\n"
+            "\t\t\t\t\ttag = CAN\n"
+            "\t\t\t\t\ttag = AST\n"
+            "\t\t\t\t\ttag = CZE\n"
+            "\t\t\t\t}\n"
+            "\t\t\t}"
+            + btv_txt[e:]
+        )
     write_txt_lf(out / "common/scripted_guis/BI_tab_view.txt", btv_txt)
     stats["files_copied"] += 1
+
+    # 4b. Ensure HTD_GUI.txt window stays visible for both HTD and HSD supported tags (incl. JAP/SRD/GER)
+    htd_gui_p = out / "common/scripted_guis/HTD_GUI.txt"
+    if htd_gui_p.is_file():
+        htd_txt = read_text_safe(htd_gui_p)
+        htd_txt = htd_txt.replace(
+            "visible = { kr096_htd_available = yes has_country_flag = show_HTD }",
+            "visible = { OR = { kr096_htd_available = yes tag = GER kr760_naval_supported_tag = yes } has_country_flag = show_HTD }",
+        )
+        write_txt_lf(htd_gui_p, htd_txt)
+
+    # 4c. Patch interface/countrytechtreeview.gui for BICE 12.11 layout:
+    #     - Inject @TECH_X_OFFSET = 500 & shift all tech folder containers right by 500px so the left
+    #       512px BI_research_queue_container no longer overlaps the tech tree!
+    #     - Remove all 15 legacy BICE 12.4 `*_overlay_folder_tab` buttons (which drew permanent red X circles).
+    ctv_p = out / "interface/countrytechtreeview.gui"
+    if ctv_p.is_file():
+        ctv = read_text_safe(ctv_p)
+        if "@TECH_X_OFFSET" not in ctv:
+            ctv = re.sub(
+                r"(guiTypes\s*=\s*\{)",
+                r"\1\n\t@TECH_X_OFFSET = 500",
+                ctv,
+                count=1,
+            )
+        ctv = re.sub(
+            r"position\s*=\s*\{\s*x\s*=\s*0\s+y\s*=\s*47\s*\}",
+            "position = { x=@TECH_X_OFFSET y=47 }",
+            ctv,
+        )
+        # Strip every buttonType whose name ends with `_overlay_folder_tab`
+        out_parts: list[str] = []
+        pos = 0
+        for m in re.finditer(r"buttonType\s*=\s*\{", ctv):
+            o = ctv.index("{", m.start())
+            e = _find_balanced_end(ctv, o)
+            blk = ctv[m.start() : e]
+            if re.search(r'name\s*=\s*"[A-Za-z0-9_]+_overlay_folder_tab"', blk):
+                out_parts.append(ctv[pos : m.start()])
+                pos = e
+        out_parts.append(ctv[pos:])
+        write_txt_lf(ctv_p, "".join(out_parts))
+
+    # 4d. Remove all 15 legacy BICE 12.4 `*_overlay_folder` blocks from common/technology_tags/00_technology.txt
+    tt_p = out / "common/technology_tags/00_technology.txt"
+    if tt_p.is_file():
+        tt = read_text_safe(tt_p)
+        out_parts = []
+        pos = 0
+        for m in re.finditer(r"(?m)^\s*[A-Za-z0-9_]+_overlay_folder\s*=\s*\{", tt):
+            o = tt.index("{", m.start())
+            e = _find_balanced_end(tt, o)
+            out_parts.append(tt[pos : m.start()])
+            pos = e
+        out_parts.append(tt[pos:])
+        write_txt_lf(tt_p, "".join(out_parts))
+
+    # 4e. Update KR_tank_ui_096.txt scripted GUI & legacy tech triggers from BICE 12.4
+    #     `selected_research_slot_state` to BICE 12.11's `has_country_flag` / `research_slot_selected`
+    kr096_gui_p = out / "common/scripted_guis/KR_tank_ui_096.txt"
+    if kr096_gui_p.is_file():
+        write_txt_lf(
+            kr096_gui_p,
+            "scripted_gui = {\n"
+            "\tkr096_rights_ENG = { context_type = player_context window_name = \"BI_tech_prevent\" parent_window_name = \"kr096_armour_eng_folder\" visible = { NOT = { has_country_flag = armor_folder } } }\n"
+            "\tkr096_rights_FRA = { context_type = player_context window_name = \"BI_tech_prevent\" parent_window_name = \"kr096_armour_fra_folder\" visible = { NOT = { has_country_flag = armor_folder } } }\n"
+            "\tkr096_rights_shared = { context_type = player_context window_name = \"BI_tech_prevent\" parent_window_name = \"kr096_tank_parts_folder\" visible = { NOT = { has_country_flag = tank_techs_folder } } }\n"
+            "}\n",
+        )
+    for tf in (out / "common/technologies").glob("*.txt"):
+        t_txt = read_text_safe(tf)
+        if "selected_research_slot_state" in t_txt:
+            write_txt_lf(tf, t_txt.replace("selected_research_slot_state", "research_slot_selected"))
 
     # 5. Remove legacy BICE 12.4 scripted_triggers/dedicated_research_effects.txt and update KR_research_rights_385.txt
     legacy_trig = out / "common/scripted_triggers/dedicated_research_effects.txt"
@@ -131,13 +302,43 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
             "kr385_slot_allows_air = { OR = { is_ai = yes has_country_flag = air_techs_folder has_country_flag = air_techs_folder_army has_country_flag = air_techs_folder_navy } }\n",
         )
 
-    # 6. Modifier definitions required by dedicated_research_effects.txt
+    # 6. Modifier definitions required by dedicated_research_effects.txt & BICE 12.11 UI
     write_txt_lf(
         out / "common/modifier_definitions/zz_bice1211_research_modifiers.txt",
         "research_breakthrough_gain = {\n\tcolor_type = good\n\tvalue_type = percentage\n\tprecision = 0\n\tcategory = country\n}\n"
         "research_starting_days = {\n\tcolor_type = good\n\tvalue_type = number\n\tprecision = 0\n\tcategory = country\n\tpostfix = days\n}\n"
-        "ahead_of_time_penalty = {\n\tcolor_type = bad\n\tvalue_type = percentage\n\tprecision = 0\n\tcategory = country\n}\n",
+        "ahead_of_time_penalty = {\n\tcolor_type = bad\n\tvalue_type = percentage\n\tprecision = 0\n\tcategory = country\n}\n"
+        "research_speed_per_year = {\n\tcolor_type = good\n\tvalue_type = percentage\n\tprecision = 2\n\tcategory = country\n}\n"
+        "license_research_speed_factor = {\n\tcolor_type = good\n\tvalue_type = percentage\n\tprecision = 0\n\tcategory = country\n}\n"
+        "min_coal_export = {\n\tcolor_type = neutral\n\tvalue_type = percentage\n\tprecision = 0\n\tcategory = country\n}\n"
+        "own_capitulation_compliance = {\n\tcolor_type = bad\n\tvalue_type = percentage\n\tprecision = 0\n\tcategory = country\n}\n",
     )
+
+    # 6b. Union BICE 12.11 synchronized dynamic tokens into out/common/synchronized_dynamic_tokens/tokens.txt
+    #     (ensures no_research_bonus, no_aot_bonus, alert_empty_research, ahead_of_time_penalty, etc. resolve cleanly)
+    bice_tok_p = bice / "common/synchronized_dynamic_tokens/tokens.txt"
+    out_tok_p = out / "common/synchronized_dynamic_tokens/tokens.txt"
+    if bice_tok_p.is_file() and out_tok_p.is_file():
+        out_tok_lines = read_text_safe(out_tok_p).splitlines()
+        out_tok_set = {l.strip() for l in out_tok_lines if l.strip() and not l.strip().startswith("#")}
+        extra_toks: list[str] = []
+        for l in read_text_safe(bice_tok_p).splitlines():
+            s = l.strip()
+            if s and not s.startswith("#") and s not in out_tok_set:
+                extra_toks.append(s)
+                out_tok_set.add(s)
+        for req_tok in ("no_research_bonus", "no_aot_bonus", "alert_empty_research", "ahead_of_time_penalty", "all"):
+            if req_tok not in out_tok_set:
+                extra_toks.append(req_tok)
+                out_tok_set.add(req_tok)
+        if extra_toks:
+            write_txt_lf(
+                out_tok_p,
+                "\n".join(out_tok_lines).rstrip()
+                + "\n\n# Merged from BICE 12.11 synchronized_dynamic_tokens/tokens.txt\n"
+                + "\n".join(extra_toks)
+                + "\n",
+            )
 
     # 7. Ensure alert_empty_research exists in alerts_scripted_effects.txt
     al_path = out / "common/scripted_effects/alerts_scripted_effects.txt"
@@ -180,7 +381,7 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
     b_sprites: dict[str, str] = {}
     for gp in (bice / "interface").rglob("*.gfx"):
         gt = read_text_safe(gp)
-        for m in re.finditer(r"(?:spriteType|SpriteType|progressbartype|corneredTileSpriteType)\s*=\s*\{", gt):
+        for m in re.finditer(r"(?:spriteType|SpriteType|progressbartype|corneredTileSpriteType|textSpriteType)\s*=\s*\{", gt):
             o = gt.index("{", m.start())
             e = _find_balanced_end(gt, o)
             blk = gt[m.start() : e]
@@ -200,11 +401,33 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         "interface/countrytechnologyview.gui",
         "common/scripted_localisation/zz_bice1211_research_loc.txt",
         "common/scripted_effects/dedicated_research_effects.txt",
+        "common/scripted_effects/research_gfx_effects.txt",
+        "common/scripted_guis/BI_tab_view.txt",
+        "common/scripted_guis/BI_research_tabs_scripted_gui.txt",
     ):
         p = out / rel
         if p.is_file():
             ref_sprites.update(re.findall(r'"(GFX_[A-Za-z0-9_]+)"', read_text_safe(p)))
-    ref_sprites.add("GFX_alert_empty_research")
+            ref_sprites.update(re.findall(r"\b(GFX_[A-Za-z0-9_]+)\b", read_text_safe(p)))
+    # Also scan BICE 12.11's BI_research_scripted_gui.txt, countrytechtreeview.gfx, and BI_texticons.gfx
+    for b_rel in (
+        "common/scripted_guis/BI_research_scripted_gui.txt",
+        "interface/countrytechtreeview.gfx",
+        "interface/BI_texticons.gfx",
+        "interface/texticons.gfx",
+    ):
+        bp = bice / b_rel
+        if bp.is_file():
+            ref_sprites.update(re.findall(r'"(GFX_[A-Za-z0-9_]+)"', read_text_safe(bp)))
+            ref_sprites.update(re.findall(r"\b(GFX_[A-Za-z0-9_]+)\b", read_text_safe(bp)))
+    ref_sprites.update({
+        "GFX_alert_empty_research",
+        "GFX_research_line_active_bg",
+        "GFX_research_line_inactive_bg",
+        "GFX_research_aot_texticon",
+        "GFX_research_old_texticon",
+        "GFX_idea_entry_bg_4_highlight",
+    })
 
     # Also copy all new research/techtree .dds textures from BICE 12.11
     tex_dirs = [
@@ -265,25 +488,51 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         existing_en.update(re.findall(r"^\s*([A-Za-z0-9_.\-]+):\d*", read_text_safe(yp), re.M))
 
     new_loc: dict[str, str] = {}
-    for yname in ("research_l_english.yml", "research_categories_l_english.yml", "BI_alerts_l_english.yml", "BI_misc_l_english.yml", "BI_decisions_l_english.yml"):
+    for yname in (
+        "BI_scripted_gui_l_english.yml",
+        "research_l_english.yml",
+        "research_categories_l_english.yml",
+        "BI_alerts_l_english.yml",
+        "BI_misc_l_english.yml",
+        "BI_decisions_l_english.yml",
+    ):
         yp = bice / "localisation/english" / yname
         if not yp.is_file():
             continue
         for line in read_text_safe(yp).splitlines():
-            m = re.match(r'^\s*([A-Za-z0-9_.\-]+):\d*\s*"(.*)"\s*$', line)
+            m = re.match(r'^\s*([A-Za-z0-9_.\-]+):\d*\s*"(.*)"\s*(?:#.*)?$', line)
             if m and m.group(1) not in existing_en:
                 new_loc[m.group(1)] = m.group(2)
 
     zh_overrides = {
         "alert_empty_research_desc": "§Y有空闲的科研槽！§!\\n当前有 §Y[?research_slots_unused]§! 个科研槽处于空闲状态，点击科研界面安排研究或加入队列。",
-        "TECH_SLOT_RESEARCH_SPEED_TITLE": "§Y科研速度明细：§!",
-        "TECH_SLOT_RESEARCH_SPEED_BONUS": "科研加速卡：§G+[?tech_bonus|%1]§!",
-        "TECH_SLOT_RESEARCH_SPEED_SPECIFIC": "研究中心加成：§Y[?research_slot_speed@ROOT|%1]§!",
-        "TECH_SLOT_RESEARCH_SPEED_FOLDER": "专精领域加成：§G+[?folder_speed|%1]§!",
-        "TECH_SLOT_RESEARCH_SPEED_LOST": "研究中心沦陷惩罚：§R[?research_slot_lost_speed@ROOT|%1]§!",
-        "TECH_SLOT_RESEARCH_SPEED_LICENSE": "生产许可加成：§G+[?ROOT.license_bonus@var:tech|%1]§!",
-        "TECH_SLOT_RESEARCH_SPEED_SHARING": "阵营科技共享：§G+[?ROOT.research_sharing_bonus@var:tech|%1]§!",
-        "TECH_SLOT_RESEARCH_SPEED_XP": "军事经验加速：§G+[?ROOT.tech_xp_bonus@var:tech|%1]§!",
+        "TECH_QUEUE_TITLE": "科研槽",
+        "TECH_RESEARCH_SPEED": "[?modifier@research_speed_factor|+=%0]",
+        "TECH_RESEARCH_SPEED_TOOLTIP": "£research_speed_texticon  §Y科研速度§!\\n影响研究各项科技所需的时间。",
+        "TECH_AHEAD_OF_TIME_SPEED": "[?modifier@ahead_of_time_penalty|-=%0]",
+        "TECH_AHEAD_OF_TIME_SPEED_TOOLTIP": "£research_aot_texticon  §Y超前研究惩罚§!\\n影响提前研究未来年份科技时的时间惩罚。",
+        "TECH_RESEARCH_SPEED_PER_YEAR": "[?modifier@research_speed_per_year|=+%2]",
+        "TECH_RESEARCH_SPEED_PER_YEAR_TOOLTIP": "§Y£research_old_texticon  落后科技每年追赶加成§!\\n研究早于当前年份的旧科技时每年获得的额外科研速度加成。",
+        "TECH_SLOT_INACTIVE_TOOLTIP": "§G点击§!选择此 §Y科研槽§!\\n£GFX_tab ：切换到下一个科研槽",
+        "TECH_SLOT_TIME_LEFT": "剩余 §Y[GetResearchDaysRemaining]§! 天",
+        "TECH_SLOT_IN_QUEUE": "此 §Y科研槽§! 队列中共有 [?research_queue@ROOT^num|Y0] 项待研究科技",
+        "TECH_SLOT_RIGHT_TOOLTIP": "§Y[?v.GetTokenLocalizedKey]§!\\n专精领域科研速度：[?speed|%+=]",
+        "TECH_SLOT_EXPAND_TOOLTIP": "§G点击§!展开或折叠该科研队列\\n§GShift+点击§!展开或折叠所有科研队列",
+        "TECH_SLOT_RESEARCH_SPEED_TITLE": "£research_speed_texticon §Y总科研速度：[?t|%0+=]§!",
+        "TECH_SLOT_RESEARCH_SPEED_BONUS": "      - 科研加速卡：[?tech_bonus|%0+=]",
+        "TECH_SLOT_RESEARCH_SPEED_MODIFIER": "      - 国家与理念修正：[?research_modifiers|%0+=]",
+        "TECH_SLOT_RESEARCH_SPEED_SPECIFIC": "      - 研究中心加成：[?research_slot_speed@ROOT|%0+=]",
+        "TECH_SLOT_RESEARCH_SPEED_FOLDER": "      - 专精领域加成：[?folder_speed|=+%1]",
+        "TECH_SLOT_RESEARCH_SPEED_LOST": "      - 研究中心沦陷惩罚：[?research_slot_lost_speed@ROOT|%0+=]",
+        "TECH_SLOT_RESEARCH_SPEED_LICENSE": "      - 生产许可加成：[?ROOT.license_bonus@var:tech|%0+=]",
+        "TECH_SLOT_RESEARCH_SPEED_SHARING": "      - 阵营科技共享：[?ROOT.research_sharing_bonus@var:tech|%0+=] §L（上限：50%）§!",
+        "TECH_SLOT_RESEARCH_SPEED_XP": "      - 军事经验加速：[?ROOT.tech_xp_bonus@var:tech|%0+=]",
+        "TECH_SLOT_RESEARCH_SPEED_MIO": "      - 军工组织（[?current_research_MIO@ROOT.GetTokenLocalizedKey]）：[?mio_bonus|%0+=]",
+        "TECH_SLOT_RESEARCH_SPEED_YEAR": "      - 落后科技追赶：[?research_year_bonus|%0+] §L（上限：[?max_bonus|%0]）§!",
+        "RESEARCH_SETTINGS": "§Y科研队列设置§!",
+        "RESEARCH_QUEUE_NOTIFICATION": "启用后，科技研发完成时弹出提示通知",
+        "RESEARCH_QUEUE_SKIP_UNAVAILABLE": "启用后，队列中暂不可研发的科技将被自动跳过",
+        "RESEARCH_QUEUE_OVERLAY": "启用后，点击整个科技图标即可直接加入队列",
     }
 
     en_lines = ["l_english:\n"] + [f' {k}:0 "{v}"\n' for k, v in sorted(new_loc.items())]
@@ -506,7 +755,22 @@ def _compile_idea_research_modifiers(out: Path) -> tuple[int, int]:
                 be = _find_balanced_end(sec_body, bo)
                 blk = sec_body[m.start() : be]
                 ipos = be
-                if iid in ("law", "use_list_view", "designer"):
+                if iid in (
+                    "law",
+                    "use_list_view",
+                    "designer",
+                    "research_bonus",
+                    "modifier",
+                    "targeted_modifier",
+                    "equipment_bonus",
+                    "rule",
+                    "allowed",
+                    "available",
+                    "cancel",
+                    "on_add",
+                    "on_remove",
+                    "ai_will_do",
+                ):
                     continue
                 rbm = re.search(r"\bresearch_bonus\s*=\s*\{([^}]*)\}", blk, re.S)
                 if not rbm:

@@ -167,6 +167,43 @@ def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
     }
 
     # 1. KR_sparse_reserves_381.txt: don't cut off RUS pre-war spawning when FRA attacks GER before RUS enters war
+    # 0. Raise RUS division cap in KR_unit_limits_410.txt from 300 -> 340 (user requested 330-350),
+    #    and rebalance Entente division caps (CAN/IMP <= 50, NFA <= 35, Entente minor allies -20%)
+    p_ul = out / "common/scripted_effects/KR_unit_limits_410.txt"
+    if p_ul.is_file():
+        txt = read_text_safe(p_ul)
+        old_cap = "if = { limit = { tag = RUS } set_variable = { kr410_max_divisions = 300 }"
+        new_cap = "if = { limit = { tag = RUS } set_variable = { kr410_max_divisions = 340 }"
+        cnt = txt.count(old_cap)
+        if cnt:
+            txt = txt.replace(old_cap, new_cap)
+            stats["rus_div_cap_340"] = cnt
+
+        entente_caps_calc = (
+            " if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } } clamp_variable = { var = kr410_max_divisions max = 50 } }\n"
+            " else_if = { limit = { is_ai = yes tag = NFA NOT = { OR = { has_country_flag = bicekr_nfa_homecoming_done owns_state = 16 } } } clamp_variable = { var = kr410_max_divisions max = 35 } }\n"
+            " else_if = { limit = { is_ai = yes tag = NFA } clamp_variable = { var = kr410_max_divisions max = 80 } }\n"
+            " else_if = { limit = { is_ai = yes OR = { is_in_faction_with = IMP is_in_faction_with = CAN is_in_faction_with = NFA } NOT = { tag = USA tag = GBR tag = ENG tag = FRA tag = CAN tag = IMP tag = NFA } } multiply_variable = { kr410_max_divisions = 0.80 } round_variable = kr410_max_divisions }\n"
+        )
+        entente_caps_clamp = (
+            " if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } } clamp_variable = { var = kr410_max_divisions max = 50 } }\n"
+            " else_if = { limit = { is_ai = yes tag = NFA NOT = { OR = { has_country_flag = bicekr_nfa_homecoming_done owns_state = 16 } } } clamp_variable = { var = kr410_max_divisions max = 35 } }\n"
+            " else_if = { limit = { is_ai = yes tag = NFA } clamp_variable = { var = kr410_max_divisions max = 80 } }\n"
+        )
+        old_anchor1 = " clr_country_flag = kr410_calculation_busy"
+        old_anchor2 = " set_temp_variable = { kr340_division_goal = kr410_max_divisions }"
+        ent_applied = 0
+        if old_anchor1 in txt and "clamp_variable = { var = kr410_max_divisions max = 50 }" not in txt:
+            txt = txt.replace(old_anchor1, entente_caps_calc + old_anchor1, 1)
+            ent_applied += 1
+        if old_anchor2 in txt and txt.count("clamp_variable = { var = kr410_max_divisions max = 50 }") < 2:
+            txt = txt.replace(old_anchor2, entente_caps_clamp + old_anchor2, 1)
+            ent_applied += 1
+        if ent_applied:
+            stats["entente_caps_patched"] = ent_applied
+        if cnt or ent_applied:
+            write_txt_lf(p_ul, txt)
+
     p_381 = out / "common/scripted_triggers/KR_sparse_reserves_381.txt"
     if p_381.is_file():
         txt = read_text_safe(p_381)
@@ -274,6 +311,49 @@ def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
             if hits:
                 write_txt_lf(fp, txt)
                 stats["neg_tasm_fixed"] += hits
+
+    # 7. Rebalance RUS front troop allocation: lean screening forces on Finland & Caucasus,
+    #    concentrate overwhelming infantry & armor superiority on Belarus / Ukraine / Germany!
+    rus_front_strat = """# BICE-KR Standalone: Russia Front Allocation Priority
+# Prevents AI Russia from over-committing divisions to Finland & the Caucasus
+# while ensuring clear numerical & armored superiority on the Belarus-Ukraine-Germany main front.
+
+bicekr_rus_main_west_front_priority = {
+\tallowed = { original_tag = RUS }
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tOR = {
+\t\t\thas_war_with = GER
+\t\t\thas_war_with = UKR
+\t\t\thas_war_with = BLR
+\t\t\tdate > 1939.6.1
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\t# Throttle secondary fronts (Finland & Caucasus) so Russia holds them with lean garrisons
+\tai_strategy = { type = front_unit_request tag = FIN value = -65 }
+\tai_strategy = { type = front_armor_score id = FIN value = -2500 }
+\tai_strategy = { type = front_unit_request tag = GEO value = -70 }
+\tai_strategy = { type = front_unit_request tag = AZR value = -70 }
+\tai_strategy = { type = front_unit_request tag = ARM value = -70 }
+\tai_strategy = { type = front_unit_request tag = TUR value = -65 }
+\tai_strategy = { type = front_unit_request tag = PER value = -70 }
+\tai_strategy = { type = front_unit_request tag = RSA value = -70 }
+\t# Concentrate decisive manpower & armored spearheads on Ukraine, Belarus, and Germany
+\tai_strategy = { type = front_unit_request tag = UKR value = 180 }
+\tai_strategy = { type = front_unit_request tag = BLR value = 180 }
+\tai_strategy = { type = front_unit_request tag = GER value = 200 }
+\tai_strategy = { type = front_unit_request tag = POL value = 130 }
+\tai_strategy = { type = front_unit_request tag = LIT value = 100 }
+\tai_strategy = { type = front_unit_request tag = BAT value = 80 }
+\tai_strategy = { type = front_armor_score id = UKR value = 900 }
+\tai_strategy = { type = front_armor_score id = BLR value = 900 }
+\tai_strategy = { type = front_armor_score id = GER value = 900 }
+}
+"""
+    write_txt_lf(out / "common/ai_strategy/zz_bicekr_rus_front_priority.txt", rus_front_strat)
+    stats["rus_front_priority_written"] = 1
 
     return stats
 
@@ -1042,21 +1122,32 @@ def patch_eng_fra_air_quality(out: Path) -> dict[str, int]:
             txt = txt.replace(old_budget, new_budget, 1)
             stats["air_455_patched"] += 1
 
-        # Prefer D.520 (FRA) & Hurricane (pre-Spitfire ENG) on mr_fighter_equipment floor over obsolete biplanes / MS.406
+        # Upgrade RUS air budget: 0.12 pre-modern -> 0.24 once Yak-1/LaGG-1/LaGG-3/MiG-1 unlocks (was 0.08!)
+        old_rus_b = " else_if = { limit = { tag = RUS } multiply_temp_variable = { kr455_budget = 0.08 } }"
+        new_rus_b = (
+            " else_if = { limit = { tag = RUS OR = { has_tech = tech_yak_1_equipment_1 has_tech = tech_lagg_1_equipment_1 has_tech = tech_lagg_3_equipment_1 has_tech = tech_mig_1_equipment_1 } } multiply_temp_variable = { kr455_budget = 0.24 } }\n"
+            " else_if = { limit = { tag = RUS } multiply_temp_variable = { kr455_budget = 0.12 } }"
+        )
+        if old_rus_b in txt:
+            txt = txt.replace(old_rus_b, new_rus_b, 1)
+            stats["air_455_patched"] += 1
+
+        # Prefer D.520 (FRA), Hurricane (pre-Spitfire ENG), & Yak-1/7/9 (RUS pre-LaGG-3) over obsolete biplanes/I-16!
         old_sel = (
             "if = { limit = { OR = { has_country_flag = ai_production/fighter_equipment NOT = { has_global_flag = ai_country_defence } } has_design_based_on = fighter_equipment } set_variable = { kr455_selected@token:fighter_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = 50 } }"
         )
         new_sel = (
             "if = { limit = { OR = { AND = { tag = FRA has_tech = tech_d_520_fighter_equipment_1 NOT = { has_tech = tech_ms_450_fighter_equipment_1 } } AND = { tag = ENG has_tech = tech_hawker_hurricane_equipment_1 NOT = { has_tech = tech_spitfire_equipment_1 } } } OR = { has_country_flag = ai_production/mr_fighter_equipment NOT = { has_global_flag = ai_country_defence } } has_design_based_on = mr_fighter_equipment } set_variable = { kr455_selected@token:mr_fighter_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = 50 } }\n"
+            "else_if = { limit = { tag = RUS has_tech = tech_yak_1_equipment_1 NOT = { has_tech = tech_lagg_3_equipment_1 } OR = { has_country_flag = ai_production/fighter_alt_equipment NOT = { has_global_flag = ai_country_defence } } has_design_based_on = fighter_alt_equipment } set_variable = { kr455_selected@token:fighter_alt_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = 50 } }\n"
             "else_if = { limit = { OR = { has_country_flag = ai_production/fighter_equipment NOT = { has_global_flag = ai_country_defence } } has_design_based_on = fighter_equipment } set_variable = { kr455_selected@token:fighter_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = 50 } }"
         )
         if old_sel in txt:
             txt = txt.replace(old_sel, new_sel, 1)
             stats["air_455_patched"] += 1
 
-        # Give ENG & FRA the same 70/20/10 fighter/CAS/TAC split as GER & AUS
+        # Give ENG, FRA, & RUS the same 70/20/10 fighter/CAS/TAC split as GER & AUS
         old_split = "OR = { tag = GER tag = AUS }"
-        new_split = "OR = { tag = GER tag = AUS tag = ENG tag = FRA }"
+        new_split = "OR = { tag = GER tag = AUS tag = ENG tag = FRA tag = RUS }"
         if old_split in txt:
             txt = txt.replace(old_split, new_split)
             stats["air_455_patched"] += 1
@@ -1108,7 +1199,24 @@ def patch_eng_fra_air_quality(out: Path) -> dict[str, int]:
             ),
             (
                 "enable = { is_ai = yes date > 1937.12.31 has_capitulated = no NOT = { tag = ENG } NOT = { tag = GER } }",
-                "enable = { is_ai = yes date > 1937.12.31 has_capitulated = no NOT = { tag = ENG } NOT = { tag = GER } NOT = { tag = FRA } }",
+                "enable = { is_ai = yes date > 1937.12.31 has_capitulated = no NOT = { tag = ENG } NOT = { tag = GER } NOT = { tag = FRA } NOT = { tag = RUS } }",
+            ),
+            (
+                """kr350_russian_air_restrained = {
+    allowed = { tag = RUS }
+    enable = { kr771_rus_refitting = no date > 1937.12.31 is_ai = yes has_capitulated = no check_variable = { ai_ignore_air_production = 0 } num_of_military_factories > 19 }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_equipment value = 25 }
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_alt_equipment value = 15 }""",
+                """kr350_russian_air_restrained = {
+    allowed = { tag = RUS }
+    enable = { is_ai = yes has_capitulated = no check_variable = { ai_ignore_air_production = 0 } num_of_military_factories > 19 OR = { has_tech = tech_yak_1_equipment_1 has_tech = tech_lagg_1_equipment_1 has_tech = tech_lagg_3_equipment_1 has_tech = tech_mig_1_equipment_1 } }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = air_factory_balance value = 15 }
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_equipment value = 140 }
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_alt_equipment value = 145 }
+    ai_strategy = { type = equipment_variant_production_factor id = interceptor_equipment value = 90 }
+    ai_strategy = { type = build_airplane id = fighter value = 140 }""",
             ),
             (
                 """kr365_raf_prewar_air_balance = {
@@ -1137,7 +1245,31 @@ def patch_eng_fra_air_quality(out: Path) -> dict[str, int]:
         if stats["air_350_patched"]:
             write_txt_lf(p350, txt)
 
-    # 3. KR_ai_management_110.txt: advance ENG Spitfire I/II & FRA MS.406/MS.410/D.520 AI research dates
+    # 2b. Soften kr771_rus_retool_air_share (-40 -> -15, and disable once modern Soviet fighters unlock)
+    p330 = out / "common/ai_strategy/KR_RUS_production_330.txt"
+    if p330.is_file():
+        txt = read_text_safe(p330)
+        old_retool = (
+            "kr771_rus_retool_air_share = {\n"
+            "    allowed = { tag = RUS }\n"
+            "    enable = { kr771_rus_refitting = yes has_war = no }\n"
+            "    abort_when_not_enabled = yes\n"
+            "    ai_strategy = { type = air_factory_balance value = -40 }\n"
+            "}"
+        )
+        new_retool = (
+            "kr771_rus_retool_air_share = {\n"
+            "    allowed = { tag = RUS }\n"
+            "    enable = { kr771_rus_refitting = yes has_war = no NOT = { OR = { has_tech = tech_yak_1_equipment_1 has_tech = tech_lagg_1_equipment_1 has_tech = tech_mig_1_equipment_1 } } }\n"
+            "    abort_when_not_enabled = yes\n"
+            "    ai_strategy = { type = air_factory_balance value = -15 }\n"
+            "}"
+        )
+        if old_retool in txt:
+            write_txt_lf(p330, txt.replace(old_retool, new_retool, 1))
+            stats["air_350_patched"] += 1
+
+    # 3. KR_ai_management_110.txt: advance ENG Spitfire I/II, FRA MS.406/410/D.520, & RUS Yak-1/LaGG/MiG/Il-2 AI research dates
     p110 = out / "common/scripted_effects/KR_ai_management_110.txt"
     if p110.is_file():
         txt = read_text_safe(p110)
@@ -1162,6 +1294,30 @@ def patch_eng_fra_air_quality(out: Path) -> dict[str, int]:
                 "NOT = { has_country_flag = kr110_desired_fra_multirole } date > 1939.12.31 NOT = { OR = { has_tech = tech_d_520_fighter_equipment_1",
                 "NOT = { has_country_flag = kr110_desired_fra_multirole } date > 1939.5.31 NOT = { OR = { has_tech = tech_d_520_fighter_equipment_1",
             ),
+            (
+                "NOT = { has_country_flag = kr110_desired_rus_fighter } date > 1939.12.31 NOT = { OR = { has_tech = tech_yak_1_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_rus_fighter } date > 1939.3.31 NOT = { OR = { has_tech = tech_yak_1_equipment_1",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_rus_fighter } date > 1939.12.31 NOT = { OR = { has_tech = tech_lagg_1_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_rus_fighter } date > 1939.4.30 NOT = { OR = { has_tech = tech_lagg_1_equipment_1",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_rus_fighter } date > 1940.12.31 NOT = { OR = { has_tech = tech_lagg_3_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_rus_fighter } date > 1940.3.31 NOT = { OR = { has_tech = tech_lagg_3_equipment_1",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_rus_interceptor } date > 1939.12.31 NOT = { OR = { has_tech = tech_mig_1_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_rus_interceptor } date > 1939.4.30 NOT = { OR = { has_tech = tech_mig_1_equipment_1",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_rus_interceptor } date > 1940.12.31 NOT = { OR = { has_tech = tech_mig_3_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_rus_interceptor } date > 1940.4.30 NOT = { OR = { has_tech = tech_mig_3_equipment_1",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_rus_ground_support } date > 1940.12.31 NOT = { OR = { has_tech = tech_il_2_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_rus_ground_support } date > 1940.3.31 NOT = { OR = { has_tech = tech_il_2_equipment_1",
+            ),
         ]
         for old_s, new_s in date_shifts:
             if old_s in txt:
@@ -1171,6 +1327,416 @@ def patch_eng_fra_air_quality(out: Path) -> dict[str, int]:
             write_txt_lf(p110, txt)
 
     return stats
+
+
+def patch_fra_armor_quality(out: Path) -> dict[str, int]:
+    """
+    Upgrade France (FRA) armored division quality to match Germany (GER):
+      1. `KR_major_formations_342.txt` (effect & ai_templates), `history/units/kr342_fra_armor*.txt`,
+         and `KR_formation_availability_381.txt`:
+         - Upgrade 1938+ `kr342_fra_armor` from weak cavalry tanks (`5 trm_cavalry_armor + 2 artillery_brigade_mot`)
+           to full Medium Armor (`6 motorized + 5 trm_medium_armor + 2 artillery_brigade_mot_med`).
+         - Unblock `kr342_fra_armor_late` (was locked behind vanilla `tech_trm_medium_tank_chassis_fra_sarl42_1`
+           which KR FRA never researches, and `date > 1940.12.31`) -> unlock at `date > 1939.12.31` with
+           `mechanised_infantry` + KR medium tank techs (`f40_s40g1`/`f42_s40g1b`/any medium tank design) and
+           upgrade its infantry core from `6 motorized` -> `6 mechanized` (exact parity with `kr342_ger_armor_late`).
+      2. `KR_major_342.txt`:
+         - Count `trm_medium_tank_chassis` for `kr342_fra_armor` and `mechanized_equipment` for `kr342_fra_armor_late`.
+         - Raise FRA armor division share from `0.10` -> `0.18` (comparable to GER `0.20` and ENG `0.24`).
+      3. `KR_major_air_armour_350.txt`:
+         - Cut off `kr350_fra_light_1/2/3` and `kr350_fra_light` once medium tanks unlock (matching GER's light tank
+           cutoff) so FRA stops wasting factories on obsolete H35/H39/R35 light tanks in 1939-1940.
+         - Raise `kr354_fra_medium_armour_1/2/3` min factories from `3/6/9` -> `4/8/12` (matching GER) and
+           production factor from `75` -> `95`.
+      4. `templates_FRA.txt`:
+         - Retire legacy slow foot-infantry + light-tank `FRA_light_armor_role_1` once medium armor is ready.
+    """
+    stats = {
+        "fra_342_effect_patched": 0,
+        "fra_342_oob_patched": 0,
+        "fra_342_aitemp_patched": 0,
+        "fra_381_legal_patched": 0,
+        "fra_342_goal_patched": 0,
+        "fra_350_prod_patched": 0,
+        "fra_legacy_light_retired": 0,
+    }
+
+    # 1a. KR_major_formations_342.txt (scripted_effect)
+    p_eff = out / "common/scripted_effects/KR_major_formations_342.txt"
+    if p_eff.is_file():
+        txt = read_text_safe(p_eff)
+        old_early = "has_country_flag = kr342_fra_armor } date > 1937.12.31 has_tech = gw_artillery has_tech = interwar_antiair has_tech = interwar_antitank has_tech = motorised_infantry has_tech = subtech_recon_mot_1 has_tech = tech_Headquarters has_tech = tech_engineers has_tech = tech_liaison_cars has_tech = tech_logistics_company has_tech = tech_maintenance_company has_tech = tech_trm_cavalry_tank_chassis_fra_s35_1 }"
+        new_early = "has_country_flag = kr342_fra_armor } date > 1937.12.31 has_tech = gw_artillery has_tech = interwar_antiair has_tech = interwar_antitank has_tech = motorised_infantry has_tech = subtech_recon_mot_1 has_tech = tech_Headquarters has_tech = tech_engineers has_tech = tech_liaison_cars has_tech = tech_logistics_company has_tech = tech_maintenance_company OR = { has_tech = tech_trm_medium_tank_chassis_fra_d2_1 has_tech = kbi092_tech_model_fra_f38_s35 has_design_based_on = trm_medium_tank_chassis } }"
+        if old_early in txt:
+            txt = txt.replace(old_early, new_early, 1)
+            stats["fra_342_effect_patched"] += 1
+
+        old_late = "has_country_flag = kr342_fra_armor_late } date > 1940.12.31 has_tech = gw_artillery has_tech = interwar_antiair has_tech = interwar_antitank has_tech = motorised_infantry has_tech = subtech_recon_mot_1 has_tech = tech_Headquarters has_tech = tech_engineers has_tech = tech_liaison_cars has_tech = tech_logistics_company has_tech = tech_maintenance_company has_tech = tech_trm_medium_tank_chassis_fra_sarl42_1 }"
+        new_late = "has_country_flag = kr342_fra_armor_late } date > 1939.12.31 has_tech = gw_artillery has_tech = interwar_antiair has_tech = interwar_antitank has_tech = mechanised_infantry has_tech = subtech_recon_mot_1 has_tech = tech_Headquarters has_tech = tech_engineers has_tech = tech_liaison_cars has_tech = tech_logistics_company has_tech = tech_maintenance_company OR = { has_tech = kbi092_tech_model_fra_f40_s40g1 has_tech = kbi092_tech_model_fra_f42_s40g1b has_tech = tech_trm_medium_tank_chassis_fra_sarl42_1 has_design_based_on = trm_medium_tank_chassis } }"
+        if old_late in txt:
+            txt = txt.replace(old_late, new_late, 1)
+            stats["fra_342_effect_patched"] += 1
+        if stats["fra_342_effect_patched"]:
+            write_txt_lf(p_eff, txt)
+
+    # 1b. history/units/kr342_fra_armor.txt & kr342_fra_armor_late.txt
+    oob_early = out / "history/units/kr342_fra_armor.txt"
+    if oob_early.is_file():
+        txt = read_text_safe(oob_early)
+        new_txt = txt.replace("trm_cavalry_armor", "trm_medium_armor").replace("artillery_brigade_mot ", "artillery_brigade_mot_med ")
+        if new_txt != txt:
+            write_txt_lf(oob_early, new_txt)
+            stats["fra_342_oob_patched"] += 1
+
+    oob_late = out / "history/units/kr342_fra_armor_late.txt"
+    if oob_late.is_file():
+        txt = read_text_safe(oob_late)
+        new_txt = txt.replace("motorized = {", "mechanized = {")
+        if new_txt != txt:
+            write_txt_lf(oob_late, new_txt)
+            stats["fra_342_oob_patched"] += 1
+
+    # 1c. common/ai_templates/KR_major_formations_342.txt
+    p_ait = out / "common/ai_templates/KR_major_formations_342.txt"
+    if p_ait.is_file():
+        txt = read_text_safe(p_ait)
+        m_blk = re.search(r"kr342_fra_medium_armor_role\s*=\s*\{", txt)
+        if m_blk:
+            o = txt.index("{", m_blk.start())
+            d = 0
+            e = len(txt)
+            for j in range(o, len(txt)):
+                if txt[j] == "{":
+                    d += 1
+                elif txt[j] == "}":
+                    d -= 1
+                    if d == 0:
+                        e = j + 1
+                        break
+            blk = txt[m_blk.start() : e]
+            new_blk = blk.replace(
+                "check_variable = { num_equipment@trm_cavalry_tank_chassis > 199 }",
+                "check_variable = { num_equipment@trm_medium_tank_chassis > 199 }",
+            ).replace(
+                "regiments = { motorized = 6 trm_cavalry_armor = 5 artillery_brigade_mot_med = 2 }",
+                "regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }",
+            )
+            # Upgrade late profile from motorized -> mechanized (matching GER)
+            late_idx = new_blk.find("kr342_fra_armor_late_profile")
+            if late_idx != -1:
+                head = new_blk[:late_idx]
+                tail = new_blk[late_idx:]
+                tail = tail.replace(
+                    "check_variable = { num_equipment@motorized_equipment > 514 }",
+                    "check_variable = { num_equipment@mechanized_equipment > 479 }",
+                ).replace(
+                    "regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }",
+                    "regiments = { mechanized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }",
+                )
+                new_blk = head + tail
+            if new_blk != blk:
+                write_txt_lf(p_ait, txt[: m_blk.start()] + new_blk + txt[e:])
+                stats["fra_342_aitemp_patched"] = 1
+
+    # 1d. common/scripted_triggers/KR_formation_availability_381.txt
+    p_381 = out / "common/scripted_triggers/KR_formation_availability_381.txt"
+    if p_381.is_file():
+        txt = read_text_safe(p_381)
+        lines = txt.splitlines()
+        changed = False
+        for i, ln in enumerate(lines):
+            if ln.startswith("kr381_legal_kr342_fra_armor_profile ="):
+                nln = ln.replace("has_design_based_on = trm_cavalry_tank_chassis", "has_design_based_on = trm_medium_tank_chassis")
+                if nln != ln:
+                    lines[i] = nln
+                    changed = True
+                    stats["fra_381_legal_patched"] += 1
+            elif ln.startswith("kr381_legal_kr342_fra_armor_late_profile ="):
+                nln = ln.replace("OR = { has_tech = motorised_infantry }", "OR = { has_tech = mechanised_infantry }").replace(
+                    "has_design_based_on = motorized_equipment has_design_based_on = infantry_uniforms has_design_based_on = trm_medium_tank_chassis",
+                    "has_design_based_on = mechanized_equipment has_design_based_on = infantry_uniforms has_design_based_on = trm_medium_tank_chassis",
+                )
+                if nln != ln:
+                    lines[i] = nln
+                    changed = True
+                    stats["fra_381_legal_patched"] += 1
+        if changed:
+            write_txt_lf(p_381, "\n".join(lines) + "\n")
+
+    # 2. common/scripted_effects/KR_major_342.txt (FRA armor share 0.10 -> 0.18 + medium/mech resource counts)
+    p_342 = out / "common/scripted_effects/KR_major_342.txt"
+    if p_342.is_file():
+        txt = read_text_safe(p_342)
+        old_fra_goal = (
+            "        set_temp_variable = { kr342_medium_armor_goal = kr340_division_goal }\n"
+            "        multiply_temp_variable = { kr342_medium_armor_goal = 0.1 }\n"
+            "        set_temp_variable = { kr342_best = 0 }\n"
+            "        if = { limit = { has_country_flag = kr342_fra_armor }\n"
+            "            set_temp_variable = { kr342_supported = kr342_medium_armor_goal }\n"
+            "            set_temp_variable = { kr342_resource_pool = { value = num_equipment@trm_cavalry_tank_chassis\n"
+            "                add = num_equipment_in_armies@trm_cavalry_tank_chassis } }"
+        )
+        new_fra_goal = (
+            "        set_temp_variable = { kr342_medium_armor_goal = kr340_division_goal }\n"
+            "        multiply_temp_variable = { kr342_medium_armor_goal = 0.18 }\n"
+            "        set_temp_variable = { kr342_best = 0 }\n"
+            "        if = { limit = { has_country_flag = kr342_fra_armor }\n"
+            "            set_temp_variable = { kr342_supported = kr342_medium_armor_goal }\n"
+            "            set_temp_variable = { kr342_resource_pool = { value = num_equipment@trm_medium_tank_chassis\n"
+            "                add = num_equipment_in_armies@trm_medium_tank_chassis } }"
+        )
+        if old_fra_goal in txt:
+            txt = txt.replace(old_fra_goal, new_fra_goal, 1)
+            stats["fra_342_goal_patched"] += 1
+        old_fra_late_mech = (
+            "        if = { limit = { has_country_flag = kr342_fra_armor_late }\n"
+            "            set_temp_variable = { kr342_supported = kr342_medium_armor_goal }\n"
+            "            set_temp_variable = { kr342_resource_pool = { value = num_equipment@trm_medium_tank_chassis\n"
+            "                add = num_equipment_in_armies@trm_medium_tank_chassis } }\n"
+            "            clamp_temp_variable = { var = kr342_resource_pool min = 0 }\n"
+            "            divide_temp_variable = { kr342_resource_pool = 200 }\n"
+            "            clamp_temp_variable = { var = kr342_supported max = kr342_resource_pool }\n"
+            "            set_temp_variable = { kr342_resource_pool = { value = num_equipment@motorized_equipment\n"
+            "                add = num_equipment_in_armies@motorized_equipment } }\n"
+            "            clamp_temp_variable = { var = kr342_resource_pool min = 0 }\n"
+            "            divide_temp_variable = { kr342_resource_pool = 515 }"
+        )
+        new_fra_late_mech = (
+            "        if = { limit = { has_country_flag = kr342_fra_armor_late }\n"
+            "            set_temp_variable = { kr342_supported = kr342_medium_armor_goal }\n"
+            "            set_temp_variable = { kr342_resource_pool = { value = num_equipment@trm_medium_tank_chassis\n"
+            "                add = num_equipment_in_armies@trm_medium_tank_chassis } }\n"
+            "            clamp_temp_variable = { var = kr342_resource_pool min = 0 }\n"
+            "            divide_temp_variable = { kr342_resource_pool = 200 }\n"
+            "            clamp_temp_variable = { var = kr342_supported max = kr342_resource_pool }\n"
+            "            set_temp_variable = { kr342_resource_pool = { value = num_equipment@mechanized_equipment\n"
+            "                add = num_equipment_in_armies@mechanized_equipment } }\n"
+            "            clamp_temp_variable = { var = kr342_resource_pool min = 0 }\n"
+            "            divide_temp_variable = { kr342_resource_pool = 480 }"
+        )
+        if old_fra_late_mech in txt:
+            txt = txt.replace(old_fra_late_mech, new_fra_late_mech, 1)
+            stats["fra_342_goal_patched"] += 1
+        if stats["fra_342_goal_patched"]:
+            write_txt_lf(p_342, txt)
+
+    # 3. KR_major_air_armour_350.txt: stop FRA light-tank spam once medium tanks unlock & raise FRA medium factories
+    p_350 = out / "common/ai_strategy/KR_major_air_armour_350.txt"
+    if p_350.is_file():
+        txt = read_text_safe(p_350)
+        fra_med_gate = "NOT = { OR = { has_tech = tech_trm_medium_tank_chassis_fra_d2_1 has_country_flag = kr092_model_fra_f38_s35_created has_design_based_on = trm_medium_tank_chassis } }"
+        for old_s, new_s in [
+            (
+                "has_tech = tech_trm_french_armour has_design_based_on = trm_light_tank_chassis",
+                f"has_tech = tech_trm_french_armour {fra_med_gate} has_design_based_on = trm_light_tank_chassis",
+            ),
+            (
+                "has_tech = tech_trm_french_armour num_of_military_factories > 19 has_design_based_on = trm_light_tank_chassis",
+                f"has_tech = tech_trm_french_armour {fra_med_gate} num_of_military_factories > 19 has_design_based_on = trm_light_tank_chassis",
+            ),
+            (
+                "ai_strategy = { type = equipment_variant_production_factor id = trm_medium_tank_chassis value = 75 }",
+                "ai_strategy = { type = equipment_variant_production_factor id = trm_medium_tank_chassis value = 95 }",
+            ),
+            (
+                "ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 3 }",
+                "ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 4 }",
+            ),
+            (
+                "ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 6 }",
+                "ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 8 }",
+            ),
+            (
+                "ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 9 }",
+                "ai_strategy = { type = equipment_production_min_factories_archetype id = trm_medium_tank_chassis value = 12 }",
+            ),
+        ]:
+            cnt = txt.count(old_s)
+            if cnt:
+                txt = txt.replace(old_s, new_s)
+                stats["fra_350_prod_patched"] += cnt
+        if stats["fra_350_prod_patched"]:
+            write_txt_lf(p_350, txt)
+
+    # 4. templates_FRA.txt: disable legacy foot-infantry light-tank template once FRA has medium tanks
+    p_tf = out / "common/ai_templates/templates_FRA.txt"
+    if p_tf.is_file():
+        txt = read_text_safe(p_tf)
+        old_la = "modifier = { add = 140 has_country_flag = { flag = ai_light_armor_template value = 1 } }"
+        new_la = "modifier = { add = 140 has_country_flag = { flag = ai_light_armor_template value = 1 } NOT = { OR = { has_country_flag = kr342_fra_armor has_design_based_on = trm_medium_tank_chassis } } }"
+        if old_la in txt:
+            txt = txt.replace(old_la, new_la, 1)
+            write_txt_lf(p_tf, txt)
+            stats["fra_legacy_light_retired"] = 1
+
+    # 5. Fix the 15x missing gun breakthrough bug on ALL 10 British & French KR tank guns in KR_tank_modules_092.txt
+    #    (base had additive breakthrough = 0.09..0.28 instead of native BICE 1.50..4.30!)
+    p_mod92 = out / "common/units/equipment/modules/KR_tank_modules_092.txt"
+    if p_mod92.is_file():
+        txt = read_text_safe(p_mod92)
+        gun_brk_fixes = {
+            "kbi092_trm_weapon_c_eng_40_2pdr": "2.40",
+            "kbi092_trm_weapon_c_eng_57_6pdr_mk3": "3.22",
+            "kbi092_trm_weapon_c_eng_57_6pdr_mk5": "3.25",
+            "kbi092_trm_weapon_c_eng_75_mk5": "2.90",
+            "kbi092_trm_weapon_c_eng_76_mk2": "3.80",
+            "kbi092_trm_weapon_c_eng_76_17pdr": "4.30",
+            "kbi092_trm_weapon_c_fra_37_sa38": "1.50",
+            "kbi092_trm_weapon_c_fra_47_sa34": "1.70",
+            "kbi092_trm_weapon_c_fra_47_sa35": "2.25",
+            "kbi092_trm_weapon_c_fra_75_apx": "3.25",
+        }
+        guns_fixed = 0
+        for gname, target_brk in gun_brk_fixes.items():
+            m = re.search(rf"(?m)^\t{re.escape(gname)}\s*=\s*\{{", txt)
+            if not m:
+                continue
+            o = txt.index("{", m.start())
+            d = 0
+            e = len(txt)
+            for j in range(o, len(txt)):
+                if txt[j] == "{":
+                    d += 1
+                elif txt[j] == "}":
+                    d -= 1
+                    if d == 0:
+                        e = j + 1
+                        break
+            blk = txt[m.start() : e]
+            new_blk, n = re.subn(r"(\bbreakthrough\s*=\s*)0\.[0-9]+", rf"\g<1>{target_brk}", blk, count=1)
+            if n:
+                txt = txt[: m.start()] + new_blk + txt[e:]
+                guns_fixed += 1
+        if guns_fixed:
+            write_txt_lf(p_mod92, txt)
+            stats["eng_fra_gun_brk_fixed"] = guns_fixed
+
+    # 6. Upgrade Britain (ENG) armored divisions:
+    #    - Fix kr342_eng_armor OOB light arty -> medium arty (`artillery_brigade_mot_med`)
+    #    - Unblock dead kr342_eng_armor_late (was locked behind vanilla `tech_trm_medium_tank_chassis_eng_mk8_1`
+    #      & `trm_medium_tank_chassis` which KR ENG never uses; ENG's cruiser/medium tanks m1..m5 use `trm_cavalry_tank_chassis`)
+    #      -> unlock at 1940+ with `mechanised_infantry` + `6 mechanized + 5 trm_cavalry_armor + 2 artillery_brigade_mot_med`!
+    eng_fixed = 0
+    if p_eff.is_file():
+        txt = read_text_safe(p_eff)
+        old_eng_e = "has_country_flag = kr342_eng_armor } date > 1937.12.31 has_tech = gw_artillery has_tech = interwar_antiair has_tech = interwar_antitank has_tech = motorised_infantry has_tech = subtech_recon_mot_1 has_tech = tech_Headquarters has_tech = tech_engineers has_tech = tech_liaison_cars has_tech = tech_logistics_company has_tech = tech_maintenance_company has_tech = tech_trm_cavalry_tank_chassis_eng_mk1_1 }"
+        new_eng_e = "has_country_flag = kr342_eng_armor } date > 1937.12.31 has_tech = gw_artillery has_tech = interwar_antiair has_tech = interwar_antitank has_tech = motorised_infantry has_tech = subtech_recon_mot_1 has_tech = tech_Headquarters has_tech = tech_engineers has_tech = tech_liaison_cars has_tech = tech_logistics_company has_tech = tech_maintenance_company OR = { has_tech = tech_trm_cavalry_tank_chassis_eng_mk1_1 has_tech = kbi092_tech_model_eng_m1 has_design_based_on = trm_cavalry_tank_chassis } }"
+        if old_eng_e in txt:
+            txt = txt.replace(old_eng_e, new_eng_e, 1)
+            eng_fixed += 1
+        old_eng_l = "has_country_flag = kr342_eng_armor_late } date > 1940.12.31 has_tech = gw_artillery has_tech = interwar_antiair has_tech = interwar_antitank has_tech = motorised_infantry has_tech = subtech_recon_mot_1 has_tech = tech_Headquarters has_tech = tech_engineers has_tech = tech_liaison_cars has_tech = tech_logistics_company has_tech = tech_maintenance_company has_tech = tech_trm_medium_tank_chassis_eng_mk8_1 }"
+        new_eng_l = "has_country_flag = kr342_eng_armor_late } date > 1939.12.31 has_tech = gw_artillery has_tech = interwar_antiair has_tech = interwar_antitank has_tech = mechanised_infantry has_tech = subtech_recon_mot_1 has_tech = tech_Headquarters has_tech = tech_engineers has_tech = tech_liaison_cars has_tech = tech_logistics_company has_tech = tech_maintenance_company OR = { has_tech = kbi092_tech_model_eng_m2 has_tech = kbi092_tech_model_eng_m3 has_design_based_on = trm_cavalry_tank_chassis } }"
+        if old_eng_l in txt:
+            txt = txt.replace(old_eng_l, new_eng_l, 1)
+            eng_fixed += 1
+        if eng_fixed:
+            write_txt_lf(p_eff, txt)
+
+    eng_oob_e = out / "history/units/kr342_eng_armor.txt"
+    if eng_oob_e.is_file():
+        t = read_text_safe(eng_oob_e)
+        nt = t.replace("artillery_brigade_mot ", "artillery_brigade_mot_med ")
+        if nt != t:
+            write_txt_lf(eng_oob_e, nt)
+            eng_fixed += 1
+
+    eng_oob_l = out / "history/units/kr342_eng_armor_late.txt"
+    if eng_oob_l.is_file():
+        t = read_text_safe(eng_oob_l)
+        nt = t.replace("motorized = {", "mechanized = {").replace("trm_medium_armor", "trm_cavalry_armor")
+        if nt != t:
+            write_txt_lf(eng_oob_l, nt)
+            eng_fixed += 1
+
+    if p_ait.is_file():
+        txt = read_text_safe(p_ait)
+        m_blk = re.search(r"kr342_eng_medium_armor_role\s*=\s*\{", txt)
+        if m_blk:
+            o = txt.index("{", m_blk.start())
+            d = 0
+            e = len(txt)
+            for j in range(o, len(txt)):
+                if txt[j] == "{":
+                    d += 1
+                elif txt[j] == "}":
+                    d -= 1
+                    if d == 0:
+                        e = j + 1
+                        break
+            blk = txt[m_blk.start() : e]
+            late_idx = blk.find("kr342_eng_armor_late_profile")
+            if late_idx != -1:
+                head = blk[:late_idx]
+                tail = blk[late_idx:]
+                tail = (
+                    tail.replace(
+                        "check_variable = { num_equipment@motorized_equipment > 514 }",
+                        "check_variable = { num_equipment@mechanized_equipment > 479 }",
+                    )
+                    .replace(
+                        "check_variable = { num_equipment@trm_medium_tank_chassis > 199 }",
+                        "check_variable = { num_equipment@trm_cavalry_tank_chassis > 199 }",
+                    )
+                    .replace(
+                        "regiments = { motorized = 6 trm_medium_armor = 5 artillery_brigade_mot_med = 2 }",
+                        "regiments = { mechanized = 6 trm_cavalry_armor = 5 artillery_brigade_mot_med = 2 }",
+                    )
+                )
+                new_blk = head + tail
+                if new_blk != blk:
+                    write_txt_lf(p_ait, txt[: m_blk.start()] + new_blk + txt[e:])
+                    eng_fixed += 1
+
+    if p_381.is_file():
+        txt = read_text_safe(p_381)
+        lines = txt.splitlines()
+        changed = False
+        for i, ln in enumerate(lines):
+            if ln.startswith("kr381_legal_kr342_eng_armor_late_profile ="):
+                nln = (
+                    ln.replace("OR = { has_tech = motorised_infantry }", "OR = { has_tech = mechanised_infantry }")
+                    .replace(
+                        "has_design_based_on = motorized_equipment has_design_based_on = infantry_uniforms has_design_based_on = trm_medium_tank_chassis",
+                        "has_design_based_on = mechanized_equipment has_design_based_on = infantry_uniforms has_design_based_on = trm_cavalry_tank_chassis",
+                    )
+                )
+                if nln != ln:
+                    lines[i] = nln
+                    changed = True
+                    eng_fixed += 1
+        if changed:
+            write_txt_lf(p_381, "\n".join(lines) + "\n")
+
+    if p_342.is_file():
+        txt = read_text_safe(p_342)
+        old_eng_pool = (
+            "        if = { limit = { has_country_flag = kr342_eng_armor_late }\n"
+            "            set_temp_variable = { kr342_supported = kr342_medium_armor_goal }\n"
+            "            set_temp_variable = { kr342_resource_pool = { value = num_equipment@trm_medium_tank_chassis\n"
+            "                add = num_equipment_in_armies@trm_medium_tank_chassis } }"
+        )
+        new_eng_pool = (
+            "        if = { limit = { has_country_flag = kr342_eng_armor_late }\n"
+            "            set_temp_variable = { kr342_supported = kr342_medium_armor_goal }\n"
+            "            set_temp_variable = { kr342_resource_pool = { value = num_equipment@trm_cavalry_tank_chassis\n"
+            "                add = num_equipment_in_armies@trm_cavalry_tank_chassis } }"
+        )
+        if old_eng_pool in txt:
+            write_txt_lf(p_342, txt.replace(old_eng_pool, new_eng_pool, 1))
+            eng_fixed += 1
+
+    if p_350.is_file():
+        txt = read_text_safe(p_350)
+        old_ec = "ai_strategy = { type = equipment_variant_production_factor id = trm_cavalry_tank_chassis value = 55 }"
+        new_ec = "ai_strategy = { type = equipment_variant_production_factor id = trm_cavalry_tank_chassis value = 90 }"
+        if old_ec in txt:
+            # First occurrence is kr350_eng_cruiser
+            write_txt_lf(p_350, txt.replace(old_ec, new_ec, 1))
+            eng_fixed += 1
+
+    stats["eng_armor_fixed"] = eng_fixed
+    return stats
+
 
 
 
