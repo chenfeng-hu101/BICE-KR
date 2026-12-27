@@ -78,6 +78,8 @@ from patch_ger_tarnow_baade import (
     patch_rus_army_and_armor,
 )
 from port_bice_research_queue import port_bice1211_research_queue
+from patch_standalone_runtime import audit_runtime, patch_runtime
+from port_country_references import audit_country_references, port_country_references
 
 DEFAULT_BASE = Path(os.environ.get("KR_BLACKICE_CM", str(get_repo_root().parent / "kr_blackice/runtime_lab/current_mod")))
 DEFAULT_OUT = Path(os.environ.get("BICEKR_STANDALONE_OUT", str(get_repo_root().parent / "BICE-KR_Standalone")))
@@ -789,7 +791,7 @@ def emit_standalone_descriptor(base: Path, out: Path, version: str, name: str, i
 
 
 def audit_standalone(out: Path) -> list[str]:
-    errors: list[str] = []
+    errors = audit_runtime(out) + audit_country_references(out)
 
     def _top_keys(p: Path) -> list[str]:
         txt = read_text_safe(p)
@@ -1215,7 +1217,9 @@ def main() -> None:
     print(f"      BICE-KR Standalone Equipment Wiring: {wire_stats}")
 
     print("[7/8] Porting & compiling BICE TEST (12.11.0) Scripted Research Queue & Research Centres ...")
+    port_country_references(args.out)
     rq_stats = port_bice1211_research_queue(args.out)
+    patch_runtime(args.out, _find_balanced_end)
     print(f"      BICE 12.11 Research Queue compiled: {rq_stats}")
 
     print("[8/8] Emitting descriptor.mod & running Standalone Integrity Audit ...")

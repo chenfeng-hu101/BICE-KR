@@ -816,7 +816,7 @@ def _compile_research_array_generation(bice: Path, out: Path) -> tuple[int, dict
     )
     bice_sync_tokens: set[str] = set()
     for tp in (out / "common/synchronized_dynamic_tokens").glob("*.txt"):
-        if tp.name == "zz_bicekr_research_tokens.txt":
+        if tp.name in {"zz_bicekr_research_tokens.txt", "zz_bicekr_script_tokens.txt"}:
             continue
         bice_sync_tokens.update(re.findall(r"\b([A-Za-z0-9_]+)\b", _strip_comments(read_text_safe(tp))))
 
@@ -1070,6 +1070,10 @@ def _compile_research_mios(out: Path, eq_to_techs: dict[str, list[str]]) -> tupl
             e = _find_balanced_end(t, o)
             blk = t[m.start() : e]
             arch_to_eqs.setdefault(eid, set()).add(eid)
+            # Infantry and mobile tank MIOs use the native armor category,
+            # not a named equipment group. Expand it through its archetypes.
+            if re.search(r"(?m)^\s*is_archetype\s*=\s*yes\b", blk) and re.search(r"(?m)^\s*type\s*=\s*armor\b", blk):
+                eq_groups.setdefault("armor", set()).add(eid)
             am = re.search(r"\barchetype\s*=\s*([A-Za-z0-9_]+)", blk)
             if am:
                 arch_to_eqs.setdefault(am.group(1), set()).add(eid)
