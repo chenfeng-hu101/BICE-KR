@@ -65,6 +65,7 @@ from env_paths import (
     write_txt_lf,
 )
 from patch_entente_sealion_homecoming import patch_post_france_homecoming_and_escort
+from wire_bicekr_standalone_equipment import wire_bicekr_standalone_equipment
 from patch_ger_tarnow_baade import (
     patch_ai_offensive_discipline,
     patch_eng_fra_air_quality,
@@ -966,12 +967,90 @@ def audit_standalone(out: Path) -> list[str]:
         "common/scripted_effects/zz_bicekr_entente_homecoming.txt",
         "events/zz_bicekr_entente_homecoming.txt",
         "common/on_actions/zz_bicekr_entente_homecoming.txt",
+        "common/scripted_effects/zz_bicekr_sync_htd_hsd.txt",
+        "common/on_actions/zz_bicekr_sync_htd_hsd.txt",
     ):
         if not (out / req_hc).is_file():
             errors.append(f"STANDALONE_MISSING_HOMECOMING_FILE: {req_hc}")
 
-    # 10. Brace balance gate on all key script folders (including wrapped add_tech_bonus & ai_strategy files!)
-    for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "events"):
+    # 9d. Verify 4-nation custom folder remapping (0 overlaps!), cloned ammo icons/arrays, heavy-tank support-only rule, & all 84 HTD/HSD auto-unlocks
+    sync_htd = read_text_safe(out / "common/scripted_effects/zz_bicekr_sync_htd_hsd.txt")
+    if sync_htd.count("bicekr_variant_") < 168:  # 2 occurrences per variant * 84 variants
+        errors.append(f"STANDALONE_HTD_HSD_SYNC_INCOMPLETE: {sync_htd.count('bicekr_variant_') // 2}/84")
+    for cloned_tid in (
+        "tech_bicekr_ammo_kr096_eng_basic_apcbc",
+        "tech_bicekr_ammo_kr096_eng_basic_aphe",
+        "tech_bicekr_ammo_kr096_fra_basic_apcbc",
+        "tech_bicekr_ammo_kr096_fra_basic_aphe",
+    ):
+        if f"global.tech_cost@{cloned_tid} =" not in rag_txt:
+            errors.append(f"STANDALONE_UNCOMPILED_CLONED_AMMO_TECH: {cloned_tid}")
+    ammo_gfx = read_text_safe(out / "interface/zz_bicekr_standalone_ammo.gfx")
+    for tm_tex in re.findall(r'texturefile\s*=\s*"([^"]+)"', ammo_gfx, re.I):
+        if not (out / tm_tex).is_file():
+            errors.append(f"STANDALONE_MISSING_AMMO_TEXTURE: {tm_tex}")
+    # Verify heavy & superheavy tank battalions are support-only (active = no in line regiments, 0 regiment placements)
+    trm_hv = read_text_safe(out / "common/units/trm_heavy_armor.txt")
+    hv_m = re.search(r"(?m)^\ttrm_heavy_armor\s*=\s*\{", trm_hv)
+    if not hv_m or "active = no" not in trm_hv[hv_m.start() : _find_balanced_end(trm_hv, trm_hv.index("{", hv_m.start()))]:
+        errors.append("STANDALONE_LINE_HEAVY_ARMOR_STILL_ACTIVE")
+    r42_txt = read_text_safe(out / "common/units/KR_regimental_support_042.txt")
+    if "kr042_attached_heavy_armor =" not in r42_txt or "kr042_attached_superheavy_armor =" not in r42_txt:
+        errors.append("STANDALONE_MISSING_ATTACHED_HEAVY_SUPPORT_UNITS")
+    line_hv_pat = re.compile(r"\btrm_(?:guards_|ss_)?(?:super)?heavy(?:_cs|_amphibious)?_armor\b")
+    for sub in ("common/scripted_effects", "common/ai_templates", "history/units"):
+        d = out / sub
+        if not d.is_dir():
+            continue
+        for fp in sorted(d.glob("*.txt")):
+            ftxt = read_text_safe(fp)
+            if not line_hv_pat.search(ftxt):
+                continue
+            for rm in re.finditer(r"\bregiments\s*=\s*\{", ftxt):
+                rblk = ftxt[rm.start() : _find_balanced_end(ftxt, ftxt.index("{", rm.start()))]
+                if line_hv_pat.search(rblk):
+                    errors.append(f"STANDALONE_HEAVY_ARMOR_IN_REGIMENTS: {sub}/{fp.name}")
+                    break
+    checked_flds = {
+        "kr096_armour_eng_folder",
+        "kr096_armour_fra_folder",
+        "kr096_tank_parts_folder",
+        "kr355_austrian_armour_folder",
+        "kr383_ita_armor_folder",
+        "kr383_sri_armor_folder",
+        "kr383_sic_armor_folder",
+    }
+    fld_pts: dict[str, list[tuple[str, float, float, bool]]] = {f: [] for f in checked_flds}
+    for tf in sorted((out / "common/technologies").glob("*.txt")):
+        raw = "\n".join(re.sub(r"#.*", "", l) for l in read_text_safe(tf).splitlines())
+        at_v = {m.group(1): float(m.group(2)) for m in re.finditer(r"^\s*(@[A-Za-z0-9_]+)\s*=\s*(-?[0-9.]+)", raw, re.M)}
+        is_bk = tf.name.startswith("bicekr_")
+        for tm_m in re.finditer(r"(?m)^\t([A-Za-z0-9_]+)\s*=\s*\{", raw):
+            tid = tm_m.group(1)
+            blk = raw[tm_m.start() : _find_balanced_end(raw, raw.index("{", tm_m.start()))]
+            for fm in re.finditer(
+                r"folder\s*=\s*\{\s*name\s*=\s*([A-Za-z0-9_]+)\s+position\s*=\s*\{\s*x\s*=\s*(@?[A-Za-z0-9_.-]+)\s+y\s*=\s*(@?[A-Za-z0-9_.-]+)",
+                blk,
+                re.S,
+            ):
+                fld, xs, ys = fm.group(1), fm.group(2), fm.group(3)
+                if fld in fld_pts:
+                    xv = at_v.get(xs) if xs.startswith("@") else float(xs)
+                    yv = at_v.get(ys) if ys.startswith("@") else float(ys)
+                    if xv is not None and yv is not None:
+                        fld_pts[fld].append((tid, xv, yv, is_bk))
+    for fld, pts in fld_pts.items():
+        b_pts = [p for p in pts if p[3]]
+        o_pts = [p for p in pts if not p[3]]
+        if not b_pts:
+            errors.append(f"STANDALONE_NO_BICEKR_TECHS_IN_FOLDER: {fld}")
+        for bt, bx, by, _ in b_pts:
+            for ot, ox, oy, _ in o_pts:
+                if abs(bx - ox) < 2.0 and abs(by - oy) < 2.0:
+                    errors.append(f"STANDALONE_TECH_OVERLAP: {fld} {bt}({bx},{by}) vs {ot}({ox},{oy})")
+
+    # 10. Brace balance gate on all key script folders (including technologies, units, wrapped add_tech_bonus & ai_strategy files!)
+    for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "common/ai_templates", "common/technologies", "common/units", "events"):
         d = out / sub
         if not d.is_dir():
             continue
@@ -1040,6 +1119,10 @@ def main() -> None:
     print(f"      ENG/FRA air quality rebalance: {air_stats}")
     print(f"      FRA/ENG armor division & gun breakthrough upgrade: {fra_arm_stats}")
     print(f"      Sealion surge, CAN escort & KR Homecoming/Entente-vs-GER: {hc_stats}")
+
+    print("[6.5/8] Wiring 4-nation KR armor/ammo folders & all 84 BICE-KR HTD/HSD auto-unlocks ...")
+    wire_stats = wire_bicekr_standalone_equipment(args.out)
+    print(f"      BICE-KR Standalone Equipment Wiring: {wire_stats}")
 
     print("[7/8] Porting & compiling BICE TEST (12.11.0) Scripted Research Queue & Research Centres ...")
     rq_stats = port_bice1211_research_queue(args.out)

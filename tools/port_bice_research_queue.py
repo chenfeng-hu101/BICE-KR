@@ -637,53 +637,53 @@ def _compile_research_array_generation(bice: Path, out: Path) -> tuple[int, dict
             if re.search(r"\ballow\s*=\s*\{\s*always\s*=\s*no\s*\}", blk):
                 continue
 
-            fm = re.search(
-                r"folder\s*=\s*\{\s*name\s*=\s*([A-Za-z0-9_]+)\s+position\s*=\s*\{\s*x\s*=\s*(@?[A-Za-z0-9_.-]+)\s+y\s*=\s*(@?[A-Za-z0-9_.-]+)",
-                blk,
-                re.S,
+            fms = list(
+                re.finditer(
+                    r"folder\s*=\s*\{\s*name\s*=\s*([A-Za-z0-9_]+)\s+position\s*=\s*\{\s*x\s*=\s*(@?[A-Za-z0-9_.-]+)\s+y\s*=\s*(@?[A-Za-z0-9_.-]+)",
+                    blk,
+                    re.S,
+                )
             )
-            if not fm:
-                continue
-            fld, xs, ys = fm.group(1), fm.group(2), fm.group(3)
-            if tid in existing_techs and (fld, tid) in existing_in_folder:
-                continue
-
-            x_val = at_vars.get(xs) if xs.startswith("@") else float(xs)
-            y_val = at_vars.get(ys) if ys.startswith("@") else float(ys)
-            if x_val is None or y_val is None:
+            if not fms:
                 continue
 
             is_small = bool(re.search(r"force_use_small_tech_layout\s*=\s*yes", blk))
-            gx, gy, wdx, wdy, sdx, sdy = grids.get(fld, (328, 167, -66, -7, -1, -2))
-            tx = int(round(gx + 70.0 * x_val + (sdx if is_small else wdx)))
-            ty = int(round(gy + 70.0 * y_val + (sdy if is_small else wdy)))
-
             rc_m = re.search(r"\bresearch_cost\s*=\s*([0-9.]+)", blk)
             rc = float(rc_m.group(1)) if rc_m else 1.0
             days = int(round(rc * 90.0)) if rc < 20.0 else int(round(rc))
             yr_m = re.search(r"\bstart_year\s*=\s*(\d+)", blk)
             yr = int(yr_m.group(1)) if yr_m else 1936
-
             cats_m = re.search(r"\bcategories\s*=\s*\{([^}]*)\}", blk)
             cats = cats_m.group(1).split() if cats_m else []
             leads = re.findall(r"\bleads_to_tech\s*=\s*([A-Za-z0-9_]+)", blk)
 
-            if (fld, tid) not in existing_in_folder:
-                append_lines.append(f"\tadd_to_array = {{ global.{fld} = token:{tid} }}")
-                existing_in_folder.add((fld, tid))
-            if tid not in existing_techs:
-                existing_techs.add(tid)
-                append_lines.append(f"\tset_variable = {{ global.tech_x@{tid} = {tx} }}")
-                append_lines.append(f"\tset_variable = {{ global.tech_y@{tid} = {ty} }}")
-                append_lines.append(f"\tset_variable = {{ global.tech_cost@{tid} = {days} }}")
-                append_lines.append(f"\tset_variable = {{ global.tech_date@{tid} = {yr} }}")
-                for c in cats:
-                    append_lines.append(f"\tadd_to_array = {{ global.tech_categories@{tid} = token:{c} }}")
-                for eq in unlocks:
-                    append_lines.append(f"\tadd_to_array = {{ global.tech_unlocks@{tid} = token:{eq} }}")
-                for lt in leads:
-                    append_lines.append(f"\tadd_to_array = {{ global.tech_dependents@{tid} = token:{lt} }}")
-                added += 1
+            for fm in fms:
+                fld, xs, ys = fm.group(1), fm.group(2), fm.group(3)
+                if tid in existing_techs and (fld, tid) in existing_in_folder:
+                    continue
+                x_val = at_vars.get(xs) if xs.startswith("@") else float(xs)
+                y_val = at_vars.get(ys) if ys.startswith("@") else float(ys)
+                if x_val is None or y_val is None:
+                    continue
+                gx, gy, wdx, wdy, sdx, sdy = grids.get(fld, (328, 167, -66, -7, -1, -2))
+                tx = int(round(gx + 70.0 * x_val + (sdx if is_small else wdx)))
+                ty = int(round(gy + 70.0 * y_val + (sdy if is_small else wdy)))
+                if (fld, tid) not in existing_in_folder:
+                    append_lines.append(f"\tadd_to_array = {{ global.{fld} = token:{tid} }}")
+                    existing_in_folder.add((fld, tid))
+                if tid not in existing_techs:
+                    existing_techs.add(tid)
+                    append_lines.append(f"\tset_variable = {{ global.tech_x@{tid} = {tx} }}")
+                    append_lines.append(f"\tset_variable = {{ global.tech_y@{tid} = {ty} }}")
+                    append_lines.append(f"\tset_variable = {{ global.tech_cost@{tid} = {days} }}")
+                    append_lines.append(f"\tset_variable = {{ global.tech_date@{tid} = {yr} }}")
+                    for c in cats:
+                        append_lines.append(f"\tadd_to_array = {{ global.tech_categories@{tid} = token:{c} }}")
+                    for eq in unlocks:
+                        append_lines.append(f"\tadd_to_array = {{ global.tech_unlocks@{tid} = token:{eq} }}")
+                    for lt in leads:
+                        append_lines.append(f"\tadd_to_array = {{ global.tech_dependents@{tid} = token:{lt} }}")
+                    added += 1
 
     # Also emit air_doctrine_folder alias if needed, and append our instant_effect block cleanly
     extra_block = "\ninstant_effect = {\n\t# BICE-KR & KR custom technologies compiled for BICE 12.11 Research Queue\n" + "\n".join(append_lines) + "\n}\n"

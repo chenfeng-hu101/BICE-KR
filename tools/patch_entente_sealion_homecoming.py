@@ -15,13 +15,17 @@ BICE-KR Standalone Strategic Late-War & Naval Patch:
 from __future__ import annotations
 
 from pathlib import Path
+import re
 
 from env_paths import read_text_safe, write_txt_lf
 
 
 def patch_post_france_homecoming_and_escort(out: Path) -> dict[str, int]:
     stats = {
+        "ai_areas_written": 0,
         "ai_strategy_written": 0,
+        "legacy_naval_fixed": 0,
+        "ire_staging_fixed": 0,
         "kr765_unblocked": 0,
         "ideas_written": 0,
         "decisions_written": 0,
@@ -31,132 +35,262 @@ def patch_post_france_homecoming_and_escort(out: Path) -> dict[str, int]:
         "loc_written": 0,
     }
 
-    # 1. AI Strategies: Post-France Sealion (GER & Entente), Canada Convoy Escort, & Post-3I Entente vs GER
-    ai_strat = """# BICE-KR Standalone: Post-France Britain Invasions, Canada Convoy Escort, & Post-3I Entente vs Germany
+    # 0. Define real KR-map naval AI areas for HOI4 1.20 `type = naval_dominance` (takes area name, NOT numeric region ID!)
+    # Verified KR map sea regions around Britain & Ireland:
+    #   18 = English Channel, 43 = Western Approaches (incl. Irish Sea), 16 = North Sea, 173 = Eastern North Sea, 42 = Bay of Biscay
+    naval_areas_txt = """# BICE-KR Standalone: Authentic KR-map Naval AI Areas for HOI4 1.20 naval_dominance
+areas = {
+\tbicekr_navy_british_waters = {
+\t\tstrategic_regions = {
+\t\t\t18
+\t\t\t43
+\t\t\t16
+\t\t\t173
+\t\t\t42
+\t\t}
+\t}
+\tbicekr_navy_irish_channel = {
+\t\tstrategic_regions = {
+\t\t\t43
+\t\t\t18
+\t\t}
+\t}
+\tbicekr_navy_north_atlantic = {
+\t\tstrategic_regions = {
+\t\t\t43
+\t\t\t44
+\t\t\t45
+\t\t\t47
+\t\t\t49
+\t\t\t50
+\t\t\t51
+\t\t\t54
+\t\t\t55
+\t\t\t56
+\t\t}
+\t}
+}
+"""
+    write_txt_lf(out / "common/ai_areas/zz_bicekr_naval_areas.txt", naval_areas_txt)
+    stats["ai_areas_written"] = 1
+
+    # Also fix BICE-imported `navy_britain` in common/ai_areas/default.txt (was pointing to 273=Western Japan & 226=US East Coast!)
+    p_areas = out / "common/ai_areas/default.txt"
+    if p_areas.is_file():
+        atxt = read_text_safe(p_areas)
+        new_atxt, n = re.subn(
+            r"(navy_britain\s*=\s*\{\s*strategic_regions\s*=\s*\{)[^}]*(\}\s*\})",
+            r"\1\n\t\t\t16\n\t\t\t173\n\t\t\t18\n\t\t\t43\n\t\t\t42\n\t\t\2",
+            atxt,
+            count=1,
+            flags=re.S,
+        )
+        if n:
+            write_txt_lf(p_areas, new_atxt)
+            stats["ai_areas_written"] += 1
+
+    # 1. AI Strategies: Post-France Sealion (GER & Entente), Anti-Ireland Pileup, ENG Preemptive Ireland Invasion, Canada Convoy Escort, & Post-3I Entente vs GER
+    # IMPORTANT HOI4 1.20 SEMANTICS:
+    #   - `naval_mission_threshold`: NEGATIVE lowers score threshold (AI deploys fleets eagerly); POSITIVE raises threshold (blocks mission!)
+    #   - `naval_dominance`: takes `ai_area` name (`bicekr_navy_*`) and value 0..100 (percentage priority)
+    #   - `strike_force_home_base` / `naval_invasion_support_priority`: takes numeric strategic region ID (18, 43, 16, 42, 173)
+    ai_strat = """# BICE-KR Standalone: Post-France Britain Invasions, Ireland Anti-Pileup, ENG Preemptive Ireland Strike, Canada Convoy Escort, & Post-3I Entente vs Germany
 
 # 1A. Germany Operation Sealion Surge after Commune of France falls/capitulates
 bicekr_ger_sealion_after_france = {
-	allowed = { original_tag = GER }
-	enable = {
-		is_ai = yes
-		has_capitulated = no
-		OR = {
-			has_war_with = ENG
-			has_war_with = GBP
-		}
-		OR = {
-			NOT = { country_exists = FRA }
-			FRA = { has_capitulated = yes }
-		}
-		OR = {
-			ENG = { exists = yes has_capitulated = no }
-			GBP = { exists = yes has_capitulated = no }
-		}
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = { type = invade id = ENG value = 2600 }
-	ai_strategy = { type = invade id = GBP value = 2600 }
-	ai_strategy = { type = naval_invasion_focus value = 180 }
-	ai_strategy = { type = naval_invasion_dominance_weight value = 150 }
-	ai_strategy = { type = naval_mission_threshold id = MISSION_STRIKE_FORCE value = 220 }
-	ai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = 200 }
-	ai_strategy = { type = naval_mission_threshold id = MISSION_NAVAL_INVASION_SUPPORT value = 180 }
-	ai_strategy = {
-		type = invasion_unit_request
-		country_trigger = { OR = { tag = ENG tag = GBP } has_war_with = FROM }
-		state_trigger = { is_great_britain = yes is_coastal = yes }
-		value = 280
-	}
-	ai_strategy = { type = naval_dominance id = 18 value = 450 }
-	ai_strategy = { type = naval_invasion_support_priority id = 18 value = 450 }
-	ai_strategy = { type = naval_dominance id = 16 value = 350 }
-	ai_strategy = { type = naval_invasion_support_priority id = 16 value = 350 }
-	ai_strategy = { type = area_priority id = britain value = 180 }
+\tallowed = { original_tag = GER }
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tOR = {
+\t\t\thas_war_with = ENG
+\t\t\thas_war_with = GBP
+\t\t}
+\t\tOR = {
+\t\t\tNOT = { country_exists = FRA }
+\t\t\tFRA = { has_capitulated = yes }
+\t\t}
+\t\tOR = {
+\t\t\tENG = { exists = yes has_capitulated = no }
+\t\t\tGBP = { exists = yes has_capitulated = no }
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = invade id = ENG value = 2800 }
+\tai_strategy = { type = invade id = GBP value = 2800 }
+\tai_strategy = { type = naval_invasion_focus value = 220 }
+\tai_strategy = { type = naval_invasion_dominance_weight value = 180 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_STRIKE_FORCE value = -650 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = -650 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_NAVAL_INVASION_SUPPORT value = -650 }
+\tai_strategy = {
+\t\ttype = invasion_unit_request
+\t\tcountry_trigger = { OR = { tag = ENG tag = GBP } has_war_with = FROM }
+\t\tstate_trigger = { is_great_britain = yes is_coastal = yes }
+\t\tvalue = 320
+\t}
+\tai_strategy = { type = naval_dominance id = bicekr_navy_british_waters value = 90 }
+\tai_strategy = { type = naval_dominance id = bicekr_navy_irish_channel value = 85 }
+\tai_strategy = { type = strike_force_home_base id = 18 value = 450 }
+\tai_strategy = { type = strike_force_home_base id = 16 value = 350 }
+\tai_strategy = { type = naval_invasion_support_priority id = 18 value = 550 }
+\tai_strategy = { type = naval_invasion_support_priority id = 16 value = 450 }
+\tai_strategy = { type = naval_invasion_support_priority id = 43 value = 400 }
+\tai_strategy = { type = area_priority id = britain value = 220 }
 }
 
 # 1B. Entente Focused Liberation of Great Britain after France falls/capitulates
 bicekr_entente_britain_landing_after_france = {
-	enable = {
-		is_ai = yes
-		has_capitulated = no
-		kr462_entente_member = yes
-		OR = {
-			has_war_with = ENG
-			has_war_with = GBP
-		}
-		OR = {
-			NOT = { country_exists = FRA }
-			FRA = { has_capitulated = yes }
-		}
-		OR = {
-			ENG = { exists = yes has_capitulated = no }
-			GBP = { exists = yes has_capitulated = no }
-		}
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = { type = invade id = ENG value = 3800 }
-	ai_strategy = { type = invade id = GBP value = 3800 }
-	ai_strategy = { type = naval_invasion_focus value = 240 }
-	ai_strategy = { type = naval_invasion_dominance_weight value = 180 }
-	ai_strategy = { type = naval_mission_threshold id = MISSION_STRIKE_FORCE value = 240 }
-	ai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = 220 }
-	ai_strategy = { type = naval_mission_threshold id = MISSION_NAVAL_INVASION_SUPPORT value = 160 }
-	ai_strategy = {
-		type = invasion_unit_request
-		country_trigger = { OR = { tag = ENG tag = GBP } has_war_with = FROM }
-		state_trigger = { is_great_britain = yes is_coastal = yes }
-		value = 360
-	}
-	ai_strategy = { type = naval_dominance id = 18 value = 450 }
-	ai_strategy = { type = naval_invasion_support_priority id = 18 value = 450 }
-	ai_strategy = { type = naval_dominance id = 43 value = 420 }
-	ai_strategy = { type = naval_invasion_support_priority id = 43 value = 420 }
-	ai_strategy = { type = naval_dominance id = 42 value = 400 }
-	ai_strategy = { type = naval_invasion_support_priority id = 42 value = 400 }
-	ai_strategy = { type = naval_dominance id = 16 value = 340 }
-	ai_strategy = { type = naval_invasion_support_priority id = 16 value = 340 }
-	ai_strategy = { type = area_priority id = britain value = 240 }
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tkr462_entente_member = yes
+\t\tOR = {
+\t\t\thas_war_with = ENG
+\t\t\thas_war_with = GBP
+\t\t}
+\t\tOR = {
+\t\t\tNOT = { country_exists = FRA }
+\t\t\tFRA = { has_capitulated = yes }
+\t\t}
+\t\tOR = {
+\t\t\tENG = { exists = yes has_capitulated = no }
+\t\t\tGBP = { exists = yes has_capitulated = no }
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = invade id = ENG value = 3800 }
+\tai_strategy = { type = invade id = GBP value = 3800 }
+\tai_strategy = { type = naval_invasion_focus value = 260 }
+\tai_strategy = { type = naval_invasion_dominance_weight value = 200 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_STRIKE_FORCE value = -700 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = -700 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_NAVAL_INVASION_SUPPORT value = -700 }
+\tai_strategy = {
+\t\ttype = invasion_unit_request
+\t\tcountry_trigger = { OR = { tag = ENG tag = GBP } has_war_with = FROM }
+\t\tstate_trigger = { is_great_britain = yes is_coastal = yes }
+\t\tvalue = 400
+\t}
+\tai_strategy = { type = naval_dominance id = bicekr_navy_irish_channel value = 95 }
+\tai_strategy = { type = naval_dominance id = bicekr_navy_british_waters value = 90 }
+\tai_strategy = { type = strike_force_home_base id = 43 value = 450 }
+\tai_strategy = { type = strike_force_home_base id = 18 value = 400 }
+\tai_strategy = { type = naval_invasion_support_priority id = 43 value = 550 }
+\tai_strategy = { type = naval_invasion_support_priority id = 18 value = 500 }
+\tai_strategy = { type = naval_invasion_support_priority id = 42 value = 400 }
+\tai_strategy = { type = naval_invasion_support_priority id = 16 value = 350 }
+\tai_strategy = { type = area_priority id = britain value = 260 }
+}
+
+# 1C. Prevent Allied/Reichspakt Overstacking on Uninvaded Ireland (stops 40+ idle divisions choking Dublin/Belfast supply!)
+bicekr_prevent_ireland_pileup = {
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tNOT = { original_tag = IRE }
+\t\tIRE = {
+\t\t\texists = yes
+\t\t\thas_capitulated = no
+\t\t\tsurrender_progress < 0.05
+\t\t\tOR = {
+\t\t\t\tis_in_faction_with = PREV
+\t\t\t\tgives_military_access_to = PREV
+\t\t\t}
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = dont_defend_ally_borders id = IRE value = 750 }
+\tai_strategy = { type = force_defend_ally_borders id = IRE value = -400 }
+\tai_strategy = {
+\t\ttype = front_unit_request
+\t\tstate_trigger = { OR = { state = 113 state = 119 state = 134 state = 135 } }
+\t\tvalue = -250
+\t}
+}
+
+# 1D. Union of Britain (ENG) Preemptive Invasion of Hostile Ireland (eliminates enemy unsinkable staging base in Dublin/Belfast!)
+bicekr_eng_preemptive_invade_ireland = {
+\tallowed = {
+\t\tOR = {
+\t\t\toriginal_tag = ENG
+\t\t\toriginal_tag = GBP
+\t\t}
+\t}
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tsurrender_progress < 0.15
+\t\thas_war_with = IRE
+\t\tIRE = { exists = yes has_capitulated = no }
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = invade id = IRE value = 3200 }
+\tai_strategy = { type = naval_invasion_focus value = 240 }
+\tai_strategy = { type = naval_invasion_dominance_weight value = 180 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_STRIKE_FORCE value = -650 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = -650 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_NAVAL_INVASION_SUPPORT value = -650 }
+\tai_strategy = { type = naval_dominance id = bicekr_navy_irish_channel value = 95 }
+\tai_strategy = { type = naval_dominance id = bicekr_navy_british_waters value = 85 }
+\tai_strategy = { type = strike_force_home_base id = 43 value = 450 }
+\tai_strategy = { type = naval_invasion_support_priority id = 43 value = 550 }
+\tai_strategy = {
+\t\ttype = invasion_unit_request
+\t\tcountry_trigger = { tag = IRE has_war_with = FROM }
+\t\tstate_trigger = { OR = { state = 113 state = 119 state = 135 state = 134 } is_coastal = yes }
+\t\tvalue = 420
+\t}
+\tai_strategy = {
+\t\ttype = front_unit_request
+\t\tcountry_trigger = { has_war_with = FROM }
+\t\tstate_trigger = { OR = { state = 113 state = 119 state = 135 state = 134 } }
+\t\tvalue = 260
+\t}
+\tai_strategy = {
+\t\ttype = front_control
+\t\tcountry_trigger = { OR = { tag = IRE is_in_faction_with = IRE } has_war_with = FROM }
+\t\tstate_trigger = { OR = { state = 113 state = 119 state = 135 state = 134 } }
+\t\tratio = 0.45
+\t\tpriority = 320
+\t\tordertype = front
+\t\texecution_type = balanced
+\t\texecute_order = yes
+\t}
 }
 
 # 2A. Canada (IMP/CAN) & GBR North Atlantic Convoy Escort & ASW Doctrine
 bicekr_can_atlantic_convoy_escort = {
-	allowed = {
-		OR = {
-			original_tag = IMP
-			original_tag = CAN
-			original_tag = GBR
-		}
-	}
-	enable = {
-		is_ai = yes
-		has_capitulated = no
-		OR = {
-			has_war_with = ENG
-			has_war_with = GBP
-			has_war_with = FRA
-			has_war_with = GER
-		}
-	}
-	abort_when_not_enabled = yes
-	# Strongly prioritize convoy escort & ASW over commerce raiding
-	ai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_ESCORT value = 450 }
-	ai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = 220 }
-	ai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_RAIDING value = -250 }
-	ai_strategy = { type = naval_convoy_raid_region id = 18 value = -200 }
-	# Protect North Atlantic sea lanes from Halifax/St. Lawrence to Britain & Portugal/Morocco
-	ai_strategy = { type = naval_dominance id = 42 value = 260 }
-	ai_strategy = { type = naval_dominance id = 43 value = 220 }
-	ai_strategy = { type = naval_dominance id = 44 value = 280 }
-	ai_strategy = { type = naval_dominance id = 45 value = 260 }
-	ai_strategy = { type = naval_dominance id = 46 value = 260 }
-	ai_strategy = { type = naval_dominance id = 47 value = 280 }
-	ai_strategy = { type = naval_dominance id = 48 value = 220 }
-	ai_strategy = { type = naval_dominance id = 54 value = 220 }
-	ai_strategy = { type = naval_dominance id = 55 value = 200 }
-	# Build escort screens & destroyers to sustain Atlantic escort groups
-	ai_strategy = { type = role_ratio id = naval_screen value = 45 }
-	ai_strategy = { type = role_ratio id = naval_escort value = 35 }
-	ai_strategy = { type = unit_ratio id = screen_ship value = 50 }
+\tallowed = {
+\t\tOR = {
+\t\t\toriginal_tag = IMP
+\t\t\toriginal_tag = CAN
+\t\t\toriginal_tag = GBR
+\t\t}
+\t}
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tOR = {
+\t\t\thas_war_with = ENG
+\t\t\thas_war_with = GBP
+\t\t\thas_war_with = FRA
+\t\t\thas_war_with = GER
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\t# NEGATIVE naval_mission_threshold lowers required score so AI eagerly deploys escorts & patrols; POSITIVE suppresses raiding!
+\tai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_ESCORT value = -650 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = -450 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_RAIDING value = 600 }
+\tai_strategy = { type = naval_convoy_raid_region id = 18 value = -200 }
+\t# Protect North Atlantic sea lanes & contest British waters
+\tai_strategy = { type = naval_dominance id = bicekr_navy_north_atlantic value = 80 }
+\tai_strategy = { type = naval_dominance id = bicekr_navy_irish_channel value = 85 }
+\t# Build escort screens & destroyers to sustain Atlantic escort groups
+\tai_strategy = { type = role_ratio id = naval_screen value = 45 }
+\tai_strategy = { type = role_ratio id = naval_escort value = 35 }
+\tai_strategy = { type = unit_ratio id = screen_ship value = 50 }
 }
 
 # 2B. Emergency Convoy Replenishment for Canada/GBR when convoy stockpile drops low
@@ -215,6 +349,71 @@ bicekr_entente_post3i_ger_war = {
 """
     write_txt_lf(out / "common/ai_strategy/zz_bicekr_post_france_britain_invasion.txt", ai_strat)
     stats["ai_strategy_written"] = 1
+
+    # 1b. Fix legacy KR_Entente_staging_667.txt Ireland over-stacking (was dumping 50% of Entente armies into Dublin 113 / Cork 135!)
+    p667 = out / "common/ai_strategy/KR_Entente_staging_667.txt"
+    if p667.is_file():
+        t667 = read_text_safe(p667)
+        t667_new = t667.replace(
+            "ratio = 0.5 states = { 113 135 114 1 171 14 15 17 29 983 }",
+            "ratio = 0.18 states = { 114 1 171 14 15 17 29 983 }",
+        )
+        t667_new = t667_new.replace(
+            "enable = { kr667_european_muster = yes IRE = { exists = yes has_capitulated = no is_in_faction_with = PREV } }",
+            "enable = { kr667_european_muster = yes IRE = { exists = yes has_capitulated = no surrender_progress > 0.05 is_in_faction_with = PREV } }",
+        )
+        if t667_new != t667:
+            write_txt_lf(p667, t667_new)
+            stats["ire_staging_fixed"] = 1
+
+    # 1c. Fix inverted `naval_mission_threshold` sign & invalid numeric `naval_dominance` in KR_geographic_priorities_675.txt & KR_Entente_escort_682.txt
+    for legacy_rel in (
+        "common/ai_strategy/KR_geographic_priorities_675.txt",
+        "common/ai_strategy/KR_Entente_escort_682.txt",
+    ):
+        lp = out / legacy_rel
+        if not lp.is_file():
+            continue
+        ltxt = read_text_safe(lp)
+        # Flip positive naval_mission_threshold values to negative so they LOWER the mission threshold instead of raising/blocking it!
+        ltxt2 = re.sub(
+            r"(type\s*=\s*naval_mission_threshold\s+id\s*=\s*MISSION_[A-Z_]+\s+value\s*=\s*)(\d+)",
+            r"\1-\2",
+            ltxt,
+        )
+        # Convert numeric naval_dominance IDs around Britain/Atlantic to valid HOI4 1.20 ai_area names
+        ltxt2 = re.sub(
+            r"type\s*=\s*naval_dominance\s+id\s*=\s*(?:18|16|42|43)\s+value\s*=\s*\d+",
+            "type = naval_dominance id = bicekr_navy_british_waters value = 85",
+            ltxt2,
+        )
+        ltxt2 = re.sub(
+            r"type\s*=\s*naval_dominance\s+id\s*=\s*(?:44|45|46|47|48|49|50|51|54|55|56)\s+value\s*=\s*\d+",
+            "type = naval_dominance id = bicekr_navy_north_atlantic value = 75",
+            ltxt2,
+        )
+        if ltxt2 != ltxt:
+            write_txt_lf(lp, ltxt2)
+            stats["legacy_naval_fixed"] += 1
+
+    # 1d. Neutralize vanilla-WWII BICE `EAI_naval_strategies.txt` paralysis on KR Kaiserliche Marine (`GER_naval_missions_early_war` = 20000 & `GER_avoid_ENG`)
+    p_eai = out / "common/ai_strategy/EAI_naval_strategies.txt"
+    if p_eai.is_file():
+        etxt = read_text_safe(p_eai)
+        etxt2 = etxt
+        # Disable GER_naval_missions_early_war (was blocking all German naval missions with threshold = 20000 while FRA is alive!)
+        etxt2 = etxt2.replace(
+            "GER_naval_missions_early_war = {\n\tallowed = { tag = GER }\n\tenable = {",
+            "GER_naval_missions_early_war = {\n\tallowed = { tag = GER }\n\tenable = {\n\t\talways = no # Disabled for KR Kaiserliche Marine",
+        )
+        # Disable GER_avoid_ENG (was setting naval_avoid_region = 5000 on Bay of Biscay 42 & bogus BICE IDs 226/273/272)
+        etxt2 = etxt2.replace(
+            "GER_avoid_ENG = {\n\tallowed = { tag = GER }\n\tenable = {",
+            "GER_avoid_ENG = {\n\tallowed = { tag = GER }\n\tenable = {\n\t\talways = no # Disabled for KR Kaiserliche Marine",
+        )
+        if etxt2 != etxt:
+            write_txt_lf(p_eai, etxt2)
+            stats["legacy_naval_fixed"] += 1
 
     # 2. Unblock KR_entente_strike_765.txt so kr765_entente_wait does NOT override our Homecoming-authorized war
     p765 = out / "common/ai_strategy/KR_entente_strike_765.txt"
