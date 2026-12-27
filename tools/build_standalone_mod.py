@@ -72,6 +72,7 @@ from patch_ger_tarnow_baade import (
     patch_ai_offensive_discipline,
     patch_eng_fra_air_quality,
     patch_fra_armor_quality,
+    patch_gea_ostasiatische_navy,
     patch_ger_tarnow_baade,
     patch_jap_ally_and_china_ai,
     patch_nanjing_terrain,
@@ -975,11 +976,25 @@ def audit_standalone(out: Path) -> list[str]:
     if "kr096_htd_open = yes" not in btv_txt or "kr760_naval_open = yes" not in btv_txt or "HTD_open_window = yes" in btv_txt:
         errors.append("STANDALONE_PRODUCTION_HTD_HSD_BUTTONS_BROKEN")
     tb_gui_txt = read_text_safe(out / "interface/_BI_dynamic_topbar_scripted_gui.gui")
-    if "research_alert_entry_container" not in tb_gui_txt or "y = 80" not in tb_gui_txt:
+    if "research_alert_entry_container" not in tb_gui_txt or "y = 122" not in tb_gui_txt or "overlay_research" in tb_gui_txt:
         errors.append("STANDALONE_TOPBAR_ALERT_LAYOUT_BROKEN")
     ag_gui_txt = read_text_safe(out / "interface/alerts.gui")
-    if "x = 315 y = 0" not in ag_gui_txt or "x = 45 y = 84" not in ag_gui_txt:
+    if "x = 315 y = 0" not in ag_gui_txt or "x = 45 y = 42" not in ag_gui_txt:
         errors.append("STANDALONE_ALERTS_GUI_OFFSET_BROKEN")
+    gea_oob_p = out / "history/units/bicekr_GEA_naval.txt"
+    if not gea_oob_p.is_file():
+        errors.append("STANDALONE_GEA_NAVAL_OOB_MISSING")
+    else:
+        gea_oob_txt = read_text_safe(gea_oob_p)
+        for req_ship in ("Ostasienflotte", "SMS Elsaß", "SMS Rhein", "SMS Weser", "SMS Admiral Scheer", "SMS Graf Zeppelin"):
+            if req_ship not in gea_oob_txt:
+                errors.append(f"STANDALONE_GEA_NAVAL_OOB_MISSING_SHIP: {req_ship}")
+        clean_gea = re.sub(r'"[^"]*"', '""', "\n".join(re.sub(r"#.*", "", l) for l in gea_oob_txt.splitlines()))
+        if clean_gea.count("{") != clean_gea.count("}"):
+            errors.append("STANDALONE_GEA_NAVAL_OOB_BRACE_MISMATCH")
+    gea_hist_txt = read_text_safe(out / "history/countries/GEA - German East Asia.txt")
+    if 'set_naval_oob = "bicekr_GEA_naval"' not in gea_hist_txt or "kr118_naval_opening = yes" not in gea_hist_txt:
+        errors.append("STANDALONE_GEA_HISTORY_NAVY_NOT_WIRED")
     m_hsd_v = re.search(r"open_HSD_menu_visible\s*=\s*\{", btv_txt)
     if m_hsd_v and "major_country = yes" in btv_txt[m_hsd_v.start() : _find_balanced_end(btv_txt, btv_txt.index("{", m_hsd_v.start()))]:
         errors.append("STANDALONE_HSD_BUTTON_EXPOSED_TO_UNSUPPORTED_MAJORS")
@@ -1239,7 +1254,9 @@ def main() -> None:
     air_stats = patch_eng_fra_air_quality(args.out)
     fra_arm_stats = patch_fra_armor_quality(args.out)
     hc_stats = patch_post_france_homecoming_and_escort(args.out)
+    gea_nav_stats = patch_gea_ostasiatische_navy(args.out)
     print(f"      Tarnow-Baade: {tb_stats}; Nanjing 11913 -> urban: {nj_ok}")
+    print(f"      GEA Ostasienflotte navy: {gea_nav_stats}")
     print(f"      RUS army & armor buildup: {rus_stats}")
     print(f"      JAP ally-front, China & GEA/DEI landings: {jap_stats}")
     print(f"      AI offensive discipline & equipment brake: {disc_stats}")

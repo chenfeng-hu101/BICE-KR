@@ -2311,6 +2311,400 @@ def patch_fra_armor_quality(out: Path) -> dict[str, int]:
     return stats
 
 
+GEA_NAVAL_OOB = """# BICE-KR Standalone: German East Asia (GEA) Ostasienflotte Opening Navy
+# Faithful 1:1 port of Kaiserreich's formidable Ostasienflotte (140 warships + 7 slipways)
+# onto native BICE-KR NRM hulls and `kr118_naval_opening` Imperial German ship variants.
+
+units = {
+	fleet = {
+		name = "Ostasienflotte"
+		naval_base = 12299 # Singapore
+		task_force = {
+			name = "I. Flugzeugträgerkampfgruppe"
+			location = 12299 # Singapore
+			ship = { name = "SMS Rhein" definition = light_carrier start_experience_factor = 0.25 equipment = { nrm_ship_hull_carrier_cruiser = { amount = 1 owner = GEA version_name = "Rhein Class" } } }
+			ship = { name = "SMS Weser" definition = fleet_carrier start_experience_factor = 0.25 equipment = { nrm_ship_hull_carrier_capital = { amount = 1 owner = GEA version_name = "Weser Class" } } }
+			ship = { name = "SMS Elbe" definition = fleet_carrier start_experience_factor = 0.25 equipment = { nrm_ship_hull_carrier_capital = { amount = 1 owner = GEA version_name = "Weser Class" } } }
+			ship = { name = "SMS Bayern" definition = battleship start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Bayern Class" } } }
+			ship = { name = "SMS Sachsen" definition = battleship start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Bayern Class" } } }
+			ship = { name = "SMS Baden" definition = battleship start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Bayern Class" } } }
+			ship = { name = "SMS Württemberg" definition = battleship start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Bayern Class" } } }
+			ship = { name = "SMS Prinz Heinrich" definition = battle_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Prinz Heinrich Class" } } }
+			ship = { name = "SMS Prinz Adalbert" definition = battle_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Prinz Heinrich Class" } } }
+			ship = { name = "SMS Yorck" definition = heavy_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Yorck Class" } } }
+			ship = { name = "SMS Roon" definition = heavy_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Yorck Class" } } }
+			ship = { name = "SMS Blücher" definition = heavy_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Yorck Class" } } }
+			ship = { name = "SMS Dresden" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Cöln Class" } } }
+			ship = { name = "SMS Wiesbaden" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Cöln Class" } } }
+			ship = { name = "SMS Magdeburg" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Cöln Class" } } }
+			ship = { name = "SMS Leipzig" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Cöln Class" } } }
+			ship = { name = "SMS Rostock" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Cöln Class" } } }
+			ship = { name = "SMS Frauenlob" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Cöln Class" } } }
+			ship = { name = "SMS Dortmund" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Hamburg Class" } } }
+			ship = { name = "SMS H245" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS H246" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS H247" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS H248" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V249" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V250" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V251" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V252" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V253" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V200" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+		}
+		task_force = {
+			name = "I. Schlacht Geschwader"
+			location = 12299 # Singapore
+			ship = { name = "SMS Elsaß" pride_of_the_fleet = yes definition = battleship start_experience_factor = 0.30 equipment = { nrm_ship_hull_capital_3 = { amount = 1 owner = GEA version_name = "Elsaß Class" } } }
+			ship = { name = "SMS Pommern" definition = battleship start_experience_factor = 0.30 equipment = { nrm_ship_hull_capital_3 = { amount = 1 owner = GEA version_name = "Elsaß Class" } } }
+			ship = { name = "SMS Graf von Waldersee" definition = battle_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Prinz Heinrich Class" } } }
+			ship = { name = "SMS Mackensen" definition = battle_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Mackensen Class" } } }
+			ship = { name = "SMS Graf Spee" definition = battle_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Mackensen Class" } } }
+			ship = { name = "SMS Prinz Eitel Friedrich" definition = battle_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Mackensen Class" } } }
+			ship = { name = "SMS Fürst Bismarck" definition = battle_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_capital_1 = { amount = 1 owner = GEA version_name = "Mackensen Class" } } }
+			ship = { name = "SMS Würzburg" definition = light_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_cruiser_2 = { amount = 1 owner = GEA version_name = "Straßburg Class" } } }
+			ship = { name = "SMS Hanover" definition = light_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_cruiser_2 = { amount = 1 owner = GEA version_name = "Straßburg Class" } } }
+			ship = { name = "SMS Bonn" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Hamburg Class" } } }
+			ship = { name = "SMS Marienwerder" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "München Class" } } }
+			ship = { name = "SMS Ansbach" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "München Class" } } }
+			ship = { name = "SMS Bayreuth" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "München Class" } } }
+			ship = { name = "SMS V254" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V255" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S256" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S257" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S258" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S259" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S260" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S261" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S262" definition = destroyer start_experience_factor = 0.20 equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+		}
+		task_force = {
+			name = "I. Aufklärungsgruppe"
+			location = 13669 # Qingdao
+			ship = { name = "SMS Admiral Scheer" definition = pocket_battleship start_experience_factor = 0.25 equipment = { nrm_ship_hull_panzerschiff_3 = { amount = 1 owner = GEA version_name = "Admiral Scheer Class" } } }
+			ship = { name = "SMS Prinz Waldemar" definition = pocket_battleship start_experience_factor = 0.25 equipment = { nrm_ship_hull_panzerschiff_3 = { amount = 1 owner = GEA version_name = "Admiral Scheer Class" } } }
+			ship = { name = "SMS Admiral Pohl" definition = pocket_battleship start_experience_factor = 0.25 equipment = { nrm_ship_hull_panzerschiff_3 = { amount = 1 owner = GEA version_name = "Admiral Scheer Class" } } }
+			ship = { name = "SMS Friedrich Carl" definition = pocket_battleship start_experience_factor = 0.25 equipment = { nrm_ship_hull_panzerschiff_3 = { amount = 1 owner = GEA version_name = "Admiral Scheer Class" } } }
+			ship = { name = "SMS Oldenburg" definition = light_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_cruiser_2 = { amount = 1 owner = GEA version_name = "Straßburg Class" } } }
+			ship = { name = "SMS Bremen" definition = light_cruiser start_experience_factor = 0.25 equipment = { nrm_ship_hull_cruiser_2 = { amount = 1 owner = GEA version_name = "Straßburg Class" } } }
+			ship = { name = "SMS Königsberg" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Cöln Class" } } }
+			ship = { name = "SMS Cöln" definition = light_cruiser start_experience_factor = 0.20 equipment = { nrm_ship_hull_cruiser_1 = { amount = 1 owner = GEA version_name = "Cöln Class" } } }
+			ship = { name = "SMS Z1" definition = destroyer start_experience_factor = 0.25 equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = GEA version_name = "Zerstörer 1934" } } }
+			ship = { name = "SMS Z2" definition = destroyer start_experience_factor = 0.25 equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = GEA version_name = "Zerstörer 1934" } } }
+			ship = { name = "SMS Z3" definition = destroyer start_experience_factor = 0.25 equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = GEA version_name = "Zerstörer 1934" } } }
+			ship = { name = "SMS Z4" definition = destroyer start_experience_factor = 0.25 equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = GEA version_name = "Zerstörer 1934" } } }
+			ship = { name = "SMS Z5" definition = destroyer start_experience_factor = 0.25 equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = GEA version_name = "Zerstörer 1934" } } }
+			ship = { name = "SMS Z6" definition = destroyer start_experience_factor = 0.25 equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = GEA version_name = "Zerstörer 1934" } } }
+			ship = { name = "SMS Z7" definition = destroyer start_experience_factor = 0.25 equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = GEA version_name = "Zerstörer 1934" } } }
+			ship = { name = "SMS Z8" definition = destroyer start_experience_factor = 0.25 equipment = { nrm_ship_hull_destroyer_2 = { amount = 1 owner = GEA version_name = "Zerstörer 1934" } } }
+		}
+		task_force = {
+			name = "1. Torpedobootflottille"
+			location = 12299 # Singapore
+			ship = { name = "SMS S263" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S264" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S265" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S266" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS S267" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V268" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V269" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "B97 Class" } } }
+			ship = { name = "SMS V174" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+		}
+		task_force = {
+			name = "2. Torpedobootflottille"
+			location = 4401 # Saigon
+			ship = { name = "SMS V178" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V179" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V180" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V181" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V182" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V183" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V184" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V185" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+		}
+		task_force = {
+			name = "3. Torpedobootflottille"
+			location = 12299 # Singapore
+			ship = { name = "SMS V189" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V190" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V191" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V192" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V193" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V194" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V195" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V196" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+		}
+		task_force = {
+			name = "4. Torpedobootflottille"
+			location = 13669 # Qingdao
+			ship = { name = "SMS V175" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V176" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V177" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V186" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V187" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V188" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V197" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V198" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+			ship = { name = "SMS V199" definition = destroyer equipment = { nrm_ship_hull_destroyer_1 = { amount = 1 owner = GEA version_name = "V170 Class" } } }
+		}
+		task_force = {
+			name = "I. U-Boots Flottille"
+			location = 12299 # Singapore
+			ship = { name = "SM U-235" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-236" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-237" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-238" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-239" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-240" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-241" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-242" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-243" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-244" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-245" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-246" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+		}
+		task_force = {
+			name = "II. U-Boots Flottille"
+			location = 12299 # Singapore
+			ship = { name = "SM U-247" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-248" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-249" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-250" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-251" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-252" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-253" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-254" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-255" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-256" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+		}
+		task_force = {
+			name = "III. U-Boots Flottille"
+			location = 4119 # Haiphong
+			ship = { name = "SM U-257" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-258" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-259" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-260" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-261" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-262" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-263" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-264" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-265" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-266" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+		}
+		task_force = {
+			name = "IV. U-Boots Flottille"
+			location = 13669 # Qingdao
+			ship = { name = "SM U-278" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-279" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-280" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-281" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-282" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-283" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-284" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-285" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+		}
+	}
+}
+
+### Production ###
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = nrm_ship_hull_carrier_2
+			creator = "GEA"
+			version_name = "Graf Zeppelin Class"
+		}
+		name = "SMS Graf Zeppelin"
+		requested_factories = 2
+		progress = 0.50
+		amount = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = nrm_ship_hull_carrier_2
+			creator = "GEA"
+			version_name = "Graf Zeppelin Class"
+		}
+		name = "SMS Peter Strasser"
+		requested_factories = 2
+		progress = 0.40
+		amount = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = nrm_ship_hull_capital_2
+			creator = "GEA"
+			version_name = "Scharnhorst Class"
+		}
+		name = "SMS Thüringen"
+		requested_factories = 2
+		progress = 0.85
+		amount = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = nrm_ship_hull_capital_2
+			creator = "GEA"
+			version_name = "Scharnhorst Class"
+		}
+		name = "SMS Braunschweig"
+		requested_factories = 2
+		progress = 0.75
+		amount = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = nrm_ship_hull_destroyer_2
+			creator = "GEA"
+			version_name = "Zerstörer 1934"
+		}
+		requested_factories = 2
+		progress = 0.70
+		amount = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = nrm_ship_hull_destroyer_2
+			creator = "GEA"
+			version_name = "Zerstörer 1934"
+		}
+		requested_factories = 2
+		progress = 0.60
+		amount = 1
+	}
+	add_equipment_production = {
+		equipment = {
+			type = nrm_ship_hull_submarine_3
+			creator = "GEA"
+			version_name = "Type VII"
+		}
+		requested_factories = 1
+		progress = 0.50
+		amount = 1
+	}
+}
+"""
+
+GEA_HISTORY_NAVAL_BLOCK = """
+# BICE-KR Standalone: German East Asia (GEA) Ostasienflotte Opening Navy & Naval Technologies
+add_manpower = 150000
+add_offsite_building = { type = dockyard level = 7 }
+set_technology = {
+	mtg_transport = 1
+	early_ship_hull_submarine = 1
+	basic_ship_hull_submarine = 1
+	improved_ship_hull_submarine = 1
+	early_ship_hull_light = 1
+	basic_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	basic_ship_hull_cruiser = 1
+	improved_ship_hull_cruiser = 1
+	early_ship_hull_heavy = 1
+	basic_ship_hull_heavy = 1
+	improved_ship_hull_heavy = 1
+	early_ship_hull_carrier = 1
+	basic_ship_hull_carrier = 1
+	smoke_generator = 1
+	basic_depth_charges = 1
+	improved_depth_charges = 1
+	sonar = 1
+	improved_sonar = 1
+	basic_cruiser_armor_scheme = 1
+	improved_cruiser_armor_scheme = 1
+	basic_heavy_armor_scheme = 1
+	panzerschiffe = 1
+	panzerschiffe_improved = 1
+	pre_dreadnoughts = 1
+	basic_naval_mines = 1
+	submarine_mine_laying = 1
+	early_fire_control_system = 1
+	basic_fire_control_system = 1
+	nrm_battery_basic = 1
+	nrm_battery_early_6 = 1
+	nrm_battery_early_8 = 1
+	nrm_battery_early_11 = 1
+	nrm_battery_early_12 = 1
+	nrm_battery_early_14 = 1
+	nrm_battery_early_15 = 1
+	nrm_battery_early_16 = 1
+	nrm_battery_improved_4 = 1
+	nrm_battery_improved_5 = 1
+	nrm_battery_improved_6 = 1
+	nrm_battery_improved_8 = 1
+	nrm_battery_improved_11 = 1
+	nrm_battery_improved_12 = 1
+	nrm_battery_improved_15 = 1
+	nrm_battery_improved_18 = 1
+	nrm_early_antiair = 1
+	nrm_basic_antiair = 1
+	nrm_early_heavy_antiair = 1
+	nrm_basic_heavy_antiair = 1
+	basic_torpedo = 1
+	airplane_launcher = 1
+	improved_ship_torpedo_launcher = 1
+	improved_sub_torpedo_launcher = 1
+	early_engine = 1
+	improved_engine = 1
+	early_diesel = 1
+	large_diesel = 1
+	early_sub_diesel = 1
+	damage_control_1 = 1
+	damage_control_2 = 1
+	fire_control_methods_1 = 1
+	fire_control_methods_2 = 1
+	basic_light_shell = 1
+	basic_medium_shell = 1
+	basic_heavy_shell = 1
+	improved_heavy_shell = 1
+}
+if = {
+	limit = { date < 1936.1.2 }
+	kr118_naval_opening = yes
+	set_naval_oob = "bicekr_GEA_naval"
+}
+"""
+
+
+def patch_gea_ostasiatische_navy(out: Path) -> dict[str, int]:
+    """
+    Restore German East Asia's (GEA) formidable Kaiserreich Ostasienflotte navy in BICE-KR Standalone:
+      - Emits `history/units/bicekr_GEA_naval.txt` (140 warships + 7 major ships in slipways across
+        Singapore, Saigon, Haiphong, and Qingdao using native BICE-KR NRM hulls & `kr118_naval_opening` variants).
+      - Patches `history/countries/GEA - German East Asia.txt` with German naval technologies,
+        `kr118_naval_opening = yes`, `set_naval_oob = "bicekr_GEA_naval"`, starting crew manpower,
+        and Kaiserreich's 7 offsite dockyards.
+      - Adds Singapore Imperial Naval Yard (`dockyard = 3`, `shipyard_capital_building = 1`) in
+        `history/states/336 - Singapore.txt`.
+    """
+    stats = {"oob_written": 0, "history_patched": 0, "singapore_yard_patched": 0}
+
+    oob_p = out / "history/units/bicekr_GEA_naval.txt"
+    write_txt_lf(oob_p, GEA_NAVAL_OOB)
+    stats["oob_written"] = 1
+
+    gea_hist = out / "history/countries/GEA - German East Asia.txt"
+    if gea_hist.is_file():
+        txt = read_text_safe(gea_hist)
+        if 'set_naval_oob = "bicekr_GEA_naval"' not in txt:
+            write_txt_lf(gea_hist, txt.rstrip() + "\n" + GEA_HISTORY_NAVAL_BLOCK)
+            stats["history_patched"] = 1
+
+    sg_state = out / "history/states/336 - Singapore.txt"
+    if sg_state.is_file():
+        stxt = read_text_safe(sg_state)
+        if "shipyard_capital_building" not in stxt and "power_plant = 1" in stxt:
+            stxt = stxt.replace(
+                "power_plant = 1",
+                "power_plant = 1\n\t\t\tdockyard = 3\n\t\t\tshipyard_capital_building = 1",
+                1,
+            )
+            write_txt_lf(sg_state, stxt)
+            stats["singapore_yard_patched"] = 1
+
+    return stats
+
+
+
 
 
 

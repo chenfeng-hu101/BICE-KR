@@ -224,9 +224,11 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
     write_txt_lf(out / "common/scripted_guis/BI_tab_view.txt", btv_txt)
     stats["files_copied"] += 1
 
-    # 4a-2. Restore BICE 12.11 `research_alert_entry_container` & `overlay_research` in `_BI_dynamic_topbar_scripted_gui.gui`
-    #       AND align Row 1 (y=38, full 315 margin), Row 2 BICE scripted alerts (y=80), and Row 3 vanilla overflow (y=38+84=122)
-    #       so vanilla Row 2 NEVER collides with BICE `alert_entry_container`!
+    # 4a-2. Restore BICE 12.11 `research_alert_entry_container` in `_BI_dynamic_topbar_scripted_gui.gui`,
+    #       keep vanilla alerts packed on Row 1 (y=38) and Row 2 (y=80, offset y=42), and place BICE's
+    #       scripted alert bar (`alert_entry_container`) cleanly on Row 3 (y=122) WITHOUT the dummy
+    #       grey `overlay_research` placeholder so Row 2 is never emptied or jumped over and Row 3
+    #       only appears when real BICE alerts (idle research, energy, food, fuel, MIO) are active!
     tb_p = out / "interface/_BI_dynamic_topbar_scripted_gui.gui"
     b_tb_p = bice / "interface/_BI_dynamic_topbar_scripted_gui.gui"
     if tb_p.is_file() and b_tb_p.is_file():
@@ -240,15 +242,24 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
                 rblk = b_tb_txt[rm.start() : re_end]
                 last_b = tb_txt.rfind("}")
                 tb_txt = tb_txt[:last_b].rstrip() + "\n\t" + rblk + "\n}\n"
-        if "overlay_research" not in tb_txt:
-            tb_txt = tb_txt.replace(
-                '# this grid will be dynamically populated\n\t\t\tgridboxtype = {\n\t\t\t\tname = "alert_list"',
-                'iconType = {\n\t\t\t\tname = "overlay_research"\n\t\t\t\tposition = { x = 28 y = 1 }\n\t\t\t\tspriteType = "GFX_alert_empty"\n\t\t\t}\n\t\t\t# this grid will be dynamically populated\n\t\t\tgridboxtype = {\n\t\t\t\tname = "alert_list"',
-                1,
-            )
+        # Strip any dummy grey `overlay_research` placeholder block (and its scripted_gui trigger so error.log stays clean)
+        tb_txt = re.sub(
+            r'\s*iconType\s*=\s*\{\s*name\s*=\s*"overlay_research"[^}]*\}',
+            "",
+            tb_txt,
+            flags=re.S,
+        )
+        bi_tb_sg_p = out / "common/scripted_guis/BI_topbar.txt"
+        if bi_tb_sg_p.is_file():
+            bi_sg_txt = read_text_safe(bi_tb_sg_p)
+            m_ov = re.search(r"[ \t]*overlay_research_visible\s*=\s*\{", bi_sg_txt)
+            if m_ov:
+                ov_end = _find_balanced_end(bi_sg_txt, bi_sg_txt.index("{", m_ov.start()))
+                bi_sg_txt = bi_sg_txt[: m_ov.start()] + bi_sg_txt[ov_end:]
+                write_txt_lf(bi_tb_sg_p, bi_sg_txt)
         tb_txt = re.sub(
             r'(name\s*=\s*"alert_entry_container"\s*position\s*=\s*\{\s*x\s*=\s*674\s+y\s*=\s*)\d+(\s*\})',
-            r"\g<1>80\2",
+            r"\g<1>122\2",
             tb_txt,
             count=1,
             flags=re.S,
@@ -266,7 +277,7 @@ def _copy_static_bice1211_files(bice: Path, out: Path) -> dict[str, int]:
         )
         ag_txt = re.sub(
             r'(name\s*=\s*"alerticon_offset"\s*position\s*=\s*\{\s*x\s*=\s*45\s+y\s*=\s*)\d+(\s*\})',
-            r"\g<1>84\2",
+            r"\g<1>42\2",
             ag_txt,
             count=1,
             flags=re.S,
