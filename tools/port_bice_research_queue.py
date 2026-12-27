@@ -11,13 +11,14 @@ custom armor/air/doctrine techs), ALL KR ideas, ALL KR MIOs, and ALL KR focus/ev
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 from pathlib import Path
 
-from env_paths import read_text_safe, resolve_bice_dir, write_txt_lf
+from env_paths import get_repo_root, read_text_safe, resolve_bice_dir, write_txt_lf
 
-DEFAULT_BICE = Path(r"E:\SteamLibrary\steamapps\workshop\content\394360\1851181613")
+DEFAULT_BICE = resolve_bice_dir() or Path(os.environ.get("BICE_DIR", str(get_repo_root().parent / "1851181613")))
 
 # Extra KR custom folders in BICE-KR_Standalone -> (permission_flag, base_template_folder)
 KR_CUSTOM_TECH_FOLDERS: dict[str, tuple[str, str]] = {
@@ -1193,5 +1194,7 @@ def port_bice1211_research_queue(out: Path, bice_dir: Path | None = None) -> dic
 
 
 if __name__ == "__main__":
-    res = port_bice1211_research_queue(Path(r"E:\SteamLibrary\mod_projects\BICE-KR_Standalone"))
+    import sys
+    out_arg = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(os.environ.get("BICEKR_STANDALONE_OUT", str(get_repo_root().parent / "BICE-KR_Standalone")))
+    res = port_bice1211_research_queue(out_arg)
     print("BICE 12.11 Research Queue Port Summary:", res)

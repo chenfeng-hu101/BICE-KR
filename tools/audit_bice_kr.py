@@ -913,8 +913,8 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
             name = m.group(1)
             if name not in kr_triggers and name not in kr_effects and name not in all_techs:
                 errors.append(f"UNDEFINED_CUSTOM_TRIGGER_OR_EFFECT: {rel} -> {name}")
-        if re.search(r"\bnum_owned_states\b", txt):
-            errors.append(f"INVALID_HOI4_TRIGGER: {rel} uses `num_owned_states` (use `num_of_controlled_states`)")
+        if re.search(r"\bnum_(?:of_)?owned_states\b", txt):
+            errors.append(f"INVALID_HOI4_TRIGGER: {rel} uses `num_owned_states` / `num_of_owned_states` (use `num_of_controlled_states`)")
         if rel.startswith(("common/national_focus/", "events/")):
             for cm in re.finditer(r"\b(?:add_tech_bonus|add_doctrine_cost_reduction)\s*=\s*\{([^}]*)\}", txt):
                 for cat in re.findall(r"\bcategory\s*=\s*([a-z0-9_]+)", cm.group(1)):
