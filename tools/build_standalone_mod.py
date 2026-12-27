@@ -1049,8 +1049,28 @@ def audit_standalone(out: Path) -> list[str]:
                 if abs(bx - ox) < 2.0 and abs(by - oy) < 2.0:
                     errors.append(f"STANDALONE_TECH_OVERLAP: {fld} {bt}({bx},{by}) vs {ot}({ox},{oy})")
 
-    # 10. Brace balance gate on all key script folders (including technologies, units, wrapped add_tech_bonus & ai_strategy files!)
-    for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "common/ai_templates", "common/technologies", "common/units", "events"):
+    # 9e. Verify GER active Hochseeflotte, major shipbuilding/carrier revival, and 7-role air production mix
+    inv_txt = read_text_safe(out / "common/ai_strategy/zz_bicekr_post_france_britain_invasion.txt")
+    if "bicekr_ger_hochseeflotte_active_war" not in inv_txt or "bicekr_eng_preemptive_invade_ireland" not in inv_txt:
+        errors.append("STANDALONE_MISSING_HOCHSEEFLOTTE_OR_IRE_INVASION_AI")
+    for req_na in (
+        "common/ai_areas/zz_bicekr_naval_areas.txt",
+        "common/ai_strategy/zz_bicekr_major_shipbuilding.txt",
+        "common/ai_equipment/zz_bicekr_major_naval_blueprints.txt",
+        "common/ai_strategy/zz_bicekr_air_mix.txt",
+    ):
+        if not (out / req_na).is_file():
+            errors.append(f"STANDALONE_MISSING_NAVAL_AIR_FILE: {req_na}")
+    p396_txt = read_text_safe(out / "common/ai_strategy/KR_ai_shipyard_policy_396.txt")
+    if "type = build_ship id = carrier value = -30" in p396_txt:
+        errors.append("STANDALONE_GER_CARRIER_PENALTY_REMAINS")
+    a455_v2 = read_text_safe(out / "common/scripted_effects/KR_air_production_455.txt")
+    for tok_req in ("kr455_quota_mr", "nav_bomber_equipment", "cv_fighter_equipment", "cv_nav_bomber_equipment"):
+        if tok_req not in a455_v2:
+            errors.append(f"STANDALONE_AIR_455_MISSING_ROLE: {tok_req}")
+
+    # 10. Brace balance gate on all key script folders (including technologies, units, ai_areas, ai_equipment, wrapped add_tech_bonus & ai_strategy files!)
+    for sub in ("common/national_focus", "common/ideas", "common/scripted_effects", "common/scripted_triggers", "common/scripted_guis", "common/on_actions", "common/dynamic_modifiers", "common/ai_strategy", "common/ai_templates", "common/ai_equipment", "common/ai_areas", "common/technologies", "common/units", "events"):
         d = out / sub
         if not d.is_dir():
             continue

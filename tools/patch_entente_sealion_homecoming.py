@@ -24,6 +24,8 @@ def patch_post_france_homecoming_and_escort(out: Path) -> dict[str, int]:
     stats = {
         "ai_areas_written": 0,
         "ai_strategy_written": 0,
+        "shipbuilding_written": 0,
+        "air_mix_written": 0,
         "legacy_naval_fixed": 0,
         "ire_staging_fixed": 0,
         "kr765_unblocked": 0,
@@ -94,7 +96,35 @@ areas = {
     #   - `naval_mission_threshold`: NEGATIVE lowers score threshold (AI deploys fleets eagerly); POSITIVE raises threshold (blocks mission!)
     #   - `naval_dominance`: takes `ai_area` name (`bicekr_navy_*`) and value 0..100 (percentage priority)
     #   - `strike_force_home_base` / `naval_invasion_support_priority`: takes numeric strategic region ID (18, 43, 16, 42, 173)
-    ai_strat = """# BICE-KR Standalone: Post-France Britain Invasions, Ireland Anti-Pileup, ENG Preemptive Ireland Strike, Canada Convoy Escort, & Post-3I Entente vs Germany
+    ai_strat = """# BICE-KR Standalone: Active Hochseeflotte, Post-France Britain Invasions, Ireland Anti-Pileup, ENG Preemptive Ireland Strike, Canada Convoy Escort, & Post-3I Entente vs Germany
+
+# 1A-0. German High Seas Fleet (Kaiserliche Marine) Sails Out Immediately at War — Does NOT Wait for France to Fall!
+bicekr_ger_hochseeflotte_active_war = {
+\tallowed = { original_tag = GER }
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tOR = {
+\t\t\thas_war_with = ENG
+\t\t\thas_war_with = GBP
+\t\t\thas_war_with = FRA
+\t\t\thas_war_with = JAP
+\t\t\thas_war_with = USA
+\t\t\thas_war_with = RUS
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = naval_mission_threshold id = MISSION_STRIKE_FORCE value = -650 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_PATROL value = -650 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_CONVOY_ESCORT value = -500 }
+\tai_strategy = { type = naval_mission_threshold id = MISSION_NAVAL_INVASION_SUPPORT value = -550 }
+\tai_strategy = { type = naval_dominance id = bicekr_navy_british_waters value = 85 }
+\tai_strategy = { type = naval_dominance id = bicekr_navy_irish_channel value = 75 }
+\tai_strategy = { type = naval_dominance id = bicekr_navy_north_atlantic value = 60 }
+\tai_strategy = { type = strike_force_home_base id = 16 value = 420 }
+\tai_strategy = { type = strike_force_home_base id = 173 value = 360 }
+\tai_strategy = { type = strike_force_home_base id = 18 value = 320 }
+}
 
 # 1A. Germany Operation Sealion Surge after Commune of France falls/capitulates
 bicekr_ger_sealion_after_france = {
@@ -414,6 +444,558 @@ bicekr_entente_post3i_ger_war = {
         if etxt2 != etxt:
             write_txt_lf(p_eai, etxt2)
             stats["legacy_naval_fixed"] += 1
+
+    # 1e. Major-Power Shipbuilding Revival (`unit_ratio` + `role_ratio` + `equipment_production_factor` + base NRM blueprints!)
+    # Fixes idle dockyards across GER, USA, ENG, FRA, JAP, ITA, IMP/CAN, NFA, RUS, AUS & enables GER Carrier Program!
+    shipbuilding_strat = """# BICE-KR Standalone: Major-Power Shipbuilding Ratios & Carrier Programs
+# Fixes idle dockyards by supplying concrete HOI4 `unit_ratio` + `role_ratio` + `equipment_production_factor`.
+
+bicekr_shipbuilding_ger = {
+\tallowed = { original_tag = GER }
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tnum_of_naval_factories > 0
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = dockyard_to_military_factory_ratio value = 20 }
+\tai_strategy = { type = building_target id = dockyard value = 32 }
+\tai_strategy = { type = unit_ratio id = carrier value = 16 }
+\tai_strategy = { type = unit_ratio id = capital_ship value = 24 }
+\tai_strategy = { type = unit_ratio id = screen_ship value = 45 }
+\tai_strategy = { type = unit_ratio id = submarine value = 15 }
+\tai_strategy = { type = unit_ratio id = convoy value = 12 }
+\tai_strategy = { type = role_ratio id = naval_carrier value = 22 }
+\tai_strategy = { type = role_ratio id = naval_carrier_light value = 10 }
+\tai_strategy = { type = role_ratio id = naval_capital_bb value = 22 }
+\tai_strategy = { type = role_ratio id = naval_capital_bc value = 10 }
+\tai_strategy = { type = role_ratio id = naval_cruiser_heavy value = 14 }
+\tai_strategy = { type = role_ratio id = naval_cruiser_light value = 22 }
+\tai_strategy = { type = role_ratio id = naval_screen value = 38 }
+\tai_strategy = { type = role_ratio id = naval_escort value = 16 }
+\tai_strategy = { type = role_ratio id = naval_submarine value = 18 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_carrier value = 75 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_capital value = 55 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_cruiser value = 45 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_destroyer value = 55 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_submarine value = 35 }
+\tai_strategy = { type = build_ship id = carrier value = 85 }
+\tai_strategy = { type = build_ship id = capital_ship value = 60 }
+\tai_strategy = { type = build_ship id = screen_ship value = 70 }
+\tai_strategy = { type = build_ship id = submarine value = 45 }
+}
+
+bicekr_shipbuilding_usa = {
+\tallowed = {
+\t\tOR = {
+\t\t\toriginal_tag = USA
+\t\t\toriginal_tag = CSA
+\t\t\toriginal_tag = TEX
+\t\t\toriginal_tag = PSA
+\t\t\toriginal_tag = NEE
+\t\t}
+\t}
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tnum_of_naval_factories > 0
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = dockyard_to_military_factory_ratio value = 28 }
+\tai_strategy = { type = building_target id = dockyard value = 48 }
+\tai_strategy = { type = unit_ratio id = carrier value = 26 }
+\tai_strategy = { type = unit_ratio id = capital_ship value = 22 }
+\tai_strategy = { type = unit_ratio id = screen_ship value = 42 }
+\tai_strategy = { type = unit_ratio id = submarine value = 10 }
+\tai_strategy = { type = unit_ratio id = convoy value = 20 }
+\tai_strategy = { type = role_ratio id = naval_carrier value = 32 }
+\tai_strategy = { type = role_ratio id = naval_carrier_light value = 16 }
+\tai_strategy = { type = role_ratio id = naval_capital_bb value = 22 }
+\tai_strategy = { type = role_ratio id = naval_cruiser_heavy value = 16 }
+\tai_strategy = { type = role_ratio id = naval_cruiser_light value = 22 }
+\tai_strategy = { type = role_ratio id = naval_screen value = 36 }
+\tai_strategy = { type = role_ratio id = naval_escort value = 22 }
+\tai_strategy = { type = role_ratio id = naval_submarine value = 14 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_carrier value = 90 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_capital value = 55 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_cruiser value = 50 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_destroyer value = 60 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_submarine value = 30 }
+\tai_strategy = { type = equipment_production_factor id = convoy value = 50 }
+\tai_strategy = { type = build_ship id = carrier value = 95 }
+\tai_strategy = { type = build_ship id = capital_ship value = 65 }
+\tai_strategy = { type = build_ship id = screen_ship value = 75 }
+\tai_strategy = { type = build_ship id = submarine value = 35 }
+}
+
+bicekr_shipbuilding_eng_jap = {
+\tallowed = {
+\t\tOR = {
+\t\t\toriginal_tag = ENG
+\t\t\toriginal_tag = GBP
+\t\t\toriginal_tag = GBR
+\t\t\toriginal_tag = JAP
+\t\t}
+\t}
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tnum_of_naval_factories > 0
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = unit_ratio id = carrier value = 22 }
+\tai_strategy = { type = unit_ratio id = capital_ship value = 22 }
+\tai_strategy = { type = unit_ratio id = screen_ship value = 45 }
+\tai_strategy = { type = unit_ratio id = submarine value = 11 }
+\tai_strategy = { type = unit_ratio id = convoy value = 18 }
+\tai_strategy = { type = role_ratio id = naval_carrier value = 28 }
+\tai_strategy = { type = role_ratio id = naval_carrier_light value = 14 }
+\tai_strategy = { type = role_ratio id = naval_capital_bb value = 20 }
+\tai_strategy = { type = role_ratio id = naval_cruiser_heavy value = 14 }
+\tai_strategy = { type = role_ratio id = naval_cruiser_light value = 24 }
+\tai_strategy = { type = role_ratio id = naval_screen value = 38 }
+\tai_strategy = { type = role_ratio id = naval_escort value = 22 }
+\tai_strategy = { type = role_ratio id = naval_submarine value = 14 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_carrier value = 80 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_capital value = 55 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_cruiser value = 45 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_destroyer value = 60 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_submarine value = 30 }
+\tai_strategy = { type = equipment_production_factor id = convoy value = 45 }
+}
+
+bicekr_shipbuilding_regional_majors = {
+\tallowed = {
+\t\tOR = {
+\t\t\toriginal_tag = FRA
+\t\t\toriginal_tag = NFA
+\t\t\toriginal_tag = ITA
+\t\t\toriginal_tag = SRI
+\t\t\toriginal_tag = SIC
+\t\t\toriginal_tag = IMP
+\t\t\toriginal_tag = CAN
+\t\t\toriginal_tag = RUS
+\t\t\toriginal_tag = AUS
+\t\t}
+\t}
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tnum_of_naval_factories > 0
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = unit_ratio id = carrier value = 12 }
+\tai_strategy = { type = unit_ratio id = capital_ship value = 20 }
+\tai_strategy = { type = unit_ratio id = screen_ship value = 48 }
+\tai_strategy = { type = unit_ratio id = submarine value = 20 }
+\tai_strategy = { type = unit_ratio id = convoy value = 15 }
+\tai_strategy = { type = role_ratio id = naval_carrier value = 14 }
+\tai_strategy = { type = role_ratio id = naval_capital_bb value = 18 }
+\tai_strategy = { type = role_ratio id = naval_cruiser_heavy value = 12 }
+\tai_strategy = { type = role_ratio id = naval_cruiser_light value = 24 }
+\tai_strategy = { type = role_ratio id = naval_screen value = 42 }
+\tai_strategy = { type = role_ratio id = naval_escort value = 22 }
+\tai_strategy = { type = role_ratio id = naval_submarine value = 22 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_carrier value = 45 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_capital value = 45 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_cruiser value = 45 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_destroyer value = 55 }
+\tai_strategy = { type = equipment_production_factor id = nrm_ship_hull_submarine value = 40 }
+\tai_strategy = { type = equipment_production_factor id = convoy value = 35 }
+}
+"""
+    write_txt_lf(out / "common/ai_strategy/zz_bicekr_major_shipbuilding.txt", shipbuilding_strat)
+    stats["shipbuilding_written"] += 1
+
+    # Always-available base NRM ai_equipment blueprints for all major tags (match_value=500 so 1940-43 national designs at 1000 take precedence once researched)
+    major_tags_str = "GER USA CSA TEX PSA NEE ENG GBP GBR FRA NFA JAP ITA SRI SIC IMP CAN RUS AUS"
+    base_nav_bp = f"""# BICE-KR Standalone: Base NRM AI Ship Blueprints for All Major Naval Powers
+# Ensures GER, USA, and every major always have valid buildable designs from 1936 onward (zero idle dockyards).
+
+bicekr_base_naval_carrier = {{
+\tcategory = naval
+\tavailable_for = {{ {major_tags_str} }}
+\troles = {{ naval_carrier }}
+\tpriority = {{ factor = 1 }}
+\tbicekr_base_cv_match = {{
+\t\trole_icon_index = 53
+\t\tpriority = {{ factor = 1 }}
+\t\ttarget_variant = {{ type = nrm_ship_hull_carrier match_value = 500 }}
+\t}}
+}}
+bicekr_base_naval_carrier_light = {{
+\tcategory = naval
+\tavailable_for = {{ {major_tags_str} }}
+\troles = {{ naval_carrier_light }}
+\tpriority = {{ factor = 1 }}
+\tbicekr_base_cvl_match = {{
+\t\trole_icon_index = 53
+\t\tpriority = {{ factor = 1 }}
+\t\ttarget_variant = {{ type = nrm_ship_hull_carrier_light match_value = 500 }}
+\t}}
+}}
+bicekr_base_naval_capital_bb = {{
+\tcategory = naval
+\tavailable_for = {{ {major_tags_str} }}
+\troles = {{ naval_capital_bb naval_capital_bc }}
+\tpriority = {{ factor = 1 }}
+\tbicekr_base_bb_match = {{
+\t\trole_icon_index = 49
+\t\tpriority = {{ factor = 1 }}
+\t\ttarget_variant = {{ type = nrm_ship_hull_capital match_value = 500 }}
+\t}}
+}}
+bicekr_base_naval_cruiser = {{
+\tcategory = naval
+\tavailable_for = {{ {major_tags_str} }}
+\troles = {{ naval_cruiser_heavy naval_cruiser_light }}
+\tpriority = {{ factor = 1 }}
+\tbicekr_base_cr_match = {{
+\t\trole_icon_index = 44
+\t\tpriority = {{ factor = 1 }}
+\t\ttarget_variant = {{ type = nrm_ship_hull_cruiser match_value = 500 }}
+\t}}
+}}
+bicekr_base_naval_screen = {{
+\tcategory = naval
+\tavailable_for = {{ {major_tags_str} }}
+\troles = {{ naval_screen naval_escort }}
+\tpriority = {{ factor = 1 }}
+\tbicekr_base_dd_match = {{
+\t\trole_icon_index = 39
+\t\tpriority = {{ factor = 1 }}
+\t\ttarget_variant = {{ type = nrm_ship_hull_destroyer match_value = 500 }}
+\t}}
+}}
+bicekr_base_naval_submarine = {{
+\tcategory = naval
+\tavailable_for = {{ {major_tags_str} }}
+\troles = {{ naval_submarine }}
+\tpriority = {{ factor = 1 }}
+\tbicekr_base_ss_match = {{
+\t\trole_icon_index = 56
+\t\tpriority = {{ factor = 1 }}
+\t\ttarget_variant = {{ type = nrm_ship_hull_submarine match_value = 500 }}
+\t}}
+}}
+"""
+    write_txt_lf(out / "common/ai_equipment/zz_bicekr_major_naval_blueprints.txt", base_nav_bp)
+    stats["shipbuilding_written"] += 1
+
+    # Remove GER's anti-carrier penalty (-30 -> +75) in KR_ai_shipyard_policy_396.txt
+    p396 = out / "common/ai_strategy/KR_ai_shipyard_policy_396.txt"
+    if p396.is_file():
+        t396 = read_text_safe(p396)
+        t396_new = t396.replace(
+            "ai_strategy = { type = build_ship id = carrier value = -30 }",
+            "ai_strategy = { type = build_ship id = carrier value = 75 }\n ai_strategy = { type = build_ship id = capital_ship value = 55 }",
+        )
+        if t396_new != t396:
+            write_txt_lf(p396, t396_new)
+            stats["shipbuilding_written"] += 1
+
+    # Stop KR_GER_land_industry_564.txt from blocking German dockyards when under 32 dockyards
+    p564 = out / "common/ai_strategy/KR_GER_land_industry_564.txt"
+    if p564.is_file():
+        t564 = read_text_safe(p564)
+        t564_new = t564.replace(
+            "enable = { is_ai = yes exists = yes tag = GER has_capitulated = no }",
+            "enable = { is_ai = yes exists = yes tag = GER has_capitulated = no num_of_naval_factories > 31 }",
+        )
+        if t564_new != t564:
+            write_txt_lf(p564, t564_new)
+            stats["shipbuilding_written"] += 1
+
+    # Allow GER, FRA, IMP, CAN, GBR, NFA, SRI, RUS, CSA, TEX, PSA to research carrier hulls & carrier doctrines!
+    p_rt = out / "common/scripted_triggers/_ai_RESEARCH_scripted_triggers.txt"
+    if p_rt.is_file():
+        rt = read_text_safe(p_rt)
+        rt_new = rt
+        extra_cv_tags = "\n\t\ttag = GER\n\t\ttag = FRA\n\t\ttag = CAN\n\t\ttag = IMP\n\t\ttag = GBR\n\t\ttag = NFA\n\t\ttag = SRI\n\t\ttag = RUS\n\t\ttag = CSA\n\t\ttag = TEX\n\t\ttag = PSA"
+        for trig_name in ("ai_carrier_hull_tech", "ai_escort_carrier_hull_tech", "ai_carrier_hull_conversion_tech"):
+            rt_new = re.sub(
+                rf"({trig_name}\s*=\s*\{{[^}}]*?tag\s*=\s*ITA\b)",
+                rf"\1{extra_cv_tags}",
+                rt_new,
+                count=1,
+                flags=re.S,
+            )
+        rt_new = re.sub(
+            r"(ai_carrier_doctrine_tech\s*=\s*\{[^}]*?tag\s*=\s*ITA\b)",
+            r"\1\n\t\ttag = GER\n\t\ttag = CAN\n\t\ttag = IMP\n\t\ttag = GBR\n\t\ttag = NFA\n\t\ttag = SRI\n\t\ttag = RUS",
+            rt_new,
+            count=1,
+            flags=re.S,
+        )
+        if rt_new != rt:
+            write_txt_lf(p_rt, rt_new)
+            stats["shipbuilding_written"] += 1
+
+    # 1f. Upgrade Global Air Force Production Mix:
+    #   - Include Multirole Fighters (`mr_fighter_equipment`) IN PARALLEL as part of the core fighter mix (~20-22%)
+    #   - Add Naval Bombers (`nav_bomber_equipment` / `heavy_nav_bomber_equipment` / `flying_boat_equipment`) for coastal/naval powers (~10-12%)
+    #   - Add Carrier Aircraft (`cv_fighter_equipment` + `cv_nav_bomber_equipment`/`cv_CAS_equipment`) whenever a nation operates or builds carriers (~12-14% combined)
+    p455 = out / "common/scripted_effects/KR_air_production_455.txt"
+    if p455.is_file():
+        new_455 = """kr455_floor_quantity = {
+\tset_temp_variable = { kr455_fraction = kr455_quantity }
+\tround_temp_variable = kr455_quantity
+\tif = { limit = { check_variable = { kr455_quantity > kr455_fraction } } subtract_from_temp_variable = { kr455_quantity = 1 } }
+\tsubtract_from_temp_variable = { kr455_fraction = kr455_quantity }
+}
+kr455_limit_fighter_extra = { if = { limit = { is_ai = yes NOT = { has_country_flag = ai_fighter_production_focus } }
+\tif = { limit = { OR = { has_country_flag = ai_production/fighter_equipment NOT = { has_global_flag = ai_country_defence } } } clamp_temp_variable = { var = extra_mult@fighter_equipment max = 1.5 } }
+\tif = { limit = { OR = { has_country_flag = ai_production/fighter_alt_equipment NOT = { has_global_flag = ai_country_defence } } } clamp_temp_variable = { var = extra_mult@fighter_alt_equipment max = 1.5 } }
+\tif = { limit = { OR = { has_country_flag = ai_production/interceptor_equipment NOT = { has_global_flag = ai_country_defence } } } clamp_temp_variable = { var = extra_mult@interceptor_equipment max = 1.5 } }
+\tif = { limit = { OR = { has_country_flag = ai_production/mr_fighter_equipment NOT = { has_global_flag = ai_country_defence } } } clamp_temp_variable = { var = extra_mult@mr_fighter_equipment max = 1.5 } }
+\tif = { limit = { OR = { has_country_flag = ai_production/heavy_fighter_equipment NOT = { has_global_flag = ai_country_defence } } } clamp_temp_variable = { var = extra_mult@heavy_fighter_equipment max = 1.5 } }
+} }
+kr455_update_air_floors = { if = { limit = { is_ai = yes }
+\tset_temp_variable = { kr455_budget = ai_air_factory_ratio?0 }
+\tadd_to_temp_variable = { kr455_budget = 100 }
+\tmultiply_temp_variable = { kr455_budget = num_of_military_factories }
+\tdivide_temp_variable = { kr455_budget = 500 }
+\tround_temp_variable = kr455_budget clamp_temp_variable = { var = kr455_budget min = 0 }
+\tif = { limit = { has_global_flag = ai_country_defence NOT = { has_country_flag = ai_has_air_production } } set_temp_variable = { kr455_budget = 0 } }
+\t# KR native air budget + BICE-KR 7-role allocation (Fighter + Multirole + CAS + TAC + Naval Bomber + CV Fighter + CV Strike)
+\tif = { limit = { NOT = { has_global_flag = ai_country_defence } }
+\t\tset_temp_variable = { kr455_budget = num_of_military_factories }
+\t\tif = { limit = { date < 1938.1.1 }
+\t\t\tmultiply_temp_variable = { kr455_budget = 0.075 }
+\t\t\tif = { limit = { num_of_military_factories < 10 } set_temp_variable = { kr455_budget = 0 } }
+\t\t}
+\t\telse_if = { limit = { tag = ENG has_tech = tech_spitfire_equipment_1 } multiply_temp_variable = { kr455_budget = 0.34 } }
+\t\telse_if = { limit = { tag = ENG has_tech = tech_hawker_hurricane_equipment_1 } multiply_temp_variable = { kr455_budget = 0.22 } }
+\t\telse_if = { limit = { tag = ENG } multiply_temp_variable = { kr455_budget = 0.12 } }
+\t\telse_if = { limit = { tag = FRA OR = { has_tech = tech_ms_406_fighter_equipment_1 has_tech = tech_d_520_fighter_equipment_1 } } multiply_temp_variable = { kr455_budget = 0.27 } }
+\t\telse_if = { limit = { tag = FRA } multiply_temp_variable = { kr455_budget = 0.12 } }
+\t\telse_if = { limit = { tag = GER has_equipment = { infantry_equipment < 0 } } multiply_temp_variable = { kr455_budget = 0.22 } }
+\t\telse_if = { limit = { tag = GER has_country_flag = kr684_armour_quota_full } multiply_temp_variable = { kr455_budget = 0.39 } }
+\t\telse_if = { limit = { tag = GER } multiply_temp_variable = { kr455_budget = 0.34 } }
+\t\telse_if = { limit = { tag = USA } multiply_temp_variable = { kr455_budget = 0.30 } }
+\t\telse_if = { limit = { tag = JAP } multiply_temp_variable = { kr455_budget = 0.26 } }
+\t\telse_if = { limit = { tag = AUS } multiply_temp_variable = { kr455_budget = 0.25 } }
+\t\telse_if = { limit = { tag = RUS OR = { has_tech = tech_yak_1_equipment_1 has_tech = tech_lagg_1_equipment_1 has_tech = tech_lagg_3_equipment_1 has_tech = tech_mig_1_equipment_1 } } multiply_temp_variable = { kr455_budget = 0.24 } }
+\t\telse_if = { limit = { tag = RUS } multiply_temp_variable = { kr455_budget = 0.12 } }
+\t\telse = { multiply_temp_variable = { kr455_budget = 0.18 } }
+\t\tround_temp_variable = kr455_budget
+\t}
+
+\tset_temp_variable = { kr455_quantity = kr455_budget } multiply_temp_variable = { kr455_quantity = 0.9 }
+\tkr455_floor_quantity = yes if = { limit = { check_variable = { kr455_fraction > 0 } } add_to_temp_variable = { kr455_quantity = 1 } }
+\tset_temp_variable = { kr455_floor_budget = kr455_quantity }
+\tset_temp_variable = { kr455_permission_changed = 0 }
+\tif = { limit = { check_variable = { kr455_applied@token:fighter_equipment?0 > 0 } NOT = { has_design_based_on = fighter_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:fighter_alt_equipment?0 > 0 } NOT = { has_design_based_on = fighter_alt_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:interceptor_equipment?0 > 0 } NOT = { has_design_based_on = interceptor_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:mr_fighter_equipment?0 > 0 } NOT = { has_design_based_on = mr_fighter_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:heavy_fighter_equipment?0 > 0 } NOT = { has_design_based_on = heavy_fighter_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:CAS_equipment?0 > 0 } NOT = { has_design_based_on = CAS_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:twin_cas_equipment?0 > 0 } NOT = { has_design_based_on = twin_cas_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:tac_bomber_equipment?0 > 0 } NOT = { has_design_based_on = tac_bomber_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:light_bomber_equipment?0 > 0 } NOT = { has_design_based_on = light_bomber_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:fast_bomber_equipment?0 > 0 } NOT = { has_design_based_on = fast_bomber_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:nav_bomber_equipment?0 > 0 } NOT = { has_design_based_on = nav_bomber_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:heavy_nav_bomber_equipment?0 > 0 } NOT = { has_design_based_on = heavy_nav_bomber_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:flying_boat_equipment?0 > 0 } NOT = { has_design_based_on = flying_boat_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:cv_fighter_equipment?0 > 0 } NOT = { has_design_based_on = cv_fighter_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:cv_mr_fighter_equipment?0 > 0 } NOT = { has_design_based_on = cv_mr_fighter_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:cv_nav_bomber_equipment?0 > 0 } NOT = { has_design_based_on = cv_nav_bomber_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+\tif = { limit = { check_variable = { kr455_applied@token:cv_CAS_equipment?0 > 0 } NOT = { has_design_based_on = cv_CAS_equipment } } set_temp_variable = { kr455_permission_changed = 1 } }
+
+\tif = { limit = { OR = { check_variable = { kr455_permission_changed = 1 } NOT = { has_country_flag = kr455_air_floor_cooldown } check_variable = { kr455_applied_total?0 > kr455_floor_budget } } }
+\t\tif = { limit = { NOT = { has_country_flag = kr455_classes_v2_initialized } }
+\t\t\tclear_array = kr455_air_classes
+\t\t\tadd_to_array = { kr455_air_classes = token:fighter_equipment } set_variable = { kr455_role@token:fighter_equipment = 1 }
+\t\t\tadd_to_array = { kr455_air_classes = token:fighter_alt_equipment } set_variable = { kr455_role@token:fighter_alt_equipment = 1 }
+\t\t\tadd_to_array = { kr455_air_classes = token:interceptor_equipment } set_variable = { kr455_role@token:interceptor_equipment = 1 }
+\t\t\tadd_to_array = { kr455_air_classes = token:mr_fighter_equipment } set_variable = { kr455_role@token:mr_fighter_equipment = 4 }
+\t\t\tadd_to_array = { kr455_air_classes = token:heavy_fighter_equipment } set_variable = { kr455_role@token:heavy_fighter_equipment = 4 }
+\t\t\tadd_to_array = { kr455_air_classes = token:CAS_equipment } set_variable = { kr455_role@token:CAS_equipment = 2 }
+\t\t\tadd_to_array = { kr455_air_classes = token:twin_cas_equipment } set_variable = { kr455_role@token:twin_cas_equipment = 2 }
+\t\t\tadd_to_array = { kr455_air_classes = token:tac_bomber_equipment } set_variable = { kr455_role@token:tac_bomber_equipment = 3 }
+\t\t\tadd_to_array = { kr455_air_classes = token:light_bomber_equipment } set_variable = { kr455_role@token:light_bomber_equipment = 3 }
+\t\t\tadd_to_array = { kr455_air_classes = token:fast_bomber_equipment } set_variable = { kr455_role@token:fast_bomber_equipment = 3 }
+\t\t\tadd_to_array = { kr455_air_classes = token:nav_bomber_equipment } set_variable = { kr455_role@token:nav_bomber_equipment = 5 }
+\t\t\tadd_to_array = { kr455_air_classes = token:heavy_nav_bomber_equipment } set_variable = { kr455_role@token:heavy_nav_bomber_equipment = 5 }
+\t\t\tadd_to_array = { kr455_air_classes = token:flying_boat_equipment } set_variable = { kr455_role@token:flying_boat_equipment = 5 }
+\t\t\tadd_to_array = { kr455_air_classes = token:cv_fighter_equipment } set_variable = { kr455_role@token:cv_fighter_equipment = 6 }
+\t\t\tadd_to_array = { kr455_air_classes = token:cv_mr_fighter_equipment } set_variable = { kr455_role@token:cv_mr_fighter_equipment = 6 }
+\t\t\tadd_to_array = { kr455_air_classes = token:cv_nav_bomber_equipment } set_variable = { kr455_role@token:cv_nav_bomber_equipment = 7 }
+\t\t\tadd_to_array = { kr455_air_classes = token:cv_CAS_equipment } set_variable = { kr455_role@token:cv_CAS_equipment = 7 }
+\t\t\tset_country_flag = kr455_classes_initialized
+\t\t\tset_country_flag = kr455_classes_v2_initialized
+\t\t}
+\t\tfor_each_loop = { array = kr455_air_classes set_variable = { kr455_selected@var:v = 0 } set_variable = { kr455_target@var:v = 0 } }
+\t\tset_temp_variable = { kr455_weight_total = 0 }
+\t\tset_temp_variable = { kr455_w_fighter = 46 }
+\t\tset_temp_variable = { kr455_w_mr = 20 }
+\t\tset_temp_variable = { kr455_w_cas = 18 }
+\t\tset_temp_variable = { kr455_w_tac = 12 }
+\t\tset_temp_variable = { kr455_w_nav = 10 }
+\t\tset_temp_variable = { kr455_w_cvf = 7 }
+\t\tset_temp_variable = { kr455_w_cvs = 7 }
+\t\tif = { limit = { OR = { tag = GER tag = AUS tag = ENG tag = FRA tag = RUS tag = USA tag = JAP } }
+\t\t\tset_temp_variable = { kr455_w_fighter = 50 }
+\t\t\tset_temp_variable = { kr455_w_mr = 22 }
+\t\t\tset_temp_variable = { kr455_w_cas = 16 }
+\t\t\tset_temp_variable = { kr455_w_tac = 10 }
+\t\t}
+\t\tif = { limit = { kr396_naval_builder = yes } set_temp_variable = { kr455_w_nav = 12 } }
+
+\t\t# Role 1: Core Air-Superiority Fighter
+\t\tset_temp_variable = { kr455_has_fighter = 0 } set_temp_variable = { kr455_quota_fighter = 0 }
+\t\tif = { limit = { tag = RUS has_tech = tech_yak_1_equipment_1 NOT = { has_tech = tech_lagg_3_equipment_1 } has_design_based_on = fighter_alt_equipment } set_variable = { kr455_selected@token:fighter_alt_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_fighter } }
+\t\telse_if = { limit = { OR = { AND = { tag = FRA has_tech = tech_d_520_fighter_equipment_1 NOT = { has_tech = tech_ms_450_fighter_equipment_1 } } AND = { tag = ENG has_tech = tech_hawker_hurricane_equipment_1 NOT = { has_tech = tech_spitfire_equipment_1 } } } has_design_based_on = mr_fighter_equipment } set_variable = { kr455_selected@token:mr_fighter_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_fighter } }
+\t\telse_if = { limit = { has_design_based_on = fighter_equipment } set_variable = { kr455_selected@token:fighter_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_fighter } }
+\t\telse_if = { limit = { has_design_based_on = fighter_alt_equipment } set_variable = { kr455_selected@token:fighter_alt_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_fighter } }
+\t\telse_if = { limit = { has_design_based_on = interceptor_equipment } set_variable = { kr455_selected@token:interceptor_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_fighter } }
+
+\t\t# Role 4: Multirole Fighter (PARALLEL core combat aircraft alongside pure fighters!)
+\t\tset_temp_variable = { kr455_has_mr = 0 } set_temp_variable = { kr455_quota_mr = 0 }
+\t\tif = { limit = { has_design_based_on = mr_fighter_equipment check_variable = { kr455_selected@token:mr_fighter_equipment = 0 } } set_variable = { kr455_selected@token:mr_fighter_equipment = 1 } set_temp_variable = { kr455_has_mr = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_mr } }
+\t\telse_if = { limit = { has_design_based_on = heavy_fighter_equipment check_variable = { kr455_selected@token:mr_fighter_equipment = 0 } num_of_military_factories > 29 } set_variable = { kr455_selected@token:heavy_fighter_equipment = 1 } set_temp_variable = { kr455_has_mr = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_mr } }
+
+\t\t# Role 2: Close Air Support
+\t\tset_temp_variable = { kr455_has_cas = 0 } set_temp_variable = { kr455_quota_cas = 0 }
+\t\tif = { limit = { has_design_based_on = CAS_equipment } set_variable = { kr455_selected@token:CAS_equipment = 1 } set_temp_variable = { kr455_has_cas = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_cas } }
+\t\telse_if = { limit = { has_design_based_on = twin_cas_equipment } set_variable = { kr455_selected@token:twin_cas_equipment = 1 } set_temp_variable = { kr455_has_cas = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_cas } }
+
+\t\t# Role 3: Tactical Bomber
+\t\tset_temp_variable = { kr455_has_tac = 0 } set_temp_variable = { kr455_quota_tac = 0 }
+\t\tif = { limit = { has_design_based_on = tac_bomber_equipment } set_variable = { kr455_selected@token:tac_bomber_equipment = 1 } set_temp_variable = { kr455_has_tac = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_tac } }
+\t\telse_if = { limit = { has_design_based_on = light_bomber_equipment } set_variable = { kr455_selected@token:light_bomber_equipment = 1 } set_temp_variable = { kr455_has_tac = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_tac } }
+\t\telse_if = { limit = { has_design_based_on = fast_bomber_equipment } set_variable = { kr455_selected@token:fast_bomber_equipment = 1 } set_temp_variable = { kr455_has_tac = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_tac } }
+
+\t\t# Role 5: Naval Bomber (for coastal industrial / maritime nations)
+\t\tset_temp_variable = { kr455_has_nav = 0 } set_temp_variable = { kr455_quota_nav = 0 }
+\t\tif = { limit = { num_of_military_factories > 19 any_owned_state = { is_coastal = yes } }
+\t\t\tif = { limit = { has_design_based_on = nav_bomber_equipment } set_variable = { kr455_selected@token:nav_bomber_equipment = 1 } set_temp_variable = { kr455_has_nav = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_nav } }
+\t\t\telse_if = { limit = { has_design_based_on = heavy_nav_bomber_equipment } set_variable = { kr455_selected@token:heavy_nav_bomber_equipment = 1 } set_temp_variable = { kr455_has_nav = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_nav } }
+\t\t\telse_if = { limit = { has_design_based_on = flying_boat_equipment } set_variable = { kr455_selected@token:flying_boat_equipment = 1 } set_temp_variable = { kr455_has_nav = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_nav } }
+\t\t}
+
+\t\t# Roles 6 & 7: Carrier Aircraft (for nations operating or building aircraft carriers!)
+\t\tset_temp_variable = { kr455_has_cvf = 0 } set_temp_variable = { kr455_quota_cvf = 0 }
+\t\tset_temp_variable = { kr455_has_cvs = 0 } set_temp_variable = { kr455_quota_cvs = 0 }
+\t\tif = { limit = { num_of_military_factories > 24 num_of_naval_factories > 4 OR = { has_navy_size = { size > 0 type = carrier } has_tech = early_ship_hull_carrier has_tech = basic_ship_hull_carrier } }
+\t\t\tif = { limit = { has_design_based_on = cv_fighter_equipment } set_variable = { kr455_selected@token:cv_fighter_equipment = 1 } set_temp_variable = { kr455_has_cvf = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_cvf } }
+\t\t\telse_if = { limit = { has_design_based_on = cv_mr_fighter_equipment } set_variable = { kr455_selected@token:cv_mr_fighter_equipment = 1 } set_temp_variable = { kr455_has_cvf = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_cvf } }
+\t\t\tif = { limit = { has_design_based_on = cv_nav_bomber_equipment } set_variable = { kr455_selected@token:cv_nav_bomber_equipment = 1 } set_temp_variable = { kr455_has_cvs = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_cvs } }
+\t\t\telse_if = { limit = { has_design_based_on = cv_CAS_equipment } set_variable = { kr455_selected@token:cv_CAS_equipment = 1 } set_temp_variable = { kr455_has_cvs = 1 } add_to_temp_variable = { kr455_weight_total = kr455_w_cvs } }
+\t\t}
+
+\t\t# Seed 1 minimum factory per active role in priority order, then distribute remainder proportionally
+\t\tset_temp_variable = { kr455_remaining = kr455_floor_budget }
+\t\tif = { limit = { check_variable = { kr455_has_fighter = 1 } check_variable = { kr455_remaining > 0 } } set_temp_variable = { kr455_quota_fighter = 1 } subtract_from_temp_variable = { kr455_remaining = 1 } }
+\t\tif = { limit = { check_variable = { kr455_has_mr = 1 } check_variable = { kr455_remaining > 0 } } set_temp_variable = { kr455_quota_mr = 1 } subtract_from_temp_variable = { kr455_remaining = 1 } }
+\t\tif = { limit = { check_variable = { kr455_has_cas = 1 } check_variable = { kr455_remaining > 0 } } set_temp_variable = { kr455_quota_cas = 1 } subtract_from_temp_variable = { kr455_remaining = 1 } }
+\t\tif = { limit = { check_variable = { kr455_has_tac = 1 } check_variable = { kr455_remaining > 0 } } set_temp_variable = { kr455_quota_tac = 1 } subtract_from_temp_variable = { kr455_remaining = 1 } }
+\t\tif = { limit = { check_variable = { kr455_has_nav = 1 } check_variable = { kr455_remaining > 0 } } set_temp_variable = { kr455_quota_nav = 1 } subtract_from_temp_variable = { kr455_remaining = 1 } }
+\t\tif = { limit = { check_variable = { kr455_has_cvf = 1 } check_variable = { kr455_remaining > 0 } } set_temp_variable = { kr455_quota_cvf = 1 } subtract_from_temp_variable = { kr455_remaining = 1 } }
+\t\tif = { limit = { check_variable = { kr455_has_cvs = 1 } check_variable = { kr455_remaining > 0 } } set_temp_variable = { kr455_quota_cvs = 1 } subtract_from_temp_variable = { kr455_remaining = 1 } }
+
+\t\tset_temp_variable = { kr455_distributed = 0 }
+\t\tif = { limit = { check_variable = { kr455_has_fighter = 1 } check_variable = { kr455_weight_total > 0 } } set_temp_variable = { kr455_quantity = kr455_remaining } multiply_temp_variable = { kr455_quantity = kr455_w_fighter } divide_temp_variable = { kr455_quantity = kr455_weight_total } kr455_floor_quantity = yes add_to_temp_variable = { kr455_quota_fighter = kr455_quantity } add_to_temp_variable = { kr455_distributed = kr455_quantity } }
+\t\tif = { limit = { check_variable = { kr455_has_mr = 1 } check_variable = { kr455_weight_total > 0 } } set_temp_variable = { kr455_quantity = kr455_remaining } multiply_temp_variable = { kr455_quantity = kr455_w_mr } divide_temp_variable = { kr455_quantity = kr455_weight_total } kr455_floor_quantity = yes add_to_temp_variable = { kr455_quota_mr = kr455_quantity } add_to_temp_variable = { kr455_distributed = kr455_quantity } }
+\t\tif = { limit = { check_variable = { kr455_has_cas = 1 } check_variable = { kr455_weight_total > 0 } } set_temp_variable = { kr455_quantity = kr455_remaining } multiply_temp_variable = { kr455_quantity = kr455_w_cas } divide_temp_variable = { kr455_quantity = kr455_weight_total } kr455_floor_quantity = yes add_to_temp_variable = { kr455_quota_cas = kr455_quantity } add_to_temp_variable = { kr455_distributed = kr455_quantity } }
+\t\tif = { limit = { check_variable = { kr455_has_tac = 1 } check_variable = { kr455_weight_total > 0 } } set_temp_variable = { kr455_quantity = kr455_remaining } multiply_temp_variable = { kr455_quantity = kr455_w_tac } divide_temp_variable = { kr455_quantity = kr455_weight_total } kr455_floor_quantity = yes add_to_temp_variable = { kr455_quota_tac = kr455_quantity } add_to_temp_variable = { kr455_distributed = kr455_quantity } }
+\t\tif = { limit = { check_variable = { kr455_has_nav = 1 } check_variable = { kr455_weight_total > 0 } } set_temp_variable = { kr455_quantity = kr455_remaining } multiply_temp_variable = { kr455_quantity = kr455_w_nav } divide_temp_variable = { kr455_quantity = kr455_weight_total } kr455_floor_quantity = yes add_to_temp_variable = { kr455_quota_nav = kr455_quantity } add_to_temp_variable = { kr455_distributed = kr455_quantity } }
+\t\tif = { limit = { check_variable = { kr455_has_cvf = 1 } check_variable = { kr455_weight_total > 0 } } set_temp_variable = { kr455_quantity = kr455_remaining } multiply_temp_variable = { kr455_quantity = kr455_w_cvf } divide_temp_variable = { kr455_quantity = kr455_weight_total } kr455_floor_quantity = yes add_to_temp_variable = { kr455_quota_cvf = kr455_quantity } add_to_temp_variable = { kr455_distributed = kr455_quantity } }
+\t\tif = { limit = { check_variable = { kr455_has_cvs = 1 } check_variable = { kr455_weight_total > 0 } } set_temp_variable = { kr455_quantity = kr455_remaining } multiply_temp_variable = { kr455_quantity = kr455_w_cvs } divide_temp_variable = { kr455_quantity = kr455_weight_total } kr455_floor_quantity = yes add_to_temp_variable = { kr455_quota_cvs = kr455_quantity } add_to_temp_variable = { kr455_distributed = kr455_quantity } }
+
+\t\tsubtract_from_temp_variable = { kr455_remaining = kr455_distributed }
+\t\tif = { limit = { check_variable = { kr455_has_fighter = 1 } } add_to_temp_variable = { kr455_quota_fighter = kr455_remaining } }
+\t\telse_if = { limit = { check_variable = { kr455_has_mr = 1 } } add_to_temp_variable = { kr455_quota_mr = kr455_remaining } }
+\t\telse_if = { limit = { check_variable = { kr455_has_cas = 1 } } add_to_temp_variable = { kr455_quota_cas = kr455_remaining } }
+\t\telse_if = { limit = { check_variable = { kr455_has_tac = 1 } } add_to_temp_variable = { kr455_quota_tac = kr455_remaining } }
+
+\t\t# Special case: if mr_fighter was selected as the primary fighter (FRA D.520 / ENG Hurricane pre-Spitfire), give it the fighter quota
+\t\tset_variable = { kr455_applied_total = 0 }
+\t\tfor_each_loop = { array = kr455_air_classes
+\t\t\tif = { limit = { check_variable = { kr455_selected@var:v = 1 } }
+\t\t\t\tif = { limit = { check_variable = { kr455_role@var:v = 1 } } set_variable = { kr455_target@var:v = kr455_quota_fighter } }
+\t\t\t\telse_if = { limit = { check_variable = { kr455_role@var:v = 4 } check_variable = { kr455_has_mr = 0 } } set_variable = { kr455_target@var:v = kr455_quota_fighter } }
+\t\t\t\telse_if = { limit = { check_variable = { kr455_role@var:v = 4 } } set_variable = { kr455_target@var:v = kr455_quota_mr } }
+\t\t\t\telse_if = { limit = { check_variable = { kr455_role@var:v = 2 } } set_variable = { kr455_target@var:v = kr455_quota_cas } }
+\t\t\t\telse_if = { limit = { check_variable = { kr455_role@var:v = 3 } } set_variable = { kr455_target@var:v = kr455_quota_tac } }
+\t\t\t\telse_if = { limit = { check_variable = { kr455_role@var:v = 5 } } set_variable = { kr455_target@var:v = kr455_quota_nav } }
+\t\t\t\telse_if = { limit = { check_variable = { kr455_role@var:v = 6 } } set_variable = { kr455_target@var:v = kr455_quota_cvf } }
+\t\t\t\telse_if = { limit = { check_variable = { kr455_role@var:v = 7 } } set_variable = { kr455_target@var:v = kr455_quota_cvs } }
+\t\t\t}
+\t\t\tset_temp_variable = { kr455_delta = kr455_target@var:v?0 }
+\t\t\tset_temp_variable = { kr455_quantity = kr455_applied@var:v?0 }
+\t\t\tkr455_floor_quantity = yes
+\t\t\tsubtract_from_temp_variable = { kr455_delta = kr455_quantity }
+\t\t\tif = { limit = { NOT = { check_variable = { kr455_delta = 0 } } }
+\t\t\t\tmeta_effect = { text = { add_ai_strategy = { type = equipment_production_min_factories_archetype id = [EQ] value = [DELTA] } } EQ = "[?v.GetTokenKey]" DELTA = "[?kr455_delta]" }
+\t\t\t}
+\t\t\tset_variable = { kr455_applied@var:v = kr455_target@var:v?0 }
+\t\t\tadd_to_variable = { kr455_applied_total = kr455_target@var:v?0 }
+\t\t}
+\t\tset_country_flag = { flag = kr455_air_floor_cooldown days = 30 }
+\t}
+} }
+"""
+        write_txt_lf(p455, new_455)
+        stats["air_mix_written"] += 1
+
+    air_mix_strat = """# BICE-KR Standalone: Air Production Mix — Multirole Core + Naval Bombers + Carrier Air Groups
+
+bicekr_air_multirole_core = {
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tnum_of_military_factories > 19
+\t\thas_design_based_on = mr_fighter_equipment
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = equipment_variant_production_factor id = mr_fighter_equipment value = 115 }
+\tai_strategy = { type = equipment_production_factor id = mr_fighter_equipment value = 55 }
+}
+
+bicekr_air_naval_bombers = {
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tnum_of_military_factories > 19
+\t\tany_owned_state = { is_coastal = yes }
+\t\tOR = {
+\t\t\thas_design_based_on = nav_bomber_equipment
+\t\t\thas_design_based_on = heavy_nav_bomber_equipment
+\t\t\thas_design_based_on = flying_boat_equipment
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = equipment_variant_production_factor id = nav_bomber_equipment value = 75 }
+\tai_strategy = { type = equipment_production_factor id = nav_bomber_equipment value = 45 }
+\tai_strategy = { type = equipment_variant_production_factor id = heavy_nav_bomber_equipment value = 45 }
+\tai_strategy = { type = build_airplane id = naval_bomber value = 65 }
+}
+
+bicekr_air_carrier_airgroups = {
+\tenable = {
+\t\tis_ai = yes
+\t\thas_capitulated = no
+\t\tnum_of_military_factories > 24
+\t\tnum_of_naval_factories > 4
+\t\tOR = {
+\t\t\thas_navy_size = { size > 0 type = carrier }
+\t\t\thas_tech = early_ship_hull_carrier
+\t\t\thas_tech = basic_ship_hull_carrier
+\t\t}
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = equipment_variant_production_factor id = cv_fighter_equipment value = 85 }
+\tai_strategy = { type = equipment_production_factor id = cv_fighter_equipment value = 55 }
+\tai_strategy = { type = equipment_variant_production_factor id = cv_nav_bomber_equipment value = 85 }
+\tai_strategy = { type = equipment_production_factor id = cv_nav_bomber_equipment value = 55 }
+\tai_strategy = { type = equipment_variant_production_factor id = cv_CAS_equipment value = 60 }
+\tai_strategy = { type = equipment_production_factor id = cv_CAS_equipment value = 35 }
+}
+"""
+    write_txt_lf(out / "common/ai_strategy/zz_bicekr_air_mix.txt", air_mix_strat)
+    stats["air_mix_written"] += 1
 
     # 2. Unblock KR_entente_strike_765.txt so kr765_entente_wait does NOT override our Homecoming-authorized war
     p765 = out / "common/ai_strategy/KR_entente_strike_765.txt"
