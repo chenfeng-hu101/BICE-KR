@@ -168,7 +168,7 @@ kr377_ALB_naval_proposal_allowed = { tag = AUS kr377_partner_ALB_valid = yes alw
 kr377_ALB_mission_start_allowed = { kr377_partner_ALB_valid = yes check_variable = { kr377_ALB_mission_state = 2 } kr377_no_other_mission_active = yes }
 kr377_ALB_arms_deliver_allowed = { kr377_partner_ALB_valid = yes check_variable = { kr377_ALB_arms_state = 2 } has_equipment = { infantry_equipment > 499 } has_equipment = { artillery_equipment > 24 } has_equipment = { radio_equipment > 49 } }
 kr377_ALB_trade_deliver_allowed = { kr377_partner_ALB_valid = yes check_variable = { kr377_ALB_trade_state = 2 } has_equipment = { motorized_equipment > 99 } has_equipment = { radio_equipment > 49 } }
-kr377_partner_GRE_valid = { GRE = { exists = yes has_capitulated = no NOT = { has_war_with = AUS } OR = { is_subject = no is_subject_of = AUS } NOT = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } }
+kr377_partner_GRE_valid = { GRE = { exists = yes has_capitulated = no NOT = { has_war_with = AUS } OR = { is_subject = no is_subject_of = AUS } OR = { is_in_faction = no is_in_faction_with = AUS } NOT = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } }
 kr377_GRE_treaty_proposal_allowed = { tag = AUS kr377_partner_GRE_valid = yes OR = { has_completed_focus = AUS_D12 has_country_flag = kr377_agenda_AUS_D12 }
  OR = { check_variable = { kr377_GRE_treaty_state?0 = 0 } check_variable = { kr377_GRE_treaty_state?0 = 5 } }
  check_variable = { var = global.num_days value = kr377_GRE_treaty_retry_after?0 compare = greater_than_or_equals } }
@@ -190,7 +190,7 @@ kr377_GRE_naval_proposal_allowed = { tag = AUS kr377_partner_GRE_valid = yes alw
 kr377_GRE_mission_start_allowed = { kr377_partner_GRE_valid = yes check_variable = { kr377_GRE_mission_state = 2 } kr377_no_other_mission_active = yes }
 kr377_GRE_arms_deliver_allowed = { kr377_partner_GRE_valid = yes check_variable = { kr377_GRE_arms_state = 2 } has_equipment = { infantry_equipment > 499 } has_equipment = { artillery_equipment > 24 } has_equipment = { radio_equipment > 49 } }
 kr377_GRE_trade_deliver_allowed = { kr377_partner_GRE_valid = yes check_variable = { kr377_GRE_trade_state = 2 } has_equipment = { motorized_equipment > 99 } has_equipment = { radio_equipment > 49 } }
-kr377_partner_ROM_valid = { ROM = { exists = yes has_capitulated = no NOT = { has_war_with = AUS } OR = { is_subject = no is_subject_of = AUS } NOT = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } }
+kr377_partner_ROM_valid = { ROM = { exists = yes has_capitulated = no NOT = { has_war_with = AUS } OR = { is_subject = no is_subject_of = AUS } OR = { is_in_faction = no is_in_faction_with = AUS } NOT = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } }
 kr377_ROM_treaty_proposal_allowed = { tag = AUS kr377_partner_ROM_valid = yes OR = { has_completed_focus = AUS_D13 has_country_flag = kr377_agenda_AUS_D13 }
  OR = { check_variable = { kr377_ROM_treaty_state?0 = 0 } check_variable = { kr377_ROM_treaty_state?0 = 5 } }
  check_variable = { var = global.num_days value = kr377_ROM_treaty_retry_after?0 compare = greater_than_or_equals } }
@@ -212,7 +212,7 @@ kr377_ROM_naval_proposal_allowed = { tag = AUS kr377_partner_ROM_valid = yes alw
 kr377_ROM_mission_start_allowed = { kr377_partner_ROM_valid = yes check_variable = { kr377_ROM_mission_state = 2 } kr377_no_other_mission_active = yes }
 kr377_ROM_arms_deliver_allowed = { kr377_partner_ROM_valid = yes check_variable = { kr377_ROM_arms_state = 2 } has_equipment = { infantry_equipment > 499 } has_equipment = { artillery_equipment > 24 } has_equipment = { radio_equipment > 49 } }
 kr377_ROM_trade_deliver_allowed = { kr377_partner_ROM_valid = yes check_variable = { kr377_ROM_trade_state = 2 } has_equipment = { motorized_equipment > 99 } has_equipment = { radio_equipment > 49 } }
-kr377_partner_SER_valid = { SER = { exists = yes has_capitulated = no NOT = { has_war_with = AUS } OR = { is_subject = no is_subject_of = AUS } NOT = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } }
+kr377_partner_SER_valid = { SER = { exists = yes has_capitulated = no NOT = { has_war_with = AUS } OR = { is_subject = no is_subject_of = AUS } OR = { is_in_faction = no is_in_faction_with = AUS } NOT = { OR = { has_government = totalist has_government = syndicalist has_government = radical_socialist } } } }
 kr377_SER_treaty_proposal_allowed = { tag = AUS kr377_partner_SER_valid = yes OR = { has_completed_focus = AUS_D14 has_country_flag = kr377_agenda_AUS_D14 }
  OR = { check_variable = { kr377_SER_treaty_state?0 = 0 } check_variable = { kr377_SER_treaty_state?0 = 5 } }
  check_variable = { var = global.num_days value = kr377_SER_treaty_retry_after?0 compare = greater_than_or_equals } }

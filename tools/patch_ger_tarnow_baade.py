@@ -958,6 +958,39 @@ bicekr_ai_low_equipment_hold = {
 """
     write_txt_lf(out / "common/ai_strategy/zz_bicekr_ai_equipment_brake.txt", brake_txt)
     stats["equipment_brake_written"] = 1
+
+    # 8. Block AI Non-Aggression Pacts between Austria and Belgrade Pact nations (SER/ROM/GRE)
+    aus_bpl_no_nap = """# BICE-KR Standalone: Prevent Non-Aggression Pacts between Austria and Belgrade Pact (SER/ROM/GRE)
+bicekr_aus_no_belgrade_nap = {
+\tallowed = { original_tag = AUS }
+\tenable = {
+\t\tis_ai = yes
+\t\tNOT = { is_in_faction_with = SER }
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = diplo_action_desire id = SER target = non_aggression_pact value = -1000 }
+\tai_strategy = { type = diplo_action_acceptance id = SER target = non_aggression_pact value = -1000 }
+\tai_strategy = { type = diplo_action_desire id = ROM target = non_aggression_pact value = -1000 }
+\tai_strategy = { type = diplo_action_acceptance id = ROM target = non_aggression_pact value = -1000 }
+\tai_strategy = { type = diplo_action_desire id = GRE target = non_aggression_pact value = -1000 }
+\tai_strategy = { type = diplo_action_acceptance id = GRE target = non_aggression_pact value = -1000 }
+}
+
+bicekr_belgrade_no_aus_nap = {
+\tallowed = { OR = { original_tag = SER original_tag = ROM original_tag = GRE } }
+\tenable = {
+\t\tNOT = { is_in_faction_with = AUS }
+\t\tNOT = { is_subject_of = AUS }
+\t}
+\tabort_when_not_enabled = yes
+\tai_strategy = { type = diplo_action_desire id = AUS target = non_aggression_pact value = -1000 }
+\tai_strategy = { type = diplo_action_acceptance id = AUS target = non_aggression_pact value = -1000 }
+\tai_strategy = { type = diplo_action_desire id = GER target = non_aggression_pact value = -1000 }
+\tai_strategy = { type = diplo_action_acceptance id = GER target = non_aggression_pact value = -1000 }
+}
+"""
+    write_txt_lf(out / "common/ai_strategy/zz_bicekr_aus_belgrade_no_nap.txt", aus_bpl_no_nap)
+    stats["aus_belgrade_no_nap_written"] = 1
     return stats
 
 
