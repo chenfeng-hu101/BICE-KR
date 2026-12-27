@@ -1011,10 +1011,12 @@ def audit_standalone(out: Path) -> list[str]:
     for tm_tex in re.findall(r'texturefile\s*=\s*"([^"]+)"', ammo_gfx, re.I):
         if not (out / tm_tex).is_file():
             errors.append(f"STANDALONE_MISSING_AMMO_TEXTURE: {tm_tex}")
-    # Verify standardized naming (0 "武器总成" remaining)
+    # Verify standardized naming (0 "武器总成" / "武器套件" remaining)
     p093_zh = out / "localisation/simp_chinese/KR_military_projects_093_l_simp_chinese.yml"
-    if p093_zh.is_file() and "武器总成" in read_text_safe(p093_zh):
-        errors.append("STANDALONE_UNSTANDARDIZED_WUQI_ZONGCHENG_REMAINS")
+    if p093_zh.is_file():
+        p093_txt = read_text_safe(p093_zh)
+        if "武器总成" in p093_txt or "武器套件" in p093_txt:
+            errors.append("STANDALONE_UNSTANDARDIZED_WEAPON_SUFFIX_REMAINS")
     # Verify heavy & superheavy tank battalions are support-only (active = no in line regiments, 0 regiment placements)
     trm_hv = read_text_safe(out / "common/units/trm_heavy_armor.txt")
     hv_m = re.search(r"(?m)^\ttrm_heavy_armor\s*=\s*\{", trm_hv)

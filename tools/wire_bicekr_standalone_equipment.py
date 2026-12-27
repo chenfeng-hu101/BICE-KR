@@ -756,20 +756,23 @@ kr042_attached_superheavy_armor = {
 
 
 def _standardize_tech_and_equipment_localisation(out: Path) -> dict[str, int]:
-    """Standardize awkward '武器总成' and inconsistent ammo strings without touching any tech tree."""
+    """Strip awkward weapon modifier suffixes ('武器总成'/'武器套件'/'armament') so only model names remain."""
     stats = {"loc_files_standardized": 0, "loc_lines_standardized": 0}
     loc_root = out / "localisation"
     if not loc_root.is_dir():
         return stats
     replacements = [
-        (" 武器总成", " 武器套件"),
-        ("武器总成", "武器套件"),
+        (" 武器总成", ""),
+        ("武器总成", ""),
+        (" 武器套件", ""),
+        ("武器套件", ""),
         ("基础被帽风帽穿甲弹", "基础穿甲弹 (APCBC)"),
         ("基础穿甲榴弹", "基础穿甲榴弹 (APHE)"),
     ]
     for yml in sorted(loc_root.rglob("*.yml")):
         txt = read_text_safe(yml)
-        if not any(old in txt for old, _ in replacements):
+        is_kbi093_en = yml.name == "KR_military_projects_093_l_english.yml"
+        if not is_kbi093_en and not any(old in txt for old, _ in replacements):
             continue
         new_lines: list[str] = []
         hits = 0
@@ -778,6 +781,8 @@ def _standardize_tech_and_equipment_localisation(out: Path) -> dict[str, int]:
             for old, new in replacements:
                 if old in nln:
                     nln = nln.replace(old, new)
+            if is_kbi093_en and "kbi093_gun_" in nln and ' armament"' in nln:
+                nln = nln.replace(' armament"', '"')
             if nln != ln:
                 hits += 1
             new_lines.append(nln)
