@@ -905,10 +905,25 @@ def audit_standalone(out: Path) -> list[str]:
         if not tx or (not (out / tx).is_file() and (hoi4_dir is None or not (hoi4_dir / tx).is_file())):
             errors.append(f"STANDALONE_MISSING_AUS_IDEA_ICON: {sp} (tex={tx!r})")
 
-    # 9. Verify Germany Tarnow-Baade nerf + disable during recovery, Nanjing urban terrain, & BICE 12.11 research queue
+    # 9. Verify Germany Tarnow-Baade nerf + disable during recovery, AI construction deadlock fix, Nanjing urban terrain, & BICE 12.11 research queue
     ger_dm = read_text_safe(out / "common/dynamic_modifiers/KR_GER_crisis_115.txt")
     if "consumer_goods_factor = -0.12" not in ger_dm or "has_country_flag = kr115_construction_complete" not in ger_dm:
         errors.append("STANDALONE_GER_TARNOW_BAADE_NOT_PATCHED")
+    ger_419 = read_text_safe(out / "common/scripted_triggers/KR_construction_419.txt")
+    if "NOT = { has_country_flag = kr115_construction_complete }" not in ger_419 or "check_variable = { kr115_capped_civ < kr353_crisis_civilian_goal }" not in ger_419:
+        errors.append("STANDALONE_GER_419_CIV_PRIORITY_DEADLOCK_NOT_FIXED")
+    ger_353 = read_text_safe(out / "common/scripted_effects/KR_GER_infrastructure_353.txt")
+    if "kr353_crisis_power_order" not in ger_353 or "type = power_plant" not in ger_353:
+        errors.append("STANDALONE_GER_353_POWER_PLANT_QUEUE_MISSING")
+    ger_115_ai = read_text_safe(out / "common/ai_strategy/KR_GER_crisis_115.txt")
+    if "bicekr_ger_tb_finish_power_and_infra_first" not in ger_115_ai or "kr115_build_infra_64" not in ger_115_ai or "bicekr_ger_energy_deficit_power_plant" not in ger_115_ai:
+        errors.append("STANDALONE_GER_115_AI_STRATEGY_NOT_PATCHED")
+    ger_351_ai = read_text_safe(out / "common/ai_strategy/KR_major_construction_351.txt")
+    if "energy_cost > max_energy_production" not in ger_351_ai or "kr115_capped_infra < kr419_crisis_infrastructure_goal" not in ger_351_ai:
+        errors.append("STANDALONE_GER_351_MAJOR_CONSTR_EXEMPT_MISSING")
+    ger_loc_zh = read_text_safe(out / "localisation/simp_chinese/KR_GER_115_l_simp_chinese.yml")
+    if "[?kr115_capped_infra|0]/26" in ger_loc_zh or "[?kr115_capped_infra|0]/[?kr419_crisis_infrastructure_goal|0]" not in ger_loc_zh:
+        errors.append("STANDALONE_GER_115_LOC_INFRA_GOAL_MISMATCH")
     defn_csv = read_text_safe(out / "map/definition.csv")
     if not re.search(r"(?m)^11913;[^;]+;[^;]+;[^;]+;land;[^;]+;urban;", defn_csv):
         errors.append("STANDALONE_NANJING_NOT_URBAN")

@@ -41,8 +41,19 @@ line_change_production_efficiency_factor = -0.30
 }"""
 
 
+GER_HOME_STATES = [
+    5, 8, 28, 42, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61,
+    62, 63, 64, 65, 66, 67, 68, 86, 147, 188, 741, 776, 777, 780, 781, 782,
+]
+
+
 def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
-    stats = {"dm_patched": 0, "effect_patched": 0, "loc_patched": 0}
+    stats = {
+        "dm_patched": 0,
+        "effect_patched": 0,
+        "loc_patched": 0,
+        "ai_construction_patched": 0,
+    }
 
     # 1. Patch common/dynamic_modifiers/KR_GER_crisis_115.txt
     dm_path = out / "common/dynamic_modifiers/KR_GER_crisis_115.txt"
@@ -61,7 +72,7 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
 
     # 2. Patch common/scripted_effects/KR_GER_crisis_115.txt:
     #    - Immediately remove kr115_tarnow_baade when kr115_construction_complete is set (entering 6-month retooling period)
-    #    - Also guard in kr115_refresh_crisis & kr115_daily so existing saves immediately drop it on kr115_construction_complete
+    #    - Guard kr353_queue_german_crisis_infrastructure with NOT = { has_country_flag = kr115_construction_complete }
     eff_path = out / "common/scripted_effects/KR_GER_crisis_115.txt"
     if eff_path.is_file():
         txt = read_text_safe(eff_path)
@@ -88,11 +99,17 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
             txt = txt.replace(old_keep, new_keep, 1)
             patched += 1
 
+        old_daily_q = "if = { limit = { is_ai = yes has_country_flag = kr115_tb_plan has_capitulated = no }\n    kr353_queue_german_crisis_infrastructure = yes"
+        new_daily_q = "if = { limit = { is_ai = yes has_country_flag = kr115_tb_plan has_capitulated = no NOT = { has_country_flag = kr115_construction_complete } }\n    kr353_queue_german_crisis_infrastructure = yes"
+        if old_daily_q in txt:
+            txt = txt.replace(old_daily_q, new_daily_q, 1)
+            patched += 1
+
         if patched:
             write_txt_lf(eff_path, txt)
             stats["effect_patched"] = patched
 
-    # 3. Update Chinese & English tooltip descriptions for kr115_tarnow_baade_preview_tt
+    # 3. Update Chinese & English tooltip descriptions + fix hardcoded `/26` infra target display
     loc_updates = [
         (
             out / "localisation/simp_chinese/KR_GER_115_l_simp_chinese.yml",
@@ -100,9 +117,19 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
             'kr115_tarnow_baade_preview_tt:0 "获得§Y塔尔诺—巴德规划局§!修正（生活消费品-12%、民用/电站/基建/铁路建造+15%），在完成黑一建设目标进入半年重整期后即自动失效。"',
         ),
         (
+            out / "localisation/simp_chinese/KR_GER_115_l_simp_chinese.yml",
+            '基础设施：§Y[?kr115_capped_infra|0]/26§!',
+            '基础设施：§Y[?kr115_capped_infra|0]/[?kr419_crisis_infrastructure_goal|0]§!',
+        ),
+        (
             out / "localisation/english/KR_GER_115_l_english.yml",
             'kr115_tarnow_baade_preview_tt:0 "Gains the §YTarnow–Baade Planning Office§! modifier until Black Monday fully ends."',
             'kr115_tarnow_baade_preview_tt:0 "Gains the §YTarnow–Baade Planning Office§! modifier (-12% Consumer Goods, +15% Civ/Power/Infra/Rail speed) until construction targets are met and the 6-month retooling period begins."',
+        ),
+        (
+            out / "localisation/english/KR_GER_115_l_english.yml",
+            'Infrastructure: [?kr115_capped_infra|0]/26\\n',
+            'Infrastructure: [?kr115_capped_infra|0]/[?kr419_crisis_infrastructure_goal|0]\\n',
         ),
     ]
     for lp, old_s, new_s in loc_updates:
@@ -115,6 +142,328 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
                 data = (b"\xef\xbb\xbf" if has_bom else b"") + t.replace("\r\n", "\n").encode("utf-8")
                 lp.write_bytes(data)
                 stats["loc_patched"] += 1
+
+    # 4. Fix Germany Black Monday / Tarnow-Baade AI construction deadlock:
+    #    Previously:
+    #      - `kr419_german_crisis_industry` stayed TRUE until `kr115_full_recovery` (even after 80/80 CIVs,
+    #        during the 180-day tail, and even at war!), locking `kr419_civilian_priority = yes`.
+    #      - Consequently `kr650_german_civilian_construction` + `kr434_queue_paid_factory` spammed
+    #        civilian factories forever while `kr650_german_military_construction` NEVER turned on.
+    #      - `power_plant` (weight 2000, missing `include_locked = no`, no script-queuing) and
+    #        `infrastructure` (no per-state AI strategies, buried behind CIVs) stalled at 2/10 and 5/16.
+
+    # 4a. common/scripted_triggers/KR_construction_419.txt
+    p_419_tr = out / "common/scripted_triggers/KR_construction_419.txt"
+    if p_419_tr.is_file():
+        txt = read_text_safe(p_419_tr)
+        changed = False
+        old_gci = " tag = GER has_country_flag = kr115_crisis_active NOT = { has_country_flag = kr115_full_recovery }"
+        new_gci = " tag = GER has_country_flag = kr115_crisis_active NOT = { has_country_flag = kr115_construction_complete }"
+        if old_gci in txt:
+            txt = txt.replace(old_gci, new_gci, 1)
+            changed = True
+        old_cp = (
+            " OR = {\n"
+            "  kr419_german_crisis_industry = yes\n"
+            "  kr419_reconstruction_phase = yes\n"
+            "  AND = { has_war = no OR = { date < 1938.1.1 kr419_focus_recovery_phase = yes } }\n"
+            " }"
+        )
+        new_cp = (
+            " NOT = {\n"
+            "  AND = {\n"
+            "   tag = GER\n"
+            "   has_country_flag = kr115_crisis_active\n"
+            "   OR = {\n"
+            "    has_war = yes\n"
+            "    has_country_flag = kr115_construction_complete\n"
+            "    NOT = { check_variable = { kr115_capped_civ < kr353_crisis_civilian_goal } }\n"
+            "   }\n"
+            "  }\n"
+            " }\n"
+            " OR = {\n"
+            "  AND = {\n"
+            "   kr419_german_crisis_industry = yes\n"
+            "   has_war = no\n"
+            "   check_variable = { kr115_capped_civ < kr353_crisis_civilian_goal }\n"
+            "  }\n"
+            "  kr419_reconstruction_phase = yes\n"
+            "  AND = { has_war = no OR = { date < 1938.1.1 kr419_focus_recovery_phase = yes } }\n"
+            " }"
+        )
+        if old_cp in txt:
+            txt = txt.replace(old_cp, new_cp, 1)
+            changed = True
+        if changed:
+            write_txt_lf(p_419_tr, txt)
+            stats["ai_construction_patched"] += 1
+
+    # 4b. common/ai_strategy/KR_GER_land_industry_564.txt
+    p_564 = out / "common/ai_strategy/KR_GER_land_industry_564.txt"
+    if p_564.is_file():
+        txt = read_text_safe(p_564)
+        changed = False
+        old_civ_en = " enable = { is_ai = yes has_capitulated = no num_of_naval_factories > 19 kr419_civilian_priority = yes }"
+        new_civ_en = (
+            " enable = { is_ai = yes has_capitulated = no has_war = no num_of_naval_factories > 19 "
+            "kr419_civilian_priority = yes "
+            "NOT = { AND = { has_country_flag = kr115_crisis_active NOT = { check_variable = { kr115_capped_civ < kr353_crisis_civilian_goal } } } } }"
+        )
+        if old_civ_en in txt:
+            txt = txt.replace(old_civ_en, new_civ_en, 1)
+            changed = True
+
+        old_mil_en = " enable = { is_ai = yes has_capitulated = no num_of_naval_factories > 19 kr419_civilian_priority = no }"
+        new_mil_en = (
+            " enable = { is_ai = yes has_capitulated = no num_of_naval_factories > 19 kr419_civilian_priority = no "
+            "OR = { has_war = yes NOT = { kr419_german_crisis_industry = yes } "
+            "AND = { NOT = { check_variable = { kr115_built_power < 10 } } NOT = { check_variable = { kr115_capped_infra < kr419_crisis_infrastructure_goal } } } } }"
+        )
+        if old_mil_en in txt:
+            txt = txt.replace(old_mil_en, new_mil_en, 1)
+            changed = True
+        if changed:
+            write_txt_lf(p_564, txt)
+            stats["ai_construction_patched"] += 1
+
+    # 4c. common/scripted_effects/KR_paid_construction_434.txt
+    p_434 = out / "common/scripted_effects/KR_paid_construction_434.txt"
+    if p_434.is_file():
+        txt = read_text_safe(p_434)
+        changed = False
+        old_434_civ = (
+            "   if = { limit = { kr419_civilian_priority = yes\n"
+            "    OR = { date > 1937.12.31 check_variable = { kr457_early_civ_orders < kr457_early_civ_ceiling } }\n"
+            "   }"
+        )
+        new_434_civ = (
+            "   if = { limit = { tag = GER check_variable = { energy_cost > max_energy_production }\n"
+            "    any_owned_state = { is_fully_controlled_by = PREV is_core_of = PREV can_construct_building = power_plant free_building_slots = { building = power_plant size > 0 include_locked = no } }\n"
+            "   }\n"
+            "    random_owned_controlled_state = { limit = { is_fully_controlled_by = PREV is_core_of = PREV can_construct_building = power_plant free_building_slots = { building = power_plant size > 0 include_locked = no } } add_building_construction = { type = power_plant level = 1 instant_build = no } PREV = { kr434_paid_factory_cooldown = yes } }\n"
+            "   }\n"
+            "   else_if = { limit = { kr419_civilian_priority = yes\n"
+            "    NOT = { AND = { tag = GER has_country_flag = kr115_crisis_active OR = { has_war = yes has_country_flag = kr115_construction_complete NOT = { check_variable = { kr115_capped_civ < kr353_crisis_civilian_goal } } } } }\n"
+            "    OR = { date > 1937.12.31 check_variable = { kr457_early_civ_orders < kr457_early_civ_ceiling } }\n"
+            "   }"
+        )
+        if old_434_civ in txt:
+            txt = txt.replace(old_434_civ, new_434_civ, 1)
+            changed = True
+        old_434_mil = "   if = { limit = { kr419_civilian_priority = no }"
+        new_434_mil = (
+            "   else_if = { limit = { kr419_civilian_priority = no\n"
+            "    NOT = { AND = { tag = GER has_war = no has_country_flag = kr115_tb_plan kr419_german_crisis_industry = yes OR = { check_variable = { kr115_built_power < 10 } check_variable = { kr115_capped_infra < kr419_crisis_infrastructure_goal } } } }\n"
+            "   }"
+        )
+        if old_434_mil in txt:
+            txt = txt.replace(old_434_mil, new_434_mil, 1)
+            changed = True
+        if changed:
+            write_txt_lf(p_434, txt)
+            stats["ai_construction_patched"] += 1
+
+    # 4d. common/scripted_effects/KR_GER_infrastructure_353.txt:
+    #     Actively script-queue BOTH power_plant (up to 4 concurrent) AND infrastructure (up to 6 concurrent)
+    #     with `include_locked = no` and `min = 1` available-slot floor so neither ever stalls.
+    p_353 = out / "common/scripted_effects/KR_GER_infrastructure_353.txt"
+    if p_353.is_file():
+        new_353 = """kr353_queue_german_crisis_infrastructure = {
+    kr419_refresh_german_infrastructure_goal = yes
+    set_temp_variable = { kr353_available_civilians = num_of_civilian_factories_available_for_projects }
+    if = {
+        limit = { check_variable = { kr353_available_civilians > 0 } }
+        divide_temp_variable = { kr353_available_civilians = 20 }
+        round_temp_variable = kr353_available_civilians
+        clamp_temp_variable = { var = kr353_available_civilians min = 1 max = 6 }
+
+        # 1. Power plants (10 required for Tarnow-Baade; up to 4 concurrent core-state orders)
+        set_temp_variable = { kr353_power_pending = 0 }
+        every_owned_state = {
+            limit = { has_state_flag = kr353_crisis_power_order }
+            if = {
+                limit = {
+                    OR = {
+                        check_variable = { building_level@power_plant > kr353_power_at_order }
+                        NOT = { is_fully_controlled_by = GER }
+                    }
+                }
+                clr_state_flag = kr353_crisis_power_order
+            }
+            else = { add_to_temp_variable = { kr353_power_pending = 1 } }
+        }
+        set_temp_variable = { kr353_power_orders = 10 }
+        subtract_from_temp_variable = { kr353_power_orders = kr115_built_power }
+        subtract_from_temp_variable = { kr353_power_orders = kr353_power_pending }
+        set_temp_variable = { kr353_power_slots = 4 }
+        subtract_from_temp_variable = { kr353_power_slots = kr353_power_pending }
+        clamp_temp_variable = { var = kr353_power_orders max = kr353_power_slots }
+        clamp_temp_variable = { var = kr353_power_orders min = 0 max = kr353_available_civilians }
+        for_loop_effect = {
+            start = 0
+            end = kr353_power_orders
+            value = kr353_power_order_index
+            random_owned_controlled_state = {
+                limit = {
+                    has_state_flag = kr115_home has_state_flag = kr115_eligible has_variable = kr115_p_base
+                    is_fully_controlled_by = GER can_construct_building = power_plant
+                    free_building_slots = { building = power_plant size > 0 include_locked = no }
+                    NOT = { has_state_flag = kr353_crisis_power_order }
+                }
+                set_variable = { kr353_power_at_order = building_level@power_plant }
+                set_state_flag = kr353_crisis_power_order
+                add_building_construction = { type = power_plant level = 1 instant_build = no }
+            }
+        }
+
+        # 2. Infrastructure (16 required for AI Tarnow-Baade; up to 6 concurrent core-state orders)
+        set_temp_variable = { kr353_infrastructure_pending = 0 }
+        every_owned_state = {
+            limit = { has_state_flag = kr353_crisis_infrastructure_order }
+            if = {
+                limit = {
+                    OR = {
+                        check_variable = { building_level@infrastructure > kr353_infrastructure_at_order }
+                        NOT = { is_fully_controlled_by = GER }
+                    }
+                }
+                clr_state_flag = kr353_crisis_infrastructure_order
+            }
+            else = { add_to_temp_variable = { kr353_infrastructure_pending = 1 } }
+        }
+        set_temp_variable = { kr353_infrastructure_orders = kr419_crisis_infrastructure_goal }
+        subtract_from_temp_variable = { kr353_infrastructure_orders = kr115_built_infrastructure }
+        subtract_from_temp_variable = { kr353_infrastructure_orders = kr353_infrastructure_pending }
+        set_temp_variable = { kr353_infrastructure_slots = 6 }
+        subtract_from_temp_variable = { kr353_infrastructure_slots = kr353_infrastructure_pending }
+        clamp_temp_variable = { var = kr353_infrastructure_orders max = kr353_infrastructure_slots }
+        clamp_temp_variable = { var = kr353_infrastructure_orders min = 0 max = kr353_available_civilians }
+        for_loop_effect = {
+            start = 0
+            end = kr353_infrastructure_orders
+            value = kr353_order_index
+            random_owned_controlled_state = {
+                limit = {
+                    has_state_flag = kr115_home has_state_flag = kr115_eligible has_variable = kr115_i_base
+                    is_fully_controlled_by = GER can_construct_building = infrastructure
+                    free_building_slots = { building = infrastructure size > 0 }
+                    NOT = { has_state_flag = kr353_crisis_infrastructure_order }
+                }
+                set_variable = { kr353_infrastructure_at_order = building_level@infrastructure }
+                set_state_flag = kr353_crisis_infrastructure_order
+                add_building_construction = { type = infrastructure level = 1 instant_build = no }
+            }
+        }
+    }
+}
+"""
+        write_txt_lf(p_353, new_353)
+        stats["ai_construction_patched"] += 1
+
+    # 4e. common/ai_strategy/KR_major_construction_351.txt:
+    #     - Exempt energy deficits (`energy_cost > max_energy_production`) from power_plant suppression
+    #     - Exempt AI GER during active Tarnow-Baade from infrastructure suppression
+    p_351 = out / "common/ai_strategy/KR_major_construction_351.txt"
+    if p_351.is_file():
+        txt = read_text_safe(p_351)
+        changed = False
+        old_351_pw = "AND = { tag = GER has_country_flag = kr115_tb_plan has_country_flag = kr115_crisis_active check_variable = { kr115_built_power < 10 } }"
+        new_351_pw = (
+            "check_variable = { energy_cost > max_energy_production } "
+            "AND = { tag = GER has_country_flag = kr115_tb_plan has_country_flag = kr115_crisis_active NOT = { has_country_flag = kr115_construction_complete } check_variable = { kr115_built_power < 10 } }"
+        )
+        if old_351_pw in txt:
+            txt = txt.replace(old_351_pw, new_351_pw, 1)
+            changed = True
+        old_351_inf = "NOT = { OR = { AND = { OR = { tag = ENG tag = FRA } kr063_plan_active = yes"
+        new_351_inf = (
+            "NOT = { OR = { "
+            "AND = { tag = GER has_country_flag = kr115_tb_plan has_country_flag = kr115_crisis_active NOT = { has_country_flag = kr115_construction_complete } check_variable = { kr115_capped_infra < kr419_crisis_infrastructure_goal } } "
+            "AND = { OR = { tag = ENG tag = FRA } kr063_plan_active = yes"
+        )
+        if old_351_inf in txt:
+            txt = txt.replace(old_351_inf, new_351_inf, 1)
+            changed = True
+        if changed:
+            write_txt_lf(p_351, txt)
+            stats["ai_construction_patched"] += 1
+
+    # 4f. common/ai_strategy/KR_GER_crisis_115.txt:
+    #     - Add `include_locked = no` + `is_ai = yes` + `NOT = { has_country_flag = kr115_construction_complete }`
+    #     - Rebalance weights so power_plant (6000) & infrastructure (5000) outrank industrial_complex (1200)
+    #     - Add per-state `kr115_build_infra_<state>` for all 32 German home states
+    #     - Add `bicekr_ger_tb_finish_power_and_infra_first` (hard CIV freeze once 80/80 or at war)
+    #       and `bicekr_ger_energy_deficit_power_plant` (prevents wartime 114% energy grid collapse)
+    p_115_ai = out / "common/ai_strategy/KR_GER_crisis_115.txt"
+    if p_115_ai.is_file():
+        blocks: list[str] = []
+        for sid in GER_HOME_STATES:
+            blocks.append(
+                f"kr115_build_civilian_{sid} = {{\n"
+                f"allowed = {{ original_tag = GER }}\n"
+                f"enable = {{ tag = GER is_ai = yes has_war = no has_country_flag = kr115_tb_plan has_country_flag = kr115_crisis_active NOT = {{ has_country_flag = kr115_construction_complete }}\n"
+                f"check_variable = {{ kr115_capped_civ < kr353_crisis_civilian_goal }}\n"
+                f"{sid} = {{ has_state_flag = kr115_eligible is_owned_by = GER is_controlled_by = GER free_building_slots = {{ building = industrial_complex size > 0 include_locked = no }} }}\n"
+                f"}}\n"
+                f"abort_when_not_enabled = yes\n"
+                f"ai_strategy = {{ type = build_building id = industrial_complex target = {sid} value = 1200 }}\n"
+                f"}}"
+            )
+        for sid in GER_HOME_STATES:
+            blocks.append(
+                f"kr115_build_power_{sid} = {{\n"
+                f"allowed = {{ original_tag = GER }}\n"
+                f"enable = {{ tag = GER is_ai = yes has_country_flag = kr115_tb_plan has_country_flag = kr115_crisis_active NOT = {{ has_country_flag = kr115_construction_complete }}\n"
+                f"check_variable = {{ kr115_built_power < 10 }}\n"
+                f"{sid} = {{ has_state_flag = kr115_eligible is_owned_by = GER is_controlled_by = GER free_building_slots = {{ building = power_plant size > 0 include_locked = no }} }}\n"
+                f"}}\n"
+                f"abort_when_not_enabled = yes\n"
+                f"ai_strategy = {{ type = build_building id = power_plant target = {sid} value = 6000 }}\n"
+                f"}}"
+            )
+        for sid in GER_HOME_STATES:
+            blocks.append(
+                f"kr115_build_infra_{sid} = {{\n"
+                f"allowed = {{ original_tag = GER }}\n"
+                f"enable = {{ tag = GER is_ai = yes has_country_flag = kr115_tb_plan has_country_flag = kr115_crisis_active NOT = {{ has_country_flag = kr115_construction_complete }}\n"
+                f"check_variable = {{ kr115_capped_infra < kr419_crisis_infrastructure_goal }}\n"
+                f"{sid} = {{ has_state_flag = kr115_eligible is_owned_by = GER is_controlled_by = GER free_building_slots = {{ building = infrastructure size > 0 }} }}\n"
+                f"}}\n"
+                f"abort_when_not_enabled = yes\n"
+                f"ai_strategy = {{ type = build_building id = infrastructure target = {sid} value = 5000 }}\n"
+                f"}}"
+            )
+        blocks.append(
+            "bicekr_ger_tb_finish_power_and_infra_first = {\n"
+            "allowed = { original_tag = GER }\n"
+            "enable = {\n"
+            " tag = GER is_ai = yes has_capitulated = no\n"
+            " has_country_flag = kr115_tb_plan has_country_flag = kr115_crisis_active\n"
+            " NOT = { has_country_flag = kr115_construction_complete }\n"
+            " OR = {\n"
+            "  NOT = { check_variable = { kr115_capped_civ < kr353_crisis_civilian_goal } }\n"
+            "  has_war = yes\n"
+            " }\n"
+            "}\n"
+            "abort_when_not_enabled = yes\n"
+            "ai_strategy = { type = build_building id = industrial_complex value = -9999 }\n"
+            "ai_strategy = { type = build_building id = power_plant value = 8000 }\n"
+            "ai_strategy = { type = build_building id = infrastructure value = 6000 }\n"
+            "}"
+        )
+        blocks.append(
+            "bicekr_ger_energy_deficit_power_plant = {\n"
+            "allowed = { original_tag = GER }\n"
+            "enable = {\n"
+            " tag = GER is_ai = yes has_capitulated = no\n"
+            " check_variable = { energy_cost > max_energy_production }\n"
+            "}\n"
+            "abort_when_not_enabled = yes\n"
+            "ai_strategy = { type = build_building id = power_plant value = 1200 }\n"
+            "}"
+        )
+        write_txt_lf(p_115_ai, "\n".join(blocks) + "\n")
+        stats["ai_construction_patched"] += 1
 
     return stats
 
