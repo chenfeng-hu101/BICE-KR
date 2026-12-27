@@ -66,6 +66,7 @@ from env_paths import (
 )
 from patch_ger_tarnow_baade import (
     patch_ai_offensive_discipline,
+    patch_eng_fra_air_quality,
     patch_ger_tarnow_baade,
     patch_jap_ally_and_china_ai,
     patch_nanjing_terrain,
@@ -964,16 +965,18 @@ def main() -> None:
     print(f"      bundled missing KR textures: goals={bg}, ideas={bi}")
     print(f"      focus icons replaced: {fr} across {ff} files; spirit/dm icons fixed: {ir} across {inf} files")
 
-    print("[6/8] Applying gameplay balance patches (GER Tarnow-Baade, Nanjing -> urban, RUS/JAP/Front AI) ...")
+    print("[6/8] Applying gameplay balance patches (GER Tarnow-Baade, Nanjing -> urban, RUS/JAP/Front/Air AI) ...")
     tb_stats = patch_ger_tarnow_baade(args.out)
     nj_ok = patch_nanjing_terrain(args.out)
     rus_stats = patch_rus_army_and_armor(args.out)
     jap_stats = patch_jap_ally_and_china_ai(args.out)
     disc_stats = patch_ai_offensive_discipline(args.out)
+    air_stats = patch_eng_fra_air_quality(args.out)
     print(f"      Tarnow-Baade: {tb_stats}; Nanjing 11913 -> urban: {nj_ok}")
     print(f"      RUS army & armor buildup: {rus_stats}")
-    print(f"      JAP ally-front & China naval invasion: {jap_stats}")
+    print(f"      JAP ally-front, China & GEA/DEI landings: {jap_stats}")
     print(f"      AI offensive discipline & equipment brake: {disc_stats}")
+    print(f"      ENG/FRA air quality rebalance: {air_stats}")
 
     print("[7/8] Porting & compiling BICE TEST (12.11.0) Scripted Research Queue & Research Centres ...")
     rq_stats = port_bice1211_research_queue(args.out)

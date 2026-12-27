@@ -292,7 +292,11 @@ def patch_jap_ally_and_china_ai(out: Path) -> dict[str, int]:
          - Drives active Japanese amphibious landings against Chinese coastal enemies (`invade = 300`,
            `invasion_unit_request = 45`, `naval_invasion_focus = 60`, coastal landing hubs).
     """
-    stats = {"jap_blockers_cleaned": 0, "jap_strategy_written": 0}
+    stats = {
+        "jap_blockers_cleaned": 0,
+        "jap_strategy_written": 0,
+        "jap_landing_script_written": 0,
+    }
 
     jap_path = out / "common/ai_strategy/KR_eastasia_703_JAP.txt"
     if jap_path.is_file():
@@ -310,13 +314,13 @@ def patch_jap_ally_and_china_ai(out: Path) -> dict[str, int]:
                     if d == 0:
                         end = j + 1
                         break
-            blk = txt[m.start() : end]
-            # Keep JAP_no_naval_invasion ONLY restricting premature overseas Pacific war (USA/AST/HAW/RAJ/DEI/PHI/GER/GEA),
-            # never blocking China landings or global invasion_unit_request / naval_invasion_focus!
             cleaned_blk = """JAP_no_naval_invasion = {
 	allowed = { original_tag = JAP }
 	enable = {
 		NOT = { has_war_with = GEA }
+		NOT = { has_war_with = DEI }
+		NOT = { has_war_with = INS }
+		NOT = { has_war_with = GER }
 		NOT = { has_completed_focus = JAP_claim_colonies }
 	}
 	abort_when_not_enabled = yes
@@ -346,6 +350,58 @@ def patch_jap_ally_and_china_ai(out: Path) -> dict[str, int]:
             blk2 = txt[m2.start() : end].replace("value = -100", "value = -10")
             txt = txt[: m2.start()] + blk2 + txt[end:]
             stats["jap_blockers_cleaned"] += 1
+
+        # Remove hard -1000 invade bans on GEA/GER/DEI inside JAP_only_naval_invade_these_states
+        m3 = re.search(r"(?m)^JAP_only_naval_invade_these_states\s*=\s*\{", txt)
+        if m3:
+            o = txt.index("{", m3.start())
+            d = 0
+            end = len(txt)
+            for j in range(o, len(txt)):
+                if txt[j] == "{":
+                    d += 1
+                elif txt[j] == "}":
+                    d -= 1
+                    if d == 0:
+                        end = j + 1
+                        break
+            blk3 = txt[m3.start() : end]
+            blk3_new = re.sub(
+                r"\s*ai_strategy\s*=\s*\{\s*type\s*=\s*invade\s*id\s*=\s*(?:GEA|GER|DEI)\s*value\s*=\s*-1000\s*\}",
+                "",
+                blk3,
+            )
+            if blk3_new != blk3:
+                txt = txt[: m3.start()] + blk3_new + txt[end:]
+                stats["jap_blockers_cleaned"] += 1
+
+        # Prevent JAP_only_naval_invade_china_once from blocking GEA/DEI/INS/GER landings once Nanjing falls
+        m4 = re.search(r"(?m)^JAP_only_naval_invade_china_once\s*=\s*\{", txt)
+        if m4:
+            o = txt.index("{", m4.start())
+            d = 0
+            end = len(txt)
+            for j in range(o, len(txt)):
+                if txt[j] == "{":
+                    d += 1
+                elif txt[j] == "}":
+                    d -= 1
+                    if d == 0:
+                        end = j + 1
+                        break
+            blk4 = txt[m4.start() : end]
+            old_en = "\tenable = {\n\t\thas_tech = mtg_landing_craft"
+            new_en = (
+                "\tenable = {\n"
+                "\t\tNOT = { has_war_with = GEA }\n"
+                "\t\tNOT = { has_war_with = DEI }\n"
+                "\t\tNOT = { has_war_with = INS }\n"
+                "\t\tNOT = { has_war_with = GER }\n"
+                "\t\thas_tech = mtg_landing_craft"
+            )
+            if old_en in blk4:
+                txt = txt[: m4.start()] + blk4.replace(old_en, new_en, 1) + txt[end:]
+                stats["jap_blockers_cleaned"] += 1
 
         write_txt_lf(jap_path, txt)
 
@@ -414,8 +470,310 @@ def patch_jap_ally_and_china_ai(out: Path) -> dict[str, int]:
             f"}}\n"
         )
 
+    # 4. German-Japanese War: Southern Operation naval dominance & invasions against GEA (German East Asia)
+    lines.append(
+        "bicekr_jap_southern_operation_gea = {\n"
+        "\tallowed = { original_tag = JAP }\n"
+        "\tenable = {\n"
+        "\t\tis_ai = yes\n"
+        "\t\thas_capitulated = no\n"
+        "\t\thas_war_with = GEA\n"
+        "\t\tGEA = { exists = yes has_capitulated = no }\n"
+        "\t}\n"
+        "\tabort_when_not_enabled = yes\n"
+        "\tai_strategy = { type = invade id = \"GEA\" value = 1200 }\n"
+        "\tai_strategy = { type = invasion_unit_request tag = GEA value = 80 }\n"
+        "\tai_strategy = { type = front_unit_request tag = GEA value = 160 }\n"
+        "\tai_strategy = { type = naval_invasion_focus value = 180 }\n"
+        "\tai_strategy = { type = naval_invasion_dominance_weight value = 100 }\n"
+        "\tai_strategy = { type = area_priority id = south_east_asia value = 350 }\n"
+        "\tai_strategy = { type = area_priority id = indochina value = 300 }\n"
+        "\tai_strategy = { type = area_priority id = malay value = 350 }\n"
+        "\tai_strategy = { type = area_priority id = navy_borneo value = 200 }\n"
+        "\tai_strategy = { type = naval_dominance id = 75 value = 450 }\n"
+        "\tai_strategy = { type = naval_invasion_support_priority id = 75 value = 450 }\n"
+        "\tai_strategy = { type = naval_dominance id = 73 value = 350 }\n"
+        "\tai_strategy = { type = naval_invasion_support_priority id = 73 value = 350 }\n"
+        "\tai_strategy = { type = naval_dominance id = 72 value = 500 }\n"
+        "\tai_strategy = { type = naval_invasion_support_priority id = 72 value = 500 }\n"
+        "\tai_strategy = { type = naval_dominance id = 78 value = 250 }\n"
+        "\tai_strategy = { type = naval_invasion_support_priority id = 78 value = 250 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 963 value = 65 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 846 value = 55 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 336 value = 70 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 286 value = 55 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 827 value = 45 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 671 value = 45 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 333 value = 45 }\n"
+        "\tai_strategy = { type = invasion_unit_request state = 744 value = 40 }\n"
+        "}\n"
+    )
+
+    # 5. German-Japanese War: Southern Operation naval dominance & invasions against DEI & hostile INS
+    for itag in ("DEI", "INS"):
+        lines.append(
+            f"bicekr_jap_southern_operation_{itag.lower()} = {{\n"
+            f"\tallowed = {{ original_tag = JAP }}\n"
+            f"\tenable = {{\n"
+            f"\t\tis_ai = yes\n"
+            f"\t\thas_capitulated = no\n"
+            f"\t\thas_war_with = {itag}\n"
+            f"\t\t{itag} = {{ exists = yes has_capitulated = no }}\n"
+            f"\t}}\n"
+            f"\tabort_when_not_enabled = yes\n"
+            f"\tai_strategy = {{ type = invade id = \"{itag}\" value = 1200 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request tag = {itag} value = 80 }}\n"
+            f"\tai_strategy = {{ type = front_unit_request tag = {itag} value = 150 }}\n"
+            f"\tai_strategy = {{ type = naval_invasion_focus value = 180 }}\n"
+            f"\tai_strategy = {{ type = naval_invasion_dominance_weight value = 100 }}\n"
+            f"\tai_strategy = {{ type = area_priority id = south_west_indonesia value = 350 }}\n"
+            f"\tai_strategy = {{ type = area_priority id = central_indonesia value = 300 }}\n"
+            f"\tai_strategy = {{ type = area_priority id = navy_borneo value = 250 }}\n"
+            f"\tai_strategy = {{ type = naval_dominance id = 72 value = 500 }}\n"
+            f"\tai_strategy = {{ type = naval_invasion_support_priority id = 72 value = 500 }}\n"
+            f"\tai_strategy = {{ type = naval_dominance id = 80 value = 400 }}\n"
+            f"\tai_strategy = {{ type = naval_invasion_support_priority id = 80 value = 400 }}\n"
+            f"\tai_strategy = {{ type = naval_dominance id = 93 value = 500 }}\n"
+            f"\tai_strategy = {{ type = naval_invasion_support_priority id = 93 value = 500 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request state = 1020 value = 70 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request state = 1019 value = 65 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request state = 335 value = 55 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request state = 672 value = 55 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request state = 1021 value = 55 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request state = 1016 value = 50 }}\n"
+            f"\tai_strategy = {{ type = invasion_unit_request state = 673 value = 45 }}\n"
+            f"}}\n"
+        )
+
     write_txt_lf(out / "common/ai_strategy/zz_bicekr_jap_eastasia_ai.txt", "\n".join(lines))
     stats["jap_strategy_written"] = 1
+
+    # 6. Direct Amphibious Landing Failsafe Script for AI JAP vs GEA & DEI/INS
+    # Fires once per war ONLY if AI JAP still has a real fleet/convoys/manpower and has failed
+    # to establish ANY mainland beachhead via native HOI4 naval invasion after ~3-4 months.
+    # Never teleports directly onto Singapore (336) or Batavia (1020) so major fortresses are fought for.
+    landing_effect = """# BICE-KR Standalone: AI Japan Southern Operation Amphibious Landing Failsafe
+# Ensures AI Japan reliably opens Malaya/Indochina (GEA) and Borneo/Sumatra/Java (DEI/INS)
+# beachheads during the German-Japanese War even if HOI4's native naval planner stalls.
+
+bicekr_jap_ensure_snlf_template = {
+\tif = {
+\t\tlimit = { NOT = { has_template = "BICEKR_JAP_SNLF" } }
+\t\tif = {
+\t\t\tlimit = { has_tech = marines }
+\t\t\tdivision_template = {
+\t\t\t\tname = "BICEKR_JAP_SNLF"
+\t\t\t\tpriority = 2
+\t\t\t\tregiments = {
+\t\t\t\t\tmarine = { x = 0 y = 0 }
+\t\t\t\t\tmarine = { x = 0 y = 1 }
+\t\t\t\t\tmarine = { x = 0 y = 2 }
+\t\t\t\t\tmarine = { x = 1 y = 0 }
+\t\t\t\t\tmarine = { x = 1 y = 1 }
+\t\t\t\t\tmarine = { x = 1 y = 2 }
+\t\t\t\t\tartillery_brigade = { x = 2 y = 0 }
+\t\t\t\t\tartillery_brigade = { x = 2 y = 1 }
+\t\t\t\t}
+\t\t\t\tsupport = {
+\t\t\t\t\tDIV_HQ = { x = 0 y = 0 }
+\t\t\t\t}
+\t\t\t}
+\t\t}
+\t\telse = {
+\t\t\tdivision_template = {
+\t\t\t\tname = "BICEKR_JAP_SNLF"
+\t\t\t\tpriority = 2
+\t\t\t\tregiments = {
+\t\t\t\t\tinfantry = { x = 0 y = 0 }
+\t\t\t\t\tinfantry = { x = 0 y = 1 }
+\t\t\t\t\tinfantry = { x = 0 y = 2 }
+\t\t\t\t\tinfantry = { x = 1 y = 0 }
+\t\t\t\t\tinfantry = { x = 1 y = 1 }
+\t\t\t\t\tinfantry = { x = 1 y = 2 }
+\t\t\t\t\tartillery_brigade = { x = 2 y = 0 }
+\t\t\t\t\tartillery_brigade = { x = 2 y = 1 }
+\t\t\t\t}
+\t\t\t\tsupport = {
+\t\t\t\t\tDIV_HQ = { x = 0 y = 0 }
+\t\t\t\t}
+\t\t\t}
+\t\t}
+\t}
+}
+
+bicekr_jap_check_southern_landings = {
+\tif = {
+\t\tlimit = { tag = JAP }
+\t\t# Reset per-war timers & one-shot flags when no longer at war with GEA / DEI-INS
+\t\tif = {
+\t\t\tlimit = { NOT = { has_war_with = GEA } }
+\t\t\tclr_country_flag = bicekr_jap_gea_war_timer
+\t\t\tclr_country_flag = bicekr_jap_gea_landing_done
+\t\t}
+\t\tif = {
+\t\t\tlimit = { NOT = { has_war_with = DEI } NOT = { has_war_with = INS } }
+\t\t\tclr_country_flag = bicekr_jap_dei_war_timer
+\t\t\tclr_country_flag = bicekr_jap_dei_landing_done
+\t\t}
+
+\t\tif = {
+\t\t\tlimit = {
+\t\t\t\tis_ai = yes
+\t\t\t\thas_capitulated = no
+\t\t\t\tsurrender_progress < 0.15
+\t\t\t\thas_navy_size = { size > 25 }
+\t\t\t\thas_equipment = { convoy > 50 }
+\t\t\t\thas_manpower > 30000
+\t\t\t}
+\t\t\t# --- Phase 1: GEA (Malaya / Indochina / North Borneo) ---
+\t\t\tif = {
+\t\t\t\tlimit = { has_war_with = GEA GEA = { exists = yes has_capitulated = no } }
+\t\t\t\tif = {
+\t\t\t\t\tlimit = { NOT = { has_country_flag = bicekr_jap_gea_war_timer } }
+\t\t\t\t\tset_country_flag = bicekr_jap_gea_war_timer
+\t\t\t\t}
+\t\t\t\telse_if = {
+\t\t\t\t\tlimit = {
+\t\t\t\t\t\thas_country_flag = { flag = bicekr_jap_gea_war_timer days > 85 }
+\t\t\t\t\t\tNOT = { has_country_flag = bicekr_jap_gea_landing_done }
+\t\t\t\t\t\tNOT = { 963 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 846 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 336 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 286 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 827 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 671 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 333 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t}
+\t\t\t\t\tbicekr_jap_ensure_snlf_template = yes
+\t\t\t\t\tif = {
+\t\t\t\t\t\tlimit = { 963 = { controller = { has_war_with = JAP } } }
+\t\t\t\t\t\tset_province_controller = 10297
+\t\t\t\t\t\t963 = {
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"1st SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10297 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"2nd SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10297 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"3rd SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10297 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"4th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10297 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t}
+\t\t\t\t\t\tadd_equipment_to_stockpile = { type = convoy amount = -30 }
+\t\t\t\t\t\tadd_manpower = -20000
+\t\t\t\t\t\tset_country_flag = bicekr_jap_gea_landing_done
+\t\t\t\t\t\tlog = "BICEKR JAP Southern Operation failsafe landed at Perak-Selangor (963/10297)"
+\t\t\t\t\t}
+\t\t\t\t\telse_if = {
+\t\t\t\t\t\tlimit = { 827 = { controller = { has_war_with = JAP } } }
+\t\t\t\t\t\tset_province_controller = 10162
+\t\t\t\t\t\t827 = {
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"1st SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10162 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"2nd SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10162 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"3rd SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10162 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"4th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10162 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t}
+\t\t\t\t\t\tadd_equipment_to_stockpile = { type = convoy amount = -30 }
+\t\t\t\t\t\tadd_manpower = -20000
+\t\t\t\t\t\tset_country_flag = bicekr_jap_gea_landing_done
+\t\t\t\t\t\tlog = "BICEKR JAP Southern Operation failsafe landed at Annam (827/10162)"
+\t\t\t\t\t}
+\t\t\t\t\telse_if = {
+\t\t\t\t\t\tlimit = { 333 = { controller = { has_war_with = JAP } } }
+\t\t\t\t\t\tset_province_controller = 7371
+\t\t\t\t\t\t333 = {
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"1st SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 7371 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"2nd SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 7371 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"3rd SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 7371 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"4th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 7371 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t}
+\t\t\t\t\t\tadd_equipment_to_stockpile = { type = convoy amount = -30 }
+\t\t\t\t\t\tadd_manpower = -20000
+\t\t\t\t\t\tset_country_flag = bicekr_jap_gea_landing_done
+\t\t\t\t\t\tlog = "BICEKR JAP Southern Operation failsafe landed at North Borneo (333/7371)"
+\t\t\t\t\t}
+\t\t\t\t}
+\t\t\t}
+
+\t\t\t# --- Phase 2: DEI / hostile INS (South Borneo / Sumatra / East Java) ---
+\t\t\tif = {
+\t\t\t\tlimit = {
+\t\t\t\t\tOR = {
+\t\t\t\t\t\tAND = { has_war_with = DEI DEI = { exists = yes has_capitulated = no } }
+\t\t\t\t\t\tAND = { has_war_with = INS INS = { exists = yes has_capitulated = no } }
+\t\t\t\t\t}
+\t\t\t\t}
+\t\t\t\tif = {
+\t\t\t\t\tlimit = { NOT = { has_country_flag = bicekr_jap_dei_war_timer } }
+\t\t\t\t\tset_country_flag = bicekr_jap_dei_war_timer
+\t\t\t\t}
+\t\t\t\telse_if = {
+\t\t\t\t\tlimit = {
+\t\t\t\t\t\thas_country_flag = { flag = bicekr_jap_dei_war_timer days > 115 }
+\t\t\t\t\t\tNOT = { has_country_flag = bicekr_jap_dei_landing_done }
+\t\t\t\t\t\tNOT = { 1020 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 1019 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 335 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 672 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 1021 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 1016 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t\tNOT = { 673 = { is_controlled_by_ROOT_or_ally = yes } }
+\t\t\t\t\t}
+\t\t\t\t\tbicekr_jap_ensure_snlf_template = yes
+\t\t\t\t\tif = {
+\t\t\t\t\t\tlimit = { 1016 = { controller = { has_war_with = JAP } } }
+\t\t\t\t\t\tset_province_controller = 10237
+\t\t\t\t\t\t1016 = {
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"5th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10237 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"6th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10237 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"7th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10237 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"8th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 10237 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t}
+\t\t\t\t\t\tadd_equipment_to_stockpile = { type = convoy amount = -30 }
+\t\t\t\t\t\tadd_manpower = -20000
+\t\t\t\t\t\tset_country_flag = bicekr_jap_dei_landing_done
+\t\t\t\t\t\tlog = "BICEKR JAP Southern Operation failsafe landed at South Borneo (1016/10237)"
+\t\t\t\t\t}
+\t\t\t\t\telse_if = {
+\t\t\t\t\t\tlimit = { 672 = { controller = { has_war_with = JAP } } }
+\t\t\t\t\t\tset_province_controller = 4652
+\t\t\t\t\t\t672 = {
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"5th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 4652 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"6th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 4652 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"7th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 4652 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"8th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 4652 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t}
+\t\t\t\t\t\tadd_equipment_to_stockpile = { type = convoy amount = -30 }
+\t\t\t\t\t\tadd_manpower = -20000
+\t\t\t\t\t\tset_country_flag = bicekr_jap_dei_landing_done
+\t\t\t\t\t\tlog = "BICEKR JAP Southern Operation failsafe landed at Sumatra East Coast (672/4652)"
+\t\t\t\t\t}
+\t\t\t\t\telse_if = {
+\t\t\t\t\t\tlimit = { 1019 = { controller = { has_war_with = JAP } } }
+\t\t\t\t\t\tset_province_controller = 4608
+\t\t\t\t\t\t1019 = {
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"5th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 4608 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"6th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 4608 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"7th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 4608 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t\tcreate_unit = { division = "name = \\"8th SNLF Landing Force\\" division_template = \\"BICEKR_JAP_SNLF\\" start_experience_factor = 0.35 start_equipment_factor = 0.85 start_manpower_factor = 0.85" owner = JAP prioritize_location = 4608 allow_spawning_on_enemy_provs = yes }
+\t\t\t\t\t\t}
+\t\t\t\t\t\tadd_equipment_to_stockpile = { type = convoy amount = -30 }
+\t\t\t\t\t\tadd_manpower = -20000
+\t\t\t\t\t\tset_country_flag = bicekr_jap_dei_landing_done
+\t\t\t\t\t\tlog = "BICEKR JAP Southern Operation failsafe landed at East Java (1019/4608)"
+\t\t\t\t\t}
+\t\t\t\t}
+\t\t\t}
+\t\t}
+\t}
+}
+"""
+    landing_oa = """on_actions = {
+\ton_monthly_JAP = {
+\t\teffect = {
+\t\t\tbicekr_jap_check_southern_landings = yes
+\t\t}
+\t}
+}
+"""
+    write_txt_lf(out / "common/scripted_effects/zz_bicekr_jap_southern_landings.txt", landing_effect)
+    write_txt_lf(out / "common/on_actions/zz_bicekr_jap_southern_landings.txt", landing_oa)
+    stats["jap_landing_script_written"] = 1
     return stats
 
 
@@ -601,6 +959,186 @@ bicekr_ai_low_equipment_hold = {
     write_txt_lf(out / "common/ai_strategy/zz_bicekr_ai_equipment_brake.txt", brake_txt)
     stats["equipment_brake_written"] = 1
     return stats
+
+
+def patch_eng_fra_air_quality(out: Path) -> dict[str, int]:
+    """
+    Fix ENG & FRA air quality lagging behind GER due to inverted early-model overproduction,
+    mr_fighter floor lockout (Hurricane / D.520), fighter share asymmetry, and late research triggers:
+      1. `KR_air_production_455.txt`:
+         - Cap ENG & FRA air factory share at 0.12 BEFORE modern monoplanes (Spitfire I / MS.406 or D.520)
+           so ENG stops mass-producing 1931 Armstrong Scimitar biplanes in 1938.
+         - Once modern fighters unlock, scale ENG to 0.34 (matching GER, no 1939 cut to 0.25) and
+           FRA from 0.18 -> 0.27.
+         - Allow ENG Hurricane (pre-Spitfire) and FRA D.520 (mr_fighter_equipment) to receive the
+           fighter role production floor instead of being blocked by `fighter_equipment`.
+         - Raise ENG & FRA fighter/CAS/TAC split from 50/30/20 to 70/20/10 (matching GER/AUS).
+      2. `KR_major_air_armour_350.txt`:
+         - Gate `kr365_raf_prewar_air_balance` on `has_tech = tech_spitfire_equipment_1` and keep it
+           active into 1939+ (+35 air balance instead of dumping +75 into 1938 biplanes).
+         - Shift `kr351_raf_late_air` priority from tac_bomber (130) to fighter_equipment (160).
+         - Boost `kr350_continental_air` (FRA) with +20 air_factory_balance, fighter 185, mr_fighter 165
+           once MS.406 or D.520 is unlocked, and exempt FRA from `kr353_regular_air_factory_balance` (-10).
+      3. `KR_ai_management_110.txt`:
+         - Advance AI research dates for Spitfire I/II, MS.406/MS.410, and D.520 by ~6-8 months so
+           ENG & FRA field modern monoplanes on par with GER Bf 109D/E at war outbreak.
+    """
+    stats = {
+        "air_455_patched": 0,
+        "air_350_patched": 0,
+        "air_110_dates_patched": 0,
+    }
+
+    # 1. KR_air_production_455.txt
+    p455 = out / "common/scripted_effects/KR_air_production_455.txt"
+    if p455.is_file():
+        txt = read_text_safe(p455)
+        old_budget = (
+            " else_if = { limit = { tag = ENG date < 1939.1.1 num_of_military_factories > 19 OR = { has_design_based_on = fighter_equipment has_design_based_on = fighter_alt_equipment } } multiply_temp_variable = { kr455_budget = 0.35 } }\n"
+            " else_if = { limit = { tag = ENG date > 1938.12.31 } multiply_temp_variable = { kr455_budget = 0.25 } }\n"
+            " else_if = { limit = { tag = ENG } multiply_temp_variable = { kr455_budget = 0.2 } }"
+        )
+        new_budget = (
+            " else_if = { limit = { tag = ENG has_tech = tech_spitfire_equipment_1 } multiply_temp_variable = { kr455_budget = 0.34 } }\n"
+            " else_if = { limit = { tag = ENG has_tech = tech_hawker_hurricane_equipment_1 } multiply_temp_variable = { kr455_budget = 0.22 } }\n"
+            " else_if = { limit = { tag = ENG } multiply_temp_variable = { kr455_budget = 0.12 } }\n"
+            " else_if = { limit = { tag = FRA OR = { has_tech = tech_ms_406_fighter_equipment_1 has_tech = tech_d_520_fighter_equipment_1 } } multiply_temp_variable = { kr455_budget = 0.27 } }\n"
+            " else_if = { limit = { tag = FRA } multiply_temp_variable = { kr455_budget = 0.12 } }"
+        )
+        if old_budget in txt:
+            txt = txt.replace(old_budget, new_budget, 1)
+            stats["air_455_patched"] += 1
+
+        # Prefer D.520 (FRA) & Hurricane (pre-Spitfire ENG) on mr_fighter_equipment floor over obsolete biplanes / MS.406
+        old_sel = (
+            "if = { limit = { OR = { has_country_flag = ai_production/fighter_equipment NOT = { has_global_flag = ai_country_defence } } has_design_based_on = fighter_equipment } set_variable = { kr455_selected@token:fighter_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = 50 } }"
+        )
+        new_sel = (
+            "if = { limit = { OR = { AND = { tag = FRA has_tech = tech_d_520_fighter_equipment_1 NOT = { has_tech = tech_ms_450_fighter_equipment_1 } } AND = { tag = ENG has_tech = tech_hawker_hurricane_equipment_1 NOT = { has_tech = tech_spitfire_equipment_1 } } } OR = { has_country_flag = ai_production/mr_fighter_equipment NOT = { has_global_flag = ai_country_defence } } has_design_based_on = mr_fighter_equipment } set_variable = { kr455_selected@token:mr_fighter_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = 50 } }\n"
+            "else_if = { limit = { OR = { has_country_flag = ai_production/fighter_equipment NOT = { has_global_flag = ai_country_defence } } has_design_based_on = fighter_equipment } set_variable = { kr455_selected@token:fighter_equipment = 1 } set_temp_variable = { kr455_has_fighter = 1 } add_to_temp_variable = { kr455_weight_total = 50 } }"
+        )
+        if old_sel in txt:
+            txt = txt.replace(old_sel, new_sel, 1)
+            stats["air_455_patched"] += 1
+
+        # Give ENG & FRA the same 70/20/10 fighter/CAS/TAC split as GER & AUS
+        old_split = "OR = { tag = GER tag = AUS }"
+        new_split = "OR = { tag = GER tag = AUS tag = ENG tag = FRA }"
+        if old_split in txt:
+            txt = txt.replace(old_split, new_split)
+            stats["air_455_patched"] += 1
+
+        if stats["air_455_patched"]:
+            write_txt_lf(p455, txt)
+
+    # 2. KR_major_air_armour_350.txt
+    p350 = out / "common/ai_strategy/KR_major_air_armour_350.txt"
+    if p350.is_file():
+        txt = read_text_safe(p350)
+        replacements = [
+            (
+                """kr350_continental_air = {
+    allowed = { tag = FRA }
+    enable = { date > 1937.12.31  is_ai = yes has_capitulated = no check_variable = { ai_ignore_air_production = 0 } num_of_military_factories > 19 OR = { has_design_based_on = fighter_equipment has_design_based_on = fighter_alt_equipment } }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_equipment value = 120 }
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_alt_equipment value = 100 }
+    ai_strategy = { type = build_airplane id = fighter value = 100 }
+}""",
+                """kr350_continental_air = {
+    allowed = { tag = FRA }
+    enable = { is_ai = yes has_capitulated = no check_variable = { ai_ignore_air_production = 0 } num_of_military_factories > 19 OR = { has_tech = tech_ms_406_fighter_equipment_1 has_tech = tech_d_520_fighter_equipment_1 } }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = air_factory_balance value = 20 }
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_equipment value = 185 }
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_alt_equipment value = 140 }
+    ai_strategy = { type = equipment_variant_production_factor id = mr_fighter_equipment value = 165 }
+    ai_strategy = { type = build_airplane id = fighter value = 150 }
+}""",
+            ),
+            (
+                """kr351_raf_late_air = {
+    allowed = { tag = ENG }
+    enable = { is_ai = yes date > 1938.12.31 has_capitulated = no check_variable = { ai_ignore_air_production = 0 } }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = air_factory_balance value = 25 }
+    ai_strategy = { type = equipment_variant_production_factor id = tac_bomber_equipment value = 130 }
+}""",
+                """kr351_raf_late_air = {
+    allowed = { tag = ENG }
+    enable = { is_ai = yes has_tech = tech_spitfire_equipment_1 has_capitulated = no check_variable = { ai_ignore_air_production = 0 } }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = air_factory_balance value = 25 }
+    ai_strategy = { type = equipment_variant_production_factor id = fighter_equipment value = 160 }
+    ai_strategy = { type = equipment_variant_production_factor id = tac_bomber_equipment value = 45 }
+}""",
+            ),
+            (
+                "enable = { is_ai = yes date > 1937.12.31 has_capitulated = no NOT = { tag = ENG } NOT = { tag = GER } }",
+                "enable = { is_ai = yes date > 1937.12.31 has_capitulated = no NOT = { tag = ENG } NOT = { tag = GER } NOT = { tag = FRA } }",
+            ),
+            (
+                """kr365_raf_prewar_air_balance = {
+    allowed = { tag = ENG }
+    enable = { is_ai = yes date > 1937.12.31 date < 1939.1.1 has_capitulated = no
+        check_variable = { ai_ignore_air_production = 0 } num_of_military_factories > 19
+        OR = { has_design_based_on = fighter_equipment has_design_based_on = fighter_alt_equipment } }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = air_factory_balance value = 75 }
+}""",
+                """kr365_raf_prewar_air_balance = {
+    allowed = { tag = ENG }
+    enable = { is_ai = yes has_tech = tech_spitfire_equipment_1 has_capitulated = no
+        check_variable = { ai_ignore_air_production = 0 } num_of_military_factories > 19
+        OR = { has_design_based_on = fighter_equipment has_design_based_on = fighter_alt_equipment } }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = air_factory_balance value = 35 }
+    ai_strategy = { type = build_airplane id = fighter value = 140 }
+}""",
+            ),
+        ]
+        for old_s, new_s in replacements:
+            if old_s in txt:
+                txt = txt.replace(old_s, new_s, 1)
+                stats["air_350_patched"] += 1
+        if stats["air_350_patched"]:
+            write_txt_lf(p350, txt)
+
+    # 3. KR_ai_management_110.txt: advance ENG Spitfire I/II & FRA MS.406/MS.410/D.520 AI research dates
+    p110 = out / "common/scripted_effects/KR_ai_management_110.txt"
+    if p110.is_file():
+        txt = read_text_safe(p110)
+        date_shifts = [
+            (
+                "NOT = { has_country_flag = kr110_desired_eng_fighter } date > 1937.12.31 NOT = { OR = { has_tech = tech_spitfire_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_eng_fighter } date > 1937.5.31 NOT = { OR = { has_tech = tech_spitfire_equipment_1",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_eng_fighter } date > 1939.12.31 NOT = { OR = { has_tech = tech_spitfire_equipment_2",
+                "NOT = { has_country_flag = kr110_desired_eng_fighter } date > 1939.5.31 NOT = { OR = { has_tech = tech_spitfire_equipment_2",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_fra_fighter } date > 1938.12.31 NOT = { OR = { has_tech = tech_ms_406_fighter_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_fra_fighter } date > 1938.3.31 NOT = { OR = { has_tech = tech_ms_406_fighter_equipment_1",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_fra_fighter } date > 1939.12.31 NOT = { OR = { has_tech = tech_ms_410_fighter_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_fra_fighter } date > 1939.6.30 NOT = { OR = { has_tech = tech_ms_410_fighter_equipment_1",
+            ),
+            (
+                "NOT = { has_country_flag = kr110_desired_fra_multirole } date > 1939.12.31 NOT = { OR = { has_tech = tech_d_520_fighter_equipment_1",
+                "NOT = { has_country_flag = kr110_desired_fra_multirole } date > 1939.5.31 NOT = { OR = { has_tech = tech_d_520_fighter_equipment_1",
+            ),
+        ]
+        for old_s, new_s in date_shifts:
+            if old_s in txt:
+                txt = txt.replace(old_s, new_s, 1)
+                stats["air_110_dates_patched"] += 1
+        if stats["air_110_dates_patched"]:
+            write_txt_lf(p110, txt)
+
+    return stats
+
 
 
 
