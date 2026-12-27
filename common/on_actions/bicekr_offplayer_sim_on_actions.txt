@@ -6,9 +6,13 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
-			set_variable = { global.bicekr_sim_last_dice_day = global.num_days }
-			bicekr_refresh_offplayer_theater_graph = yes
+			if = {
+				limit = { NOT = { has_global_flag = bicekr_offplayer_sim_init } }
+				set_global_flag = bicekr_offplayer_sim_init
+				set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
+				set_variable = { global.bicekr_sim_last_dice_day = global.num_days }
+				bicekr_refresh_offplayer_theater_graph = yes
+			}
 		}
 	}
 

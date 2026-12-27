@@ -465,6 +465,35 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
         write_txt_lf(p_115_ai, "\n".join(blocks) + "\n")
         stats["ai_construction_patched"] += 1
 
+    # 5. Raise Germany's armored division target/cap into the 18-22 range:
+    #    Previously `kr682_armour_ratio = 0.095` gave only 14-16 panzer divisions at 150-170 total divisions.
+    #    Raise ratios (0.125 base / 0.130 war+1y / 0.135 war+2y) with caps 20 (pre-war, 18-20) -> 22 (wartime).
+    p_682_arm = out / "common/scripted_effects/KR_GER_armour_goal_682.txt"
+    if p_682_arm.is_file():
+        new_682 = """kr682_set_german_armour_goal = {
+ set_temp_variable = { kr682_armour_goal = kr682_armour_basis }
+ set_temp_variable = { kr682_armour_ratio = 0.125 }
+ set_temp_variable = { kr682_armour_cap = 20 }
+ if = {
+  limit = { OR = { has_country_flag = { flag = kr604_entry days > 730 } date > 1941.12.31 } }
+  set_temp_variable = { kr682_armour_ratio = 0.135 }
+  set_temp_variable = { kr682_armour_cap = 22 }
+ }
+ else_if = {
+  limit = { OR = { has_country_flag = { flag = kr604_entry days > 365 } date > 1940.12.31 } }
+  set_temp_variable = { kr682_armour_ratio = 0.130 }
+  set_temp_variable = { kr682_armour_cap = 22 }
+ }
+ multiply_temp_variable = { kr682_armour_goal = kr682_armour_ratio }
+ clamp_temp_variable = { var = kr682_armour_goal min = 0 max = kr682_armour_cap }
+ set_temp_variable = { kr682_armour_fraction = kr682_armour_goal }
+ round_temp_variable = kr682_armour_goal
+ if = { limit = { check_variable = { kr682_armour_goal > kr682_armour_fraction } } subtract_from_temp_variable = { kr682_armour_goal = 1 } }
+}
+"""
+        write_txt_lf(p_682_arm, new_682)
+        stats["ger_armor_goal_patched"] = 1
+
     return stats
 
 

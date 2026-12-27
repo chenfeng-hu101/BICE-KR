@@ -847,6 +847,9 @@ def audit_standalone(out: Path) -> list[str]:
     nav_perf_lua = out / "common/defines/zz_bicekr_naval_performance.lua"
     if not nav_perf_lua.is_file() or "SUB_TASKFORCE_MAX_SHIP_COUNT = 12" not in read_text_safe(nav_perf_lua):
         errors.append("STANDALONE_MISSING_NAVAL_PERF_DEFINES")
+    str_bal_lua = out / "common/defines/zz_z_bicekr_combat_strength_balance.lua"
+    if not str_bal_lua.is_file() or "LAND_COMBAT_STR_DAMAGE_MODIFIER = 0.06" not in read_text_safe(str_bal_lua):
+        errors.append("STANDALONE_MISSING_COMBAT_STR_BALANCE_DEFINES")
     for fn in ("bicekr_aus_federation.txt", "bicekr_aus_imperial_joint.txt"):
         txt = re.sub(r"#.*", "", read_text_safe(out / "common/national_focus" / fn))
         for cm in re.finditer(r"\bcost\s*=\s*([0-9.]+)", txt):
@@ -924,6 +927,9 @@ def audit_standalone(out: Path) -> list[str]:
     ger_loc_zh = read_text_safe(out / "localisation/simp_chinese/KR_GER_115_l_simp_chinese.yml")
     if "[?kr115_capped_infra|0]/26" in ger_loc_zh or "[?kr115_capped_infra|0]/[?kr419_crisis_infrastructure_goal|0]" not in ger_loc_zh:
         errors.append("STANDALONE_GER_115_LOC_INFRA_GOAL_MISMATCH")
+    ger_arm_682 = read_text_safe(out / "common/scripted_effects/KR_GER_armour_goal_682.txt")
+    if "kr682_armour_ratio = 0.125" not in ger_arm_682 or "kr682_armour_cap = 22" not in ger_arm_682:
+        errors.append("STANDALONE_GER_ARMOR_GOAL_18_22_NOT_PATCHED")
     defn_csv = read_text_safe(out / "map/definition.csv")
     if not re.search(r"(?m)^11913;[^;]+;[^;]+;[^;]+;land;[^;]+;urban;", defn_csv):
         errors.append("STANDALONE_NANJING_NOT_URBAN")

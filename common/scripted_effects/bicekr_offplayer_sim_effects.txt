@@ -166,6 +166,7 @@ bicekr_compute_land_score = {
 	add_to_temp_variable = { _arm_pts = num_battalions_with_type@trm_light_armor }
 	add_to_temp_variable = { _arm_pts = num_battalions_with_type@trm_cavalry_armor }
 	add_to_temp_variable = { _arm_pts = num_battalions_with_type@trm_heavy_armor }
+	add_to_temp_variable = { _arm_pts = num_battalions_with_type@trm_support_heavy_armor }
 	add_to_temp_variable = { _arm_pts = num_battalions_with_type@mechanized }
 	multiply_temp_variable = { _arm_pts = 0.80 }
 	add_to_temp_variable = { _bicekr_score_land = _arm_pts }
