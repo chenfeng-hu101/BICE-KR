@@ -76,6 +76,7 @@ from patch_ger_tarnow_baade import (
     patch_ger_tarnow_baade,
     patch_jap_ally_and_china_ai,
     patch_nanjing_terrain,
+    patch_prewar_civil_wars_and_eastasia_balance,
     patch_rus_army_and_armor,
 )
 from port_bice_research_queue import port_bice1211_research_queue
@@ -917,7 +918,7 @@ def audit_standalone(out: Path) -> list[str]:
     if "NOT = { has_country_flag = kr115_construction_complete }" not in ger_419 or "check_variable = { kr115_capped_civ < kr353_crisis_civilian_goal }" not in ger_419:
         errors.append("STANDALONE_GER_419_CIV_PRIORITY_DEADLOCK_NOT_FIXED")
     ger_353 = read_text_safe(out / "common/scripted_effects/KR_GER_infrastructure_353.txt")
-    if "kr353_crisis_power_order" not in ger_353 or "type = power_plant" not in ger_353:
+    if "kr353_crisis_power_order" not in ger_353 or "type = power_plant" not in ger_353 or "bicekr_ger_infra_work" not in ger_353:
         errors.append("STANDALONE_GER_353_POWER_PLANT_QUEUE_MISSING")
     ger_115_ai = read_text_safe(out / "common/ai_strategy/KR_GER_crisis_115.txt")
     if "bicekr_ger_tb_finish_power_and_infra_first" not in ger_115_ai or "kr115_build_infra_64" not in ger_115_ai or "bicekr_ger_energy_deficit_power_plant" not in ger_115_ai:
@@ -995,6 +996,18 @@ def audit_standalone(out: Path) -> list[str]:
     gea_hist_txt = read_text_safe(out / "history/countries/GEA - German East Asia.txt")
     if 'set_naval_oob = "bicekr_GEA_naval"' not in gea_hist_txt or "kr118_naval_opening = yes" not in gea_hist_txt:
         errors.append("STANDALONE_GEA_HISTORY_NAVY_NOT_WIRED")
+    for req_pw in (
+        "common/ideas/zz_bicekr_prewar_balance.txt",
+        "common/ai_strategy/zz_bicekr_prewar_civil_wars.txt",
+        "common/on_actions/zz_bicekr_prewar_balance_on_actions.txt",
+        "localisation/simp_chinese/zz_bicekr_prewar_balance_l_simp_chinese.yml",
+        "localisation/english/zz_bicekr_prewar_balance_l_english.yml",
+    ):
+        if not (out / req_pw).is_file():
+            errors.append(f"STANDALONE_MISSING_PREWAR_BALANCE_FILE: {req_pw}")
+    pw_ideas = read_text_safe(out / "common/ideas/zz_bicekr_prewar_balance.txt")
+    if "bicekr_ita_milan_fallen" not in pw_ideas or "bicekr_fng_clique_inefficiency" not in pw_ideas or "bicekr_jap_china_quagmire" not in pw_ideas:
+        errors.append("STANDALONE_PREWAR_BALANCE_IDEAS_INCOMPLETE")
     m_hsd_v = re.search(r"open_HSD_menu_visible\s*=\s*\{", btv_txt)
     if m_hsd_v and "major_country = yes" in btv_txt[m_hsd_v.start() : _find_balanced_end(btv_txt, btv_txt.index("{", m_hsd_v.start()))]:
         errors.append("STANDALONE_HSD_BUTTON_EXPOSED_TO_UNSUPPORTED_MAJORS")
@@ -1255,8 +1268,10 @@ def main() -> None:
     fra_arm_stats = patch_fra_armor_quality(args.out)
     hc_stats = patch_post_france_homecoming_and_escort(args.out)
     gea_nav_stats = patch_gea_ostasiatische_navy(args.out)
+    pw_stats = patch_prewar_civil_wars_and_eastasia_balance(args.out)
     print(f"      Tarnow-Baade: {tb_stats}; Nanjing 11913 -> urban: {nj_ok}")
     print(f"      GEA Ostasienflotte navy: {gea_nav_stats}")
+    print(f"      Pre-war civil wars (ITA/SPA/ACW+CAN) & East Asia (FNG+JAP) balance: {pw_stats}")
     print(f"      RUS army & armor buildup: {rus_stats}")
     print(f"      JAP ally-front, China & GEA/DEI landings: {jap_stats}")
     print(f"      AI offensive discipline & equipment brake: {disc_stats}")

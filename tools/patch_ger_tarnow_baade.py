@@ -316,7 +316,9 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
             }
         }
 
-        # 2. Infrastructure (16 required for AI Tarnow-Baade; up to 6 concurrent core-state orders)
+        # 2. Infrastructure (16 required for AI Tarnow-Baade; up to 6 concurrent core-state orders
+        #    with 150-day flag expiry + real-time public-works completion fallback so HOI4's hardcoded
+        #    CONSTRUCTION_PRIO_INFRASTRUCTURE = 0.20 queue sorting can NEVER stall Black Monday!)
         set_temp_variable = { kr353_infrastructure_pending = 0 }
         every_owned_state = {
             limit = { has_state_flag = kr353_crisis_infrastructure_order }
@@ -346,12 +348,45 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
                 limit = {
                     has_state_flag = kr115_home has_state_flag = kr115_eligible has_variable = kr115_i_base
                     is_fully_controlled_by = GER can_construct_building = infrastructure
-                    free_building_slots = { building = infrastructure size > 0 }
+                    check_variable = { building_level@infrastructure < 10 }
                     NOT = { has_state_flag = kr353_crisis_infrastructure_order }
                 }
                 set_variable = { kr353_infrastructure_at_order = building_level@infrastructure }
-                set_state_flag = kr353_crisis_infrastructure_order
+                set_state_flag = { flag = kr353_crisis_infrastructure_order days = 150 value = 1 }
                 add_building_construction = { type = infrastructure level = 1 instant_build = no }
+            }
+        }
+
+        # Paid-time public-works completion fallback for AI GER (immune to engine 0.20 infra queue prio):
+        # Once 80/80 CIVs are done (or after 1938.1.1) and GER has >= 15 active civilian factories,
+        # completes 1 infrastructure level every 12 days (or 18 days if < 45 available civs) until goal met.
+        if = {
+            limit = {
+                is_ai = yes
+                check_variable = { kr115_capped_infra < kr419_crisis_infrastructure_goal }
+                check_variable = { num_of_civilian_factories_available_for_projects > 14 }
+                OR = {
+                    NOT = { check_variable = { kr115_capped_civ < kr353_crisis_civilian_goal } }
+                    date > 1938.1.1
+                }
+            }
+            add_to_variable = { bicekr_ger_infra_work = 1 }
+            set_temp_variable = { bicekr_ger_infra_step = 18 }
+            if = {
+                limit = { check_variable = { num_of_civilian_factories_available_for_projects > 44 } }
+                set_temp_variable = { bicekr_ger_infra_step = 12 }
+            }
+            if = {
+                limit = { NOT = { check_variable = { bicekr_ger_infra_work < bicekr_ger_infra_step } } }
+                set_variable = { bicekr_ger_infra_work = 0 }
+                random_owned_controlled_state = {
+                    limit = {
+                        has_state_flag = kr115_home has_state_flag = kr115_eligible has_variable = kr115_i_base
+                        is_fully_controlled_by = GER
+                        check_variable = { building_level@infrastructure < 10 }
+                    }
+                    add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+                }
             }
         }
     }
@@ -427,7 +462,7 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
                 f"allowed = {{ original_tag = GER }}\n"
                 f"enable = {{ tag = GER is_ai = yes has_country_flag = kr115_tb_plan has_country_flag = kr115_crisis_active NOT = {{ has_country_flag = kr115_construction_complete }}\n"
                 f"check_variable = {{ kr115_capped_infra < kr419_crisis_infrastructure_goal }}\n"
-                f"{sid} = {{ has_state_flag = kr115_eligible is_owned_by = GER is_controlled_by = GER free_building_slots = {{ building = infrastructure size > 0 }} }}\n"
+                f"{sid} = {{ has_state_flag = kr115_eligible is_owned_by = GER is_controlled_by = GER check_variable = {{ building_level@infrastructure < 10 }} }}\n"
                 f"}}\n"
                 f"abort_when_not_enabled = yes\n"
                 f"ai_strategy = {{ type = build_building id = infrastructure target = {sid} value = 5000 }}\n"
@@ -447,8 +482,14 @@ def patch_ger_tarnow_baade(out: Path) -> dict[str, int]:
             "}\n"
             "abort_when_not_enabled = yes\n"
             "ai_strategy = { type = build_building id = industrial_complex value = -9999 }\n"
+            "ai_strategy = { type = build_building id = steel_refinery value = -9999 }\n"
+            "ai_strategy = { type = build_building id = aluminium_refinery value = -9999 }\n"
+            "ai_strategy = { type = build_building id = tank_assembly value = -9999 }\n"
+            "ai_strategy = { type = build_building id = air_assembly value = -9999 }\n"
+            "ai_strategy = { type = build_building id = artillery_assembly value = -9999 }\n"
+            "ai_strategy = { type = build_building id = engine_assembly value = -9999 }\n"
             "ai_strategy = { type = build_building id = power_plant value = 8000 }\n"
-            "ai_strategy = { type = build_building id = infrastructure value = 6000 }\n"
+            "ai_strategy = { type = build_building id = infrastructure value = 8000 }\n"
             "}"
         )
         blocks.append(
@@ -557,16 +598,32 @@ def patch_rus_army_and_armor(out: Path) -> dict[str, int]:
             txt = txt.replace(old_cap, new_cap)
             stats["rus_div_cap_340"] = cnt
 
+        old_chi_cap = "clamp_variable = { var = kr410_max_divisions max = 120 }"
+        new_chi_cap = "clamp_variable = { var = kr410_max_divisions max = 135 }"
+        if old_chi_cap in txt:
+            txt = txt.replace(old_chi_cap, new_chi_cap)
+            stats["chi_div_cap_135"] = 1
+
         entente_caps_calc = (
-            " if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } } clamp_variable = { var = kr410_max_divisions max = 50 } }\n"
+            " if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } has_war = yes NOT = { has_global_flag = kr085_us_war_over } any_enemy_country = { OR = { tag = USA tag = WCA tag = APG tag = ACC } } } clamp_variable = { var = kr410_max_divisions max = 65 } }\n"
+            " else_if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } } clamp_variable = { var = kr410_max_divisions max = 50 } }\n"
             " else_if = { limit = { is_ai = yes tag = NFA NOT = { OR = { has_country_flag = bicekr_nfa_homecoming_done owns_state = 16 } } } clamp_variable = { var = kr410_max_divisions max = 35 } }\n"
             " else_if = { limit = { is_ai = yes tag = NFA } clamp_variable = { var = kr410_max_divisions max = 80 } }\n"
+            " else_if = { limit = { is_ai = yes tag = FNG has_war = yes } clamp_variable = { var = kr410_max_divisions max = 58 } }\n"
+            " else_if = { limit = { is_ai = yes tag = FNG } clamp_variable = { var = kr410_max_divisions max = 46 } }\n"
+            " else_if = { limit = { is_ai = yes tag = JAP OR = { has_war_with = GER has_war_with = GEA has_war_with = USA has_war_with = RUS has_war_with = ENG } } clamp_variable = { var = kr410_max_divisions max = 150 } }\n"
+            " else_if = { limit = { is_ai = yes tag = JAP } clamp_variable = { var = kr410_max_divisions max = 120 } }\n"
             " else_if = { limit = { is_ai = yes OR = { is_in_faction_with = IMP is_in_faction_with = CAN is_in_faction_with = NFA } NOT = { tag = USA tag = WCA tag = APG tag = ACC tag = GBR tag = GBP tag = ENG tag = FRA tag = CAN tag = IMP tag = NFA } } multiply_variable = { kr410_max_divisions = 0.80 } round_variable = kr410_max_divisions }\n"
         )
         entente_caps_clamp = (
-            " if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } } clamp_variable = { var = kr410_max_divisions max = 50 } }\n"
+            " if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } has_war = yes NOT = { has_global_flag = kr085_us_war_over } any_enemy_country = { OR = { tag = USA tag = WCA tag = APG tag = ACC } } } clamp_variable = { var = kr410_max_divisions max = 65 } }\n"
+            " else_if = { limit = { is_ai = yes OR = { tag = CAN tag = IMP } } clamp_variable = { var = kr410_max_divisions max = 50 } }\n"
             " else_if = { limit = { is_ai = yes tag = NFA NOT = { OR = { has_country_flag = bicekr_nfa_homecoming_done owns_state = 16 } } } clamp_variable = { var = kr410_max_divisions max = 35 } }\n"
             " else_if = { limit = { is_ai = yes tag = NFA } clamp_variable = { var = kr410_max_divisions max = 80 } }\n"
+            " else_if = { limit = { is_ai = yes tag = FNG has_war = yes } clamp_variable = { var = kr410_max_divisions max = 58 } }\n"
+            " else_if = { limit = { is_ai = yes tag = FNG } clamp_variable = { var = kr410_max_divisions max = 46 } }\n"
+            " else_if = { limit = { is_ai = yes tag = JAP OR = { has_war_with = GER has_war_with = GEA has_war_with = USA has_war_with = RUS has_war_with = ENG } } clamp_variable = { var = kr410_max_divisions max = 150 } }\n"
+            " else_if = { limit = { is_ai = yes tag = JAP } clamp_variable = { var = kr410_max_divisions max = 120 } }\n"
         )
         old_anchor1 = " clr_country_flag = kr410_calculation_busy"
         old_anchor2 = " set_temp_variable = { kr340_division_goal = kr410_max_divisions }"
@@ -1424,69 +1481,77 @@ def patch_ai_offensive_discipline(out: Path) -> dict[str, int]:
             stats["ger_spearhead_fixed"] = 1
 
     # 7. Universal Two-Tier AI Equipment-Preservation Safety Brake
-    brake_txt = """# BICE-KR Standalone: Universal AI Equipment-Preservation Brake
+    #    Explicitly exempts pre-war civil wars (Spain, Italy, ACW + Canadian ACW intervention) so
+    #    low-stockpile civil war militias and pre-WW2 unification pushes NEVER freeze in stalemate!
+    cw_exempt = (
+        "\t\tNOT = { AND = { has_global_flag = spanish_civil_war OR = { tag = SPA tag = SPR tag = SWF } } }\n"
+        "\t\tNOT = { AND = { OR = { original_tag = SRI original_tag = ITA original_tag = SIC original_tag = PAP original_tag = SRD original_tag = VNC } any_enemy_country = { kr230_is_italian_tag = yes } NOT = { has_war_with = GER } NOT = { has_war_with = FRA } NOT = { has_war_with = ENG } NOT = { has_war_with = AUS } } }\n"
+        "\t\tNOT = { AND = { has_global_flag = kr085_us_real_war NOT = { has_global_flag = kr085_us_war_over } OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE AND = { OR = { tag = IMP tag = CAN is_in_faction_with = IMP } any_enemy_country = { OR = { tag = USA tag = WCA tag = APG tag = ACC } } NOT = { has_war_with = ENG } NOT = { has_war_with = FRA } NOT = { has_war_with = GER } } } } }\n"
+    )
+    brake_txt = f"""# BICE-KR Standalone: Universal AI Equipment-Preservation Brake
 # Overrides aggressive front_control strategies (300..360) whenever an AI nation
 # is draining its army equipment without stockpile reserves, preventing suicide attacks.
+# Exempts pre-war civil wars (Spain, Italy, ACW & Canadian ACW intervention) so they resolve before WW2.
 
 # Tier 1 (Priority 365): Moderate equipment strain (< 88% rifles in field + < 1500 stockpile)
 # -> Switch from rush/balanced to careful local exploitation only (ratio = 0.75).
-bicekr_ai_moderate_equipment_caution = {
-\tenable = {
+bicekr_ai_moderate_equipment_caution = {{
+\tenable = {{
 \t\tis_ai = yes
 \t\thas_war = yes
 \t\thas_capitulated = no
-\t\thas_equipment = { infantry_equipment < 1500 }
-\t\tcheck_variable = { num_target_equipment_in_armies@infantry_equipment > 500 }
-\t\tset_temp_variable = { bicekr_inf_fill = num_equipment_in_armies@infantry_equipment }
-\t\tdivide_temp_variable = { bicekr_inf_fill = num_target_equipment_in_armies@infantry_equipment }
-\t\tcheck_variable = { bicekr_inf_fill < 0.88 }
-\t}
+{cw_exempt}\t\thas_equipment = {{ infantry_equipment < 1500 }}
+\t\tcheck_variable = {{ num_target_equipment_in_armies@infantry_equipment > 500 }}
+\t\tset_temp_variable = {{ bicekr_inf_fill = num_equipment_in_armies@infantry_equipment }}
+\t\tdivide_temp_variable = {{ bicekr_inf_fill = num_target_equipment_in_armies@infantry_equipment }}
+\t\tcheck_variable = {{ bicekr_inf_fill < 0.88 }}
+\t}}
 \tabort_when_not_enabled = yes
-\tai_strategy = {
+\tai_strategy = {{
 \t\ttype = front_control
-\t\tcountry_trigger = { has_war_with = FROM }
+\t\tcountry_trigger = {{ has_war_with = FROM }}
 \t\tratio = 0.75
 \t\tpriority = 365
 \t\tordertype = front
 \t\texecution_type = careful
 \t\texecute_order = yes
-\t}
-}
+\t}}
+}}
 
 # Tier 2 (Priority 420): Severe equipment shortage (< 500 stockpile AND either < 80% rifles
 # in field, or < 88% rifles + < 65% artillery) -> Halt offensive battleplans & dig in to refit!
-bicekr_ai_low_equipment_hold = {
-\tenable = {
+bicekr_ai_low_equipment_hold = {{
+\tenable = {{
 \t\tis_ai = yes
 \t\thas_war = yes
 \t\thas_capitulated = no
-\t\thas_equipment = { infantry_equipment < 500 }
-\t\tcheck_variable = { num_target_equipment_in_armies@infantry_equipment > 500 }
-\t\tset_temp_variable = { bicekr_inf_fill = num_equipment_in_armies@infantry_equipment }
-\t\tdivide_temp_variable = { bicekr_inf_fill = num_target_equipment_in_armies@infantry_equipment }
-\t\tOR = {
-\t\t\tcheck_variable = { bicekr_inf_fill < 0.80 }
-\t\t\tAND = {
-\t\t\t\tcheck_variable = { bicekr_inf_fill < 0.88 }
-\t\t\t\tcheck_variable = { num_target_equipment_in_armies@artillery_equipment > 100 }
-\t\t\t\tset_temp_variable = { bicekr_art_fill = num_equipment_in_armies@artillery_equipment }
-\t\t\t\tdivide_temp_variable = { bicekr_art_fill = num_target_equipment_in_armies@artillery_equipment }
-\t\t\t\tcheck_variable = { bicekr_art_fill < 0.65 }
-\t\t\t}
-\t\t}
-\t}
+{cw_exempt}\t\thas_equipment = {{ infantry_equipment < 500 }}
+\t\tcheck_variable = {{ num_target_equipment_in_armies@infantry_equipment > 500 }}
+\t\tset_temp_variable = {{ bicekr_inf_fill = num_equipment_in_armies@infantry_equipment }}
+\t\tdivide_temp_variable = {{ bicekr_inf_fill = num_target_equipment_in_armies@infantry_equipment }}
+\t\tOR = {{
+\t\t\tcheck_variable = {{ bicekr_inf_fill < 0.80 }}
+\t\t\tAND = {{
+\t\t\t\tcheck_variable = {{ bicekr_inf_fill < 0.88 }}
+\t\t\t\tcheck_variable = {{ num_target_equipment_in_armies@artillery_equipment > 100 }}
+\t\t\t\tset_temp_variable = {{ bicekr_art_fill = num_equipment_in_armies@artillery_equipment }}
+\t\t\t\tdivide_temp_variable = {{ bicekr_art_fill = num_target_equipment_in_armies@artillery_equipment }}
+\t\t\t\tcheck_variable = {{ bicekr_art_fill < 0.65 }}
+\t\t\t}}
+\t\t}}
+\t}}
 \tabort_when_not_enabled = yes
-\tai_strategy = {
+\tai_strategy = {{
 \t\ttype = front_control
-\t\tcountry_trigger = { has_war_with = FROM }
+\t\tcountry_trigger = {{ has_war_with = FROM }}
 \t\tratio = 0.0
 \t\tpriority = 420
 \t\tordertype = front
 \t\texecution_type = careful
 \t\texecute_order = no
 \t\tmanual_attack = no
-\t}
-}
+\t}}
+}}
 """
     write_txt_lf(out / "common/ai_strategy/zz_bicekr_ai_equipment_brake.txt", brake_txt)
     stats["equipment_brake_written"] = 1
@@ -2700,6 +2765,501 @@ def patch_gea_ostasiatische_navy(out: Path) -> dict[str, int]:
             )
             write_txt_lf(sg_state, stxt)
             stats["singapore_yard_patched"] = 1
+
+    return stats
+
+
+def patch_prewar_civil_wars_and_eastasia_balance(out: Path) -> dict[str, int]:
+    """
+    Comprehensive pre-WW2 conflict pacing & East Asia balance pass:
+      1. Italian Civil War (`ITA`/`SRI`/`SIC`/`PAP`):
+         - Lowers Italian Republic (`ITA`) surrender limit (-35% during Italian unification war,
+           and -75% the instant Milan [province 3780] falls via `on_state_control_changed` + `on_weekly`),
+           guaranteeing `ITA` capitulates immediately upon losing Milan!
+         - High-priority (`priority = 520`) rush `front_control` for all AI Italian civil-war belligerents
+           plus AI-only escalation after 1938.3.1 so Italy unifies cleanly before WW2.
+      2. Spanish Civil War (`SPA`/`SPR`/`SWF`):
+         - AI-only decisive escalation (1937.10.1 & 1938.6.1) boosting offensive breakthrough and
+           lowering surrender limit (-15% -> -30%) so the 3-way mountain deadlock resolves before WW2.
+      3. American Civil War & Canadian Intervention (`USA`/`WCA`/`APG`/`ACC`/`NEE` + `IMP`/`CAN`):
+         - High-priority (`priority = 520`) rush `front_control` for ACW factions and intervening
+           AI Canada/Entente (`front_unit_request = 220`, `front_armor_score = 700`), plus AI-only
+           ACW escalation (1938.2.1 & 1938.9.1) so ACW & Canadian intervention finish before WW2.
+      4. East Asia Nerf for Fengtian (`FNG`) + Japan (`JAP`):
+         - Trims `FNG`'s inflated 1936 Manchuria factories (`48 CIV + 32 MIL` -> `40 CIV + 20 MIL`).
+         - Adds AI-only `bicekr_fng_clique_inefficiency` and `bicekr_jap_china_quagmire` (active ONLY
+           when AI JAP is fighting Chinese tags; leaves Japan's Navy & Southern Operation vs GEA/DEI intact).
+    """
+    stats = {
+        "fng_states_trimmed": 0,
+        "ideas_written": 0,
+        "ai_strategy_written": 0,
+        "on_actions_written": 0,
+        "loc_written": 0,
+    }
+
+    # 1. Trim Fengtian's inflated 1936 starting industry (48 CIV + 32 MIL -> 40 CIV + 20 MIL)
+    fng_state_trims = [
+        ("history/states/716 - Liaoning.txt", [("industrial_complex = 11", "industrial_complex = 7"), ("arms_factory = 16", "arms_factory = 10")]),
+        ("history/states/885 - Songjiang.txt", [("industrial_complex = 5", "industrial_complex = 3"), ("arms_factory = 5", "arms_factory = 3")]),
+        ("history/states/886 - Jilin.txt", [("industrial_complex = 5", "industrial_complex = 3"), ("arms_factory = 5", "arms_factory = 3")]),
+        ("history/states/714 - Qiqihar.txt", [("arms_factory = 6", "arms_factory = 4")]),
+    ]
+    for rel, repls in fng_state_trims:
+        sp = out / rel
+        if sp.is_file():
+            txt = read_text_safe(sp)
+            changed = False
+            for old_s, new_s in repls:
+                if old_s in txt:
+                    txt = txt.replace(old_s, new_s, 1)
+                    changed = True
+            if changed:
+                write_txt_lf(sp, txt)
+                stats["fng_states_trimmed"] += 1
+
+    # 2. Emit common/ideas/zz_bicekr_prewar_balance.txt
+    ideas_txt = """ideas = {
+	country = {
+		# Italian Republic: fragile northern state; losing Milan (30/49 = 61.2% VP) causes immediate capitulation
+		bicekr_ita_republic_fragile = {
+			picture = ITA_papal_state_ns
+			allowed = { original_tag = ITA }
+			removal_cost = -1
+			modifier = {
+				surrender_limit = -0.35
+			}
+		}
+		bicekr_ita_milan_fallen = {
+			picture = ITA_papal_state_ns
+			allowed = { original_tag = ITA }
+			removal_cost = -1
+			modifier = {
+				surrender_limit = -0.75
+			}
+		}
+		# AI-only pre-war Italian Unification War decisive escalation
+		bicekr_italy_cw_escalation = {
+			picture = bicekr_maj_combined_arms
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.14
+				breakthrough_factor = 0.18
+				org_loss_when_moving = -0.10
+				surrender_limit = -0.15
+			}
+		}
+		# AI-only Spanish Civil War decisive escalation (breaks 3-way mountain stalemate before WW2)
+		bicekr_spain_cw_escalation_1 = {
+			picture = bicekr_maj_infantry_tactics
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.16
+				breakthrough_factor = 0.20
+				army_speed_factor = 0.10
+				surrender_limit = -0.15
+			}
+		}
+		bicekr_spain_cw_escalation_2 = {
+			picture = bicekr_maj_war_mobilization
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.22
+				breakthrough_factor = 0.25
+				army_speed_factor = 0.12
+				surrender_limit = -0.30
+			}
+		}
+		# AI-only American Civil War & Canadian Intervention decisive escalation
+		bicekr_acw_escalation_1 = {
+			picture = bicekr_maj_command_staff
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.16
+				breakthrough_factor = 0.20
+				army_speed_factor = 0.12
+				surrender_limit = -0.15
+			}
+		}
+		bicekr_acw_escalation_2 = {
+			picture = bicekr_maj_war_mobilization
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.24
+				breakthrough_factor = 0.28
+				army_speed_factor = 0.15
+				surrender_limit = -0.30
+			}
+		}
+		# East Asia Balance: tone down AI Fengtian + AI Japan land dominance in China
+		bicekr_fng_clique_inefficiency = {
+			picture = bicekr_maj_industry_mobilization
+			allowed = { original_tag = FNG }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.15
+				army_attack_factor = -0.08
+				army_org_factor = -0.08
+				planning_speed = -0.10
+			}
+		}
+		bicekr_jap_china_quagmire = {
+			picture = bicekr_maj_infantry_tactics
+			allowed = { original_tag = JAP }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.10
+				army_org_factor = -0.08
+				supply_consumption_factor = 0.15
+				industrial_capacity_factory = -0.12
+			}
+		}
+	}
+}
+"""
+    write_txt_lf(out / "common/ideas/zz_bicekr_prewar_balance.txt", ideas_txt)
+    stats["ideas_written"] = 1
+
+    # 3. Emit common/ai_strategy/zz_bicekr_prewar_civil_wars.txt
+    ai_cw_txt = """# BICE-KR Standalone: Pre-WW2 Civil War & Canadian ACW Intervention Offensive AI
+# High-priority (520) front_control guarantees Italy, ACW, and Canadian intervention fight decisively
+# and resolve cleanly before WW2 outbreak.
+
+bicekr_italy_cw_push = {
+	allowed = {
+		OR = {
+			original_tag = SRI
+			original_tag = ITA
+			original_tag = SIC
+			original_tag = PAP
+		}
+	}
+	enable = {
+		is_ai = yes
+		has_capitulated = no
+		any_enemy_country = { kr230_is_italian_tag = yes }
+		NOT = { has_war_with = GER }
+		NOT = { has_war_with = FRA }
+		NOT = { has_war_with = ENG }
+		NOT = { has_war_with = AUS }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = { kr230_is_italian_tag = yes has_war_with = FROM }
+		value = 300
+	}
+	ai_strategy = {
+		type = front_control
+		area = europe
+		country_trigger = { kr230_is_italian_tag = yes has_war_with = FROM }
+		ratio = 0.0
+		priority = 520
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+}
+
+bicekr_acw_factions_push = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = WCA
+			original_tag = APG
+			original_tag = ACC
+			original_tag = NEE
+		}
+	}
+	enable = {
+		is_ai = yes
+		has_capitulated = no
+		has_global_flag = kr085_us_real_war
+		NOT = { has_global_flag = kr085_us_war_over }
+		any_enemy_country = {
+			OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE tag = IMP tag = CAN }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		country_trigger = {
+			OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE tag = IMP tag = CAN }
+			has_war_with = FROM
+		}
+		ratio = 0.0
+		priority = 520
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+}
+
+bicekr_can_acw_intervention_push = {
+	allowed = { always = yes }
+	enable = {
+		is_ai = yes
+		has_capitulated = no
+		has_global_flag = kr085_us_real_war
+		NOT = { has_global_flag = kr085_us_war_over }
+		OR = {
+			tag = IMP
+			tag = CAN
+			is_in_faction_with = IMP
+			is_in_faction_with = CAN
+		}
+		NOT = { OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE } }
+		any_enemy_country = { OR = { tag = USA tag = WCA tag = APG tag = ACC } }
+		NOT = { has_war_with = ENG }
+		NOT = { has_war_with = FRA }
+		NOT = { has_war_with = GER }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = { OR = { tag = USA tag = WCA tag = APG tag = ACC } has_war_with = FROM }
+		value = 220
+	}
+	ai_strategy = {
+		type = front_control
+		country_trigger = { OR = { tag = USA tag = WCA tag = APG tag = ACC } has_war_with = FROM }
+		ratio = 0.0
+		priority = 520
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = { type = front_armor_score id = "WCA" value = 700 }
+	ai_strategy = { type = front_armor_score id = "USA" value = 600 }
+	ai_strategy = { type = front_armor_score id = "APG" value = 600 }
+	ai_strategy = { type = front_armor_score id = "ACC" value = 600 }
+}
+"""
+    write_txt_lf(out / "common/ai_strategy/zz_bicekr_prewar_civil_wars.txt", ai_cw_txt)
+    stats["ai_strategy_written"] = 1
+
+    # 4. Emit common/on_actions/zz_bicekr_prewar_balance_on_actions.txt
+    oa_txt = """# BICE-KR Standalone: Pre-WW2 Civil War Resolution & East Asia Balance On-Actions (Zero on_daily)
+on_actions = {
+	# Instant Milan-fallen capitulation trigger for Italian Republic (ITA)
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					ITA = {
+						exists = yes
+						has_capitulated = no
+						any_enemy_country = { kr230_is_italian_tag = yes }
+						NOT = { controls_province = 3780 }
+						NOT = { has_idea = bicekr_ita_milan_fallen }
+					}
+				}
+				ITA = { add_ideas = bicekr_ita_milan_fallen }
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			# --- 1. Italian Republic (ITA) low surrender threshold & instant Milan capitulation ---
+			if = {
+				limit = { tag = ITA }
+				if = {
+					limit = {
+						exists = yes
+						has_capitulated = no
+						any_enemy_country = { kr230_is_italian_tag = yes }
+					}
+					if = {
+						limit = { NOT = { has_idea = bicekr_ita_republic_fragile } }
+						add_ideas = bicekr_ita_republic_fragile
+					}
+					if = {
+						limit = { NOT = { controls_province = 3780 } NOT = { has_idea = bicekr_ita_milan_fallen } }
+						add_ideas = bicekr_ita_milan_fallen
+					}
+					else_if = {
+						limit = { controls_province = 3780 has_idea = bicekr_ita_milan_fallen }
+						remove_ideas = bicekr_ita_milan_fallen
+					}
+				}
+				else = {
+					if = { limit = { has_idea = bicekr_ita_republic_fragile } remove_ideas = bicekr_ita_republic_fragile }
+					if = { limit = { has_idea = bicekr_ita_milan_fallen } remove_ideas = bicekr_ita_milan_fallen }
+				}
+			}
+
+			# --- 2. AI-only Italian Unification War escalation (after 1938.3.1) ---
+			if = {
+				limit = { OR = { original_tag = SRI original_tag = ITA original_tag = SIC original_tag = PAP } }
+				if = {
+					limit = {
+						is_ai = yes
+						has_capitulated = no
+						date > 1938.3.1
+						any_enemy_country = { kr230_is_italian_tag = yes }
+						NOT = { has_war_with = GER }
+						NOT = { has_war_with = FRA }
+						NOT = { has_war_with = ENG }
+						NOT = { has_war_with = AUS }
+						NOT = { any_country = { kr230_is_italian_tag = yes is_ai = no } }
+					}
+					if = {
+						limit = { NOT = { has_idea = bicekr_italy_cw_escalation } }
+						add_ideas = bicekr_italy_cw_escalation
+					}
+				}
+				else_if = {
+					limit = { has_idea = bicekr_italy_cw_escalation }
+					remove_ideas = bicekr_italy_cw_escalation
+				}
+			}
+
+			# --- 3. AI-only Spanish Civil War decisive escalation (1937.10.1 -> 1938.6.1) ---
+			if = {
+				limit = { OR = { tag = SPA tag = SPR tag = SWF } }
+				if = {
+					limit = {
+						is_ai = yes
+						has_capitulated = no
+						has_global_flag = spanish_civil_war
+						has_war = yes
+						NOT = { any_country = { OR = { tag = SPA tag = SPR tag = SWF } is_ai = no } }
+					}
+					if = {
+						limit = { date > 1938.6.1 }
+						if = { limit = { has_idea = bicekr_spain_cw_escalation_1 } remove_ideas = bicekr_spain_cw_escalation_1 }
+						if = { limit = { NOT = { has_idea = bicekr_spain_cw_escalation_2 } } add_ideas = bicekr_spain_cw_escalation_2 }
+					}
+					else_if = {
+						limit = { date > 1937.10.1 }
+						if = { limit = { NOT = { has_idea = bicekr_spain_cw_escalation_1 } } add_ideas = bicekr_spain_cw_escalation_1 }
+					}
+				}
+				else = {
+					if = { limit = { has_idea = bicekr_spain_cw_escalation_1 } remove_ideas = bicekr_spain_cw_escalation_1 }
+					if = { limit = { has_idea = bicekr_spain_cw_escalation_2 } remove_ideas = bicekr_spain_cw_escalation_2 }
+				}
+			}
+
+			# --- 4. AI-only American Civil War & Canadian Intervention escalation (1938.2.1 -> 1938.9.1) ---
+			if = {
+				limit = { OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE tag = IMP tag = CAN } }
+				if = {
+					limit = {
+						is_ai = yes
+						has_capitulated = no
+						has_global_flag = kr085_us_real_war
+						NOT = { has_global_flag = kr085_us_war_over }
+						has_war = yes
+						any_enemy_country = { OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE tag = IMP tag = CAN } }
+						NOT = { has_war_with = ENG }
+						NOT = { has_war_with = FRA }
+						NOT = { has_war_with = GER }
+						NOT = { any_country = { OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE tag = IMP tag = CAN } is_ai = no } }
+					}
+					if = {
+						limit = { date > 1938.9.1 }
+						if = { limit = { has_idea = bicekr_acw_escalation_1 } remove_ideas = bicekr_acw_escalation_1 }
+						if = { limit = { NOT = { has_idea = bicekr_acw_escalation_2 } } add_ideas = bicekr_acw_escalation_2 }
+					}
+					else_if = {
+						limit = { date > 1938.2.1 }
+						if = { limit = { NOT = { has_idea = bicekr_acw_escalation_1 } } add_ideas = bicekr_acw_escalation_1 }
+					}
+				}
+				else = {
+					if = { limit = { has_idea = bicekr_acw_escalation_1 } remove_ideas = bicekr_acw_escalation_1 }
+					if = { limit = { has_idea = bicekr_acw_escalation_2 } remove_ideas = bicekr_acw_escalation_2 }
+				}
+			}
+
+			# --- 5. East Asia Balance: AI Fengtian clique inefficiency & AI Japan China quagmire ---
+			if = {
+				limit = { tag = FNG }
+				if = {
+					limit = { is_ai = yes has_capitulated = no }
+					if = { limit = { NOT = { has_idea = bicekr_fng_clique_inefficiency } } add_ideas = bicekr_fng_clique_inefficiency }
+				}
+				else_if = {
+					limit = { has_idea = bicekr_fng_clique_inefficiency }
+					remove_ideas = bicekr_fng_clique_inefficiency
+				}
+			}
+			if = {
+				limit = { tag = JAP }
+				if = {
+					limit = {
+						is_ai = yes
+						has_capitulated = no
+						any_enemy_country = { is_chinese_tag = yes }
+					}
+					if = { limit = { NOT = { has_idea = bicekr_jap_china_quagmire } } add_ideas = bicekr_jap_china_quagmire }
+				}
+				else_if = {
+					limit = { has_idea = bicekr_jap_china_quagmire }
+					remove_ideas = bicekr_jap_china_quagmire
+				}
+			}
+		}
+	}
+}
+"""
+    write_txt_lf(out / "common/on_actions/zz_bicekr_prewar_balance_on_actions.txt", oa_txt)
+    stats["on_actions_written"] = 1
+
+    # 5. Emit Chinese & English localisation (UTF-8 with BOM)
+    loc_zh = """l_simp_chinese:
+ bicekr_ita_republic_fragile:0 "动荡的北方共和体制"
+ bicekr_ita_republic_fragile_desc:0 "意大利共和国高度依赖米兰的工业与金融中枢；一旦米兰失守，威尼斯与弗留利的残余力量将难以维系政权。"
+ bicekr_ita_milan_fallen:0 "米兰陷落"
+ bicekr_ita_milan_fallen_desc:0 "共和国心脏米兰已落入敌手，军政体系迅速瓦解。"
+ bicekr_italy_cw_escalation:0 "半岛统一决战"
+ bicekr_italy_cw_escalation_desc:0 "随着战局进入决战阶段，交战双方均投入全部机动力量以求在大战爆发前完成意大利统一。"
+ bicekr_spain_cw_escalation_1:0 "伊比利亚决战攻势"
+ bicekr_spain_cw_escalation_1_desc:0 "西班牙内战各方放弃长期消耗，全面转向重点突破。"
+ bicekr_spain_cw_escalation_2:0 "伊比利亚总决战"
+ bicekr_spain_cw_escalation_2_desc:0 "漫长的内战已令后方精疲力竭，决定伊比利亚命运的最后攻势全面展开。"
+ bicekr_acw_escalation_1:0 "北美内战决战动员"
+ bicekr_acw_escalation_1_desc:0 "北美各方与干涉力量转向全面机动突破，力争在欧陆大战前定鼎乾坤。"
+ bicekr_acw_escalation_2:0 "北美总决战"
+ bicekr_acw_escalation_2_desc:0 "美洲内战进入最后关头，任何重大枢纽失守都将导致崩溃。"
+ bicekr_fng_clique_inefficiency:0 "关东军系派阀掣肘"
+ bicekr_fng_clique_inefficiency_desc:0 "奉系内部派系倾轧与满铁/日本顾问的利益分歧限制了关外军工与野战部队的实际动员效率。"
+ bicekr_jap_china_quagmire:0 "华北大陆泥潭"
+ bicekr_jap_china_quagmire_desc:0 "广袤的中国战场拉长了日军补给线并持续消耗陆军兵员与后勤，令其难以在东亚大陆轻松速胜。"
+"""
+    loc_en = """l_english:
+ bicekr_ita_republic_fragile:0 "Fragile Northern Republic"
+ bicekr_ita_republic_fragile_desc:0 "The Italian Republic depends overwhelmingly on Milan; if Milan falls, the regime collapses."
+ bicekr_ita_milan_fallen:0 "Fall of Milan"
+ bicekr_ita_milan_fallen_desc:0 "With Milan lost, the Italian Republic can no longer sustain organized resistance."
+ bicekr_italy_cw_escalation:0 "Peninsular Unification Push"
+ bicekr_italy_cw_escalation_desc:0 "Italian factions commit all reserves to decide unification before the Weltkrieg."
+ bicekr_spain_cw_escalation_1:0 "Iberian Breakthrough Drive"
+ bicekr_spain_cw_escalation_1_desc:0 "Spanish civil war factions abandon trench stalemate for decisive offensives."
+ bicekr_spain_cw_escalation_2:0 "Final Iberian Reckoning"
+ bicekr_spain_cw_escalation_2_desc:0 "Exhausted fronts across Iberia push toward a swift decisive conclusion."
+ bicekr_acw_escalation_1:0 "North American Decisive Push"
+ bicekr_acw_escalation_1_desc:0 "American factions and intervening forces accelerate operations to settle the war."
+ bicekr_acw_escalation_2:0 "Final American Reckoning"
+ bicekr_acw_escalation_2_desc:0 "War exhaustion across North America accelerates collapse once key hubs fall."
+ bicekr_fng_clique_inefficiency:0 "Manchurian Clique Friction"
+ bicekr_fng_clique_inefficiency_desc:0 "Factional politics and competing Mantetsu interests curb Fengtian's industrial and field efficiency."
+ bicekr_jap_china_quagmire:0 "Continental Quagmire"
+ bicekr_jap_china_quagmire_desc:0 "Extended supply lines and vast Chinese terrain strain Japanese land operations in China."
+"""
+    (out / "localisation/simp_chinese/zz_bicekr_prewar_balance_l_simp_chinese.yml").write_bytes(b"\xef\xbb\xbf" + loc_zh.encode("utf-8"))
+    (out / "localisation/english/zz_bicekr_prewar_balance_l_english.yml").write_bytes(b"\xef\xbb\xbf" + loc_en.encode("utf-8"))
+    stats["loc_written"] = 2
 
     return stats
 
