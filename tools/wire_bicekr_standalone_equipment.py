@@ -752,6 +752,19 @@ kr042_attached_superheavy_armor = {
                 write_txt_lf(fp, "".join(out_chunks))
                 stats["ai_templates_migrated"] += changed
 
+    # 6. Wire Standalone attached heavy/super-heavy support companies into off-player land score
+    sim_eff_p = out / "common/scripted_effects/bicekr_offplayer_sim_effects.txt"
+    if sim_eff_p.is_file():
+        stxt = read_text_safe(sim_eff_p)
+        anchor = "\tadd_to_temp_variable = { _arm_pts = num_battalions_with_type@trm_superheavy_armor }\n"
+        inject = (
+            "\tadd_to_temp_variable = { _arm_pts = num_battalions_with_type@kr042_attached_heavy_armor }\n"
+            "\tadd_to_temp_variable = { _arm_pts = num_battalions_with_type@kr042_attached_superheavy_armor }\n"
+        )
+        if anchor in stxt and "kr042_attached_heavy_armor" not in stxt:
+            write_txt_lf(sim_eff_p, stxt.replace(anchor, anchor + inject, 1))
+            stats["trigger_checks_updated"] += 1
+
     return stats
 
 

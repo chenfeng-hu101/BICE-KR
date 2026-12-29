@@ -973,6 +973,9 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         for m in re.finditer(r"(?:set_variable|add_to_variable|set_temp_variable|subtract_from_variable)\s*=\s*\{([^}]*)\}", txt):
             for v in re.findall(r"\b((?:kr|kbi|bicekr)\d*_[a-zA-Z0-9_]+)", m.group(1)):
                 set_custom_vars.add(v)
+        for m in re.finditer(r"\bnum_battalions_with_type@([a-zA-Z0-9_]+)\b", txt):
+            if m.group(1) not in b_units:
+                errors.append(f"BAD_BATTALION_VAR_UNIT: {rel} -> num_battalions_with_type@{m.group(1)} not in BICE units")
         for m in re.finditer(r"\b(?:original_tag|tag|has_war_with)\s*=\s*([A-Z]{3})\b", txt):
             tcode = m.group(1)
             if tcode in DEPRECATED_KR_TAGS:

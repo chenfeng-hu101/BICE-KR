@@ -1,4 +1,6 @@
 """Repair inherited KR scripts when assembling the standalone mod."""
+from __future__ import annotations
+
 import re
 from pathlib import Path
 

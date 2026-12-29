@@ -129,7 +129,7 @@ INFANTRY_DOCTRINES = {
 # Fields: (med_bn, med_chs, sup_bn, sup_chs, soft_div_cap, hard_div_cap, med_ratio, hvy_ratio, cav_ratio, armor_prod,
 #          core_mil_min, core_tasm_min, tasm_target_count, main_min_fac_t1, main_min_fac_t2)
 ARMOR_DOCTRINES = {
-    "GER": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_tank_destroyer", "trm_medium_tank_destroyer_chassis", 140, 220, 14, 6, 0, 165, 39, 2, 6, 4, 8),
+    "GER": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_tank_destroyer", "trm_medium_tank_destroyer_chassis", 190, 260, 16, 6, 0, 175, 39, 2, 6, 5, 10),
     "RUS": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_heavy_assault_gun", "trm_heavy_tank_assault_gun_chassis", 180, 280, 16, 7, 4, 200, 39, 2, 10, 6, 12),
     "FRA": ("trm_medium_armor", "trm_medium_tank_chassis", "trm_medium_sp_artillery", "trm_medium_tank_artillery_chassis", 110, 175, 13, 6, 0, 160, 39, 2, 6, 4, 8),
     "ENG": ("trm_cavalry_armor", "trm_cavalry_tank_chassis", "trm_infantry_armor", "trm_infantry_tank_chassis", 90, 145, 10, 5, 6, 150, 39, 2, 6, 4, 8),
@@ -558,6 +558,8 @@ def build_stateless_production_and_quotas(root: Path) -> tuple[str, int]:
         # HOI4 ai_strategy `equipment_production_min_factories_archetype` stacks additively!
         # Emit T2 as the exact incremental delta (min_fac_t2 - min_fac_t1) so T1+T2 == min_fac_t2.
         min_fac_t2_delta = max(1, min_fac_t2 - min_fac_t1)
+        med_variant_prod = 85 if tag == "GER" else 75
+        soft_taper_bn_gate = "\n\t\tcheck_variable = { num_battalions_with_type@trm_medium_armor > 105 }" if tag == "GER" else ""
 
         # 1. Core armor training & production continuity (native `tank_assembly` trigger — positive count!
         #    Note: BICE's `assembly_production@tank_production` is NEGATIVE (feeds country_resource_cost)
@@ -598,7 +600,7 @@ bicekr_ai_armor_core_{tl} = {{
 	ai_strategy = {{ type = role_ratio id = medium_armor value = {r_med} }}
 	ai_strategy = {{ type = role_ratio id = heavy_armor value = {r_hvy} }}{cav_line}
 	ai_strategy = {{ type = equipment_production_factor id = armor value = {arm_prod} }}
-	ai_strategy = {{ type = equipment_variant_production_factor id = {med_chs} value = 75 }}
+	ai_strategy = {{ type = equipment_variant_production_factor id = {med_chs} value = {med_variant_prod} }}
 	ai_strategy = {{ type = equipment_production_min_factories_archetype id = {med_chs} value = {min_fac_t1} }}
 }}
 
@@ -619,7 +621,7 @@ bicekr_ai_armor_scale_t2_{tl} = {{
 bicekr_ai_armor_soft_taper_{tl} = {{
 	allowed = {{ {allow_expr} }}
 	enable = {{
-		is_ai = yes
+		is_ai = yes{soft_taper_bn_gate}
 		num_divisions > {soft_cap}
 		num_divisions < {hard_cap}
 		has_capitulated = no

@@ -1484,7 +1484,7 @@ def patch_ai_offensive_discipline(out: Path) -> dict[str, int]:
     #    Explicitly exempts pre-war civil wars (Spain, Italy, ACW + Canadian ACW intervention) so
     #    low-stockpile civil war militias and pre-WW2 unification pushes NEVER freeze in stalemate!
     cw_exempt = (
-        "\t\tNOT = { AND = { has_global_flag = spanish_civil_war OR = { tag = SPA tag = SPR tag = SWF } } }\n"
+        "\t\tNOT = { AND = { has_global_flag = spanish_civil_war original_tag = SPA } }\n"
         "\t\tNOT = { AND = { OR = { original_tag = SRI original_tag = ITA original_tag = SIC original_tag = PAP original_tag = SRD original_tag = VNC } any_enemy_country = { kr230_is_italian_tag = yes } NOT = { has_war_with = GER } NOT = { has_war_with = FRA } NOT = { has_war_with = ENG } NOT = { has_war_with = AUS } } }\n"
         "\t\tNOT = { AND = { has_global_flag = kr085_us_real_war NOT = { has_global_flag = kr085_us_war_over } OR = { tag = USA tag = WCA tag = APG tag = ACC tag = NEE AND = { OR = { tag = IMP tag = CAN is_in_faction_with = IMP } any_enemy_country = { OR = { tag = USA tag = WCA tag = APG tag = ACC } } NOT = { has_war_with = ENG } NOT = { has_war_with = FRA } NOT = { has_war_with = GER } } } } }\n"
     )
@@ -1496,6 +1496,7 @@ def patch_ai_offensive_discipline(out: Path) -> dict[str, int]:
 # Tier 1 (Priority 365): Moderate equipment strain (< 88% rifles in field + < 1500 stockpile)
 # -> Switch from rush/balanced to careful local exploitation only (ratio = 0.75).
 bicekr_ai_moderate_equipment_caution = {{
+\tallowed = {{ always = yes }}
 \tenable = {{
 \t\tis_ai = yes
 \t\thas_war = yes
@@ -1521,6 +1522,7 @@ bicekr_ai_moderate_equipment_caution = {{
 # Tier 2 (Priority 420): Severe equipment shortage (< 500 stockpile AND either < 80% rifles
 # in field, or < 88% rifles + < 65% artillery) -> Halt offensive battleplans & dig in to refit!
 bicekr_ai_low_equipment_hold = {{
+\tallowed = {{ always = yes }}
 \tenable = {{
 \t\tis_ai = yes
 \t\thas_war = yes
@@ -2515,58 +2517,58 @@ units = {
 		task_force = {
 			name = "I. U-Boots Flottille"
 			location = 12299 # Singapore
-			ship = { name = "SM U-235" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-236" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-237" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-238" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-239" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-240" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-241" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-242" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-243" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-244" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-245" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-246" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-235" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-236" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-237" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-238" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-239" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-240" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-241" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-242" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-243" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-244" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-245" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-246" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
 		}
 		task_force = {
 			name = "II. U-Boots Flottille"
 			location = 12299 # Singapore
-			ship = { name = "SM U-247" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-248" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-249" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-250" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-251" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-252" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-253" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-254" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-255" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-256" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-247" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-248" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-249" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-250" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-251" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-252" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-253" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-254" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-255" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-256" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
 		}
 		task_force = {
 			name = "III. U-Boots Flottille"
 			location = 4119 # Haiphong
-			ship = { name = "SM U-257" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-258" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-259" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-260" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-261" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-262" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-263" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-264" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-265" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
-			ship = { name = "SM U-266" definition = submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-257" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-258" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-259" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-260" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-261" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-262" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-263" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-264" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-265" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
+			ship = { name = "SM U-266" definition = coastal_submarine equipment = { nrm_ship_hull_submarine_small_2 = { amount = 1 owner = GEA version_name = "Type II" } } }
 		}
 		task_force = {
 			name = "IV. U-Boots Flottille"
 			location = 13669 # Qingdao
-			ship = { name = "SM U-278" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
-			ship = { name = "SM U-279" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
-			ship = { name = "SM U-280" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
-			ship = { name = "SM U-281" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
-			ship = { name = "SM U-282" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
-			ship = { name = "SM U-283" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
-			ship = { name = "SM U-284" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
-			ship = { name = "SM U-285" definition = submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-278" definition = patrol_submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-279" definition = patrol_submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-280" definition = patrol_submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-281" definition = patrol_submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-282" definition = patrol_submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-283" definition = patrol_submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-284" definition = patrol_submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
+			ship = { name = "SM U-285" definition = patrol_submarine equipment = { nrm_ship_hull_submarine_3 = { amount = 1 owner = GEA version_name = "Type VII" } } }
 		}
 	}
 }
@@ -2751,7 +2753,12 @@ def patch_gea_ostasiatische_navy(out: Path) -> dict[str, int]:
     if gea_hist.is_file():
         txt = read_text_safe(gea_hist)
         if 'set_naval_oob = "bicekr_GEA_naval"' not in txt:
-            write_txt_lf(gea_hist, txt.rstrip() + "\n" + GEA_HISTORY_NAVAL_BLOCK)
+            block = GEA_HISTORY_NAVAL_BLOCK
+            if re.search(r"(?m)^\s*add_manpower\s*=", txt):
+                block = block.replace("add_manpower = 150000\n", "", 1)
+            if re.search(r"add_offsite_building\s*=\s*\{[^}]*\btype\s*=\s*dockyard\b", txt):
+                block = block.replace("add_offsite_building = { type = dockyard level = 7 }\n", "", 1)
+            write_txt_lf(gea_hist, txt.rstrip() + "\n" + block)
             stats["history_patched"] = 1
 
     sg_state = out / "history/states/336 - Singapore.txt"
@@ -2852,7 +2859,7 @@ def patch_prewar_civil_wars_and_eastasia_balance(out: Path) -> dict[str, int]:
 		}
 		# AI-only Spanish Civil War decisive escalation (breaks 3-way mountain stalemate before WW2)
 		bicekr_spain_cw_escalation_1 = {
-			picture = bicekr_maj_infantry_tactics
+			picture = bicekr_maj_artillery_ordnance
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -2875,7 +2882,7 @@ def patch_prewar_civil_wars_and_eastasia_balance(out: Path) -> dict[str, int]:
 		}
 		# AI-only American Civil War & Canadian Intervention decisive escalation
 		bicekr_acw_escalation_1 = {
-			picture = bicekr_maj_command_staff
+			picture = bicekr_maj_combined_arms
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -2898,7 +2905,7 @@ def patch_prewar_civil_wars_and_eastasia_balance(out: Path) -> dict[str, int]:
 		}
 		# East Asia Balance: tone down AI Fengtian + AI Japan land dominance in China
 		bicekr_fng_clique_inefficiency = {
-			picture = bicekr_maj_industry_mobilization
+			picture = bicekr_maj_steel_foundry
 			allowed = { original_tag = FNG }
 			removal_cost = -1
 			modifier = {
@@ -2909,7 +2916,7 @@ def patch_prewar_civil_wars_and_eastasia_balance(out: Path) -> dict[str, int]:
 			}
 		}
 		bicekr_jap_china_quagmire = {
-			picture = bicekr_maj_infantry_tactics
+			picture = bicekr_maj_rail_logistics
 			allowed = { original_tag = JAP }
 			removal_cost = -1
 			modifier = {
@@ -3049,15 +3056,20 @@ bicekr_can_acw_intervention_push = {
     # 4. Emit common/on_actions/zz_bicekr_prewar_balance_on_actions.txt
     oa_txt = """# BICE-KR Standalone: Pre-WW2 Civil War Resolution & East Asia Balance On-Actions (Zero on_daily)
 on_actions = {
-	# Instant Milan-fallen capitulation trigger for Italian Republic (ITA)
+	# Instant Milan-fallen capitulation trigger for AI Italian Republic (ITA) in pre-war unification war
 	on_state_control_changed = {
 		effect = {
 			if = {
 				limit = {
 					ITA = {
 						exists = yes
+						is_ai = yes
 						has_capitulated = no
 						any_enemy_country = { kr230_is_italian_tag = yes }
+						NOT = { has_war_with = GER }
+						NOT = { has_war_with = FRA }
+						NOT = { has_war_with = ENG }
+						NOT = { has_war_with = AUS }
 						NOT = { controls_province = 3780 }
 						NOT = { has_idea = bicekr_ita_milan_fallen }
 					}
@@ -3069,14 +3081,19 @@ on_actions = {
 
 	on_weekly = {
 		effect = {
-			# --- 1. Italian Republic (ITA) low surrender threshold & instant Milan capitulation ---
+			# --- 1. AI Italian Republic (ITA) low surrender threshold & instant Milan capitulation ---
 			if = {
 				limit = { tag = ITA }
 				if = {
 					limit = {
 						exists = yes
+						is_ai = yes
 						has_capitulated = no
 						any_enemy_country = { kr230_is_italian_tag = yes }
+						NOT = { has_war_with = GER }
+						NOT = { has_war_with = FRA }
+						NOT = { has_war_with = ENG }
+						NOT = { has_war_with = AUS }
 					}
 					if = {
 						limit = { NOT = { has_idea = bicekr_ita_republic_fragile } }
@@ -3125,14 +3142,14 @@ on_actions = {
 
 			# --- 3. AI-only Spanish Civil War decisive escalation (1937.10.1 -> 1938.6.1) ---
 			if = {
-				limit = { OR = { tag = SPA tag = SPR tag = SWF } }
+				limit = { original_tag = SPA }
 				if = {
 					limit = {
 						is_ai = yes
 						has_capitulated = no
 						has_global_flag = spanish_civil_war
 						has_war = yes
-						NOT = { any_country = { OR = { tag = SPA tag = SPR tag = SWF } is_ai = no } }
+						NOT = { any_country = { original_tag = SPA is_ai = no } }
 					}
 					if = {
 						limit = { date > 1938.6.1 }

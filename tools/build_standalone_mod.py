@@ -990,6 +990,8 @@ def audit_standalone(out: Path) -> list[str]:
         for req_ship in ("Ostasienflotte", "SMS Elsaß", "SMS Rhein", "SMS Weser", "SMS Admiral Scheer", "SMS Graf Zeppelin"):
             if req_ship not in gea_oob_txt:
                 errors.append(f"STANDALONE_GEA_NAVAL_OOB_MISSING_SHIP: {req_ship}")
+        if re.search(r"\bdefinition\s*=\s*submarine\b", gea_oob_txt) or "coastal_submarine" not in gea_oob_txt or "patrol_submarine" not in gea_oob_txt:
+            errors.append("STANDALONE_GEA_NAVAL_OOB_NON_NRM_SUBMARINE_DEF")
         clean_gea = re.sub(r'"[^"]*"', '""', "\n".join(re.sub(r"#.*", "", l) for l in gea_oob_txt.splitlines()))
         if clean_gea.count("{") != clean_gea.count("}"):
             errors.append("STANDALONE_GEA_NAVAL_OOB_BRACE_MISMATCH")
@@ -1008,6 +1010,12 @@ def audit_standalone(out: Path) -> list[str]:
     pw_ideas = read_text_safe(out / "common/ideas/zz_bicekr_prewar_balance.txt")
     if "bicekr_ita_milan_fallen" not in pw_ideas or "bicekr_fng_clique_inefficiency" not in pw_ideas or "bicekr_jap_china_quagmire" not in pw_ideas:
         errors.append("STANDALONE_PREWAR_BALANCE_IDEAS_INCOMPLETE")
+    for bad_pic in ("bicekr_maj_infantry_tactics", "bicekr_maj_command_staff", "bicekr_maj_industry_mobilization"):
+        if bad_pic in pw_ideas:
+            errors.append(f"STANDALONE_PREWAR_BALANCE_MISSING_SPRITE: {bad_pic}")
+    eq_brake_txt = read_text_safe(out / "common/ai_strategy/zz_bicekr_ai_equipment_brake.txt")
+    if eq_brake_txt and eq_brake_txt.count("allowed = { always = yes }") < 2:
+        errors.append("STANDALONE_AI_EQUIPMENT_BRAKE_MISSING_ALLOWED")
     m_hsd_v = re.search(r"open_HSD_menu_visible\s*=\s*\{", btv_txt)
     if m_hsd_v and "major_country = yes" in btv_txt[m_hsd_v.start() : _find_balanced_end(btv_txt, btv_txt.index("{", m_hsd_v.start()))]:
         errors.append("STANDALONE_HSD_BUTTON_EXPOSED_TO_UNSUPPORTED_MAJORS")
