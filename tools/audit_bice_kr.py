@@ -976,6 +976,16 @@ def run_audit(root: Path, bice_dir: Path | None) -> int:
         for m in re.finditer(r"\bnum_battalions_with_type@([a-zA-Z0-9_]+)\b", txt):
             if m.group(1) not in b_units:
                 errors.append(f"BAD_BATTALION_VAR_UNIT: {rel} -> num_battalions_with_type@{m.group(1)} not in BICE units")
+        for m in re.finditer(r"check_variable\s*=\s*\{[^}]*(?:>=|<=)[^}]*\}", txt):
+            errors.append(f"INVALID_CHECK_VAR_OPERATOR: {rel} -> `{m.group(0).strip()}` (use compare = greater_than_or_equals / less_than_or_equals)")
+        if re.search(r"\bis_impassable\b", txt):
+            errors.append(f"INVALID_TRIGGER_IS_IMPASSABLE: {rel} (use `impassable = yes/no`)")
+        if re.search(r"(?<!check_variable = \{ )\bnum_controlled_states\s*[<>]", txt):
+            errors.append(f"INVALID_TRIGGER_NUM_CONTROLLED_STATES: {rel} (use `num_of_controlled_states`)")
+        if re.search(r"set_(?:temp_)?variable\s*=\s*\{\s*[A-Za-z0-9_]+\s*=\s*\{[^\n}]*\}", txt):
+            errors.append(f"INLINE_NESTED_SET_VAR: {rel} (use explicit set_/add_to_/subtract_from_/clamp_ effects)")
+        if rel.startswith("common/technologies/") and re.search(r"\bname\s*=\s*tank_techs_folder\b", txt):
+            errors.append(f"NONEXISTENT_BICE_TECH_FOLDER: {rel} uses disabled vanilla `tank_techs_folder`")
         for m in re.finditer(r"\b(?:original_tag|tag|has_war_with)\s*=\s*([A-Z]{3})\b", txt):
             tcode = m.group(1)
             if tcode in DEPRECATED_KR_TAGS:

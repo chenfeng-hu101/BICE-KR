@@ -9,7 +9,7 @@ kr377_GER_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_GER_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_GER_mission_state = 3 }
  set_variable = { kr377_GER_mission_start_day = global.num_days }
- set_variable = { kr377_GER_mission_xp = { value = kr377_coop_GER multiply = 20 add = 20 } }
+ set_variable = { kr377_GER_mission_xp = kr377_coop_GER } multiply_variable = { kr377_GER_mission_xp = 20 } add_to_variable = { kr377_GER_mission_xp = 20 }
  GER = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_GER = yes }
  cancel_effect = { set_variable = { kr377_GER_mission_state = 5 } GER = { remove_ideas = kr377_military_training_mission } } }
 kr377_GER_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D05  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 1 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_GER_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_GER_arms_deliver_core = yes } }
@@ -25,7 +25,7 @@ kr377_SWI_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_SWI_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_SWI_mission_state = 3 }
  set_variable = { kr377_SWI_mission_start_day = global.num_days }
- set_variable = { kr377_SWI_mission_xp = { value = kr377_coop_SWI multiply = 20 add = 20 } }
+ set_variable = { kr377_SWI_mission_xp = kr377_coop_SWI } multiply_variable = { kr377_SWI_mission_xp = 20 } add_to_variable = { kr377_SWI_mission_xp = 20 }
  SWI = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_SWI = yes }
  cancel_effect = { set_variable = { kr377_SWI_mission_state = 5 } SWI = { remove_ideas = kr377_military_training_mission } } }
 kr377_SWI_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 2 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SWI_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SWI_arms_deliver_core = yes } }
@@ -41,7 +41,7 @@ kr377_BUL_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_BUL_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_BUL_mission_state = 3 }
  set_variable = { kr377_BUL_mission_start_day = global.num_days }
- set_variable = { kr377_BUL_mission_xp = { value = kr377_coop_BUL multiply = 20 add = 20 } }
+ set_variable = { kr377_BUL_mission_xp = kr377_coop_BUL } multiply_variable = { kr377_BUL_mission_xp = 20 } add_to_variable = { kr377_BUL_mission_xp = 20 }
  BUL = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_BUL = yes }
  cancel_effect = { set_variable = { kr377_BUL_mission_state = 5 } BUL = { remove_ideas = kr377_military_training_mission } } }
 kr377_BUL_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D10  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 3 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_BUL_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_BUL_arms_deliver_core = yes } }
@@ -57,7 +57,7 @@ kr377_ALB_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_ALB_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_ALB_mission_state = 3 }
  set_variable = { kr377_ALB_mission_start_day = global.num_days }
- set_variable = { kr377_ALB_mission_xp = { value = kr377_coop_ALB multiply = 20 add = 20 } }
+ set_variable = { kr377_ALB_mission_xp = kr377_coop_ALB } multiply_variable = { kr377_ALB_mission_xp = 20 } add_to_variable = { kr377_ALB_mission_xp = 20 }
  ALB = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_ALB = yes }
  cancel_effect = { set_variable = { kr377_ALB_mission_state = 5 } ALB = { remove_ideas = kr377_military_training_mission } } }
 kr377_ALB_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 4 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ALB_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ALB_arms_deliver_core = yes } }
@@ -73,7 +73,7 @@ kr377_GRE_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_GRE_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_GRE_mission_state = 3 }
  set_variable = { kr377_GRE_mission_start_day = global.num_days }
- set_variable = { kr377_GRE_mission_xp = { value = kr377_coop_GRE multiply = 20 add = 20 } }
+ set_variable = { kr377_GRE_mission_xp = kr377_coop_GRE } multiply_variable = { kr377_GRE_mission_xp = 20 } add_to_variable = { kr377_GRE_mission_xp = 20 }
  GRE = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_GRE = yes }
  cancel_effect = { set_variable = { kr377_GRE_mission_state = 5 } GRE = { remove_ideas = kr377_military_training_mission } } }
 kr377_GRE_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 5 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_GRE_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_GRE_arms_deliver_core = yes } }
@@ -89,7 +89,7 @@ kr377_ROM_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_ROM_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_ROM_mission_state = 3 }
  set_variable = { kr377_ROM_mission_start_day = global.num_days }
- set_variable = { kr377_ROM_mission_xp = { value = kr377_coop_ROM multiply = 20 add = 20 } }
+ set_variable = { kr377_ROM_mission_xp = kr377_coop_ROM } multiply_variable = { kr377_ROM_mission_xp = 20 } add_to_variable = { kr377_ROM_mission_xp = 20 }
  ROM = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_ROM = yes }
  cancel_effect = { set_variable = { kr377_ROM_mission_state = 5 } ROM = { remove_ideas = kr377_military_training_mission } } }
 kr377_ROM_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 6 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ROM_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ROM_arms_deliver_core = yes } }
@@ -105,7 +105,7 @@ kr377_SER_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_SER_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_SER_mission_state = 3 }
  set_variable = { kr377_SER_mission_start_day = global.num_days }
- set_variable = { kr377_SER_mission_xp = { value = kr377_coop_SER multiply = 20 add = 20 } }
+ set_variable = { kr377_SER_mission_xp = kr377_coop_SER } multiply_variable = { kr377_SER_mission_xp = 20 } add_to_variable = { kr377_SER_mission_xp = 20 }
  SER = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_SER = yes }
  cancel_effect = { set_variable = { kr377_SER_mission_state = 5 } SER = { remove_ideas = kr377_military_training_mission } } }
 kr377_SER_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { always = no  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 7 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SER_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SER_arms_deliver_core = yes } }
@@ -121,7 +121,7 @@ kr377_ITA_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_ITA_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_ITA_mission_state = 3 }
  set_variable = { kr377_ITA_mission_start_day = global.num_days }
- set_variable = { kr377_ITA_mission_xp = { value = kr377_coop_ITA multiply = 20 add = 20 } }
+ set_variable = { kr377_ITA_mission_xp = kr377_coop_ITA } multiply_variable = { kr377_ITA_mission_xp = 20 } add_to_variable = { kr377_ITA_mission_xp = 20 }
  ITA = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_ITA = yes }
  cancel_effect = { set_variable = { kr377_ITA_mission_state = 5 } ITA = { remove_ideas = kr377_military_training_mission } } }
 kr377_ITA_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_ITA  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 8 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_ITA_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_ITA_arms_deliver_core = yes } }
@@ -137,7 +137,7 @@ kr377_SIC_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_SIC_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_SIC_mission_state = 3 }
  set_variable = { kr377_SIC_mission_start_day = global.num_days }
- set_variable = { kr377_SIC_mission_xp = { value = kr377_coop_SIC multiply = 20 add = 20 } }
+ set_variable = { kr377_SIC_mission_xp = kr377_coop_SIC } multiply_variable = { kr377_SIC_mission_xp = 20 } add_to_variable = { kr377_SIC_mission_xp = 20 }
  SIC = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_SIC = yes }
  cancel_effect = { set_variable = { kr377_SIC_mission_state = 5 } SIC = { remove_ideas = kr377_military_training_mission } } }
 kr377_SIC_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D20 has_country_flag = kr377_primary_SIC  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 9 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_SIC_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_SIC_arms_deliver_core = yes } }
@@ -153,7 +153,7 @@ kr377_TUR_mission_start = { icon = GFX_decision_generic_army_support cost = 50 a
  cancel_trigger = { NOT = { kr377_partner_TUR_valid = yes } } ai_will_do = { base = 20 }
  complete_effect = { set_variable = { kr377_TUR_mission_state = 3 }
  set_variable = { kr377_TUR_mission_start_day = global.num_days }
- set_variable = { kr377_TUR_mission_xp = { value = kr377_coop_TUR multiply = 20 add = 20 } }
+ set_variable = { kr377_TUR_mission_xp = kr377_coop_TUR } multiply_variable = { kr377_TUR_mission_xp = 20 } add_to_variable = { kr377_TUR_mission_xp = 20 }
  TUR = { add_ideas = kr377_military_training_mission } } remove_effect = { kr377_finish_mission_TUR = yes }
  cancel_effect = { set_variable = { kr377_TUR_mission_state = 5 } TUR = { remove_ideas = kr377_military_training_mission } } }
 kr377_TUR_arms_deliver = { icon = GFX_decision_generic_army_support cost = 0 allowed = { tag = AUS } visible = { has_completed_focus = AUS_D37  OR = { is_ai = yes AND = { check_variable = { kr377_ui_partner = 10 } check_variable = { kr377_ui_project = 3 } } } } available = { kr377_TUR_arms_deliver_allowed = yes } ai_will_do = { base = 20 } complete_effect = { kr377_TUR_arms_deliver_core = yes } }

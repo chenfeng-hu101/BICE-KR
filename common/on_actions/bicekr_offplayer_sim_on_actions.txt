@@ -11,7 +11,9 @@ on_actions = {
 				set_global_flag = bicekr_offplayer_sim_init
 				set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
 				set_variable = { global.bicekr_sim_last_dice_day = global.num_days }
-				bicekr_refresh_offplayer_theater_graph = yes
+				random_country = {
+					bicekr_refresh_offplayer_theater_graph = yes
+				}
 			}
 		}
 	}
@@ -23,14 +25,14 @@ on_actions = {
 				set_temp_variable = { _bicekr_sim_days = global.num_days }
 				subtract_from_temp_variable = { _bicekr_sim_days = global.bicekr_sim_last_refresh_day?0 }
 				if = {
-					limit = { check_variable = { _bicekr_sim_days >= 7 } }
+					limit = { check_variable = { var = _bicekr_sim_days value = 7 compare = greater_than_or_equals } }
 					set_variable = { global.bicekr_sim_last_refresh_day = global.num_days }
 					bicekr_refresh_offplayer_theater_graph = yes
 
 					set_temp_variable = { _bicekr_dice_days = global.num_days }
 					subtract_from_temp_variable = { _bicekr_dice_days = global.bicekr_sim_last_dice_day?0 }
 					if = {
-						limit = { check_variable = { _bicekr_dice_days >= 14 } }
+						limit = { check_variable = { var = _bicekr_dice_days value = 14 compare = greater_than_or_equals } }
 						set_variable = { global.bicekr_sim_last_dice_day = global.num_days }
 						bicekr_resolve_offplayer_ai_wars = yes
 					}

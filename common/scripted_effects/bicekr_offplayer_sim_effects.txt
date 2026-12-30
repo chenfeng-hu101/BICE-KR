@@ -263,7 +263,7 @@ bicekr_apply_land_outcome_edge = {
 			set_variable = { bicekr_sim_org_regain = 0.01 }
 			random_controlled_state = {
 				limit = {
-					is_impassable = no
+					impassable = no
 					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
 				}
 				damage_units = {
@@ -292,7 +292,7 @@ bicekr_apply_land_outcome_edge = {
 			set_variable = { bicekr_sim_org_regain = 0.02 }
 			random_controlled_state = {
 				limit = {
-					is_impassable = no
+					impassable = no
 					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
 				}
 				damage_units = {
@@ -325,7 +325,7 @@ bicekr_apply_land_outcome_decisive = {
 			set_variable = { bicekr_sim_org_regain = -0.03 }
 			random_controlled_state = {
 				limit = {
-					is_impassable = no
+					impassable = no
 					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
 				}
 				damage_units = {
@@ -340,7 +340,7 @@ bicekr_apply_land_outcome_decisive = {
 			}
 			random_controlled_state = {
 				limit = {
-					is_impassable = no
+					impassable = no
 					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
 				}
 				damage_units = {
@@ -358,12 +358,12 @@ bicekr_apply_land_outcome_decisive = {
 			if = {
 				limit = {
 					check_variable = { _bicekr_is_overwhelming = 1 }
-					num_controlled_states > 2
+					num_of_controlled_states > 2
 				}
 				random_controlled_state = {
 					limit = {
 						is_capital = no
-						is_impassable = no
+						impassable = no
 						is_island_state = no
 						check_variable = { state_strategic_value < 20 }
 						any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
@@ -389,7 +389,7 @@ bicekr_apply_land_outcome_decisive = {
 			set_variable = { bicekr_sim_org_regain = -0.02 }
 			random_controlled_state = {
 				limit = {
-					is_impassable = no
+					impassable = no
 					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
 				}
 				damage_units = {
@@ -404,7 +404,7 @@ bicekr_apply_land_outcome_decisive = {
 			}
 			random_controlled_state = {
 				limit = {
-					is_impassable = no
+					impassable = no
 					any_neighbor_state = { is_controlled_by = event_target:bicekr_sim_winner }
 				}
 				damage_units = {
@@ -454,7 +454,7 @@ bicekr_dice_resolve_land_pair = {
 
 	# Tier 1: Side A Overwhelming (R >= 1.55)
 	if = {
-		limit = { check_variable = { _ratio_l >= 1.55 } }
+		limit = { check_variable = { var = _ratio_l value = 1.55 compare = greater_than_or_equals } }
 		set_temp_variable = { _bicekr_is_overwhelming = 1 }
 		random_list = {
 			42 = {
@@ -483,7 +483,7 @@ bicekr_dice_resolve_land_pair = {
 	}
 	# Tier 2: Side A Advantaged (1.20 <= R < 1.55)
 	else_if = {
-		limit = { check_variable = { _ratio_l >= 1.20 } }
+		limit = { check_variable = { var = _ratio_l value = 1.20 compare = greater_than_or_equals } }
 		random_list = {
 			22 = {
 				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
@@ -510,7 +510,7 @@ bicekr_dice_resolve_land_pair = {
 	}
 	# Tier 3: Parity (0.83 <= R < 1.20)
 	else_if = {
-		limit = { check_variable = { _ratio_l >= 0.83 } }
+		limit = { check_variable = { var = _ratio_l value = 0.83 compare = greater_than_or_equals } }
 		random_list = {
 			10 = {
 				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
@@ -537,7 +537,7 @@ bicekr_dice_resolve_land_pair = {
 	}
 	# Tier 4: Side B Advantaged (0.65 <= R < 0.83)
 	else_if = {
-		limit = { check_variable = { _ratio_l >= 0.65 } }
+		limit = { check_variable = { var = _ratio_l value = 0.65 compare = greater_than_or_equals } }
 		random_list = {
 			2 = {
 				event_target:bicekr_sim_side_a = { save_event_target_as = bicekr_sim_winner }
@@ -631,7 +631,7 @@ bicekr_dice_resolve_air_pair = {
 		divide_temp_variable = { _ratio_a = _air_b }
 
 		if = {
-			limit = { check_variable = { _ratio_a >= 1.35 } }
+			limit = { check_variable = { var = _ratio_a value = 1.35 compare = greater_than_or_equals } }
 			random_list = {
 				70 = {
 					event_target:bicekr_sim_side_a = { set_variable = { bicekr_sim_air_cas = 0.08 } air_experience = 3 }
@@ -648,7 +648,7 @@ bicekr_dice_resolve_air_pair = {
 			}
 		}
 		else_if = {
-			limit = { check_variable = { _ratio_a <= 0.74 } }
+			limit = { check_variable = { var = _ratio_a value = 0.74 compare = less_than_or_equals } }
 			random_list = {
 				8 = {
 					event_target:bicekr_sim_side_a = { set_variable = { bicekr_sim_air_cas = 0.05 } air_experience = 2 }
@@ -753,7 +753,7 @@ bicekr_dice_resolve_naval_pair = {
 		set_temp_variable = { _bicekr_naval_overwhelming = 0 }
 
 		if = {
-			limit = { check_variable = { _ratio_n >= 1.50 } }
+			limit = { check_variable = { var = _ratio_n value = 1.50 compare = greater_than_or_equals } }
 			set_temp_variable = { _bicekr_naval_overwhelming = 1 }
 			random_list = {
 				72 = {
@@ -772,7 +772,7 @@ bicekr_dice_resolve_naval_pair = {
 			}
 		}
 		else_if = {
-			limit = { check_variable = { _ratio_n <= 0.67 } }
+			limit = { check_variable = { var = _ratio_n value = 0.67 compare = less_than_or_equals } }
 			set_temp_variable = { _bicekr_naval_overwhelming = 1 }
 			random_list = {
 				8 = {

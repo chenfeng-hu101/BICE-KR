@@ -127,7 +127,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -143,7 +143,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -159,7 +159,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -175,7 +175,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -191,7 +191,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -207,7 +207,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -223,7 +223,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -239,7 +239,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -255,7 +255,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -271,7 +271,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -287,7 +287,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -303,7 +303,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -319,7 +319,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -335,7 +335,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_AUS_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -351,7 +351,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -367,7 +367,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -383,7 +383,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -399,7 +399,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -415,7 +415,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -431,7 +431,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -447,7 +447,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -463,7 +463,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -479,7 +479,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -495,7 +495,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -511,7 +511,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -527,7 +527,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -543,7 +543,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -559,7 +559,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CZE_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -575,7 +575,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -591,7 +591,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -607,7 +607,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -623,7 +623,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -639,7 +639,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -655,7 +655,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -671,7 +671,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -687,7 +687,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -703,7 +703,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -719,7 +719,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -735,7 +735,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -751,7 +751,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -767,7 +767,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -783,7 +783,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_HUN_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -799,7 +799,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -815,7 +815,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -831,7 +831,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -847,7 +847,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -863,7 +863,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -879,7 +879,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -895,7 +895,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -911,7 +911,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -927,7 +927,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -943,7 +943,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -959,7 +959,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -975,7 +975,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -991,7 +991,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1007,7 +1007,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_GAL_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1023,7 +1023,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1039,7 +1039,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1055,7 +1055,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1071,7 +1071,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1087,7 +1087,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1103,7 +1103,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1119,7 +1119,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1135,7 +1135,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1151,7 +1151,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1167,7 +1167,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1183,7 +1183,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1199,7 +1199,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1215,7 +1215,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1231,7 +1231,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_CRO_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1247,7 +1247,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1263,7 +1263,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1279,7 +1279,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1295,7 +1295,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1311,7 +1311,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1327,7 +1327,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1343,7 +1343,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1359,7 +1359,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1375,7 +1375,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1391,7 +1391,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1407,7 +1407,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1423,7 +1423,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1439,7 +1439,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1455,7 +1455,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_SLO_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1471,7 +1471,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1487,7 +1487,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1503,7 +1503,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1519,7 +1519,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1535,7 +1535,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1551,7 +1551,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1567,7 +1567,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1583,7 +1583,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1599,7 +1599,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1615,7 +1615,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1631,7 +1631,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1647,7 +1647,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1663,7 +1663,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1679,7 +1679,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_TRS_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1695,7 +1695,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1711,7 +1711,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1727,7 +1727,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1743,7 +1743,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1759,7 +1759,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1775,7 +1775,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1791,7 +1791,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1807,7 +1807,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1823,7 +1823,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1839,7 +1839,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1855,7 +1855,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1871,7 +1871,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1887,7 +1887,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1903,7 +1903,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_FED_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1919,7 +1919,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@industrial_complex }
   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@industrial_complex subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@industrial_complex } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_civ = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1935,7 +1935,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = arms_factory size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@arms_factory }
   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@arms_factory subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@arms_factory } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_mil = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1951,7 +1951,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = dockyard size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@dockyard }
   add_building_construction = { type = dockyard level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@dockyard subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@dockyard } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_dock = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1967,7 +1967,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = power_plant size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@power_plant }
   add_building_construction = { type = power_plant level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@power_plant subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@power_plant } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_power = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1983,7 +1983,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@infrastructure }
   add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@infrastructure subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@infrastructure } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_infra = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -1999,7 +1999,7 @@ while_loop_effect = {
   
   set_temp_variable = { kr377_before = building_level@air_base }
   add_building_construction = { type = air_base level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_airbase = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2015,7 +2015,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = steel_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@steel_refinery }
   add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@steel_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@steel_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_steel_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2031,7 +2031,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = aluminium_refinery size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@aluminium_refinery }
   add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@aluminium_refinery subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@aluminium_refinery } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_aluminium_refinery = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2047,7 +2047,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = air_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@air_assembly }
   add_building_construction = { type = air_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@air_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@air_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_air_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2063,7 +2063,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = tank_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@tank_assembly }
   add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@tank_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@tank_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_tank_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2079,7 +2079,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = artillery_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@artillery_assembly }
   add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@artillery_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@artillery_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_artillery_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2095,7 +2095,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = engine_assembly size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@engine_assembly }
   add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@engine_assembly subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@engine_assembly } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_engine_assembly = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2111,7 +2111,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@storage }
   add_building_construction = { type = storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2127,7 +2127,7 @@ while_loop_effect = {
   if = { limit = { NOT = { free_building_slots = { building = food_storage size > 0 include_locked = no } } } add_extra_state_shared_building_slots = 1 }
   set_temp_variable = { kr377_before = building_level@food_storage }
   add_building_construction = { type = food_storage level = 1 instant_build = yes }
-  set_temp_variable = { kr377_delta = { value = building_level@food_storage subtract = kr377_before clamp = { min = 0 max = 1 } } }
+  set_temp_variable = { kr377_delta = building_level@food_storage } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
   event_target:kr377_delivery_owner = {
    if = { limit = { check_variable = { kr377_delta > 0 } } subtract_from_variable = { kr377_pending_ALPS_food_storage = kr377_delta } set_country_flag = kr104_material_stats_dirty }
    else = { set_temp_variable = { kr377_continue = 0 } }
@@ -2146,7 +2146,7 @@ kr377_deliver_AUS_airbase = yes
 488 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_AUS_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 6626 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_AUS_navalbase = kr377_delta } }
 } }
 kr377_deliver_AUS_steel_refinery = yes
@@ -2272,25 +2272,25 @@ kr377_deliver_CRO_airbase = yes
 103 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_CRO_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 11564 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_CRO_navalbase = kr377_delta } }
 } }
 163 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_CRO_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 3924 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_CRO_navalbase = kr377_delta } }
 } }
 163 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_CRO_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 3943 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_CRO_navalbase = kr377_delta } }
 } }
 163 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_CRO_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 6889 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_CRO_navalbase = kr377_delta } }
 } }
 kr377_deliver_CRO_steel_refinery = yes
@@ -2386,31 +2386,31 @@ kr377_deliver_FED_airbase = yes
 488 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_FED_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 6626 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_FED_navalbase = kr377_delta } }
 } }
 103 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_FED_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 11564 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_FED_navalbase = kr377_delta } }
 } }
 163 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_FED_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 3924 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_FED_navalbase = kr377_delta } }
 } }
 163 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_FED_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 3943 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_FED_navalbase = kr377_delta } }
 } }
 163 = { if = { limit = { is_owned_by = event_target:kr377_delivery_owner is_fully_controlled_by = event_target:kr377_delivery_owner check_variable = { event_target:kr377_delivery_owner.kr377_pending_FED_navalbase > 0 } }
  set_temp_variable = { kr377_before = building_level@naval_base }
  add_building_construction = { type = naval_base level = 1 instant_build = yes province = 6889 }
- set_temp_variable = { kr377_delta = { value = building_level@naval_base subtract = kr377_before clamp = { min = 0 max = 1 } } }
+ set_temp_variable = { kr377_delta = building_level@naval_base } subtract_from_temp_variable = { kr377_delta = kr377_before } clamp_temp_variable = { var = kr377_delta min = 0 max = 1 }
  event_target:kr377_delivery_owner = { subtract_from_variable = { kr377_pending_FED_navalbase = kr377_delta } }
 } }
 kr377_deliver_FED_steel_refinery = yes
@@ -2818,7 +2818,7 @@ kr377_GER_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_GER_treaty_state = 4 } check_variable = { kr377_GER_longterm_state = 4 } } }
  set_variable = { kr377_GER_treaty_state = 5 } set_variable = { kr377_GER_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_GER_mission_state = 3 } } set_variable = { kr377_GER_mission_state = 5 } }
- set_variable = { kr377_GER_industry_expiry = 0 } diplomatic_relation = { country = GER relation = military_access active = no } diplomatic_relation = { country = GER relation = docking_rights active = no } diplomatic_relation = { country = GER relation = non_aggression_pact active = no } diplomatic_relation = { country = GER relation = guarantee active = no } GER = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_GER_industry_expiry = 0 } diplomatic_relation = { country = GER relation = military_access active = no } diplomatic_relation = { country = GER relation = docking_rights active = no } diplomatic_relation = { country = GER relation = non_aggression_pact active = no } diplomatic_relation = { country = GER relation = guarantee active = no } GER = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_GER_breach_penalty = 1 } clamp_variable = { var = kr377_GER_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = GER modifier = kr377_diplomatic_withdrawal }
  GER = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -2945,7 +2945,7 @@ kr377_SWI_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_SWI_treaty_state = 4 } check_variable = { kr377_SWI_longterm_state = 4 } } }
  set_variable = { kr377_SWI_treaty_state = 5 } set_variable = { kr377_SWI_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_SWI_mission_state = 3 } } set_variable = { kr377_SWI_mission_state = 5 } }
- set_variable = { kr377_SWI_industry_expiry = 0 } diplomatic_relation = { country = SWI relation = military_access active = no } diplomatic_relation = { country = SWI relation = docking_rights active = no } diplomatic_relation = { country = SWI relation = non_aggression_pact active = no } diplomatic_relation = { country = SWI relation = guarantee active = no } SWI = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_SWI_industry_expiry = 0 } diplomatic_relation = { country = SWI relation = military_access active = no } diplomatic_relation = { country = SWI relation = docking_rights active = no } diplomatic_relation = { country = SWI relation = non_aggression_pact active = no } diplomatic_relation = { country = SWI relation = guarantee active = no } SWI = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_SWI_breach_penalty = 1 } clamp_variable = { var = kr377_SWI_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = SWI modifier = kr377_diplomatic_withdrawal }
  SWI = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3072,7 +3072,7 @@ kr377_BUL_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_BUL_treaty_state = 4 } check_variable = { kr377_BUL_longterm_state = 4 } } }
  set_variable = { kr377_BUL_treaty_state = 5 } set_variable = { kr377_BUL_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_BUL_mission_state = 3 } } set_variable = { kr377_BUL_mission_state = 5 } }
- set_variable = { kr377_BUL_industry_expiry = 0 } diplomatic_relation = { country = BUL relation = military_access active = no } diplomatic_relation = { country = BUL relation = docking_rights active = no } diplomatic_relation = { country = BUL relation = non_aggression_pact active = no } diplomatic_relation = { country = BUL relation = guarantee active = no } BUL = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_BUL_industry_expiry = 0 } diplomatic_relation = { country = BUL relation = military_access active = no } diplomatic_relation = { country = BUL relation = docking_rights active = no } diplomatic_relation = { country = BUL relation = non_aggression_pact active = no } diplomatic_relation = { country = BUL relation = guarantee active = no } BUL = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_BUL_breach_penalty = 1 } clamp_variable = { var = kr377_BUL_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = BUL modifier = kr377_diplomatic_withdrawal }
  BUL = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3188,7 +3188,7 @@ kr377_ALB_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_ALB_treaty_state = 4 } check_variable = { kr377_ALB_longterm_state = 4 } } }
  set_variable = { kr377_ALB_treaty_state = 5 } set_variable = { kr377_ALB_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_ALB_mission_state = 3 } } set_variable = { kr377_ALB_mission_state = 5 } }
- set_variable = { kr377_ALB_industry_expiry = 0 } diplomatic_relation = { country = ALB relation = military_access active = no } diplomatic_relation = { country = ALB relation = docking_rights active = no } diplomatic_relation = { country = ALB relation = non_aggression_pact active = no } diplomatic_relation = { country = ALB relation = guarantee active = no } ALB = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_ALB_industry_expiry = 0 } diplomatic_relation = { country = ALB relation = military_access active = no } diplomatic_relation = { country = ALB relation = docking_rights active = no } diplomatic_relation = { country = ALB relation = non_aggression_pact active = no } diplomatic_relation = { country = ALB relation = guarantee active = no } ALB = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_ALB_breach_penalty = 1 } clamp_variable = { var = kr377_ALB_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = ALB modifier = kr377_diplomatic_withdrawal }
  ALB = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3306,7 +3306,7 @@ kr377_GRE_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_GRE_treaty_state = 4 } check_variable = { kr377_GRE_longterm_state = 4 } } }
  set_variable = { kr377_GRE_treaty_state = 5 } set_variable = { kr377_GRE_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_GRE_mission_state = 3 } } set_variable = { kr377_GRE_mission_state = 5 } }
- set_variable = { kr377_GRE_industry_expiry = 0 } diplomatic_relation = { country = GRE relation = military_access active = no } diplomatic_relation = { country = GRE relation = docking_rights active = no } diplomatic_relation = { country = GRE relation = non_aggression_pact active = no } diplomatic_relation = { country = GRE relation = guarantee active = no } GRE = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_GRE_industry_expiry = 0 } diplomatic_relation = { country = GRE relation = military_access active = no } diplomatic_relation = { country = GRE relation = docking_rights active = no } diplomatic_relation = { country = GRE relation = non_aggression_pact active = no } diplomatic_relation = { country = GRE relation = guarantee active = no } GRE = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_GRE_breach_penalty = 1 } clamp_variable = { var = kr377_GRE_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = GRE modifier = kr377_diplomatic_withdrawal }
  GRE = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3422,7 +3422,7 @@ kr377_ROM_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_ROM_treaty_state = 4 } check_variable = { kr377_ROM_longterm_state = 4 } } }
  set_variable = { kr377_ROM_treaty_state = 5 } set_variable = { kr377_ROM_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_ROM_mission_state = 3 } } set_variable = { kr377_ROM_mission_state = 5 } }
- set_variable = { kr377_ROM_industry_expiry = 0 } diplomatic_relation = { country = ROM relation = military_access active = no } diplomatic_relation = { country = ROM relation = docking_rights active = no } diplomatic_relation = { country = ROM relation = non_aggression_pact active = no } diplomatic_relation = { country = ROM relation = guarantee active = no } ROM = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_ROM_industry_expiry = 0 } diplomatic_relation = { country = ROM relation = military_access active = no } diplomatic_relation = { country = ROM relation = docking_rights active = no } diplomatic_relation = { country = ROM relation = non_aggression_pact active = no } diplomatic_relation = { country = ROM relation = guarantee active = no } ROM = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_ROM_breach_penalty = 1 } clamp_variable = { var = kr377_ROM_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = ROM modifier = kr377_diplomatic_withdrawal }
  ROM = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3538,7 +3538,7 @@ kr377_SER_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_SER_treaty_state = 4 } check_variable = { kr377_SER_longterm_state = 4 } } }
  set_variable = { kr377_SER_treaty_state = 5 } set_variable = { kr377_SER_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_SER_mission_state = 3 } } set_variable = { kr377_SER_mission_state = 5 } }
- set_variable = { kr377_SER_industry_expiry = 0 } diplomatic_relation = { country = SER relation = military_access active = no } diplomatic_relation = { country = SER relation = docking_rights active = no } diplomatic_relation = { country = SER relation = non_aggression_pact active = no } diplomatic_relation = { country = SER relation = guarantee active = no } SER = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_SER_industry_expiry = 0 } diplomatic_relation = { country = SER relation = military_access active = no } diplomatic_relation = { country = SER relation = docking_rights active = no } diplomatic_relation = { country = SER relation = non_aggression_pact active = no } diplomatic_relation = { country = SER relation = guarantee active = no } SER = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_SER_breach_penalty = 1 } clamp_variable = { var = kr377_SER_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = SER modifier = kr377_diplomatic_withdrawal }
  SER = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3678,7 +3678,7 @@ kr377_ITA_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_ITA_treaty_state = 4 } check_variable = { kr377_ITA_longterm_state = 4 } } }
  set_variable = { kr377_ITA_treaty_state = 5 } set_variable = { kr377_ITA_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_ITA_mission_state = 3 } } set_variable = { kr377_ITA_mission_state = 5 } }
- set_variable = { kr377_ITA_industry_expiry = 0 } diplomatic_relation = { country = ITA relation = military_access active = no } diplomatic_relation = { country = ITA relation = docking_rights active = no } diplomatic_relation = { country = ITA relation = non_aggression_pact active = no } diplomatic_relation = { country = ITA relation = guarantee active = no } ITA = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_ITA_industry_expiry = 0 } diplomatic_relation = { country = ITA relation = military_access active = no } diplomatic_relation = { country = ITA relation = docking_rights active = no } diplomatic_relation = { country = ITA relation = non_aggression_pact active = no } diplomatic_relation = { country = ITA relation = guarantee active = no } ITA = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_ITA_breach_penalty = 1 } clamp_variable = { var = kr377_ITA_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = ITA modifier = kr377_diplomatic_withdrawal }
  ITA = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3818,7 +3818,7 @@ kr377_SIC_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_SIC_treaty_state = 4 } check_variable = { kr377_SIC_longterm_state = 4 } } }
  set_variable = { kr377_SIC_treaty_state = 5 } set_variable = { kr377_SIC_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_SIC_mission_state = 3 } } set_variable = { kr377_SIC_mission_state = 5 } }
- set_variable = { kr377_SIC_industry_expiry = 0 } diplomatic_relation = { country = SIC relation = military_access active = no } diplomatic_relation = { country = SIC relation = docking_rights active = no } diplomatic_relation = { country = SIC relation = non_aggression_pact active = no } diplomatic_relation = { country = SIC relation = guarantee active = no } SIC = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_SIC_industry_expiry = 0 } diplomatic_relation = { country = SIC relation = military_access active = no } diplomatic_relation = { country = SIC relation = docking_rights active = no } diplomatic_relation = { country = SIC relation = non_aggression_pact active = no } diplomatic_relation = { country = SIC relation = guarantee active = no } SIC = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_SIC_breach_penalty = 1 } clamp_variable = { var = kr377_SIC_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = SIC modifier = kr377_diplomatic_withdrawal }
  SIC = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3947,7 +3947,7 @@ kr377_TUR_withdraw_core = {
 if = { limit = { OR = { check_variable = { kr377_TUR_treaty_state = 4 } check_variable = { kr377_TUR_longterm_state = 4 } } }
  set_variable = { kr377_TUR_treaty_state = 5 } set_variable = { kr377_TUR_longterm_state = 5 }
  if = { limit = { check_variable = { kr377_TUR_mission_state = 3 } } set_variable = { kr377_TUR_mission_state = 5 } }
- set_variable = { kr377_TUR_industry_expiry = 0 } diplomatic_relation = { country = TUR relation = military_access active = no } diplomatic_relation = { country = TUR relation = docking_rights active = no } diplomatic_relation = { country = TUR relation = non_aggression_pact active = no } diplomatic_relation = { country = TUR relation = guarantee active = no } TUR = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission remove_dynamic_modifier = { modifier = kr377_bilateral_industry } }
+ set_variable = { kr377_TUR_industry_expiry = 0 } diplomatic_relation = { country = TUR relation = military_access active = no } diplomatic_relation = { country = TUR relation = docking_rights active = no } diplomatic_relation = { country = TUR relation = non_aggression_pact active = no } diplomatic_relation = { country = TUR relation = guarantee active = no } TUR = { diplomatic_relation = { country = AUS relation = military_access active = no } diplomatic_relation = { country = AUS relation = docking_rights active = no }  remove_ideas = kr377_military_training_mission if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
  add_to_variable = { kr377_TUR_breach_penalty = 1 } clamp_variable = { var = kr377_TUR_breach_penalty min = 0 max = 3 }
  add_opinion_modifier = { target = TUR modifier = kr377_diplomatic_withdrawal }
  TUR = { add_opinion_modifier = { target = AUS modifier = kr377_diplomatic_withdrawal } }
@@ -3969,7 +3969,7 @@ set_variable = { kr377_GER_log2_before = kr377_GER_log1_before?0 } set_variable 
 set_variable = { kr377_GER_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_GER = yes set_variable = { kr377_GER_log1_after = kr377_coop_GER?0 } }
 if = { limit = { check_variable = { kr377_GER_mission_state = 3 } } set_variable = { kr377_GER_mission_elapsed = global.num_days } subtract_from_variable = { kr377_GER_mission_elapsed = kr377_GER_mission_start_day } clamp_variable = { var = kr377_GER_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_GER_mission_state = 4 } } set_variable = { kr377_GER_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_GER_valid = yes } } GER = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_GER_valid = yes } } GER = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_SWI_valid = yes check_variable = { kr377_SWI_industry_expiry?0 > global.num_days } check_variable = { kr377_SWI_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_SWI_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_SWI?0 } kr377_refresh_cooperation_SWI = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_SWI = kr377_old_cooperation } } } set_variable = { kr377_SWI_log3 = kr377_SWI_log2?0 }
@@ -3979,7 +3979,7 @@ set_variable = { kr377_SWI_log2_before = kr377_SWI_log1_before?0 } set_variable 
 set_variable = { kr377_SWI_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_SWI = yes set_variable = { kr377_SWI_log1_after = kr377_coop_SWI?0 } }
 if = { limit = { check_variable = { kr377_SWI_mission_state = 3 } } set_variable = { kr377_SWI_mission_elapsed = global.num_days } subtract_from_variable = { kr377_SWI_mission_elapsed = kr377_SWI_mission_start_day } clamp_variable = { var = kr377_SWI_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_SWI_mission_state = 4 } } set_variable = { kr377_SWI_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_SWI_valid = yes } } SWI = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_SWI_valid = yes } } SWI = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_BUL_valid = yes check_variable = { kr377_BUL_industry_expiry?0 > global.num_days } check_variable = { kr377_BUL_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_BUL_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_BUL?0 } kr377_refresh_cooperation_BUL = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_BUL = kr377_old_cooperation } } } set_variable = { kr377_BUL_log3 = kr377_BUL_log2?0 }
@@ -3989,7 +3989,7 @@ set_variable = { kr377_BUL_log2_before = kr377_BUL_log1_before?0 } set_variable 
 set_variable = { kr377_BUL_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_BUL = yes set_variable = { kr377_BUL_log1_after = kr377_coop_BUL?0 } }
 if = { limit = { check_variable = { kr377_BUL_mission_state = 3 } } set_variable = { kr377_BUL_mission_elapsed = global.num_days } subtract_from_variable = { kr377_BUL_mission_elapsed = kr377_BUL_mission_start_day } clamp_variable = { var = kr377_BUL_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_BUL_mission_state = 4 } } set_variable = { kr377_BUL_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_BUL_valid = yes } } BUL = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_BUL_valid = yes } } BUL = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_ALB_valid = yes check_variable = { kr377_ALB_industry_expiry?0 > global.num_days } check_variable = { kr377_ALB_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_ALB_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_ALB?0 } kr377_refresh_cooperation_ALB = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_ALB = kr377_old_cooperation } } } set_variable = { kr377_ALB_log3 = kr377_ALB_log2?0 }
@@ -3999,7 +3999,7 @@ set_variable = { kr377_ALB_log2_before = kr377_ALB_log1_before?0 } set_variable 
 set_variable = { kr377_ALB_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_ALB = yes set_variable = { kr377_ALB_log1_after = kr377_coop_ALB?0 } }
 if = { limit = { check_variable = { kr377_ALB_mission_state = 3 } } set_variable = { kr377_ALB_mission_elapsed = global.num_days } subtract_from_variable = { kr377_ALB_mission_elapsed = kr377_ALB_mission_start_day } clamp_variable = { var = kr377_ALB_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_ALB_mission_state = 4 } } set_variable = { kr377_ALB_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_ALB_valid = yes } } ALB = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_ALB_valid = yes } } ALB = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_GRE_valid = yes check_variable = { kr377_GRE_industry_expiry?0 > global.num_days } check_variable = { kr377_GRE_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_GRE_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_GRE?0 } kr377_refresh_cooperation_GRE = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_GRE = kr377_old_cooperation } } } set_variable = { kr377_GRE_log3 = kr377_GRE_log2?0 }
@@ -4009,7 +4009,7 @@ set_variable = { kr377_GRE_log2_before = kr377_GRE_log1_before?0 } set_variable 
 set_variable = { kr377_GRE_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_GRE = yes set_variable = { kr377_GRE_log1_after = kr377_coop_GRE?0 } }
 if = { limit = { check_variable = { kr377_GRE_mission_state = 3 } } set_variable = { kr377_GRE_mission_elapsed = global.num_days } subtract_from_variable = { kr377_GRE_mission_elapsed = kr377_GRE_mission_start_day } clamp_variable = { var = kr377_GRE_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_GRE_mission_state = 4 } } set_variable = { kr377_GRE_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_GRE_valid = yes } } GRE = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_GRE_valid = yes } } GRE = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_ROM_valid = yes check_variable = { kr377_ROM_industry_expiry?0 > global.num_days } check_variable = { kr377_ROM_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_ROM_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_ROM?0 } kr377_refresh_cooperation_ROM = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_ROM = kr377_old_cooperation } } } set_variable = { kr377_ROM_log3 = kr377_ROM_log2?0 }
@@ -4019,7 +4019,7 @@ set_variable = { kr377_ROM_log2_before = kr377_ROM_log1_before?0 } set_variable 
 set_variable = { kr377_ROM_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_ROM = yes set_variable = { kr377_ROM_log1_after = kr377_coop_ROM?0 } }
 if = { limit = { check_variable = { kr377_ROM_mission_state = 3 } } set_variable = { kr377_ROM_mission_elapsed = global.num_days } subtract_from_variable = { kr377_ROM_mission_elapsed = kr377_ROM_mission_start_day } clamp_variable = { var = kr377_ROM_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_ROM_mission_state = 4 } } set_variable = { kr377_ROM_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_ROM_valid = yes } } ROM = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_ROM_valid = yes } } ROM = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_SER_valid = yes check_variable = { kr377_SER_industry_expiry?0 > global.num_days } check_variable = { kr377_SER_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_SER_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_SER?0 } kr377_refresh_cooperation_SER = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_SER = kr377_old_cooperation } } } set_variable = { kr377_SER_log3 = kr377_SER_log2?0 }
@@ -4029,7 +4029,7 @@ set_variable = { kr377_SER_log2_before = kr377_SER_log1_before?0 } set_variable 
 set_variable = { kr377_SER_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_SER = yes set_variable = { kr377_SER_log1_after = kr377_coop_SER?0 } }
 if = { limit = { check_variable = { kr377_SER_mission_state = 3 } } set_variable = { kr377_SER_mission_elapsed = global.num_days } subtract_from_variable = { kr377_SER_mission_elapsed = kr377_SER_mission_start_day } clamp_variable = { var = kr377_SER_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_SER_mission_state = 4 } } set_variable = { kr377_SER_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_SER_valid = yes } } SER = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_SER_valid = yes } } SER = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_ITA_valid = yes check_variable = { kr377_ITA_industry_expiry?0 > global.num_days } check_variable = { kr377_ITA_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_ITA_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_ITA?0 } kr377_refresh_cooperation_ITA = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_ITA = kr377_old_cooperation } } } set_variable = { kr377_ITA_log3 = kr377_ITA_log2?0 }
@@ -4039,7 +4039,7 @@ set_variable = { kr377_ITA_log2_before = kr377_ITA_log1_before?0 } set_variable 
 set_variable = { kr377_ITA_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_ITA = yes set_variable = { kr377_ITA_log1_after = kr377_coop_ITA?0 } }
 if = { limit = { check_variable = { kr377_ITA_mission_state = 3 } } set_variable = { kr377_ITA_mission_elapsed = global.num_days } subtract_from_variable = { kr377_ITA_mission_elapsed = kr377_ITA_mission_start_day } clamp_variable = { var = kr377_ITA_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_ITA_mission_state = 4 } } set_variable = { kr377_ITA_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_ITA_valid = yes } } ITA = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_ITA_valid = yes } } ITA = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_SIC_valid = yes check_variable = { kr377_SIC_industry_expiry?0 > global.num_days } check_variable = { kr377_SIC_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_SIC_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_SIC?0 } kr377_refresh_cooperation_SIC = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_SIC = kr377_old_cooperation } } } set_variable = { kr377_SIC_log3 = kr377_SIC_log2?0 }
@@ -4049,7 +4049,7 @@ set_variable = { kr377_SIC_log2_before = kr377_SIC_log1_before?0 } set_variable 
 set_variable = { kr377_SIC_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_SIC = yes set_variable = { kr377_SIC_log1_after = kr377_coop_SIC?0 } }
 if = { limit = { check_variable = { kr377_SIC_mission_state = 3 } } set_variable = { kr377_SIC_mission_elapsed = global.num_days } subtract_from_variable = { kr377_SIC_mission_elapsed = kr377_SIC_mission_start_day } clamp_variable = { var = kr377_SIC_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_SIC_mission_state = 4 } } set_variable = { kr377_SIC_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_SIC_valid = yes } } SIC = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
+if = { limit = { NOT = { kr377_partner_SIC_valid = yes } } SIC = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
 if = { limit = { kr377_partner_TUR_valid = yes check_variable = { kr377_TUR_industry_expiry?0 > global.num_days } check_variable = { kr377_TUR_industry_gain?0 > kr377_active_industry_gain } } set_variable = { kr377_active_industry_gain = kr377_TUR_industry_gain } }
 set_temp_variable = { kr377_old_cooperation = kr377_coop_TUR?0 } kr377_refresh_cooperation_TUR = yes
 if = { limit = { NOT = { check_variable = { kr377_coop_TUR = kr377_old_cooperation } } } set_variable = { kr377_TUR_log3 = kr377_TUR_log2?0 }
@@ -4059,8 +4059,8 @@ set_variable = { kr377_TUR_log2_before = kr377_TUR_log1_before?0 } set_variable 
 set_variable = { kr377_TUR_log1_before = kr377_old_cooperation }
 kr377_refresh_cooperation_TUR = yes set_variable = { kr377_TUR_log1_after = kr377_coop_TUR?0 } }
 if = { limit = { check_variable = { kr377_TUR_mission_state = 3 } } set_variable = { kr377_TUR_mission_elapsed = global.num_days } subtract_from_variable = { kr377_TUR_mission_elapsed = kr377_TUR_mission_start_day } clamp_variable = { var = kr377_TUR_mission_elapsed min = 0 max = 180 } } else_if = { limit = { check_variable = { kr377_TUR_mission_state = 4 } } set_variable = { kr377_TUR_mission_elapsed = 180 } }
-if = { limit = { NOT = { kr377_partner_TUR_valid = yes } } TUR = { remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } }
-if = { limit = { check_variable = { kr377_active_industry_gain > 0 } } if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_foreign_industry } } } add_dynamic_modifier = { modifier = kr377_foreign_industry } } } else = { remove_dynamic_modifier = { modifier = kr377_foreign_industry } }
+if = { limit = { NOT = { kr377_partner_TUR_valid = yes } } TUR = { if = { limit = { has_dynamic_modifier = { modifier = kr377_bilateral_industry } } remove_dynamic_modifier = { modifier = kr377_bilateral_industry } } } }
+if = { limit = { check_variable = { kr377_active_industry_gain > 0 } } if = { limit = { NOT = { has_dynamic_modifier = { modifier = kr377_foreign_industry } } } add_dynamic_modifier = { modifier = kr377_foreign_industry } } } else = { if = { limit = { has_dynamic_modifier = { modifier = kr377_foreign_industry } } remove_dynamic_modifier = { modifier = kr377_foreign_industry } } }
 }
 kr377_select_primary_ITA_core = {
 set_country_flag = kr377_primary_ITA clr_country_flag = kr377_primary_SIC
@@ -4345,7 +4345,7 @@ if = { limit = { has_global_flag = kr377_mit_ballot_running event_target:kr377_m
    if = { limit = { has_country_flag = kr377_mit_requested_2 } kr377_native_GER_remove_from_mitteleuropa_effect = yes }
    if = { limit = { has_country_flag = kr377_mit_requested_3 } kr377_native_MIT_set_new_chairman = yes }
    clr_global_flag = kr377_mit_committing
-  } else = { set_variable = { kr377_mit_retry_after = { value = global.num_days add = 180 } } }
+  } else = { set_variable = { kr377_mit_retry_after = global.num_days } add_to_variable = { kr377_mit_retry_after = 180 } }
   clr_country_flag = kr377_mit_requested_1 clr_country_flag = kr377_mit_requested_2 clr_country_flag = kr377_mit_requested_3
   clr_country_flag = kr377_mit_GER_answered clr_country_flag = kr377_mit_AUS_answered
   clr_country_flag = kr377_mit_GER_signed clr_country_flag = kr377_mit_AUS_signed clr_country_flag = kr377_mit_ballot_open

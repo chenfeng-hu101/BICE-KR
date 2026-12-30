@@ -41,6 +41,7 @@ from env_paths import (
     is_ignored_os_artifact,
     read_text_safe,
     resolve_bice_dir,
+    resolve_hoi4_dir,
     resolve_hoi4_mod_dir,
     resolve_kr_dir,
     to_posix_str,
@@ -230,6 +231,38 @@ def copy_clean_tree(src: Path, dst: Path) -> int:
     return len(files_to_copy)
 
 
+def patch_script_enums(bice_dir: Path | None, root: Path, out: Path) -> int:
+    """Append all BICE-KR chassis/ship equipment IDs to script_enum_equipment_bonus_type."""
+    src: Path | None = None
+    if bice_dir is not None and (bice_dir / "common/script_enums.txt").is_file():
+        src = bice_dir / "common/script_enums.txt"
+    else:
+        hoi4_dir = resolve_hoi4_dir()
+        if hoi4_dir is not None and (hoi4_dir / "common/script_enums.txt").is_file():
+            src = hoi4_dir / "common/script_enums.txt"
+    if src is None:
+        return 0
+    tokens_p = root / "common/synchronized_dynamic_tokens/bicekr_tokens.txt"
+    if not tokens_p.is_file():
+        return 0
+    ids = set(re.findall(r"^bicekr_(?:chassis|ship)_\w+$", read_text_safe(tokens_p), re.M))
+    if not ids:
+        return 0
+    txt = read_text_safe(src)
+    marker = "script_enum_equipment_bonus_type ="
+    if marker not in txt:
+        return 0
+    start = txt.index("{", txt.index(marker))
+    end = _find_balanced_end(txt, start) - 1
+    missing = sorted(ids.difference(txt[start:end].split()))
+    if not missing:
+        return 0
+    dst = out / "common/script_enums.txt"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    write_txt_lf(dst, txt[:end] + "".join(f"\t{k}\n" for k in missing) + txt[end:])
+    return len(missing)
+
+
 def emit_launcher_mod_file(descriptor_src: Path, mod_folder: Path, mod_dir: Path, slug: str) -> Path:
     desc_txt = read_text_safe(descriptor_src).strip()
     posix_path = to_posix_str(mod_folder.resolve())
@@ -297,6 +330,10 @@ def main():
                     "Note: BICE 12.10.1 workshop folder (1851181613) was not found on this machine; "
                     "built pure overlay without 00_tank_modules.txt patch. Pass --bice <path> when BICE is installed."
                 )
+
+            enum_added = patch_script_enums(bice_dir, root, out)
+            if enum_added:
+                print(f"Patched {enum_added} BICE-KR equipment types into common/script_enums.txt.")
 
             if kr_dir is not None and (kr_dir / "common/national_focus").is_dir():
                 guarded = patch_kr_ausgleich_guard(kr_dir, out)

@@ -670,7 +670,7 @@ AMMO_NAT_MAP = {
     "ita": ("ITA", "trm_armour_ita_folder", 35, "OR = { original_tag = ITA original_tag = SRI original_tag = SIC original_tag = VNC original_tag = PAP original_tag = SRD original_tag = LOM }"),
     "usa": ("USA", "trm_armour_usa_folder", 55, "OR = { original_tag = USA original_tag = WCA original_tag = APG original_tag = ACC original_tag = NEE }"),
     "jap": ("JAP", "trm_armour_jap_folder", 35, "original_tag = JAP"),
-    "gen": ("GEN", "tank_techs_folder", 32, "always = yes"),
+    "gen": ("GEN", "trm_armour_minor_generic_folder", 20, "always = yes"),
     "hun": ("HUN", "trm_armour_minor_hun_folder", 15, "OR = { original_tag = HUN original_tag = AUS }"),
     "pol": ("POL", "trm_armour_minor_pol_folder", 13, "original_tag = POL"),
     "swe": ("SWE", "trm_armour_minor_swe_folder", 18, "original_tag = SWE"),

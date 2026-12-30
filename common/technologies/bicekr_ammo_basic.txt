@@ -259,8 +259,8 @@ technologies = {
 		research_cost = 78
 		start_year = 1936
 		folder = {
-			name = tank_techs_folder
-			position = { x = 32 y = 0 }
+			name = trm_armour_minor_generic_folder
+			position = { x = 20 y = 0 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
 		ai_will_do = {
@@ -293,8 +293,8 @@ technologies = {
 		research_cost = 84
 		start_year = 1937
 		folder = {
-			name = tank_techs_folder
-			position = { x = 32 y = 2 }
+			name = trm_armour_minor_generic_folder
+			position = { x = 20 y = 2 }
 		}
 		categories = { armor_tech armor_tech_ammo armor_tech_component }
 		ai_will_do = {
